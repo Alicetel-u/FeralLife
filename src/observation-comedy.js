@@ -60,7 +60,9 @@ export function observationComedy(state,resident,{reduced=false}={}){
  return d;
 }
 
-// Props are small code-drawn objects, using the same scale in room and overview.
+// Observation props share the same scale in room and overview.
+// Keep the ashtray, cigarette butts, phone and remote in the choreography,
+// but do not paint them as extra sprites over the residents.
 export function drawObservationComedy(ctx,d,x,y,u,{reduced=false}={}){
  if(!d)return;
  const box=(a,b,w,h,color)=>{ctx.fillStyle=color;ctx.fillRect(a,b,w,h);};
@@ -68,12 +70,8 @@ export function drawObservationComedy(ctx,d,x,y,u,{reduced=false}={}){
   ctx.save();ctx.translate(x+prop.x*u,y+prop.y*u);ctx.scale(u,u);ctx.rotate(prop.angle||0);
   switch(prop.kind){
    case 'can':box(-5,-13,10,13,'#cfa54e');box(-5,-13,10,2,'#f4e8cc');box(-5,-5,10,3,'#54645a');box(-4,-1,8,1,'#71572e');break;
-   case 'phone':box(-5,-15,10,18,'#252b38');box(-3,-13,6,12,'#9fd6df');box(-1,1,2,1,'#e9e8db');break;
-   case 'remote':box(-3,-13,6,16,'#3a3544');box(-1,-11,2,2,'#c8746d');box(-1,-6,2,5,'#b9bbc2');break;
    case 'bag':box(-13,-26,26,26,'#915a65');box(-8,-32,16,7,'#3e3543');box(-13,-18,26,3,'#d3a58b');break;
    case 'shoe':box(-9,-6,18,6,'#e6c1ac');box(4,-14,4,9,'#9f686a');box(-9,-2,18,2,'#765056');break;
-   case 'ashtray':box(-12,-4,24,5,'#84989b');box(-10,-6,20,2,'#d4dbcf');for(let n=0;n<4;n++)box(-8+n*5,-10-(n%2)*3,4,5,'#e7d9b8');break;
-   case 'stub':box(-3,-2,6,3,'#d6c4a1');box(2,-2,2,3,'#66554c');break;
    case 'cloth':box(-8,-3,16,6,'#a5d4d2');break;
    case 'dish':box(-12,-3,24,3,'#f1e8d6');box(-8,0,16,2,'#9ca5aa');break;
    case 'keys':ctx.strokeStyle='#e8cc75';ctx.lineWidth=2;ctx.beginPath();ctx.arc(0,-9,4,0,Math.PI*2);ctx.moveTo(0,-5);ctx.lineTo(0,5);ctx.lineTo(4,5);ctx.stroke();break;

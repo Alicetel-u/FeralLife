@@ -62,6 +62,21 @@ test('props render inside balanced canvas saves without affecting simulation sta
  assert.ok(calls.some(c=>c[0]==='fillRect'));
 });
 
+test('ashtray, butts, phone and remote are not painted, while reactions and other props remain',()=>{
+ const calls=[],ctx=new Proxy({}, {get:(_,key)=>(...args)=>calls.push([key,...args]),set:()=>true});
+ const paint=(d,u)=>{calls.length=0;drawObservationComedy(ctx,d,100,200,u);return calls.filter(c=>c[0]==='fillRect');};
+ for(const u of [.5,1])for(const reduced of [false,true]){
+  for(const id of ['ash-sign','phone-search','tv-late'])for(const index of [0,1,2,99]){
+   const d=observationComedy(stateFor(id,index),cat,{reduced});
+   assert.ok(d.props.length>0, 'the authored choreography is unchanged');
+   assert.deepEqual(paint(d,u),[],id);
+   if(d.reaction)assert.ok(calls.some(c=>c[0]==='fillText'||c[0]==='stroke'));
+  }
+  assert.deepEqual(paint({props:[{kind:'phone',x:22,y:-53}]},u),[],'Act Two uses the same drawing path');
+  assert.ok(paint(observationComedy(stateFor('seat',1),cat,{reduced}),u).length>0,'cleaning cans still render');
+ }
+});
+
 test('camera and speech follow directed cleanup positions without altering the saved path',()=>{
  const s=createActOne(42,[],1,true);s.hour=17.1;s.selected=101;
  s.actOne.observation={version:2,seen:[],done:[],gap:0,current:{id:'seat',index:0,elapsed:1}};
