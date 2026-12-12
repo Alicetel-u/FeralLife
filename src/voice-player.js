@@ -7,7 +7,7 @@ export function createVoicePlayer({manifest=VOICE_MANIFEST,makeAudio=()=>new Aud
   // Apply character balance through Web Audio, including iOS where element volume is ignored.
   const mobile=typeof navigator!=='undefined'&&/iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
   const AudioContextType=(globalThis.AudioContext||globalThis.webkitAudioContext);
-  let context=null,source=null,gain=null,limiter=null,mobileAudio=null,unlocked=false;
+  let context=null,source=null,gain=null,limiter=null,voiceMeter=null,voiceSamples=null,mobileAudio=null,unlocked=false;
   // One context for speech and short cues. Opening and closing another one
   // can suspend this graph on iPhone.
   const ensureContext=()=>{
@@ -24,10 +24,10 @@ export function createVoicePlayer({manifest=VOICE_MANIFEST,makeAudio=()=>new Aud
   const disconnect=()=>{
     // Disconnect EVERY Web Audio node. Otherwise each old compressor remains
     // connected to the destination, retaining a graph per dialogue line on iOS.
-    for(const node of [source,gain,limiter]){
+    for(const node of [source,gain,limiter,voiceMeter]){
       try{node?.disconnect();}catch{}
     }
-    source=null;gain=null;limiter=null;
+    source=null;gain=null;limiter=null;voiceMeter=null;voiceSamples=null;
   };
   const connectMobile=element=>{
     if(!AudioContextType)return;
@@ -44,6 +44,11 @@ export function createVoicePlayer({manifest=VOICE_MANIFEST,makeAudio=()=>new Aud
       boost.gain.value=playbackGain();
       node.connect(boost);boost.connect(comp);comp.connect(context.destination);
       source=node;gain=boost;limiter=comp;
+      // Monitor the voice alone, in parallel, without changing its playback route.
+      try{
+        const meter=context.createAnalyser();meter.fftSize=512;
+        node.connect(meter);voiceMeter=meter;voiceSamples=new Uint8Array(meter.fftSize);
+      }catch{}
       // The current play is initiated by a tap, so resume inside that gesture.
       if(context.state==='suspended')context.resume().catch(()=>{});
       element.volume=1;
@@ -92,6 +97,13 @@ export function createVoicePlayer({manifest=VOICE_MANIFEST,makeAudio=()=>new Aud
     }catch{playbackOutcome='error';active=false;}
   };
   return {
+    speechLevel(speaker){
+      if(!active||suspended||!prefs.enabled||prefs.volume<=0||!audio||audio.paused||audio.seeking||audio.readyState<3||context?.state!=='running'||voiceSpeaker(current?.line||{})!==speaker||!voiceMeter)return 0;
+      voiceMeter.getByteTimeDomainData(voiceSamples);
+      let energy=0;
+      for(const sample of voiceSamples){const centered=(sample-128)/128;energy+=centered*centered;}
+      return Math.sqrt(energy/voiceSamples.length);
+    },
     get timing(){
       const duration=Number.isFinite(audio?.duration)&&audio.duration>0?audio.duration:0;
       const position=Number.isFinite(audio?.currentTime)?Math.max(0,audio.currentTime):0;

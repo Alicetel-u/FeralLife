@@ -113,7 +113,7 @@ const LUNA_REWIND_REACTIONS = new Map([
   ['大家さん？ 何かあった？','sad']
 ]);
 
-export function eventStageHTML(event,residents,index=0,page=0,{hideCharacters=false,cinematic=false}={}) {
+export function eventStageHTML(event,residents,index=0,page=0,{hideCharacters=false,cinematic=false,mokuLive=false}={}) {
   const lines=eventConversation(event),cursor=Math.max(0,Math.min(index,lines.length-1)),line=lines[cursor];
   const pages=messagePages(line.text),pageIndex=Math.max(0,Math.min(page,pages.length-1)),pageText=pages[pageIndex];
   if(!cinematic&&line.flashbackEffect==='whiteout'){
@@ -142,8 +142,9 @@ export function eventStageHTML(event,residents,index=0,page=0,{hideCharacters=fa
     // Use the same portrait framing for all of her conversation emotions.
     const lunaPortrait=type==='hostess';
     const src=lunaPortrait&&emotion==='neutral'?'assets/events/busts/hostess-neutral.png':expression||EVENT_ART[type]||CHARACTER_ART[type]?.src,active=line.speaker===type;
+    const live=mokuLive&&!cinematic&&type==='cat'&&emotion==='neutral';
     const bustLayout=lunaPortrait||!!expression;
-    return `<figure class="stage-character ${side} ${active?'speaking':''} ${bustLayout?'expression-art':'fullbody-art'}" data-emotion="${emotion}" data-character="${eventEscape(type||'narrator')}">${src?`<img src="${src}" alt="${eventEscape(eventSpeakerName(type))}のバストアップ（${EVENT_EMOTION_NAMES[emotion]}）">`:''}<figcaption>${eventEscape(eventSpeakerName(type||'narrator'))}</figcaption></figure>`;
+    return `<figure class="stage-character ${side} ${active?'speaking':''} ${bustLayout?'expression-art':'fullbody-art'}" data-emotion="${emotion}"${live?' data-moku-live':''} data-character="${eventEscape(type||'narrator')}">${src?`<img src="${src}" alt="${eventEscape(eventSpeakerName(type))}のバストアップ（${EVENT_EMOTION_NAMES[emotion]}）">`:''}<figcaption>${eventEscape(eventSpeakerName(type||'narrator'))}</figcaption></figure>`;
   };
   const side=line.speaker==='manager'?'narration':line.speaker===left?'left':line.speaker===right?'right':'narration';
   return `<div class="event-stage ${event.rewindChoiceReady&&!event.actChoice&&cursor===lines.length-1?'rewind-choice-ready':''} ${participants.length===1?'solo':''} ${line.flashbackEffect==='whiteout'?'memory-whiteout':''}">${character(left,'left')}${character(right,'right')}<button type="button" class="mobile-dialogue-tap" data-dialogue-next tabindex="-1" aria-label="中央をタップして次のセリフへ"></button><div style="${speakerColorStyle(line)}" class="stage-bubble ${side} ${line.innerVoice?'inner-voice':''}" aria-live="polite" aria-atomic="true"><div class="window-ornaments" aria-hidden="true"><span class="ornament paw-one">${eventIcon('paw')}</span><span class="ornament paw-two">${eventIcon('paw')}</span><span class="ornament paw-three">${eventIcon('paw')}</span><span class="ornament paw-four">${eventIcon('paw')}</span><span class="ornament cat-bottom">${eventIcon('cat')}</span><span class="ornament heart-outline">♡</span><span class="ornament star-left">${eventIcon('spark')}</span></div><strong class="stage-speaker">${eventNameFrame()}<span class="speaker-paw">${eventIcon('paw')}</span><span class="speaker-name">${eventEscape(line.memoryVoice?'大家（過去の声）':line.innerVoice?'大家（心の声）':eventSpeakerName(line.speaker))}</span><span class="speaker-heart">${eventIcon('heart')}</span><span class="speaker-star">${eventIcon('spark')}</span></strong><p>${eventEscape(pageText)}</p></div><span class="stage-page">${cursor+1} / ${lines.length}</span>${pages.length>1?`<span class="message-continuation">${pageIndex+1} / ${pages.length}　${pageIndex<pages.length-1?'クリックで続き →':'次へ →'}</span>`:''}</div>`;
