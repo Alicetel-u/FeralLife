@@ -1,6 +1,6 @@
 import {dialogueAdvanceHTML} from './dialogue-controls.js';
 import {actThreeStoryDebug} from './act-three-story.js';
-import {actThreeHomeHTML,startActThreeHome} from './act-three-home-story.js';
+import {ACT_THREE_BASEMENT_CURSOR,actThreeHasUnreadBasement,actThreeHomeHTML,startActThreeHome} from './act-three-home-story.js';
 import {actThreeMapHTML,startActThreeMap,prepareActThreeMapAssets} from './act-three-map.js';
 import {actThreeHTML,startActThree,actThreeTitleHTML,startActThreeTitle,actThreeCompleteHTML,actThreeAfterHTML,startActThreeAfter} from './act-three-prologue.js';
 import {mountVoiceReview} from './voice-review.js';
@@ -658,7 +658,7 @@ function showActThree(){
   if(progress.phase==='after'||progress.phase==='complete'&&!progress.afterSeen){showActThreeAfter();return;}
   if(progress.phase==='home-story'){showActThreeHome();return;}
   if(progress.phase==='map'){showActThreeMap();return;}
-  if(progress.phase==='complete'){openModal(actThreeCompleteHTML());return;}
+  if(progress.phase==='complete'){if(actThreeHasUnreadBasement(progress))showActThreeHome();else openModal(actThreeCompleteHTML());return;}
   if(progress.phase==='title'){showActThreeTitle();return;}
   if(progress.phase==='clock'){showActThreeClock();return;}
   if(progress.phase==='bridge-rewind'){state.actThree=actThreeStoryDebug('return');save();showActThreeMap();return;}
@@ -677,17 +677,17 @@ function showActThreeBridgeRewind(){
  },sound,1,17,true,normalBgm.clockAudio,sound?characterVoice.audioContext():null,{clockOnly:true});
 }
 function showActThreeMap(){
- const progress=state.actThree,homeAlreadyRead=!!progress?.homeStoryDone;
+ const progress=state.actThree,homeAlreadyRead=!!progress?.homeBasementDone,oldHomeRead=!!progress?.homeStoryDone;
  eventView=null;openModal(actThreeMapHTML());
- stopOpeningPrologue=startActThreeMap(modal,{story:true,initialProgress:progress,voice:silentPreview?null:characterVoice,bgm:normalBgm,silent:silentPreview,onProgress:progress=>{state.actThree={...progress,...(homeAlreadyRead?{homeStoryDone:true}:{})};save();},onScene:()=>syncNormalBgm(),onLoop:showActThreeBridgeRewind,onHome:homeAlreadyRead?null:showActThreeHome,onBack:homeAlreadyRead?()=>openModal(actThreeCompleteHTML()):showActThreeHome});
+ stopOpeningPrologue=startActThreeMap(modal,{story:true,initialProgress:progress,voice:silentPreview?null:characterVoice,bgm:normalBgm,silent:silentPreview,onProgress:progress=>{state.actThree={...progress,...(oldHomeRead?{homeStoryDone:true}:{}),...(homeAlreadyRead?{homeBasementDone:true}:{})};save();},onScene:()=>syncNormalBgm(),onLoop:showActThreeBridgeRewind,onHome:homeAlreadyRead?null:showActThreeHome,onBack:homeAlreadyRead?()=>openModal(actThreeCompleteHTML()):showActThreeHome});
 }
 function showActThreeHome(){
  const progress=state.actThree||{};
  const start=progress.phase==='home-story';
- state.actThree={...progress,phase:'home-story',afterSeen:true,homeCursor:start?progress.homeCursor||0:0,homePage:start?progress.homePage||0:0};save();
+ state.actThree={...progress,phase:'home-story',afterSeen:true,homeCursor:start?progress.homeCursor||0:actThreeHasUnreadBasement(progress)?ACT_THREE_BASEMENT_CURSOR:0,homePage:start?progress.homePage||0:0};save();
  eventView=null;openModal(actThreeHomeHTML());
  stopOpeningPrologue=startActThreeHome(modal,()=>{
-  state.actThree={...state.actThree,phase:'complete',afterSeen:true,homeStoryDone:true};save();openModal(actThreeCompleteHTML());
+  state.actThree={...state.actThree,phase:'complete',afterSeen:true,homeStoryDone:true,homeBasementDone:true};save();openModal(actThreeCompleteHTML());
  },{initialCursor:state.actThree.homeCursor,initialPage:state.actThree.homePage,onCursor:(homeCursor,homePage)=>{state.actThree={...state.actThree,homeCursor,homePage};save();},voice:silentPreview?null:characterVoice,bgm:normalBgm,silent:silentPreview});
 }
 function showActThreeClock(){
@@ -1211,16 +1211,18 @@ function syncNormalBgm(){
   const actThreePostRewind=!!modal.querySelector('[data-act3-home-story]')||actThreeMapOpen&&(state.actThree?.mapScene==='return'||state.actThree?.mapScene==='homecoming'||state.actThree?.mapSeen?.includes('return')||!!modal.querySelector('[data-act3-map][data-rewind-return="true"]'));
   const actThreeCollapse=!!modal.querySelector('[data-act3-map][data-collapse="true"]');
   const actThreeQuiet=!!actThreeFilm&&actThreeFilm.dataset.cut==='white';
+  const homeStairQuiet=modal.open&&!!modal.querySelector('[data-act3-home-story][data-home-quiet="true"]');
   const firstRewindUneasy=lunaFilm||!bad&&!clock&&!title&&!victory&&!trouble&&['rewind','act2-rewind'].includes(activeDialogue?.actScene)&&state.actOne?.attempt===2&&state.actOne?.rewindIntroPending;
   // Luna's theme holds through her shared conversations with Moku.
   // Dedicated scene cues take precedence over character themes.
   const lunaVisible=!!activeDialogue&&!!modal.querySelector('.event-stage .stage-character[data-character="hostess"]');
   const mokuVisible=!!activeDialogue&&!!modal.querySelector('.event-stage .stage-character[data-character="cat"]');
   const firstActMokuConversation=firstActMokuDialogueTheme(activeDialogue,state.actOne);
-  return normalBgm.setScene(actThreeCollapse||!!modal.querySelector('[data-act3-title],[data-act3-after],.act3-complete')||actThreeQuiet||document.hidden||epilogueQuiet||!!modal.querySelector('.first-stalker-preface')||morningQuiet||filmPaused||stalkerSilent||firstActMemorySilence||!!firstFireStage&&['departure','collapse','plea','silence'].includes(firstFireStage.dataset.cut), actThreePostRewind?'uneasy':modal.querySelector('[data-act3-map][data-scene="mimi"]')?'mimi':actThreeMapOpen?'act3map':actThreeFilm?'act3':clock?'clock':bad||yandereReveal||dominationEnding?'bad':title?'title':actTwoTitle?'luna':actOneTitle?'moku':opening?'opening':victory?'victory':morningStage&&['days','months'].includes(morningStage.dataset.cut)?'uneasy':firstStalkerUneasy?'uneasy':epilogueStage?epilogueStage.dataset.cue:duel?'duel':trouble?'trouble':firstRewindUneasy?'uneasy':lunaVisible?'luna':firstActMokuConversation||mokuVisible?'moku':bedCue(state?.actOne));
+  return normalBgm.setScene(homeStairQuiet||actThreeCollapse||!!modal.querySelector('[data-act3-title],[data-act3-after],.act3-complete')||actThreeQuiet||document.hidden||epilogueQuiet||!!modal.querySelector('.first-stalker-preface')||morningQuiet||filmPaused||stalkerSilent||firstActMemorySilence||!!firstFireStage&&['departure','collapse','plea','silence'].includes(firstFireStage.dataset.cut), actThreePostRewind?'uneasy':modal.querySelector('[data-act3-map][data-scene="mimi"]')?'mimi':actThreeMapOpen?'act3map':actThreeFilm?'act3':clock?'clock':bad||yandereReveal||dominationEnding?'bad':title?'title':actTwoTitle?'luna':actOneTitle?'moku':opening?'opening':victory?'victory':morningStage&&['days','months'].includes(morningStage.dataset.cut)?'uneasy':firstStalkerUneasy?'uneasy':epilogueStage?epilogueStage.dataset.cue:duel?'duel':trouble?'trouble':firstRewindUneasy?'uneasy':lunaVisible?'luna':firstActMokuConversation||mokuVisible?'moku':bedCue(state?.actOne));
 }
 modal.addEventListener('luna-film-phase',()=>{syncNormalBgm();});
 modal.addEventListener('act3-film-phase',()=>{syncNormalBgm();});
+modal.addEventListener('act3-home-phase',()=>{syncNormalBgm();});
 modal.addEventListener('rewind-phase',()=>{syncNormalBgm();});
 modal.addEventListener('rewind-fade',()=>{rewindWhiteoutPending=true;normalBgm.setSuppressed(true);});
 function unlockNormalBgm(event){

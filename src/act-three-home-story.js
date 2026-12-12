@@ -94,11 +94,30 @@ export const ACT_THREE_HOME_CUTS=[
  ]),
  homeShot('shed','assets/events/chapter3/home-shed.png','けもの荘の裏にある、まだ扉の閉じた物置',[
   homeN('大家は表の階段を下り、建物の脇を回って裏の物置へ向かった。')
+ ]),
+ homeShot('basement-hatch','assets/events/chapter3/home-basement-hatch.png','裏の物置の床に開いた扉と、暗闇に続く階段',[
+  homeN('物置を開けると、箱の脇の床に、見覚えのない取っ手があった。引き上げると、底の見えない階段が口を開けた。'),
+  homeN('声をかけると、ルナが見張りを代わり、ミミが物置まで来た。'),
+  homeR('……大家さん。この下、階段があります'),
+  homeM('いや、絶対なかったぞ！　ここの荷物、俺が全部どかしたことあるんだ。そのときは、ただの床だった'),
+  homeM('俺が先に行く。足元、気をつけろよ')
+ ]),
+ homeShot('basement-stairs','assets/events/chapter3/home-basement-stairs.png','懐中電灯を足元に向け、暗い地下へ慎重に降りる大家とミミ',[
+  homeN('一段。少し遅れて、ミミの足音。頭上の夕明かりはもう、足元まで届かない。'),
+  homeN('大家が足を止める。足音の反響だけが、暗い先へ落ちていった。')
+ ]),
+ homeShot('basement-journal','assets/events/chapter3/home-basement-journal.png','地下室の机で、懐中電灯に照らされる元大家の古い手記',[
+  homeN('階段の先には小さな机があった。古びた手記の表紙の裏に、前の大家の名前があった。'),
+  homeN('手記には「橋を渡りきる前に、二人とも倒れた。やり直して、別の道を選んだ。それでも、けもの荘から同じくらい離れたところで倒れた」とある。'),
+  homeR('……橋が原因じゃなかったんだ'),
+  homeM('待て。「やり直した」って……前の大家も、時間を巻き戻してたのか')
  ])
 ];
 
 const homeLines=ACT_THREE_HOME_CUTS.flatMap(cut=>cut.lines);
 const homeEntries=ACT_THREE_HOME_CUTS.flatMap(cut=>cut.lines.map(line=>({cut,line})));
+export const ACT_THREE_BASEMENT_CURSOR=homeEntries.findIndex(({cut})=>cut.id==='basement-hatch');
+export function actThreeHasUnreadBasement(progress){return !!progress?.homeStoryDone&&!progress.homeBasementDone;}
 const homeBound=(v,max)=>Math.max(0,Math.min(max,Number.isSafeInteger(v)?v:0));
 export function actThreeHomeEntry(cursor=0,page=0){
  const i=homeBound(cursor,homeEntries.length-1);
@@ -111,12 +130,17 @@ const homeStreetAltered='assets/events/chapter3/home-street-altered.png';
 const homeNames={manager:'大家',cat:'モク',hostess:'ルナ',rabbit:'ミミ',narrator:'けもの荘',mystery:'男'};
 const homePortraits=['cat','hostess','rabbit'];
 const homePictureOnly=['porch-close','porch-return','look-up','memory','mimi-room','binoculars','street','mimi-call','shed'];
+const homeBasementFootsteps='assets/audio/act3-basement-steps.mp3';
 export function startActThreeHome(root,onDone,{initialCursor=0,initialPage=0,onCursor=()=>{},bgm=null,voice=null,silent=false}={}){
  const section=root.querySelector('[data-act3-home-story]');if(!section)return ()=>{};
  let img=section.querySelector('.act3-image');
  const dialogue=section.querySelector('.act3-dialogue'),loading=section.querySelector('.act3-loading'),optics=section.querySelector('[data-home-optics]');
  const media=globalThis.matchMedia?.('(prefers-reduced-motion: reduce)');
  const decoded=new Map(),assetPaths=[...new Set([...ACT_THREE_HOME_CUTS.map(c=>c.image),homeStreetAltered])];
+ let footstep=null;
+ let tenseUntil=0,tenseTimer=0;
+ const refreshHomeControls=()=>{controls.refresh();section.querySelector('.chapter-dialogue-controls [data-dialogue-next]').disabled=performance.now()<tenseUntil;};
+ const stopFootstep=()=>{if(footstep){footstep.pause();try{footstep.currentTime=0;}catch{}}};
  let at=actThreeHomeEntry(initialCursor,initialPage),ready=false,closed=false,version=0,spoken=null,previousCut='',previousFilter='',effect=null;
  const imageFX=(cut,line,changed)=>{
   effect?.cancel?.();effect=null;
@@ -129,6 +153,8 @@ export function startActThreeHome(root,onDone,{initialCursor=0,initialPage=0,onC
   if(media?.matches||typeof img.animate!=='function')return;
   if(cut.id==='street'&&line.street==='relapse'){
    effect=img.animate([{filter:'none',transform:'translateX(0)'},{filter:'saturate(.65) contrast(1.2)',transform:'translateX(2px)',offset:.45},{filter,transform:'translateX(0)'}],{duration:360,easing:'ease-out'});
+  }else if(changed&&cut.id==='basement-stairs'){
+   effect=img.animate([{opacity:.12,transform:'scale(1)'},{opacity:1,transform:'scale(1.025)'}],{duration:900,easing:'ease-out'});
   }else if(changed){
    effect=img.animate([{opacity:0,transform:cut.id==='memory'?'scale(1.045)':transform},{opacity:1,transform}],{duration:cut.id==='memory'?155:280,easing:'ease-out'});
   }else if(fromFilter!==filter){
@@ -149,11 +175,27 @@ export function startActThreeHome(root,onDone,{initialCursor=0,initialPage=0,onC
   else img.style.removeProperty('object-fit');
   optics.toggleAttribute('hidden',cut.id!=='street');optics.style.display=cut.id==='street'?'block':'none';
   imageFX(cut,line,changed);
-  const visible=homePortraits.includes(line.speaker)&&!homePictureOnly.includes(cut.id)&&!cut.id.startsWith('map-');
+  if(changed){
+   const stairs=cut.id==='basement-stairs';
+   section.dataset.homeQuiet=String(stairs);
+   section.dispatchEvent(new CustomEvent('act3-home-phase',{bubbles:true}));
+   stopFootstep();clearTimeout(tenseTimer);tenseUntil=0;
+   if(stairs){
+    // Keep one intentional breath in the descent, including when audio is muted.
+    tenseUntil=performance.now()+680;
+    tenseTimer=setTimeout(refreshHomeControls,700);
+    if(!silent&&bgm?.enabled&&bgm.volume>0&&!document.hidden&&typeof Audio==='function'){
+     footstep||=new Audio(homeBasementFootsteps);
+     footstep.volume=Math.min(.65,bgm.volume*.85);
+     footstep.play()?.catch(()=>{});
+    }
+   }
+  }
+  const visible=homePortraits.includes(line.speaker)&&!homePictureOnly.includes(cut.id)&&!cut.id.startsWith('basement-')&&!cut.id.startsWith('map-');
   dialogue.innerHTML=eventStageHTML({detail:homeLines[0].text,lines:homeLines,cast:visible?[line.speaker]:[]},[],cursor,page,{hideCharacters:!visible,cinematic:!visible});
   const name=dialogue.querySelector('.speaker-name');if(name)name.textContent=homeNames[line.speaker];
   if(spoken!==line){spoken=line;voice?.stop();if(line.speaker!=='narrator')voice?.play(line,'act3-home:'+cursor);}
-  controls.refresh();onCursor(cursor,page);
+  refreshHomeControls();onCursor(cursor,page);
  };
  const homeFitOptics=()=>{
   const portrait=globalThis.matchMedia?.('(max-width:700px) and (orientation:portrait)')?.matches;
@@ -163,11 +205,11 @@ export function startActThreeHome(root,onDone,{initialCursor=0,initialPage=0,onC
   optics.style.bottom=portrait?'auto':'0';
   optics.style.transform=portrait?'translateY(-50%)':'none';
  };
- const visibility=()=>{voice?.setSuspended?.(document.hidden||controls.blocked);};
- const stop=()=>{if(closed)return;closed=true;version++;effect?.cancel?.();controls.stop();voice?.stop();voice?.setSuspended?.(false);document.removeEventListener('visibilitychange',visibility);globalThis.removeEventListener?.('resize',homeFitOptics);section.removeEventListener('click',click);section.removeEventListener('keydown',key);};
- const advance=()=>{if(!ready||closed)return;if(at.last){stop();onDone();return;}at=at.page+1<at.pageCount?actThreeHomeEntry(at.cursor,at.page+1):actThreeHomeEntry(at.cursor+1,0);paint();};
+ const visibility=()=>{voice?.setSuspended?.(document.hidden||controls.blocked);if(document.hidden)stopFootstep();};
+ const stop=()=>{if(closed)return;closed=true;version++;clearTimeout(tenseTimer);stopFootstep();effect?.cancel?.();controls.stop();voice?.stop();voice?.setSuspended?.(false);document.removeEventListener('visibilitychange',visibility);globalThis.removeEventListener?.('resize',homeFitOptics);section.removeEventListener('click',click);section.removeEventListener('keydown',key);};
+ const advance=()=>{if(!ready||closed||performance.now()<tenseUntil)return;if(at.last){stop();onDone();return;}at=at.page+1<at.pageCount?actThreeHomeEntry(at.cursor,at.page+1):actThreeHomeEntry(at.cursor+1,0);paint();};
  const back=()=>{if(!ready||closed)return;if(at.page)at=actThreeHomeEntry(at.cursor,at.page-1);else if(at.cursor)at=actThreeHomeEntry(at.cursor-1,Number.MAX_SAFE_INTEGER);else return;paint();};
- const controls=createChapterDialogueControls(section,{getState:()=>({active:ready,line:at.line,lines:homeLines,canBack:at.cursor>0||at.page>0,last:at.last}),onNext:advance,onBack:back,onSkip:()=>{at=actThreeHomeEntry(homeEntries.length-1,Number.MAX_SAFE_INTEGER);paint();},voice,bgm,silent});
+ const controls=createChapterDialogueControls(section,{getState:()=>({active:ready,canAdvance:performance.now()>=tenseUntil,line:at.line,lines:homeLines,canBack:at.cursor>0||at.page>0,last:at.last}),onNext:advance,onBack:back,onSkip:()=>{at=actThreeHomeEntry(homeEntries.length-1,Number.MAX_SAFE_INTEGER);paint();},voice,bgm,silent,onBlock:blocked=>{if(blocked)stopFootstep();}});
  function click(e){if(controls.click(e))return;if(e.target.closest('[data-home-story-retry]')){e.preventDefault();e.stopPropagation();load();}}
  function key(e){if(e.repeat||controls.blocked||e.target.closest('button'))return;if(['Enter','Space','ArrowRight','ArrowLeft'].includes(e.code)){e.preventDefault();e.stopPropagation();if(e.code==='ArrowLeft')back();else advance();}}
  function load(){
