@@ -10,6 +10,8 @@ import { drawCharacterEffects, spriteMotion } from './effects.js';
 import {observationComedy,drawObservationComedy} from './observation-comedy.js';
 import { drawExteriorForeground, exteriorFeet } from './exterior-occlusion.js';
 
+import { MOKU_POSES, sampleMokuWalk } from './moku-walk.js';
+
 let reducedQuery=null,reducedMotion=false,reducedSource=null;
 export function prefersReducedMotion(){
  const source=globalThis.matchMedia;
@@ -190,7 +192,22 @@ export class WorldRenderer {
     if(this.canvas.width===width&&this.canvas.height===height)return false;
     this.canvas.width=width;this.canvas.height=height;return true;
   }
-  reset() { this.last = 0; this.managerPosition=null; this.miniReactions?.reset(); }
+  reset() { this.last = 0; this.managerPosition=null; this.mokuWalkState=null; this.miniReactions?.reset(); }
+  mokuWalk(type,p,stage,scale,xScale=1,yScale=1) {
+    if(type!=='cat')return null;
+    const art=CHARACTER_ART.cat;
+    if(!p.moving||p.visible===false||this.reducedMotion||!art.image||
+       !MOKU_POSES.every(({name})=>art.poses[name]?.image)){
+      this.mokuWalkState=null;
+      return null;
+    }
+    this.mokuWalkState=sampleMokuWalk(this.mokuWalkState,{
+      active:true,x:p.x,y:p.y,xScale,yScale,artScale:art.displayHeight/art.image.height*scale,
+      maxOffset:stage==='exterior'?8:12,
+      direction:p.direction===-1?-1:1,route:`${stage}:${p.zone}:${p.room??''}`
+    });
+    return this.mokuWalkState;
+  }
   draw(state, timestamp, paused, bubbles = []) {
     const ctx = this.ctx;
     this.bubbles = bubbles;
@@ -283,15 +300,17 @@ export class WorldRenderer {
       const baseHeight=CHARACTER_ART[r.type]?.image?44:26;
       const scale=OBSERVATION_CHARACTER_SIZE.exterior/baseHeight;
       rect(ctx,p.x-13,p.y+1,26,3,'#17211b66');
-      const action=p.moving?'outing':p.action||r.action, pose=!p.moving&&p.pose||resolvePose(r.type,action,p.moving,t,state.hour), motion=spriteMotion(action,p.moving,r.needs,t,pose);
+      const gait=this.mokuWalk(r.type,p,'exterior',scale);
+      const action=p.moving?'outing':p.action||r.action, pose=gait?.pose||(!p.moving&&p.pose)||resolvePose(r.type,action,p.moving,t,state.hour), motion=spriteMotion(action,p.moving,r.needs,t,pose);
       motion.rotate=(motion.rotate||0)+(p.rotate||0);
-      const fy=p.y+(p.dy||0)+(p.moving?Math.sin(t*11)*1.1:0);
-      ctx.save();ctx.translate(p.x+motion.dx,fy);if(motion.rotate)ctx.rotate(motion.rotate);ctx.scale(1,motion.sy);
+      const sx=p.x+(gait?.offsetX||0);
+      const fy=p.y+(p.dy||0)+(p.moving&&!gait?Math.sin(t*11)*1.1:0);
+      ctx.save();ctx.translate(sx+motion.dx,fy);if(motion.rotate)ctx.rotate(motion.rotate);ctx.scale(1,motion.sy);
       drawSprite(ctx,r.type,0,0,t,action,scale,p.direction,{pose,tint:motion.tint,...this.miniReaction(r.type,t,r)});ctx.restore();
-      drawCharacterEffects(ctx,{type:r.type,x:p.x,y:fy,u:80/128,dir:p.direction,t,action,pose,moving:p.moving,needs:r.needs,trash:0,seed:r.room%7,speaking:this.speaking?.has(r.type),tip:CHARACTER_ART[r.type]?.smokeTip?.[pose]});
+      drawCharacterEffects(ctx,{type:r.type,x:sx,y:fy,u:80/128,dir:p.direction,t,action,pose,moving:p.moving,needs:r.needs,trash:0,seed:r.room%7,speaking:this.speaking?.has(r.type),tip:CHARACTER_ART[r.type]?.smokeTip?.[pose]});
       // Repaint foreground through its actual silhouette after the sprite and effects.
       // Limit restoration to this person's footprint so it cannot erase another resident.
-      ctx.save();ctx.beginPath();ctx.rect(p.x-70,fy-115,140,120);ctx.clip();
+      ctx.save();ctx.beginPath();ctx.rect(Math.min(p.x,sx)-70,fy-115,140+Math.abs(p.x-sx),120);ctx.clip();
       drawExteriorForeground(ctx,SCENE_ART.image,p,darkness);ctx.restore();
       const companion = sampleCompanion(r, state.hour);
       if (companion) {
@@ -329,11 +348,13 @@ export class WorldRenderer {
     const u=height/128, action=p.moving?'outing':p.action||comedy?.action||r.action;
     const sleeping=action==='sleep'&&!p.moving&&p.zone==='room';
     const preferred=!p.moving&&(p.pose||comedy?.pose);
-    const pose=preferred&&CHARACTER_ART[r.type]?.poses?.[preferred]?.image?preferred:resolvePose(r.type,action,p.moving,t,state.hour);
+    const gait=this.mokuWalk(r.type,p,`interior:${this.focusRoom??'overview'}`,scale,b.w/base.w,p.zone==='hall'?0:b.h/base.h);
+    const pose=gait?.pose||(preferred&&CHARACTER_ART[r.type]?.poses?.[preferred]?.image?preferred:resolvePose(r.type,action,p.moving,t,state.hour));
     const motion=spriteMotion(action,p.moving,r.needs,t,pose);
     if(comedy&&!p.moving)motion.rotate=(motion.rotate||0)+comedy.rotate;
     motion.rotate=(motion.rotate||0)+(p.rotate||0);
-    const fy=y+(p.dy||0)*u+(p.moving?Math.sin(t*11)*2:0);
+    const sx=x+(gait?.offsetX||0);
+    const fy=y+(p.dy||0)*u+(p.moving&&!gait?Math.sin(t*11)*2:0);
     ctx.save();ctx.beginPath();ctx.rect(b.x,b.y,b.w,b.h+27);ctx.clip();
     rect(ctx,x-height*(pose==='sleep'?.26:.18),y+3,height*(pose==='sleep'?.52:.36),5,'#23302255');
     if(p.seat){
@@ -346,11 +367,11 @@ export class WorldRenderer {
       // 寝姿の差分がないキャラは、従来どおり立ち絵を倒して表現
       ctx.save();ctx.translate(x-12,y-2);ctx.rotate(-Math.PI/2);ctx.scale(motion.sy,1);drawSprite(ctx,r.type,0,0,t,'sleep',scale*.72);ctx.restore();
     } else {
-      ctx.save();ctx.translate(x+motion.dx*u,fy);if(motion.rotate)ctx.rotate(motion.rotate);ctx.scale(1,motion.sy);
+      ctx.save();ctx.translate(sx+motion.dx*u,fy);if(motion.rotate)ctx.rotate(motion.rotate);ctx.scale(1,motion.sy);
       drawSprite(ctx,r.type,0,0,t,action,scale,p.direction,{pose,tint:motion.tint,...this.miniReaction(r.type,t,r),poseLocked:p.lockPose||!!comedy&&!comedy.conversation});ctx.restore();
     }
     const tip=CHARACTER_ART[r.type]?.image?CHARACTER_ART[r.type].smokeTip?.[pose]:[72,-50];
-    drawCharacterEffects(ctx,{type:r.type,x,y:fy,u,dir:p.direction,t,action,pose,moving:p.moving,needs:r.needs,trash:p.zone==='room'?r.trash:0,seed:r.room%7,speaking:this.speaking?.has(r.type),tip});
+    drawCharacterEffects(ctx,{type:r.type,x:sx,y:fy,u,dir:p.direction,t,action,pose,moving:p.moving,needs:r.needs,trash:p.zone==='room'?r.trash:0,seed:r.room%7,speaking:this.speaking?.has(r.type),tip});
     drawObservationComedy(ctx,comedy||(p.props?.length?{props:p.props}:null),x,fy,u,{reduced:this.reducedMotion});
     if(['stream','sell','gamble','shop','collect'].includes(r.action)&&!p.moving&&!this.speaking?.has(r.type)){ctx.fillStyle='#efe3c3';ctx.font=`${this.focus?32:20}px monospace`;ctx.fillText(ACTIONS[r.action].icon,x+height*.15,y-height);}
     ctx.restore();

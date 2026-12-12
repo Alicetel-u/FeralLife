@@ -1,6 +1,22 @@
 // Registered native-resolution action sprites.
 export const OBSERVATION_ACTION_ART = {
   "cat": {
+    "walk_cycle_a": {
+      "src": "assets/characters/cat/walk-contact/moku_walk_01.png",
+      "origin": [185, 394], "width": 370, "height": 400
+    },
+    "walk_cycle_pass_a": {
+      "src": "assets/characters/cat/walk-contact/moku_pass_01.png",
+      "origin": [185, 394], "width": 370, "height": 400
+    },
+    "walk_cycle_b": {
+      "src": "assets/characters/cat/walk-contact/moku_walk_03.png",
+      "origin": [185, 394], "width": 370, "height": 400
+    },
+    "walk_cycle_pass_b": {
+      "src": "assets/characters/cat/walk-contact/moku_pass_02.png",
+      "origin": [185, 394], "width": 370, "height": 400
+    },
     "stand": {
       "src": "assets/characters/cat/observation-v4/stand.png",
       "origin": [
