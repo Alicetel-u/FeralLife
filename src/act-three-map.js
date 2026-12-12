@@ -59,7 +59,7 @@ export function prepareActThreeMapAssets(story=true){
   return mapAssetLoads.get(src);
  }));
 }
-export function startActThreeMap(root,{initialStep=0,onArrival=()=>{},onBack=()=>{},story=false,initialProgress=null,onProgress=()=>{},voice=null,bgm=null,silent=false,onScene=()=>{},onLoop=()=>{}}={}){
+export function startActThreeMap(root,{initialStep=0,onArrival=()=>{},onBack=()=>{},story=false,initialProgress=null,onProgress=()=>{},voice=null,bgm=null,silent=false,onScene=()=>{},onLoop=()=>{},onHome=null}={}){
  const section=root.querySelector('[data-act3-map]');if(!section)return ()=>{};
  const viewport=section.querySelector('.map-viewport'),world=section.querySelector('.map-world'),party=section.querySelector('.map-party'),zombies=section.querySelector('.map-zombies'),bridgeRoute=section.querySelector('.map-bridge-route');
  const next=section.querySelector('[data-map-next]'),reset=section.querySelector('[data-map-reset]'),status=section.querySelector('[data-map-status]'),loading=section.querySelector('.map-loading');
@@ -69,6 +69,12 @@ export function startActThreeMap(root,{initialStep=0,onArrival=()=>{},onBack=()=
  const publish=()=>{if(story)onProgress(actThreeStorySave(progress));};
  const reduced=globalThis.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches===true;
  const returning=()=>!!story&&progress.seen.includes('return');
+ // Start the illustrated continuation at arrival, before drawing a miniature there.
+ const enterHome=()=>{
+  if(!onHome||progress?.scene!=='homecoming')return false;
+  if(!progress.seen.includes('homecoming'))progress.seen.push('homecoming');
+  progress.scene=null;progress.cursor=0;progress.page=0;publish();stop();onHome();return true;
+ };
  let step=story?progress.step:actThreeMapCheckpoint(initialStep),position=step,elapsed=0,moving=returning()&&!progress.scene&&step>0,paused=false,ready=false,dead=false,last=null,raf=0,version=0;
  const paint=()=>{
   const width=viewport.clientWidth,height=viewport.clientHeight,gap=Math.max(380,Math.min(1100,width*.94)),anchor=width*.48;
@@ -144,7 +150,8 @@ export function startActThreeMap(root,{initialStep=0,onArrival=()=>{},onBack=()=
       // Automatically retrace the original route (store → detour → crossing → home).
       // Dialogue and incident events must not replay on the way back.
       progress.scene=null;moving=true;elapsed=0;last=null;
-    }else progress.scene=null;
+    }else if(enterHome())return;
+    else progress.scene=null;
     progress.cursor=0;progress.page=0;
    }
   if(progress.scene==='store'&&scene.lines[progress.cursor].keyGiven)progress.keyGiven=true;
@@ -172,7 +179,7 @@ export function startActThreeMap(root,{initialStep=0,onArrival=()=>{},onBack=()=
     if(story){
      progress.step=step;
      progress.scene=backward?(step===0?'homecoming':null):step===1?'crossing':step===2?'detour':step===3?'store':step===4?'bridge':null;
-     progress.cursor=0;progress.page=0;publish();
+     progress.cursor=0;progress.page=0;if(enterHome())return;publish();
     }
     onArrival(step);
    }
@@ -182,7 +189,7 @@ export function startActThreeMap(root,{initialStep=0,onArrival=()=>{},onBack=()=
   raf=requestAnimationFrame(tick);
  }
  function load(){const token=++version;ready=false;section.dataset.loading='true';loading.hidden=false;loading.querySelector('span').hidden=true;loading.querySelector('button').hidden=true;
-  prepareActThreeMapAssets(story).then(()=>{if(dead||token!==version)return;ready=true;loading.hidden=true;section.dataset.loading='false';publish();paint();}).catch(()=>{if(dead||token!==version)return;loading.querySelector('span').hidden=false;loading.querySelector('span').textContent='画像を読み込めませんでした';loading.querySelector('button').hidden=false;});
+  prepareActThreeMapAssets(story).then(()=>{if(dead||token!==version)return;ready=true;loading.hidden=true;section.dataset.loading='false';if(enterHome())return;publish();paint();}).catch(()=>{if(dead||token!==version)return;loading.querySelector('span').hidden=false;loading.querySelector('span').textContent='画像を読み込めませんでした';loading.querySelector('button').hidden=false;});
  }
 
  const controls=createChapterDialogueControls(section,{getState:()=>{const scene=progress?.scene?ACT_THREE_MAP_SCENES[progress.scene]:null;return {active:ready&&!!scene,canAdvance:!collapseActive||actThreeCollapseFrame(collapseAge,reduced).ready,canBack:progress?.cursor>0||progress?.page>0,last:!!scene&&progress.cursor===scene.lines.length-1,line:scene?.lines[progress.cursor],lines:scene?.lines};},onNext:()=>advanceDialogue(),onBack:()=>advanceDialogue(true),onSkip:()=>{if(!progress?.scene)return;progress.cursor=ACT_THREE_MAP_SCENES[progress.scene].lines.length-1;progress.page=messagePages(ACT_THREE_MAP_SCENES[progress.scene].lines[progress.cursor].text).length-1;publish();paint();},voice,bgm,silent,onBlock:blocked=>{section.dataset.effectsPaused=String(blocked);}});

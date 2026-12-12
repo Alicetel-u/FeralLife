@@ -1,0 +1,47 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {ACT_THREE_HOME_CUTS,actThreeHomeEntry,actThreeHomeHTML} from '../src/act-three-home-story.js';
+import {chapterDialogueControlsHTML} from '../src/dialogue-controls.js';
+
+test('home continuation preserves the agreed story, dialogue and stopping point',()=>{
+ const cuts=ACT_THREE_HOME_CUTS;
+ const lines=cuts.flatMap(c=>c.lines);
+ assert.equal(lines[0].text,'四人は、けもの荘へ戻った。');
+ assert.deepEqual(cuts.filter(c=>c.id.startsWith('map-')).map(c=>c.id),['map-marks','map-center']);
+ const indices=['窓辺に、古い双眼鏡が置いてあった。','ゾンビだった人が、人に戻ったの。二回も','三つの印は、けもの荘を中心に弧を描いていた。','夜中に裏の物置に入って、朝まで出てこないことがあったニャ','狭いところが好きな変態かと思ってたニャ'].map(text=>lines.findIndex(l=>l.text===text));
+ assert(indices.every((i,j)=>i>=0&&(j===0||i>indices[j-1])));
+ assert.equal(lines.at(-1).text,'大家は表の階段を下り、建物の脇を回って裏の物置へ向かった。');
+ assert.equal(cuts.at(-1).id,'shed');
+ assert.match(cuts.find(c=>c.id==='porch').image,/home-entrance\.png$/);
+ for(const id of ['porch-close','porch-return','look-up'])assert.match(cuts.find(c=>c.id===id).image,/home-entrance-close\.png$/);
+ assert(!lines.some(l=>/手ぶらだった|復元不可|それ、お前の部屋/.test(l.text)));
+ assert(!cuts.some(c=>c.image.includes('assets/characters')));
+});
+
+test('home uses the unchanged shared controls and clamps saved dialogue/page offsets',()=>{
+ const markup=actThreeHomeHTML();
+ assert(markup.includes(chapterDialogueControlsHTML()));
+ assert(!/map-party|observation-v4|mini-emotions/.test(markup));
+ const last=actThreeHomeEntry(1e8,1e8);
+ assert(last.last);
+ assert.equal(last.cut.id,'shed');
+ assert.equal(actThreeHomeEntry(-5,-1).cursor,0);
+ for(let i=0;i<=last.cursor;i++){
+  const a=actThreeHomeEntry(i,0),b=actThreeHomeEntry(i,1e8);
+  assert.equal(b.page,b.pageCount-1);
+  assert.equal(a.line,b.line);
+ }
+});
+test('map arrival launches the continuation without removing the existing menu or bridge rewind',()=>{
+ const app=readFileSync(new URL('../src/app.js',import.meta.url),'utf8');
+ const map=readFileSync(new URL('../src/act-three-map.js',import.meta.url),'utf8');
+ const mods=readFileSync(new URL('../tools/game-modules.mjs',import.meta.url),'utf8');
+ assert.match(app,/onHome:homeAlreadyRead\?null:showActThreeHome/);
+ assert.match(app,/phase:'complete',afterSeen:true,homeStoryDone:true/);
+ assert.match(app,/if\(progress.phase==='home-story'\)\{showActThreeHome\(\);return;\}/);
+ assert.match(app,/onCursor:\(homeCursor,homePage\)/);
+ assert.match(map,/if\(progress.scene==='bridge'\)\{voice\?\.stop\(\);onLoop\(\);return;\}/);
+ assert.match(map,/if\(!onHome\|\|progress\?\.scene!=='homecoming'\)return false/);
+ assert.match(mods,/'act-three-home-story'/);
+});

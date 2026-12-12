@@ -1,5 +1,6 @@
 import {dialogueAdvanceHTML} from './dialogue-controls.js';
 import {actThreeStoryDebug} from './act-three-story.js';
+import {actThreeHomeHTML,startActThreeHome} from './act-three-home-story.js';
 import {actThreeMapHTML,startActThreeMap,prepareActThreeMapAssets} from './act-three-map.js';
 import {actThreeHTML,startActThree,actThreeTitleHTML,startActThreeTitle,actThreeCompleteHTML,actThreeAfterHTML,startActThreeAfter} from './act-three-prologue.js';
 import {mountVoiceReview} from './voice-review.js';
@@ -61,7 +62,7 @@ const escape = text => String(text ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;'
 const yen = n => '¥' + Math.round(n).toLocaleString('ja-JP');
 const managerPreview = new URLSearchParams(location.search).get('preview')==='manager';
 const observationPreview = new URLSearchParams(location.search).get('preview')==='observation';
-const actThreePreview=['act-three','act-three-after','act-three-map'].includes(new URLSearchParams(location.search).get('preview'));
+const actThreePreview=['act-three','act-three-after','act-three-map','act-three-home'].includes(new URLSearchParams(location.search).get('preview'));
 const silentPreview=actThreePreview&&new URLSearchParams(location.search).get('silent')==='1';
 const STORAGE = actThreePreview?'feral-act-three-preview-v1':['act-two-opening','luna-motion'].includes(new URLSearchParams(location.search).get('preview'))?'feral-luna-film-preview-v1':managerPreview?'feral-manager-preview-v1':observationPreview?'feral-observation-preview-v1':'feral-act-one-v1';
 const previewType = new URLSearchParams(location.search).get('preview');
@@ -655,6 +656,7 @@ function showNextChapter(){
 function showActThree(){
   const progress=state.actThree||{phase:'film',shot:0};
   if(progress.phase==='after'||progress.phase==='complete'&&!progress.afterSeen){showActThreeAfter();return;}
+  if(progress.phase==='home-story'){showActThreeHome();return;}
   if(progress.phase==='map'){showActThreeMap();return;}
   if(progress.phase==='complete'){openModal(actThreeCompleteHTML());return;}
   if(progress.phase==='title'){showActThreeTitle();return;}
@@ -675,9 +677,18 @@ function showActThreeBridgeRewind(){
  },sound,1,17,true,normalBgm.clockAudio,sound?characterVoice.audioContext():null,{clockOnly:true});
 }
 function showActThreeMap(){
- const progress=state.actThree;
+ const progress=state.actThree,homeAlreadyRead=!!progress?.homeStoryDone;
  eventView=null;openModal(actThreeMapHTML());
- stopOpeningPrologue=startActThreeMap(modal,{story:true,initialProgress:progress,voice:silentPreview?null:characterVoice,bgm:normalBgm,silent:silentPreview,onProgress:progress=>{state.actThree=progress;save();},onScene:()=>syncNormalBgm(),onLoop:showActThreeBridgeRewind,onBack:()=>openModal(actThreeCompleteHTML())});
+ stopOpeningPrologue=startActThreeMap(modal,{story:true,initialProgress:progress,voice:silentPreview?null:characterVoice,bgm:normalBgm,silent:silentPreview,onProgress:progress=>{state.actThree={...progress,...(homeAlreadyRead?{homeStoryDone:true}:{})};save();},onScene:()=>syncNormalBgm(),onLoop:showActThreeBridgeRewind,onHome:homeAlreadyRead?null:showActThreeHome,onBack:homeAlreadyRead?()=>openModal(actThreeCompleteHTML()):showActThreeHome});
+}
+function showActThreeHome(){
+ const progress=state.actThree||{};
+ const start=progress.phase==='home-story';
+ state.actThree={...progress,phase:'home-story',afterSeen:true,homeCursor:start?progress.homeCursor||0:0,homePage:start?progress.homePage||0:0};save();
+ eventView=null;openModal(actThreeHomeHTML());
+ stopOpeningPrologue=startActThreeHome(modal,()=>{
+  state.actThree={...state.actThree,phase:'complete',afterSeen:true,homeStoryDone:true};save();openModal(actThreeCompleteHTML());
+ },{initialCursor:state.actThree.homeCursor,initialPage:state.actThree.homePage,onCursor:(homeCursor,homePage)=>{state.actThree={...state.actThree,homeCursor,homePage};save();},voice:silentPreview?null:characterVoice,bgm:normalBgm,silent:silentPreview});
 }
 function showActThreeClock(){
   openModal(rewindTransitionHTML('',1,true,3,true));
@@ -1197,7 +1208,7 @@ function syncNormalBgm(){
   const actThreeMapOpen=modal.open&&!!modal.querySelector('[data-act3-map]');
   // openModal synchronizes music before startActThreeMap sets DOM attributes.
   // Recognize saved post-rewind progress immediately so the map cue never flashes.
-  const actThreePostRewind=actThreeMapOpen&&(state.actThree?.mapScene==='return'||state.actThree?.mapScene==='homecoming'||state.actThree?.mapSeen?.includes('return')||!!modal.querySelector('[data-act3-map][data-rewind-return="true"]'));
+  const actThreePostRewind=!!modal.querySelector('[data-act3-home-story]')||actThreeMapOpen&&(state.actThree?.mapScene==='return'||state.actThree?.mapScene==='homecoming'||state.actThree?.mapSeen?.includes('return')||!!modal.querySelector('[data-act3-map][data-rewind-return="true"]'));
   const actThreeCollapse=!!modal.querySelector('[data-act3-map][data-collapse="true"]');
   const actThreeQuiet=!!actThreeFilm&&actThreeFilm.dataset.cut==='white';
   const firstRewindUneasy=lunaFilm||!bad&&!clock&&!title&&!victory&&!trouble&&['rewind','act2-rewind'].includes(activeDialogue?.actScene)&&state.actOne?.attempt===2&&state.actOne?.rewindIntroPending;
@@ -1354,6 +1365,7 @@ if(entryGate && !previewType){
   entryGate?.remove();
   startWorldArt();
   if(actThreePreview&&new URLSearchParams(location.search).get('preview')==='act-three-map'){state.actThree=actThreeStoryDebug(new URLSearchParams(location.search).get('scene')||'departure');showActThreeMap();}
+  else if(actThreePreview&&new URLSearchParams(location.search).get('preview')==='act-three-home'){const home=actThreeStoryDebug('homecoming');state.actThree={...home,mapScene:null,mapSeen:[...home.mapSeen,'homecoming']};showActThreeHome();}
   else if(actThreePreview){state.actThree||=new URLSearchParams(location.search).get('preview')==='act-three-after'?{phase:'after',cursor:0}:{phase:'film',shot:0};showActThree();}
   else if(actTwoOpeningPreview)showActTwoOpening();
   else if(firstStalkerPreview||firstFirePreview){const reply=state.events.find(e=>e.actScene==='reply');showEvent(reply.id,Number(new URLSearchParams(location.search).get('line')||0));}
