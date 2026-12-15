@@ -27,15 +27,22 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Install ffmpeg for pitch-preserving duel audio
-        run: |
-          if ! command -v ffmpeg >/dev/null 2>&1; then
-            sudo apt-get update
-            sudo apt-get install -y ffmpeg
-          fi
       - name: Prepare pitch-preserving duel voice clips
         run: |
-          node tools/build-attack-voices.mjs
+          # Use committed, content-addressed clips without installing an encoder.
+          log=$(mktemp)
+          if node tools/build-attack-voices.mjs >"$log" 2>&1; then
+            cat "$log"
+          else
+            cat "$log" >&2
+            if ! grep -q 'spawnSync ffmpeg ENOENT' "$log"; then
+              exit 1
+            fi
+            sudo apt-get update
+            sudo apt-get install -y ffmpeg
+            node tools/build-attack-voices.mjs
+          fi
+          rm -f "$log"
       - name: Build standalone game
         run: npm run build
       - name: Test
