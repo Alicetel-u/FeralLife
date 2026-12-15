@@ -3,7 +3,7 @@ import { speakerColorStyle } from './speaker-colors.js';
 import { savedActExpression } from './act-expressions.js';
 import { messagePages } from './message-pages.js';
 // Shared left/right conversation view for requests, replies and ordinary journal scenes.
-import { EVENT_ART, EVENT_EXPRESSIONS, CHARACTER_ART, eventParticipants } from './character-art.js';
+import { EVENT_ART, LUNA_DIALOGUE_NEUTRAL_ART, EVENT_EXPRESSIONS, CHARACTER_ART, eventParticipants } from './character-art.js';
 import { CHARACTERS } from './simulation.js';
 export const eventEscape = value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const eventSpeakerName = speaker=>speaker==='manager'?'あなた · 管理人':speaker==='narrator'?'けもの荘の記録':speaker==='mystery'?'謎の声':CHARACTERS[speaker]?.name||'住人';
@@ -141,7 +141,7 @@ export function eventStageHTML(event,residents,index=0,page=0,{hideCharacters=fa
     // images; their different internal framing made her shrink between lines.
     // Use the same portrait framing for all of her conversation emotions.
     const lunaPortrait=type==='hostess';
-    const src=lunaPortrait&&emotion==='neutral'?'assets/events/busts/hostess-neutral.png':expression||EVENT_ART[type]||CHARACTER_ART[type]?.src,active=line.speaker===type;
+    const src=lunaPortrait&&emotion==='neutral'?LUNA_DIALOGUE_NEUTRAL_ART:expression||EVENT_ART[type]||CHARACTER_ART[type]?.src,active=line.speaker===type;
     const bustLayout=lunaPortrait||!!expression;
     return `<figure class="stage-character ${side} ${active?'speaking':''} ${bustLayout?'expression-art':'fullbody-art'}" data-emotion="${emotion}" data-character="${eventEscape(type||'narrator')}">${src?`<img src="${src}" alt="${eventEscape(eventSpeakerName(type))}のバストアップ（${EVENT_EMOTION_NAMES[emotion]}）">`:''}<figcaption>${eventEscape(eventSpeakerName(type||'narrator'))}</figcaption></figure>`;
   };

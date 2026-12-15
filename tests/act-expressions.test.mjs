@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { createActOne,advanceActOne,answerActOne,ACT_ONE_EVENTS } from '../src/act-one.js';
 import { beginActTwo,advanceActTwo,answerActTwo,ACT_TWO_EVENTS } from '../src/act-two.js';
 import { eventStageHTML,eventConversation,eventEmotion } from '../src/event-stage.js';
-import { EVENT_EXPRESSIONS } from '../src/character-art.js';
+import { EVENT_EXPRESSIONS,LUNA_DIALOGUE_NEUTRAL_ART } from '../src/character-art.js';
 
 function expectExpression(event,text,emotion,residents,checkLegacy=true){
   const line=event.lines.find(l=>l.text===text);assert.ok(line,text);
@@ -53,7 +53,7 @@ test('chapter-two arrival starts with Luna bust alone, then Moku joins naturally
   const state=firstActComplete();beginActTwo(state);
   const event=state.events.find(e=>e.actScene==='act2-prologue');
   const opening=eventStageHTML(event,state.residents,0);
-  assert.ok(opening.includes('assets/events/busts/hostess-neutral.png'));
+  assert.ok(opening.includes(LUNA_DIALOGUE_NEUTRAL_ART));
   assert.match(opening,/expression-art/);
   assert.doesNotMatch(opening,/data-character="cat"/);
   const lead=eventStageHTML(event,state.residents,event.revealCharacterAt-1);

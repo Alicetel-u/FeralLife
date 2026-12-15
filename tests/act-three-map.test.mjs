@@ -39,7 +39,7 @@ test('escape map requires crossing then bypass before store and bridge; all art 
  assert.doesNotMatch(route,/data-map-pause|data-map-back/);
  assert.ok(route.indexOf('class="map-zombies"')>route.indexOf('class="map-bridge-route"')); // Horde stays outside the translated world.
  assert.ok(route.includes(ACT_THREE_MIMI_MINI));
- assert.ok(!route.includes('assets/events/busts/mimi-neutral.png'));
+ assert.doesNotMatch(route, /assets\/events\/(?:busts|mimi-cel)\/mimi-neutral\.png/);
  const mini=readFileSync(ACT_THREE_MIMI_MINI);
  assert.equal(mini.subarray(1,4).toString(),'PNG');
  assert.equal(mini[25],6,'The standalone miniature has real RGBA transparency');
