@@ -2575,3 +2575,53 @@ body.conversation-active .scene-caption.story-observation{visibility:hidden}
 
 /* Mimi's entire action set shares one square frame and foot pivot. */
 .act3-map .map-companion-rabbit img{position:absolute;left:50%;bottom:calc(var(--party-size)*-.04);width:calc(var(--party-size)*1.58);height:calc(var(--party-size)*1.58);max-width:none;translate:-50% 0}
+
+/* Opening only: give the existing 101 dialogue its own illustrated stage. */
+.game-ink .conversation-modal .event-stage.opening-room101 {
+  --frame-ink:#171117;
+  --frame-paper:#f0dfba;
+  background:
+    radial-gradient(circle,#e9c6b52c 1px,transparent 1.6px) 0 0/8px 8px,
+    linear-gradient(146deg,#2a1620 12%,#3a1925 48%,#17131d 75%);
+}
+.opening-room101 .room101-frame {
+  position:absolute;z-index:0;inset:2% 2.1% 10%;pointer-events:none;
+  clip-path:polygon(0 2%,99% 0,100% 98%,1% 100%);
+  background:var(--frame-ink);
+}
+.room101-frame::before,.room101-frame::after,.room101-view{
+  position:absolute;clip-path:polygon(0 2%,99% 0,100% 98%,1% 100%);
+}
+.room101-frame::before{content:"";inset:4px;background:var(--frame-paper)}
+.room101-frame::after{content:"";inset:7px;background:#211719}
+.room101-view{inset:10px;z-index:1;background:#342225;overflow:hidden}
+.room101-view img{
+  position:absolute;right:0;top:0;width:143%;height:100%;max-width:none;
+  object-fit:cover;object-position:72% 44%;
+  filter:brightness(.70) saturate(.88);
+}
+.room101-view::after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(120deg,#140c1580,transparent 62%),linear-gradient(0deg,#1b0e19ad,transparent 38%);
+}
+.opening-room101 .room101-place{
+  position:absolute;z-index:2;right:10%;top:9%;
+  padding:.22em .65em .26em;border:2px solid var(--frame-ink);outline:1px solid #e9d8af8c;
+  color:#241820;background:#f2e5c6;font:900 clamp(14px,1.55vw,23px)/1.35 var(--sans);
+  letter-spacing:.06em;box-shadow:3px 3px #130b12;pointer-events:none;
+}
+
+.game-ink .conversation-modal .event-stage.opening-room101 .stage-character[data-character="cat"] img {
+  z-index:1;
+  filter:drop-shadow(2px 8px 0 #160e17a5) drop-shadow(0 12px 18px #130a13a8);
+}
+@media(max-width:700px){
+  .opening-room101 .room101-frame{inset:1.4% 2.2% 9%}
+  .room101-view{inset:8px}
+  .room101-view img{width:132%;object-position:70% 46%}
+  .opening-room101 .room101-place{top:max(62px,8%);right:8.5%}
+
+}
+@media(max-height:500px) and (orientation:landscape){
+  .opening-room101 .room101-place{top:8%;right:12%}
+}
