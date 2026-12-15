@@ -141,7 +141,7 @@ export function eventStageHTML(event,residents,index=0,page=0,{hideCharacters=fa
     // images; their different internal framing made her shrink between lines.
     // Use the same portrait framing for all of her conversation emotions.
     const lunaPortrait=type==='hostess';
-    const src=event.actScene==='prologue'&&type==='cat'?'assets/events/busts/moku-main.webp':lunaPortrait&&emotion==='neutral'?'assets/events/busts/hostess-neutral.png':expression||EVENT_ART[type]||CHARACTER_ART[type]?.src,active=line.speaker===type;
+    const src=lunaPortrait&&emotion==='neutral'?'assets/events/busts/hostess-neutral.png':expression||EVENT_ART[type]||CHARACTER_ART[type]?.src,active=line.speaker===type;
     const bustLayout=lunaPortrait||!!expression;
     return `<figure class="stage-character ${side} ${active?'speaking':''} ${bustLayout?'expression-art':'fullbody-art'}" data-emotion="${emotion}" data-character="${eventEscape(type||'narrator')}">${src?`<img src="${src}" alt="${eventEscape(eventSpeakerName(type))}のバストアップ（${EVENT_EMOTION_NAMES[emotion]}）">`:''}<figcaption>${eventEscape(eventSpeakerName(type||'narrator'))}</figcaption></figure>`;
   };

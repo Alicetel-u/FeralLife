@@ -4,7 +4,7 @@ import { MINI_EMOTION_ART } from './mini-emotions.js';
 export const SCENE_ART = { src: 'assets/apartments.png', image: null };
 // イベント専用の立ち絵。観察画面のドット絵とは独立して管理する。
 export const EVENT_ART = {
-  cat: 'assets/events/cat.png', hostess: 'assets/events/hostess.png',
+  cat: 'assets/events/moku-cel/cat-full.png', hostess: 'assets/events/hostess.png',
   fox: 'assets/events/fox.png', ann: 'assets/events/ann.png',
   peko: 'assets/events/peko.png', sister: 'assets/events/sister.png'
 };
@@ -18,13 +18,13 @@ export const EVENT_EXPRESSIONS = {
     surprised:'assets/events/busts/mimi-scared.png'
   },
   cat: {
-    neutral: 'assets/events/busts/cat-neutral.png',
-    happy: 'assets/events/busts/cat-happy.png',
-    angry: 'assets/events/busts/cat-angry.png',
-    sad: 'assets/events/busts/cat-sad.png',
-    surprised: 'assets/events/busts/cat-surprised.png',
-    shy: 'assets/events/busts/cat-shy.png',
-    tired: 'assets/events/busts/cat-tired.png'
+    neutral: 'assets/events/moku-cel/cat-neutral.png',
+    happy: 'assets/events/moku-cel/cat-happy.png',
+    angry: 'assets/events/moku-cel/cat-angry.png',
+    sad: 'assets/events/moku-cel/cat-sad.png',
+    surprised: 'assets/events/moku-cel/cat-surprised.png',
+    shy: 'assets/events/moku-cel/cat-shy.png',
+    tired: 'assets/events/moku-cel/cat-tired.png'
   },
   // Preserve Luna's approved original for neutral dialogue; authored mood-specific art is used for other emotions.
   hostess: {
