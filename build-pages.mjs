@@ -23,7 +23,7 @@ const builtAt=new Date().toISOString();
 const publishedSource=new Map(sourceFiles.map((path,index)=>[path,source[index]
  .replace('name="build-updated" content="local"',`name="build-updated" content="${builtAt}"`)
  .replace(/(from\s+['"])(\.\/[^'"]+\.js)(['"])/g,`$1$2?v=${version}$3`)
- .replace(/(['"])(src\/[^'"]+\.js|styles\.css)(['"])/g,`$1$2?v=${version}$3`)
+ .replace(/(['"])(src\/[^'"]+\.js|styles\.css)(?:\?v=[^'"]+)?(['"])/g,`$1$2?v=${version}$3`)
  .replace(/assets\/[\w\-./]+\.(?:png|webp|svg|mp3)/g,asset=>assetVersions.has(asset)?`${asset}?v=${assetVersions.get(asset)}`:asset)]));
 // One dependency-ordered module avoids dozens of serial requests on mobile networks.
 const bundle=GAME_MODULES.map(name=>publishedSource.get('src/'+name+'.js').replace(/^import .*;\r?\n/gm,'').replace(/^export /gm,'')).join('\n\n');
