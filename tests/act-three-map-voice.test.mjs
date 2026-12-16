@@ -7,7 +7,7 @@ import {ACT_THREE_MAP_SCENES} from '../src/act-three-story.js';
 import {VOICE_MANIFEST} from '../src/voice-manifest.js';
 import {tracePlayableVoiceLines} from '../tools/voice-reachability.mjs';
 import {VOICE_REVIEW_CATALOG} from '../src/voice-review-catalog.js';
-test('implemented third-act dialogue uses projected v4 performances with Mimi and real review reachability',async()=>{
+test('implemented third-act dialogue uses committed performances with Mimi and real review reachability',async()=>{
  const rows=extractVoiceScript('act3-current');
  assert.equal(rows.length,106);
  const load=async p=>JSON.parse(await readFile(new URL('../'+p,import.meta.url),'utf8'));
@@ -20,7 +20,11 @@ test('implemented third-act dialogue uses projected v4 performances with Mimi an
   assert.equal(row.request.model_id,'eleven_v4');assert.equal(row.request.voice_settings.stability,.5);
   assert.equal(row.request.voice_settings.speed,undefined);
   assert.doesNotMatch(row.request.text,/whisper|mumbling|softly/i);
-  const recording=VOICE_MANIFEST[row.lineKey];assert.equal(recording.hash,row.hash);assert.equal(recording.model,'eleven_v4');
+  const recording=VOICE_MANIFEST[row.lineKey];assert.ok(recording);
+  if(recording.model==='irodori-tts-v5'){
+   assert.equal(recording.speaker,row.speaker);
+   assert.equal(recording.performance,row.performance);
+  }else {assert.equal(recording.hash,row.hash);assert.equal(recording.model,'eleven_v4');}
   assert.ok((await readFile(new URL('../'+recording.file,import.meta.url))).length>128);
   assert.equal(recording.audioMastering.integratedLUFS,-18);
   assert.ok(reach.lines.has(row.lineKey));assert.ok(catalog.has(row.lineKey));

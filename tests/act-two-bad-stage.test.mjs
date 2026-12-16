@@ -22,7 +22,7 @@ for(const id of ['guarantee','return'])test(`${id}: morning cast, exits and endi
  }
  assert.equal(JSON.stringify(event),before,'dialogue, saved indices and voice keys are untouched');
  assert.ok(actTwoMorningStageHTML(event,[],0).includes('assets/apartments.png'));
- assert.ok(actTwoMorningStageHTML(event,[],actTwoMorningDirection(event).fade).includes('first-fire-corridor.png'));
+ assert.ok(actTwoMorningStageHTML(event,[],actTwoMorningDirection(event).fade).includes('first-fire-corridor.webp'));
  assert.ok(actTwoMorningStageHTML(event,[],lines.length-1).includes('assets/apartments.png'));
 });
 

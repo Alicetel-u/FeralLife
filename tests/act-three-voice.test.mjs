@@ -14,7 +14,14 @@ test('third-act film cues resolve their own generated voices and begin in the un
  const repairs=(await json('config/voice-repairs.json')).lines.map(({tags,settings,...other})=>other);
  const plan=planVoices(script,await json('config/voice-ids.json'),config,(await json('config/voice-pronunciation-issues.json')).issues,repairs);
  const state=voiceReviewEmpty();voiceReviewOpenPending(state);const pending=new Set(voiceReviewFilter(VOICE_REVIEW_CATALOG,state).map(row=>row.id));
- for(const row of plan){assert.equal(VOICE_MANIFEST[row.lineKey].hash,row.hash);assert.ok((await readFile(new URL('../'+VOICE_MANIFEST[row.lineKey].file,import.meta.url))).length>128);assert.ok(pending.has(row.lineKey));assert.ok(!/whisper|mumbling|softly/i.test(row.request.text));}
+ for(const row of plan){
+  const clip=VOICE_MANIFEST[row.lineKey];assert.ok(clip);
+  if(clip.model==='irodori-tts-v5'){
+   assert.equal(clip.speaker,row.speaker);assert.equal(clip.performance,row.performance);
+  }else assert.equal(clip.hash,row.hash);
+  assert.ok((await readFile(new URL('../'+clip.file,import.meta.url))).length>128);
+  assert.ok(pending.has(row.lineKey));assert.ok(!/whisper|mumbling|softly/i.test(row.request.text));
+ }
  assert.equal(ACT_THREE_SHOTS.flatMap(shot=>shot.cues).length,plan.length);
  const announcer=VOICE_REVIEW_CATALOG.find(row=>row.chapter===3&&row.line.speaker==='announcer');voiceReviewMark(state,announcer,{status:'ok'});
  assert.equal(voiceReviewLoad({getItem:()=>voiceReviewBackup(state)}).state.records[announcer.id].status,'ok');

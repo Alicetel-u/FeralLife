@@ -20,7 +20,7 @@ export function tracePlayableVoiceLines(manifest){
    const preferred=voiceLineKey(line),fallback=voiceLineKey(original);
    // Match voice-player's chapter lookup and its unscoped recording fallback.
    const key=manifest[preferred]?preferred:manifest[fallback]?fallback:preferred;
-   if(!lines.has(key))lines.set(key,{lineKey:key,line,chapter,source:source+':'+index,recorded:!!manifest[key]});
+   if(!lines.has(key))lines.set(key,{lineKey:key,line:key===fallback&&key!==preferred?original:line,chapter,source:source+':'+index,recorded:!!manifest[key]});
   }
  };
  const events=(state,chapter,path)=>{

@@ -1,7 +1,7 @@
 // Two preloaded stills and a short compositor animation make the fall legible.
 export const ACT_THREE_COLLAPSE_ART={
- fall:'assets/events/chapter3/bridge-collapse-fall-v2.png',
- after:'assets/events/chapter3/bridge-collapse-after-v2.png'
+ fall:'assets/events/chapter3-cel/bridge-collapse-fall-v2.webp',
+ after:'assets/events/chapter3-cel/bridge-collapse-after-v2.webp'
 };
 export const ACT_THREE_COLLAPSE_HOLD=3.2;
 export function actThreeCollapseFrame(age,reduced=false){

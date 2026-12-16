@@ -6,13 +6,13 @@ import {eventStageHTML} from './event-stage.js';
 import {messagePages} from './message-pages.js';
 import {ACT_THREE_MAP_SCENES,ACT_THREE_STORE_INTERIOR,actThreeStoryProgress,actThreeStorySave} from './act-three-story.js';
 export const ACT_THREE_MAP_PLACES=[
- {id:'home',name:'けもの荘',image:'assets/events/chapter3/map-home.png',action:'交差点へ',note:'モクとルナを脱出地点まで連れていく'},
- {id:'crossing',name:'交差点',image:'assets/events/chapter3/map-crossing.png',action:'裏道から回避する',note:'交差点はゾンビの群れで通れない'},
- {id:'detour',name:'裏道',image:'assets/events/chapter3/map-detour.png',action:'コンビニへ',note:'群れを避け、裏道を進む'},
- {id:'store',name:'コンビニ',image:'assets/events/chapter3/map-store.png',action:'橋へ向かう',note:'脱出地点は、この先の橋'},
- {id:'bridge',name:'脱出地点・橋',image:'assets/events/chapter3/map-bridge.png',action:null,note:'橋に到着'}
+ {id:'home',name:'けもの荘',image:'assets/events/chapter3-cel/map-home.webp',action:'交差点へ',note:'モクとルナを脱出地点まで連れていく'},
+ {id:'crossing',name:'交差点',image:'assets/events/chapter3-cel/map-crossing.webp',action:'裏道から回避する',note:'交差点はゾンビの群れで通れない'},
+ {id:'detour',name:'裏道',image:'assets/events/chapter3-cel/map-detour.webp',action:'コンビニへ',note:'群れを避け、裏道を進む'},
+ {id:'store',name:'コンビニ',image:'assets/events/chapter3-cel/map-store.webp',action:'橋へ向かう',note:'脱出地点は、この先の橋'},
+ {id:'bridge',name:'脱出地点・橋',image:'assets/events/chapter3-cel/map-bridge.webp',action:null,note:'橋に到着'}
 ];
-export const ACT_THREE_MAP_EXPLOSION='assets/events/chapter3/map-explosion-v1.png';
+export const ACT_THREE_MAP_EXPLOSION='assets/events/chapter3-cel/map-explosion-v1.webp';
 export function actThreeMapVisualState(scene,line){
  return {collapse:scene==='bridge'&&!!line?.collapse,hideCharacters:scene==='bridge'&&!!line?.collapse||!!line?.hidePortraits||scene==='crossing'&&line?.speaker==='narrator'&&!!line.horde||scene==='detour'&&!!line?.explosion, crossing:scene==='crossing'&&!!line?.horde, explosion:scene==='detour'?(line?.explosion?'blast':line?.aftermath?'smoke':'idle'):'none'};
 }

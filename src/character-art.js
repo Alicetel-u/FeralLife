@@ -83,8 +83,8 @@ export function eventParticipants(event, residents) {
 }
 // 入居者ごとの部屋絵。キーは住人の type。未登録の部屋は従来の共通間取りのまま。
 export const ROOM_ART = {
-  cat: { src: 'assets/rooms/cat/interior-illustrated-v1.png', image: null },
-  hostess: { src: 'assets/rooms/hostess/interior-illustrated-v1.png', image: null }
+  cat: { src: 'assets/rooms/cat/interior-cel-v1.png', image: null },
+  hostess: { src: 'assets/rooms/hostess/interior-cel-v1.png', image: null }
 };
 
 // ポーズ差分の共通設定：立ち・座りは 96×128（足元 48,126）、寝姿は 160×112（体の下端中央 80,108）。
@@ -241,7 +241,7 @@ async function assignImage(art,property,src,onReady) {
 export function loadRoomArt(onReady,onSettled) {
   return Promise.all(Object.values(ROOM_ART).map(art=>assignImage(art,'image',art.src,onReady).finally(()=>onSettled?.())));
 }
-export function loadCharacterArt(onReady,onSettled) {
+export function loadCharacterArt(onReady,onSettled,mayPrefetch=()=>true) {
   // 背景・モク・大家の観察用セットを優先。大家の動作を旧/未読込画像で代用しない。
   const first=[
     assignImage(SCENE_ART,'image',SCENE_ART.src,onReady),
@@ -269,6 +269,8 @@ export function loadCharacterArt(onReady,onSettled) {
     const schedule=window.requestIdleCallback||((fn)=>setTimeout(fn,40));
     let index=0;
     const batch=()=>{
+      // Let visible dialogue and cinematic images win over unused observation poses.
+      if(!mayPrefetch()){setTimeout(()=>schedule(batch),450);return;}
       const tasks=remaining.slice(index,index+3);index+=tasks.length;
       Promise.all(tasks.map(task=>task())).finally(()=>{if(index<remaining.length)schedule(batch);});
     };

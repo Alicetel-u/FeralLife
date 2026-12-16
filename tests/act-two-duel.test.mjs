@@ -342,7 +342,7 @@ test('approved opening, supplied corrected art, ten hearts, original dialogue wi
  assert.equal((html.match(/class="duel-heart-gem "/g)||[]).length,10);
  for(const id of ['vow','shield','future','ultimate'])answerActTwo(s,s.actOne.pending.eventId,id);
  const last=s.events.find(e=>e.duelOutcome==='yandere'),lines=eventConversation(last),at=lines.findIndex(l=>l.duelEndingPhase==='reveal');
- assert.match(duelStageHTML(last,s.residents,at),/assets\/events\/duel\/yandere.png/);
+ assert.match(duelStageHTML(last,s.residents,at),/assets\/events\/duel-cel\/yandere\.webp/);
  assert.equal(DUEL_ROUNDS.length,4);
 });
 
@@ -377,7 +377,7 @@ test('Luna high-heart BAD develops through ordinary scenes and reserves the CG f
  const phases=[...new Set(lines.map(l=>l.duelEndingPhase).filter(Boolean))];
  assert.deepEqual(phases,['day-1','day-2','day-3','day-4','day-5','reveal']);
  const start=lines.findIndex(l=>l.duelStoryDay===1),reveal=lines.findIndex(l=>l.duelEndingPhase==='reveal');
- for(let index=0;index<start;index++)if(lines[index].duelEnding==='yandere')assert.doesNotMatch(duelStageHTML(ending,s.residents,index),/assets\/events\/duel\/yandere\.png/,'post-duel introduction must not show final CG');
+ for(let index=0;index<start;index++)if(lines[index].duelEnding==='yandere')assert.doesNotMatch(duelStageHTML(ending,s.residents,index),/assets\/events\/duel-cel\/yandere\.webp/,'post-duel introduction must not show final CG');
  assert.equal(lines.filter(l=>l.duelEnding==='yandere'&&!l.duelEndingPhase).length,6,'six introduction lines before five days');
  assert.equal(reveal-start,10,'five daily exchanges precede the final image');
  assert.equal(lines.length-reveal,3,'the final three-line exchange uses the yandere CG');
@@ -385,8 +385,8 @@ test('Luna high-heart BAD develops through ordinary scenes and reserves the CG f
   const html=duelStageHTML(ending,s.residents,index,page);
   assert.match(html,/stage-bubble/);assert.match(html,/stage-speaker/);
   assert.doesNotMatch(html,/duel-enemy|duel-hud|duel-result/);
-  if(index<reveal){assert.doesNotMatch(html,/assets\/events\/duel\/yandere.png/);assert.match(html,/data-character="hostess"/);}
-  else {assert.match(html,/assets\/events\/duel\/yandere.png/);assert.doesNotMatch(html,/stage-character/);}
+  if(index<reveal){assert.doesNotMatch(html,/assets\/events\/duel-cel\/yandere\.webp/);assert.match(html,/data-character="hostess"/);}
+  else {assert.match(html,/assets\/events\/duel-cel\/yandere\.webp/);assert.doesNotMatch(html,/stage-character/);}
  }
  const restored=JSON.parse(JSON.stringify(s)),saved=restored.events.find(e=>e.id===ending.id);
  for(const phase of phases){
@@ -397,7 +397,7 @@ test('Luna high-heart BAD develops through ordinary scenes and reserves the CG f
  assert.equal(storyCheckpointTarget(s).hour,84);
  assert.deepEqual(rewindActTwo(s).actOne.completed,['bag']);
  const legacy={duel:true,detail:'過去の会話',lines:[{speaker:'hostess',text:'過去の会話',duelEnding:'yandere'}]};
- assert.match(duelStageHTML(legacy,[]),/assets\/events\/duel\/yandere.png/,'old saved transcripts remain readable');
+ assert.match(duelStageHTML(legacy,[]),/assets\/events\/duel-cel\/yandere\.webp/,'old saved transcripts remain readable');
  for(const outcome of ['clear','domination'])assert.ok(duelEndingLines(outcome).every(l=>!l.duelEndingPhase));
 });
 

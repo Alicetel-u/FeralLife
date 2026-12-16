@@ -1,4 +1,5 @@
 import {GAME_MODULES} from './tools/game-modules.mjs';
+import {compactArtFor} from './tools/compact-images.mjs';
 import {cp,mkdir,mkdtemp,readFile,readdir,stat,writeFile,appendFile} from 'node:fs/promises';
 import {existsSync} from 'node:fs';
 import {dirname,join} from 'node:path';
@@ -10,7 +11,8 @@ const siteRoot=await mkdtemp(join(projectRoot,'.pages-build-'));
 // The abandoned pose-animation study is retained in Git history/source only.
 const moduleNames=(await readdir(join(projectRoot,'src'))).filter(name=>name.endsWith('.js')&&name!=='luna-motion.js');
 const sourceFiles=['index.html','styles.css',...moduleNames.map(name=>'src/'+name)];
-const source=await Promise.all(sourceFiles.map(path=>readFile(join(projectRoot,path),'utf8')));
+const compactArt=compactArtFor(projectRoot);
+const source=(await Promise.all(sourceFiles.map(path=>readFile(join(projectRoot,path),'utf8')))).map(compactArt);
 const assets=[...new Set(source.join('\n').match(/assets\/[\w\-./]+\.(?:png|webp|svg|mp3)/g)||[])].filter(path=>path!=='assets/audio/the-midnight-crossing.mp3'||existsSync(join(projectRoot,path)));
 // A refreshed HTML document must not mix newly deployed code with cached modules/CSS.
 const version=process.env.GITHUB_SHA?.slice(0,12)||createHash('sha256').update(source.join('\n')).digest('hex').slice(0,12);
@@ -21,7 +23,9 @@ for(let index=0;index<assets.length;index+=8)await Promise.all(assets.slice(inde
 }));
 const builtAt=new Date().toISOString();
 const publishedSource=new Map(sourceFiles.map((path,index)=>[path,source[index]
- .replace('name="build-updated" content="local"',`name="build-updated" content="${builtAt}"`)
+  .replace('name="build-updated" content="local"',`name="build-updated" content="${builtAt}"`)
+ .replace(/^([ \t]*<meta name="app-version" content=")[^"]*(">)/m,`$1${version}$2`)
+ .replace(/const BUILD_VERSION='[^']*';/,`const BUILD_VERSION='${version}';`)
  .replace(/(from\s+['"])(\.\/[^'"]+\.js)(['"])/g,`$1$2?v=${version}$3`)
  .replace(/(['"])(src\/[^'"]+\.js|styles\.css)(?:\?v=[^'"]+)?(['"])/g,`$1$2?v=${version}$3`)
  .replace(/assets\/[\w\-./]+\.(?:png|webp|svg|mp3)/g,asset=>assetVersions.has(asset)?`${asset}?v=${assetVersions.get(asset)}`:asset)]));
@@ -42,7 +46,12 @@ publishedSource.set('play.html',`<!doctype html>
 // Isolated, opt-in cast comparison. Publish only its page and mastered audio.
 const castTestFolder='assets/voice-tests/act3-v4-cast';
 const castTests=existsSync(join(projectRoot,castTestFolder))?(await readdir(join(projectRoot,castTestFolder))).filter(name=>name==='index.html'||/^[a-f0-9]{64}\.mp3$/.test(name)).map(name=>castTestFolder+'/'+name):[];
-const files=[...sourceFiles,'src/game-bundle.js',...assets,'play.html',...castTests];
+// The old V4 comparison keeps its original reference clips even after
+// the game's active manifest switches to Irodori.
+const castReferences=castTests.length
+ ?[...(await readFile(join(projectRoot,castTestFolder,'index.html'),'utf8')).matchAll(/src="\.\.\/\.\.\/voices\/([a-f\d]{64}\.act3\.mp3)"/g)].map(([,file])=>'assets/voices/'+file)
+ :[];
+const files=[...new Set([...sourceFiles,'src/game-bundle.js',...assets,'play.html',...castTests,...castReferences])];
 let bytes=0;
 // A small concurrency limit avoids a burst of image IO on Windows and CI.
 for(let index=0;index<files.length;index+=8)await Promise.all(files.slice(index,index+8).map(async path=>{

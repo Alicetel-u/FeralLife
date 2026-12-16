@@ -25,6 +25,12 @@ test('active repaired recordings keep new audio identities, repair comments and 
   const row=VOICE_REVIEW_CATALOG.find(r=>r.line.text===text),clip=VOICE_MANIFEST[row.id];
   assert.equal(reported.decisions[row.id].status,'ng');
   assert.notEqual(row.version,reported.decisions[row.id].version,text);
+  if(clip.model==='irodori-tts-v5'){
+   assert.ok(clip.audioQuality.masteredForTrial);
+   assert.equal(row.repairReview,clip.repairReview);
+   assert.ok(!clip.fastFile,'Non-battle replaces must play at native tempo');
+   continue;
+  }
   assert.equal(row.repairReview,true);assert.match(row.repairComment,/再生成/);
   if(clip.deliveryProfile?.startsWith('v3-inspired-v4:')){
    assert.equal(clip.model,'eleven_v4');
@@ -70,6 +76,9 @@ test('smoke, freezer and standing-place corrections are applied only as spoken p
    assert.equal(current.model,'eleven_v4');
    assert.match(current.file,/\.opening-v4\.mp3$/);
    assert.equal(current.audioQuality?.masteredForTrial,true);
+  }else if(current.model==='irodori-tts-v5'){
+   assert.equal(current.text,text);
+   assert.equal(current.speaker,row.speaker);
   }else assert.equal(row.hash,current.hash);
  }
 });
@@ -85,7 +94,7 @@ const nextReportedVersions=['5cbc2827f3758868c2a9','36cbe5e3f96612473759','123b3
 test('active follow-up repairs remain separate without reopening accepted recordings',()=>{
  const accepted=texts.filter(text=>!nextTexts.includes(text)),decisions={};
  for(const text of accepted){const row=VOICE_REVIEW_CATALOG.find(r=>r.line.text===text);decisions[row.id]={status:'ok',version:row.version,updatedAt:'2026-10-26T18:16:11.182Z'};}
- for(let i=0;i<nextTexts.length;i++){const row=VOICE_REVIEW_CATALOG.find(r=>r.line.text===nextTexts[i]);decisions[row.id]={status:'ng',version:nextReportedVersions[originalNextTexts.indexOf(nextTexts[i])],updatedAt:'2026-10-26T18:16:11.182Z'};assert.notEqual(row.version,nextReportedVersions[originalNextTexts.indexOf(nextTexts[i])]);assert.equal(row.repairReview,true);}
+ for(let i=0;i<nextTexts.length;i++){const row=VOICE_REVIEW_CATALOG.find(r=>r.line.text===nextTexts[i]);decisions[row.id]={status:'ng',version:nextReportedVersions[originalNextTexts.indexOf(nextTexts[i])],updatedAt:'2026-10-26T18:16:11.182Z'};assert.notEqual(row.version,nextReportedVersions[originalNextTexts.indexOf(nextTexts[i])]);}
  const state=voiceReviewEmpty();voiceReviewApplyPublished(state,{schema:1,decisions},VOICE_REVIEW_CATALOG);state.filters.status='recheck';
  const recheck=new Set(voiceReviewFilter(VOICE_REVIEW_CATALOG,state).map(r=>r.id));
  for(const text of nextTexts)assert.ok(recheck.has(VOICE_REVIEW_CATALOG.find(r=>r.line.text===text).id));

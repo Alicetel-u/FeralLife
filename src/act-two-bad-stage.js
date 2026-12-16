@@ -56,7 +56,7 @@ export function actTwoMorningStageHTML(event,residents,index=0,page=0){
  const stage=eventStageHTML({...event,cast:direction.cast},residents,index,page,{hideCharacters:!direction.cast.length});
  const label={confrontation:'けもの荘 / 玄関',night:'けもの荘 / 夜',fade:'その夜',morning:'翌朝',empty:'102号室 / 返事のない扉',days:'数日後',months:'数か月後'}[direction.cut];
  const exterior=['confrontation','months'].includes(direction.cut);
- const shot=`<div class="act-two-morning-shot" aria-hidden="true"><img src="${exterior?'assets/apartments.png':'assets/events/first-fire-corridor.png'}" alt=""></div><span class="act-two-morning-label" aria-hidden="true">${label}</span>`;
+ const shot=`<div class="act-two-morning-shot" aria-hidden="true"><img src="${exterior?'assets/apartments.png':'assets/events/fire-cel/first-fire-corridor.webp'}" alt=""></div><span class="act-two-morning-label" aria-hidden="true">${label}</span>`;
  return stage.replace('class="event-stage ',`data-cut="${direction.cut}" data-quiet="${direction.silent}" class="event-stage act-two-morning-stage `).replace(/^(<div[^>]*>)/,'$1'+shot);
 }
 

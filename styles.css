@@ -559,7 +559,7 @@ body.game-ink{height:100dvh;overflow:hidden}
 
 
 /* Rewind dialogue takes place inside room 101, not over the outdoor apartment view. */
-.conversation-modal .conversation-body[data-rewind-intro]{background:#272322 url('assets/rooms/cat/interior-illustrated-v1.png') center center / cover no-repeat}
+.conversation-modal .conversation-body[data-rewind-intro]{background:#272322 url('assets/rooms/cat/interior-cel-v1.png') center center / cover no-repeat}
 /* Speaker identities keep names visible as well as distinct text colors. */
 .game-ink .conversation-modal .stage-bubble p,.game-ink .conversation-modal .stage-bubble.inner-voice p{color:var(--speech-color,#eee5d7)}
 .game-ink .conversation-modal .stage-bubble .speaker-name{color:var(--speech-day,#514b43)}
@@ -757,7 +757,7 @@ dialog.act-modal:has(.debt-cinematic){width:100vw;height:100dvh;max-width:100vw;
 /* Stable room backplate for everyday dialogue. Never let the gameplay canvas
    or title graphics leak through an otherwise transparent conversation modal. */
 .game-ink dialog.conversation-modal:has(.event-stage):not(:has(.memory-whiteout)) .conversation-body{
-  background:#302824 url('assets/rooms/cat/interior-illustrated-v1.png') center center / cover no-repeat;
+  background:#302824 url('assets/rooms/cat/interior-cel-v1.png') center center / cover no-repeat;
 }
 .game-ink dialog.conversation-modal:has(.event-stage.memory-whiteout) .conversation-body{background:#fff}
 /* Minimal full-screen game input gate. No site-style explanatory content. */
@@ -2605,4 +2605,47 @@ body.conversation-active .scene-caption.story-observation{visibility:hidden}
 }
 @media(max-height:500px) and (orientation:landscape){
   .opening-room101 .room101-place{top:8%;right:12%}
+}
+
+/* Per-line small panels. With no assigned art, there is no new element or space. */
+.story-comic-insert{
+  position:absolute;visibility:hidden;display:block;box-sizing:border-box;margin:0;
+  padding:4px;overflow:hidden;z-index:2;pointer-events:none;
+  border:3px solid #171219;background:#f6ecdb;
+  outline:1px solid #f6ecdb;box-shadow:4px 5px 0 #151119dd;
+}
+.story-comic-insert[data-comic-fit]{visibility:visible}
+.story-comic-insert img{display:block;width:100%;height:100%;object-fit:contain;background:#18141c}
+.story-comic-insert::after{
+  content:'';position:absolute;inset:0 auto auto 0;width:24px;height:13px;
+  background:#c8314d;clip-path:polygon(0 0,100% 0,0 100%);pointer-events:none;
+}
+.choice-mode .story-comic-insert,.event-ui-hidden .story-comic-insert{visibility:hidden}
+
+/* The rewind dial holds still as the sound drops out. The needles carry the only movement. */
+.rewind-screen[data-clock-style="quiet"]{background:#08090f}
+.rewind-screen[data-clock-style="quiet"] .rewind-dark{background:#08090f}
+.rewind-screen[data-clock-style="quiet"] .rewind-clock{
+  background:radial-gradient(ellipse at 50% 51%,#29253566,transparent 57%);
+  transition:opacity .34s ease-out;
+}
+.game-ink .rewind-screen[data-clock-style="quiet"] .rewind-clock::before{display:none}
+.rewind-screen[data-clock-style="quiet"] .rewind-clock-dial{
+  width:min(81vw,69vh);width:min(81vw,69dvh);transform:none;
+  filter:drop-shadow(0 0 28px #7b71872e);
+}
+.rewind-screen[data-clock-style="quiet"][data-rewind-phase="clock"] .rewind-clock-dial{animation:none}
+.rewind-screen[data-clock-style="quiet"] :is(.clock-orbit,.clock-dust,.clock-gear,.clock-light-ring,.clock-hand-trail){transform:none}
+.rewind-screen[data-clock-style="quiet"] :is(.clock-light-ring,.clock-hand-trail){display:none}
+.rewind-screen[data-clock-style="quiet"] .clock-orbit{opacity:.38}
+.rewind-screen[data-clock-style="quiet"] .clock-dust{opacity:.18}
+.rewind-screen[data-clock-style="quiet"] .rewind-white-fade{background:#08090f;transition:opacity .75s ease-in-out}
+.rewind-screen[data-clock-style="quiet"][data-chapter="3"]::after{display:none}
+.rewind-scene-reveal{background:#08090f}
+@media (max-width:700px){
+  .rewind-screen[data-clock-style="quiet"] .rewind-clock-dial{width:min(93vw,67vh);width:min(93vw,67dvh)}
+}
+@media (prefers-reduced-motion:reduce){
+  .rewind-screen[data-clock-style="quiet"] .rewind-clock{transition:opacity .2s ease-out}
+  .rewind-screen[data-clock-style="quiet"] .rewind-white-fade{transition:opacity .18s ease-out}
 }

@@ -103,7 +103,11 @@ test('crossing and explosion action beats hide portraits without altering their 
  const html=actThreeMapHTML(),css=readFileSync(new URL('../styles.css',import.meta.url),'utf8');
  assert.equal((html.match(/class="map-zombie-walker"/g)||[]).length,10);assert.doesNotMatch(html,/map-crash-truck|truck-cargo|truck-cab/);assert.doesNotMatch(css,/map-crash-truck|truck-cargo|act3-truck/);
  assert.match(css,/@keyframes map-horde-traverse/);assert.match(css,/data-effects-paused=true/);
- const png=readFileSync(ACT_THREE_MAP_EXPLOSION);assert.equal(png[25],6);assert.ok(png.length<3*1024*1024,'The effect stays a single small RGBA asset');
+ const sticker=readFileSync(ACT_THREE_MAP_EXPLOSION);
+ assert.equal(sticker.toString('ascii',0,4),'RIFF');
+ assert.equal(sticker.toString('ascii',8,16),'WEBPVP8X');
+ assert.ok(sticker[20]&0x10,'The WebP sticker retains its alpha channel');
+ assert.ok(sticker.length<3*1024*1024,'The effect stays a single small RGBA asset');
 });
 
 

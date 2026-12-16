@@ -1,0 +1,187 @@
+[
+  {
+    "key": "[\"announcer\",\"緊急速報です！ 各地で原因不明の暴動が発生！\",\"act3-urgent\",false]",
+    "file": "assets/voices/3c22cd8a6428d50356281e0deebc39c05ddc55781b13229d0c04650a2a814e8c.film-v4.mp3",
+    "sha256": "bc40cce51cd9fb1c9af1d033dca4bd3e741120dab36a89aa8ce6bc2c54ba33ec"
+  },
+  {
+    "key": "[\"announcer\",\"感染は世界各国に拡大し、政府は――\",\"act3-urgent\",false]",
+    "file": "assets/voices/9fadc1a31e7bc0f088735b80d83c41f9f14d062f654ed48e3552f73fc0fbca3d.film-v4.mp3",
+    "sha256": "7884f504b84a29048a44cbdf32e8a8dff4f859b462573dff6545884b14957ea2"
+  },
+  {
+    "key": "[\"announcer\",\"四人の足音が遠ざかり、けもの荘の前に静けさが戻った。\",\"act2-victory-narration\",false]",
+    "file": "assets/voices/ea8532244b2738b939569094957215cf93e1d4a84661b39a9b02f1bb3ae364ba.bridge-v4.mp3",
+    "sha256": "1313785438d6e8ab9b0aa8579945f0f08eeb672aed70677d6343027058949b3f"
+  },
+  {
+    "key": "[\"cat\",\"……はぁ。まさか、またここに帰ってくるとは思わなかったニャ\",\"act3-alert\",false]",
+    "file": "assets/voices/5598a1d7bc0718ade35de2999ca82e457639426953576a10801ff247c1db0b72.mp3",
+    "sha256": "34674f0bd20b237cde32d45b57865ed248eabf1b621d85aaff2fafdac04d72d2"
+  },
+  {
+    "key": "[\"hostess\",\"ミミちゃん、足は大丈夫？\",\"act3-alert\",false]",
+    "file": "assets/voices/411227ac2cbc60e3cb829bae0cf878fcc12fa81cf1e5f908fab80ece2ee171aa.mp3",
+    "sha256": "78145c63c6620e59a37188bac3623aaa607632c00d97d54d1454567dae8e2fe6"
+  },
+  {
+    "key": "[\"rabbit\",\"うん。肩、貸してくれてありがとう\",\"act3-mimi\",false]",
+    "file": "assets/voices/9bb6fb7acaffd74084198a09e80004ace786bdc6f349194cd3b0965b1957459a.mp3",
+    "sha256": "5cf94d8e936adc023fa73438215b14c0ba5749fc9f251bc9d0c12fcf11ac2b8e"
+  },
+  {
+    "key": "[\"cat\",\"大家、入らないのかニャ？\",\"act3-alert\",false]",
+    "file": "assets/voices/9fff6055d7e51dd4ae784c733228c964a1f2a66b9c8addf3d77beabb0aae2067.mp3",
+    "sha256": "bf1f35bfe3a6c4f3e9331023d7572a4532d768500ceb9f17d1cbf59a8b0d526a"
+  },
+  {
+    "key": "[\"manager\",\"……先に行っててくれ\",\"act3-manager\",false]",
+    "file": "assets/voices/501c71fe6f05d54e1ac8105c81430eb123dce262dd9225d65fc4b52e0c5f4255.mp3",
+    "sha256": "35a3cfb6becc4ba526ea9fd665f71ef02694ab76d6a8fc0fcfe7857dd88692a1"
+  },
+  {
+    "key": "[\"cat\",\"生きて帰ったら祝杯ニャ！\",\"act3-alert\",false]",
+    "file": "assets/voices/6c5be2cf108d0e6f3e0604d87f1e71778c163b88ee6ee3de2851537d1535b26c.mp3",
+    "sha256": "ad95f8c57674ec4ce5e84613fef98855d0377fecc4d1300cdcd872dd68866191"
+  },
+  {
+    "key": "[\"manager\",\"交差点も、裏道も、今度は抜けられた。橋まで行けば、あとは渡るだけだと思ってた\",\"act3-manager\",false]",
+    "file": "assets/voices/4648df274541f61b1c8dc71471ad8beefa41fd55c67ddd4b106f49f7b229b814.mp3",
+    "sha256": "7466cbf64ec022a20bbbfefdcf45dd6635c63c1598b0a5863de198dbae45c881"
+  },
+  {
+    "key": "[\"manager\",\"……道が分かってても、あの二人を連れて出られねぇ\",\"act3-manager\",false]",
+    "file": "assets/voices/e5220a06f2ae7c98460a4797d119699b93bc586b0e3279ea4da1ea72f9ccfc42.mp3",
+    "sha256": "3ade1c49e0466ecbfb68c82b014272fd247985f3165950f0fe33f46f5774c958"
+  },
+  {
+    "key": "[\"hostess\",\"大家さん？\",\"act3-alert\",false]",
+    "file": "assets/voices/01ec0c890b95b58a7d0af88c181bb47b1cf4a175b025316103f285adfd18e572.mp3",
+    "sha256": "a4552269874ed4ca5442f66e5948642b35a21f8544e0747c96ae2a0a7e9fe149"
+  },
+  {
+    "key": "[\"manager\",\"悪い。ちょっと座ってたい\",\"act3-manager\",false]",
+    "file": "assets/voices/8c99488b8d3a3275f2ca953fa32c46563e875d57ad9b5a97381c099ba64777a4.mp3",
+    "sha256": "f8b067c16be7091e18f4db6971e398d9a07f4d77a74750d536241b2ac7cff828"
+  },
+  {
+    "key": "[\"hostess\",\"うん。じゃあ、ミミちゃんに部屋を案内してくるね\",\"act3-alert\",false]",
+    "file": "assets/voices/644fe7cfe6d51c84fc983dd1c7ba91be230ba1da15d6e0846a3f022ac4e9ab92.mp3",
+    "sha256": "4b9dce4a5082e9994d74c07d3382eb330bb75c7fb0186d93c7566ad4c2b8d36d"
+  },
+  {
+    "key": "[\"hostess\",\"無理に降りてこなくていいからね。何かあったら呼んで\",\"act3-alert\",false]",
+    "file": "assets/voices/fd178048718aac0cfb9e2fb95661af0b18a903193799b8c94cc8e6b0994c6de4.mp3",
+    "sha256": "174d8b4eca8a5966988a15f2287fb75483cb3d0aec82fac3d97e4df6ae693ac9"
+  },
+  {
+    "key": "[\"rabbit\",\"うん。……ねえ、ここから下、見えるかな\",\"act3-mimi\",false]",
+    "file": "assets/voices/25ecca85f362afc18c8aaff554277c3bf018dacec1f8bd72b6f910d361ed350d.mp3",
+    "sha256": "0b488497e0a048a8acff1ee253d9035bd6f3a49e1d64fbb536b0ca6ae00e3d91"
+  },
+  {
+    "key": "[\"hostess\",\"下？\",\"act3-alert\",false]",
+    "file": "assets/voices/75e2f8f83b624b9a26d0ca24ce24e8f878167094242a394831c0dd6128246268.mp3",
+    "sha256": "0620ebde513fafeb8799a2cec190d5709fcdacf334f3fdcf72f5ebc80ac52143"
+  },
+  {
+    "key": "[\"rabbit\",\"大家さん。まだ外にいるから\",\"act3-mimi\",false]",
+    "file": "assets/voices/9afba47b34ad0c062b393d94aafe195b665b45838bf21204b7f28dad3afcd2ab.mp3",
+    "sha256": "bae559425de7c3e7233b5cb92f8d7af8041f31040aed673983d2e251f3dcfd0c"
+  },
+  {
+    "key": "[\"rabbit\",\"……もう一回、こっちに来て\",\"act3-mimi\",false]",
+    "file": "assets/voices/0051c2f0a278c9e85cfe314ee9f31cd459a758bb53f2286f1f04fff86940cd06.mp3",
+    "sha256": "276d578daffce9c15271123d94d5e660878a736f16729f748cbe51eabdee867c"
+  },
+  {
+    "key": "[\"rabbit\",\"大家さん。上、来られる？\",\"act3-mimi\",false]",
+    "file": "assets/voices/ed243b12535460de5b78fb00915e8c1b3c08d5b5494ab2e96db1450a54054adc.mp3",
+    "sha256": "edc3aaf090cd7eff8c8381b463f75d07e75267a8911f8ba1f97017039e277576"
+  },
+  {
+    "key": "[\"rabbit\",\"ゾンビだった人が、人に戻ったの。二回も\",\"act3-mimi\",false]",
+    "file": "assets/voices/9cc4a0d5813e03de7e4a06aa2dfce45bf6292de0379ac070c4d63ef768a22133.mp3",
+    "sha256": "ab05eb2681ef0d4fe75cbd6e644fdf4c692574ca9e0fcf7155c3570c106da50c"
+  },
+  {
+    "key": "[\"hostess\",\"そこにも、何か見えたの？\",\"act3-alert\",false]",
+    "file": "assets/voices/0f63dc5d13793b6e8f6bd40e2957078072a739b9d5f9ffa85a7a97722eca9231.mp3",
+    "sha256": "fb0b4840052ddeff3d03893860119f6b9d406f1bf6ae3db4debfdde5b556dd8c"
+  },
+  {
+    "key": "[\"manager\",\"……ああ。前にな\",\"act3-manager\",false]",
+    "file": "assets/voices/d5489a86b929a29376a4caba9ac6aa9e0de4b121e43cd4f2af2173e3147a3236.mp3",
+    "sha256": "1ea2e1079b517646990b35d6c14a18096e2de9e17176a60fec22a9b6ffada831"
+  },
+  {
+    "key": "[\"rabbit\",\"この建物が、真ん中なの？\",\"act3-mimi\",false]",
+    "file": "assets/voices/d94ddf1fed35e10d351f557fc8e3d4fc762deab9ccf84fe4ca3f88d8d2e053de.mp3",
+    "sha256": "6e163302c1afb727b6ddb8fd4ca329d1a7e6bd82456e7eaa64460625bd47cf7a"
+  },
+  {
+    "key": "[\"hostess\",\"じゃあ……この家に、何かあるの？\",\"act3-alert\",false]",
+    "file": "assets/voices/6709081ea8e698ba7fd534dc5c502ad81ec52ba4fe62e5a2f8e4eab0c7957c1e.mp3",
+    "sha256": "542b148f47a7af4b68edbab57b1320cec544420ae9d8d3cb8fdc09643ad67e3b"
+  },
+  {
+    "key": "[\"manager\",\"モク。お前、俺が大家になる前からここにいたよな。前の大家が、この家で変なことしてなかったか？\",\"act3-manager\",false]",
+    "file": "assets/voices/6e27c4b75b90d7c0b981d7a60fb32becd0128b258ebb82b6e3afe65fd47b0841.mp3",
+    "sha256": "426af054f2d8e2d6f1962132b2b9da667ef6f4df3168cccc2738aa6afc4b8017"
+  },
+  {
+    "key": "[\"cat\",\"夜中に裏の物置に入って、朝まで出てこないことがあったニャ\",\"act3-alert\",false]",
+    "file": "assets/voices/257aae0acaf158aa13e232035132ffcc79a02a988c554b01f8c809006bf721d3.mp3",
+    "sha256": "8c0d572a735e813832cc0b5baadc4d478d0501a5157181b2a2cc617b4cac607c"
+  },
+  {
+    "key": "[\"manager\",\"……物置で、朝まで？\",\"act3-manager\",false]",
+    "file": "assets/voices/c833c26ba904cece3be8578997487fe4617508ed9b9ae573491e4ee1059bf1de.mp3",
+    "sha256": "fc0f9aa379d89ef8ec9f775f6d5c66fb4fdd741e579a7e158bb6eac6798d3de2"
+  },
+  {
+    "key": "[\"cat\",\"狭いところが好きな変態かと思ってたニャ\",\"act3-alert\",false]",
+    "file": "assets/voices/36dbc0e271ff1d7b407135e47dd3c81f7a441024105375f2c6601934b2b071cd.mp3",
+    "sha256": "a442320ca2bc04c1210b138c636abf8ceb799fa0171834f919274e2d91d17a20"
+  },
+  {
+    "key": "[\"manager\",\"よし、見てくる\",\"act3-manager\",false]",
+    "file": "assets/voices/f6cdf2961a1b2e85e0ab2581b9aacb92177c6ef00a02fd221849a0c9f8824828.mp3",
+    "sha256": "49e9205246913d17122919a6e5526383e7d5f35c8387d7bff1ddc6416cbaf06c"
+  },
+  {
+    "key": "[\"manager\",\"俺が戻るまで、さっきの二人を見ててくれるか？\",\"act3-manager\",false]",
+    "file": "assets/voices/f91e37e6a3924b6d5e40a57b4aa0adbd9a71ecc6ab018741a7696649e12a9b73.mp3",
+    "sha256": "f26d32e0041eb351a685039aff33082db27c1165dd9a7fa5edd115f80ab04147"
+  },
+  {
+    "key": "[\"rabbit\",\"うん！\",\"act3-mimi\",false]",
+    "file": "assets/voices/c1d8a1fa8866c5a807b80e37c64a85797b3e335174d40e6bd4cebab6c3db49d4.mp3",
+    "sha256": "3210e43144c81d6f8f2c2e482c87f40227b809d722b017530fd746f833cb10cc"
+  },
+  {
+    "key": "[\"rabbit\",\"……大家さん。この下、階段があります\",\"act3-mimi\",false]",
+    "file": "assets/voices/c95267744378e1fabe4c2b1f6dd2d66c58c76b6097cc386b6b4c3e6dfc665177.mp3",
+    "sha256": "83ca12a9456048e44a10ecba5d0e3cbb623d3b35a9e5004274ef95e54b4e4c9a"
+  },
+  {
+    "key": "[\"manager\",\"いや、絶対なかったぞ！　ここの荷物、俺が全部どかしたことあるんだ。そのときは、ただの床だった\",\"act3-manager\",false]",
+    "file": "assets/voices/d0610d94a827c7567278fabd1e7cfc549ff262d33239afcc9d1cb44ab5372910.mp3",
+    "sha256": "e08784eba368e57bf07ffb1e3d805b62d2aa538768cb7c125fb4df0937dc4af2"
+  },
+  {
+    "key": "[\"manager\",\"俺が先に行く。足元、気をつけろよ\",\"act3-manager\",false]",
+    "file": "assets/voices/f984d7ad9ed9e5bde51addfe8eca44b42f29ddbeea7ba887a431389082753690.mp3",
+    "sha256": "fc21e6d3fea85ac1f5e5b23fb43d79bb52ece3911a73ee4f78b12f2de244211a"
+  },
+  {
+    "key": "[\"rabbit\",\"……橋が原因じゃなかったんだ\",\"act3-mimi\",false]",
+    "file": "assets/voices/a65ebbd1a112943d8b0ebd84e61ae7485da5851a66e3a805652992686f96e76c.mp3",
+    "sha256": "d28b69a901cae265637e40b9d29d0d9424a42a0f423cb0a00f1b04a92a6917f2"
+  },
+  {
+    "key": "[\"manager\",\"待て。「やり直した」って……前の大家も、時間を巻き戻してたのか\",\"act3-manager\",false]",
+    "file": "assets/voices/8bd19d46445c9a357a578c6029d29255a5a234f498d7c446a536e7994188eab7.mp3",
+    "sha256": "c0168709f8c6b044f9cb55e8553a17e55bc834611f16d055a805ff5732457fbc"
+  }
+]

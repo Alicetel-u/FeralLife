@@ -57,13 +57,13 @@ let stalkerAssetsReady=false;
 export function prepareFirstStalkerAssets(){
  if(stalkerAssetsReady||typeof Image==='undefined')return;
  stalkerAssetsReady=true;
- for(const src of ['assets/events/first-stalker-door.png','assets/events/first-stalker-room.png']){const image=new Image();image.src=src;image.decode?.().catch(()=>{});}
+ for(const src of ['assets/events/stalker-cel/first-stalker-door.webp','assets/events/stalker-cel/first-stalker-room.webp']){const image=new Image();image.src=src;image.decode?.().catch(()=>{});}
 }
 export function firstStalkerStageHTML(event,residents,index=0,page=0){
  const lines=eventConversation(event),cut=firstStalkerCut(lines,index);
  if(cut==='farewell')return eventStageHTML(event,residents,index,page);
  const corridor=cut==='corridor'||cut==='door';
- const src=corridor?'assets/events/first-stalker-door.png':'assets/events/first-stalker-room.png';
+ const src=corridor?'assets/events/stalker-cel/first-stalker-door.webp':'assets/events/stalker-cel/first-stalker-room.webp';
  // Same dialogue window, speaker colors, history, pagination and tap targets as act one.
  const stage=eventStageHTML(event,residents,index,page,{hideCharacters:true,cinematic:true});
  const discovery=lines.findIndex(l=>l.text.includes('足を止めた'))===index;

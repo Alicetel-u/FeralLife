@@ -1,5 +1,5 @@
 // A fixed four-round picture play. No combat simulation or timers in saved state.
-export const DUEL_ART={fiance:'assets/events/duel/fiance.png',gifter:'assets/events/duel/gifter.png',salesman:'assets/events/duel/salesman.png',boss:'assets/events/duel/boss.png',yandere:'assets/events/duel/yandere.png',domination:'assets/events/duel/domination.png'};
+export const DUEL_ART={fiance:'assets/events/duel/fiance.png',gifter:'assets/events/duel/gifter.png',salesman:'assets/events/duel/salesman.png',boss:'assets/events/duel/boss.png',yandere:'assets/events/duel-cel/yandere.webp',domination:'assets/events/duel-cel/domination.webp'};
 const duelLine=(speaker,text,emotion='neutral',extra={})=>({speaker,text,emotion,...extra});
 const dn=text=>duelLine('narrator',text),dm=text=>duelLine('manager',text),dl=(text,emotion='happy')=>duelLine('hostess',text,emotion),dc=text=>duelLine('cat',text);
 export const DUEL_INTRO=[

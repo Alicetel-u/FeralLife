@@ -79,7 +79,7 @@ export function duelStageHTML(event,residents,index=0,page=0){
   const day=line.duelStoryDay;
   const stage=eventStageHTML({...event,cast:['hostess']},residents,index,page,{cinematic:true});
   const tint=['#ffc0dc','#f38ebc','#dd648f','#b72e55','#f04458'][day-1];
-  const location=day>=5?'assets/events/first-fire-corridor.png':'assets/apartments.png';
+  const location=day>=5?'assets/events/fire-cel/first-fire-corridor.webp':'assets/apartments.png';
   const storyBackdrop=`<div class="duel-story-backdrop" aria-hidden="true"><img src="${location}" alt=""></div>`;
   // A short, self-contained transition on the first speech of each day.
   // No timeouts, no simulation-state changes, no extra dialogue clicks.

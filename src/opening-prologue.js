@@ -1,11 +1,11 @@
 // A sequence of insert CGs, controlled like dialogue rather than a document page.
 export const PROLOGUE_CUTS = [
  {shot:'arrival',image:null,speaker:'けもの荘の記録',text:'訳ありのボロアパートを引き継いだあなたに、\n前の大家から一通の手紙が届いた。'},
- {shot:'keys',image:'assets/prologue/keys.png',speaker:'大家（心の声）',text:'古びた鍵と、一通の手紙。\n……今日から、ここを俺が預かるのか。'},
- {shot:'letter',image:'assets/prologue/letter.png',speaker:'前大家からの手紙',text:'おめでとうございます。\nあなたは本日から「けもの荘」の大家です。'},
- {shot:'income',image:'assets/prologue/letter.png',speaker:'前大家からの手紙',text:'現在の入居者は1名。\n家賃収入は期待しないでください。'},
- {shot:'warning',image:'assets/prologue/keys.png',speaker:'前大家からの手紙',text:'なお、私はもう関わりたくありません。\n\n前大家より'},
- {shot:'door',image:'assets/prologue/door.png',speaker:'大家（心の声）',text:'……何があったんだよ、このアパート。\nまずは、たった一人の住人に会ってみるか。'}
+ {shot:'keys',image:'assets/prologue/cel/keys.webp',speaker:'大家（心の声）',text:'古びた鍵と、一通の手紙。\n……今日から、ここを俺が預かるのか。'},
+ {shot:'letter',image:'assets/prologue/cel/letter.webp',speaker:'前大家からの手紙',text:'おめでとうございます。\nあなたは本日から「けもの荘」の大家です。'},
+ {shot:'income',image:'assets/prologue/cel/letter.webp',speaker:'前大家からの手紙',text:'現在の入居者は1名。\n家賃収入は期待しないでください。'},
+ {shot:'warning',image:'assets/prologue/cel/keys.webp',speaker:'前大家からの手紙',text:'なお、私はもう関わりたくありません。\n\n前大家より'},
+ {shot:'door',image:'assets/prologue/cel/door.webp',speaker:'大家（心の声）',text:'……何があったんだよ、このアパート。\nまずは、たった一人の住人に会ってみるか。'}
 ];
 const prologueEscape = text=>String(text).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 export function openingPrologueHTML(){

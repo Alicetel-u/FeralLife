@@ -124,10 +124,10 @@ test('First-act Moku portrait and music persist throughout the landlord narratio
     if(line.speaker==='manager'){
       const entry=VOICE_MANIFEST[voiceLineKey(line)];
       assert.ok(entry,'Manager line missing from current manifest: '+line.text);
-      assert.equal(entry.model,'eleven_v4');
-      assert.match(entry.file,/\.opening-v4\.mp3$/);
+      if(entry.model==='irodori-tts-v5')assert.match(entry.file,/\/[a-f0-9]{64}\.mp3$/);
+      else {assert.equal(entry.model,'eleven_v4');assert.match(entry.file,/\.opening-v4\.mp3$/);}
       voice.play(line,'test:'+i);
-      assert.equal(videos.at(-1).src,entry.file,'Player must use the newly installed V4 recording');
+      assert.equal(videos.at(-1).src,entry.file,'Player must use the active recording');
     }
   }
   voice.stop();
@@ -397,12 +397,12 @@ test('prewarming loads only selected tracks and never unlocks playback or rewind
  const bgm=createNormalBgm(...tracks),[normal,trouble,bad,title,clock,uneasy,victory,moku,duel,luna,opening]=tracks;
  bgm.preload('title');assert.equal(title.loads,1);assert.equal(title.preload,'auto');assert.ok(tracks.every(a=>a.paused));
  assert.equal(normal.loads,0);assert.equal(duel.loads,0);
- await bgm.setScene(false,'title');assert.equal(title.loads,1);assert.equal(opening.loads,1);assert.equal(title.paused,true);
+ await bgm.setScene(false,'title');assert.equal(title.loads,1);assert.equal(opening.loads,0);assert.equal(title.paused,true);
  await bgm.unlock();assert.equal(title.paused,false);
  title.currentTime=12;bgm.preload('title');await bgm.setScene(false,'title');
  assert.equal(title.currentTime,12);assert.equal(title.loads,1);
- await bgm.setScene(false,'opening');assert.equal(opening.loads,1);assert.equal(moku.loads,1);assert.equal(opening.paused,false);
- await bgm.setScene(true,'bad');assert.equal(bad.paused,true);assert.equal(clock.loads,1);
+ await bgm.setScene(false,'opening');assert.equal(opening.loads,1);assert.equal(moku.loads,0);assert.equal(opening.paused,false);
+ await bgm.setScene(true,'bad');assert.equal(bad.paused,true);assert.equal(clock.loads,0);
  await bgm.setScene(false,'clock');assert.equal(clock.loop,false);assert.equal(clock.loads,1);
 });
 

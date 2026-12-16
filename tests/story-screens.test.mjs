@@ -55,5 +55,5 @@ test('fire captions retain one centered layout instead of mixing panel and fade 
  assert.match(css,/\.fire-cinematic>\.fire-narration\{[^}]*top:50%;left:50%;right:auto;bottom:auto/);
  const html=storyScreenHTML(fireEndingHTML('ash-trash',{firstTragedy:true}));
  assert.doesNotMatch(html,/showcase-|>BURN</);
- assert.match(html,/first-fire-exterior\.png/);
+ assert.match(html,/first-fire-exterior\.webp/);
 });

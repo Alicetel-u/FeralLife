@@ -60,13 +60,13 @@ test('rebuilt escape and phone shots use composed artwork and settle before list
  assert.ok(shots.slice(0,firstBuilding).every(s=>!s.image.includes('luna-flight')&&!s.image.includes('courtyard')));
  const chase=shots.findIndex(s=>s.shot==='chase'),listen=chase+1;
  assert.notEqual(shots[chase].image,shots[listen].image);
- assert.ok(shots.slice(chase,chase+4).every(s=>/-v2\.png$/.test(s.image)));
+ assert.ok(shots.slice(chase,chase+4).every(s=>/-v2\.webp$/.test(s.image)));
  assert.equal(actTwoOpeningFrame(chase,shots[chase].duration).rig,actTwoOpeningFrame(listen,0).rig);
  assert.ok(!shots.some(s=>s.shot==='blind'));
 });
 test('dismiss blacks out directly into the rental notice',()=>{
  const dismiss=shots.findIndex(s=>s.shot==='dismiss'),collapse=dismiss+1;
- assert.equal(shots[dismiss].image,'assets/events/luna-dismiss-v2.png');
+ assert.equal(shots[dismiss].image,'assets/events/luna-op-cel/luna-dismiss-v2.webp');
  assert.notEqual(shots[dismiss].image,shots[dismiss-1].image);
  assert.deepEqual(shots[dismiss].from,shots[dismiss].to);
  assert.equal(shots[dismiss].cues.length,1);
@@ -77,9 +77,9 @@ test('dismiss blacks out directly into the rental notice',()=>{
  assert.equal(actTwoOpeningFrame(dismiss,shots[dismiss].duration).black,1);
  assert.equal(actTwoOpeningFrame(collapse,0).black,0);
  assert.deepEqual(shots.slice(collapse).map(s=>[s.shot,s.image,s.events.map(e=>e.type).join(','),s.cues.map(c=>c.id).join(',')]),[
-  ['notice','assets/events/luna-rental-insert.png','','vacancy'],
-  ['reveal','assets/events/luna-courtyard-plate.png','','shelter'],
-  ['out','assets/events/luna-courtyard-plate.png','','']
+  ['notice','assets/events/luna-op-cel/luna-rental-insert.webp','','vacancy'],
+  ['reveal','assets/events/luna-op-cel/luna-courtyard-plate.webp','','shelter'],
+  ['out','assets/events/luna-op-cel/luna-courtyard-plate.webp','','']
  ]);
  assert.equal(shots[collapse].shot,'notice');
 });

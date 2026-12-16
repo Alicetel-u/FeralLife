@@ -16,6 +16,13 @@ test('every authored landlord, Moku and Luna line has a playable recording acros
   await access(new URL('../'+(clip.fastFile||clip.file),import.meta.url));
   if(clip.deliveryProfile){
    assert.equal(clip.performance,voicePerformance(row.line));
+   if(clip.model==='irodori-tts-v5'){
+    assert.match(clip.file,new RegExp('/'+clip.hash+'\\.mp3$'));
+    assert.equal(clip.speaker,row.speaker);
+    if(clip.performance.startsWith('duel-'))assert.match(clip.fastFile,/\.(attack|pace)\.mp3$/);
+    else assert.equal(clip.fastFile,undefined);
+    continue;
+   }
    if(clip.deliveryProfile.startsWith('v3-inspired-v4')){
     assert.equal(clip.model,'eleven_v4','adopted delivery must use Eleven v4');
     assert.ok(['v3-inspired-v4','v3-inspired-v4:casual','v3-inspired-v4:tense'].includes(clip.deliveryProfile),'unknown v4 delivery profile');

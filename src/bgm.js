@@ -73,7 +73,7 @@ export function createNormalBgm(normalAudio, troubleAudio, badAudio, titleAudio,
     // load() on a playing media element would restart it. Warm each track once.
     if(audio.paused)try{audio.load?.();}catch{}
   };
-  const upcoming={title:'opening',opening:'moku',normal:'trouble',moku:'trouble',luna:'duel',trouble:'victory',bad:'clock',clock:'uneasy'};
+
 
   let enabled = true;
   let volume = 0.35;
@@ -95,12 +95,52 @@ export function createNormalBgm(normalAudio, troubleAudio, badAudio, titleAudio,
   let unlocked = false;
   let cue = 'normal';
   let openingUnavailable = false;
+  let rewindQuiet = false;
+  let rewindEnvelope = null;
+  const finishRewindSilence = () => {
+    if(rewindEnvelope){
+      globalThis.cancelAnimationFrame?.(rewindEnvelope.frame);
+      rewindEnvelope=null;
+    }
+    for(const track of new Set(Object.values(tracks)))track.pause();
+    syncLevel();
+  };
+  const fadeForRewind = (animate=true) => {
+    if(rewindQuiet){
+      if(!animate)finishRewindSilence();
+      return false;
+    }
+    rewindQuiet=true;
+    suppressed=true;
+    const sounding=[...new Set(Object.values(tracks))].filter(track=>!track.paused)
+      .map(track=>({track,level:track.volume}));
+    if(!animate||!enabled||!sounding.length||typeof requestAnimationFrame!=='function'){
+      finishRewindSilence();
+      return false;
+    }
+    const envelope={start:performance.now(),frame:0};
+    rewindEnvelope=envelope;
+    const fade=now=>{
+      if(rewindEnvelope!==envelope)return;
+      const remaining=1-Math.min(1,Math.max(0,(now-envelope.start)/180));
+      for(const {track,level} of sounding)track.volume=level*remaining*remaining;
+      if(remaining>0)envelope.frame=requestAnimationFrame(fade);
+      else finishRewindSilence();
+    };
+    envelope.frame=requestAnimationFrame(fade);
+    return false;
+  };
   const sync = async () => {
+    // Unlocks, tab events and volume toggles must not restart a track over the dial.
+    if(rewindQuiet){
+      if(!enabled||volume===0)finishRewindSilence();
+      return false;
+    }
     // If the opening file cannot play, keep the title theme instead of silence.
     const active = cue === 'opening' && openingUnavailable ? tracks.title : tracks[cue];
-    warm(cue==='opening'&&openingUnavailable?'title':cue);
     for (const audio of Object.values(tracks)) if (audio !== active) audio.pause();
     if (!unlocked || !enabled || volume === 0 || suppressed) { active.pause(); return false; }
+    warm(cue==='opening'&&openingUnavailable?'title':cue);
     if (active.ended && cue === 'clock') return true;
     if (!active.paused) return true;
     try { await active.play(); return true; }
@@ -113,19 +153,20 @@ export function createNormalBgm(normalAudio, troubleAudio, badAudio, titleAudio,
     preload(...names) { for(const name of names)warm(name); },
     get enabled() { return enabled; },
     get volume() { return volume; },
-    setVolume(value) { volume = Math.max(0, Math.min(1, Number(value) || 0)); try { globalThis.localStorage?.setItem('feral-bgm-volume', String(volume)); } catch {} syncLevel(); return sync(); },
+    setVolume(value) { volume = Math.max(0, Math.min(1, Number(value) || 0)); try { globalThis.localStorage?.setItem('feral-bgm-volume', String(volume)); } catch {} if(rewindQuiet)finishRewindSilence();else syncLevel(); return sync(); },
     get cue() { return cue; },
     get clockAudio() { return tracks.clock; },
     label() { return enabled ? '♫ <span>BGM ON</span>' : '♫ <span>BGM OFF</span>'; },
     unlock() { unlocked = true; return sync(); },
     setEnabled(value) { enabled = !!value; return sync(); },
-    setSuppressed(value) { suppressed = !!value; return sync(); },
+    fadeForRewind,
+    setSuppressed(value) { suppressed = !!value; if(rewindQuiet&&suppressed)finishRewindSilence();return sync(); },
     setScene(suppressedValue, nextCue) {
+      if(rewindQuiet){finishRewindSilence();rewindQuiet=false;}
       suppressed = !!suppressedValue;
       const name = STINGS.has(nextCue) || nextCue === 'uneasy' || nextCue === 'moku' || nextCue === 'luna' || nextCue === 'act3map' || nextCue === 'mimi' ? nextCue : 'normal';
       if (STINGS.has(name) && cue !== name) tracks[name].currentTime = 0;
       cue = name;
-      warm(name);if(upcoming[name])warm(upcoming[name]);
       return sync();
     },
   };

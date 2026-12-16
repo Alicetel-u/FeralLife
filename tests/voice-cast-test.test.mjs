@@ -21,7 +21,10 @@ test('all four auditions compare the same playable lines, stay out of the game m
    assert.doesNotMatch(planned.request.text,/whisper|mumbling|softly/i);
    assert.notEqual(VOICE_MANIFEST[original.lineKey].hash,planned.hash);
    assert.ok(!Object.values(VOICE_MANIFEST).some(clip=>clip.hash===planned.hash));
-   assert.ok(page.includes(planned.hash+'.mp3'));assert.ok(page.includes(VOICE_MANIFEST[original.lineKey].file.split('/').at(-1)));
+   const comparison=[...page.matchAll(/src="\.\.\/\.\.\/voices\/([a-f0-9]{64}\.act3\.mp3)"[^>]*><\/audio>.*?src="([a-f0-9]{64}\.mp3)"/g)]
+    .find(([, ,candidate])=>candidate===planned.hash+'.mp3');
+   assert.ok(comparison,'The original V4 reference and audition must remain paired');
+   assert.ok((await readFile('assets/voices/'+comparison[1])).length>128);
    assert.ok((await readFile('assets/voice-tests/act3-v4-cast/'+planned.hash+'.mp3')).length>128);
   }
  }

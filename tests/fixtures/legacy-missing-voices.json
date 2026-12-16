@@ -1,0 +1,18 @@
+{
+  "baseline": "3c8ca51945d4121c96283831fc840bf23be1c270",
+  "reachableBefore": [
+    "[\"manager\",\"……っ！？ 俺、部屋に閉じ込められてたはずじゃ……。\",\"inner\",false]",
+    "[\"manager\",\"……戻ったのか。ルナに彼氏役を頼まれた、あの時に……。\",\"inner\",false]",
+    "[\"hostess\",\"大家さん？ どうしたの？\",\"luna-surprised\",false]",
+    "[\"manager\",\"……ルナ。\",\"tragedy-shock\",false]",
+    "[\"hostess\",\"えっ？ な、なに？\",\"luna-surprised\",false]",
+    "[\"manager\",\"……助けるつもりが、あんなことになるなんて……。\",\"inner\",false]",
+    "[\"manager\",\"今度は調子に乗って、期待させすぎないように……ちゃんと線を引かねぇと。\",\"inner\",false]",
+    "[\"manager\",\"……いや、なんでもねぇ。力にはなる。ただし、できることとできないことは別だ。\",\"act2-manager\",false]",
+    "[\"cat\",\"大家、今日はやけに慎重ニャ。\",\"act2-moku\",false]",
+    "[\"manager\",\"……っ！？ 俺は……どうしてここに……？\",\"inner\",false]",
+    "[\"manager\",\"……鍵も帳簿も、まだ俺の手にある。今度は全部言いなりになんかならねぇ。\",\"inner\",false]",
+    "[\"manager\",\"頼まれても、大家として決めるべきことは俺が決める……。\",\"inner\",false]",
+    "[\"manager\",\"……いや、なんでもねぇ。力にはなる。ただし、判断するのは俺だ。\",\"act2-manager\",false]"
+  ]
+}

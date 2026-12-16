@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {mkdtempSync,writeFileSync,unlinkSync,rmdirSync} from 'node:fs';
+import {readFileSync,mkdtempSync,writeFileSync,unlinkSync,rmdirSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {fileURLToPath} from 'node:url';
@@ -25,7 +25,10 @@ test('review entries have real reachable paths while missing recordings remain a
  assert.ok(trace.states>100&&trace.states<10000);
  for(const row of VOICE_REVIEW_CATALOG)assert.equal(trace.lines.get(row.id)?.recorded,true,row.id);
  for(const row of VOICE_REVIEW_RETIRED)assert.ok(!trace.lines.has(row.id),row.id);
- assert.ok(trace.missing.some(row=>row.source.includes('act2-rewind')));
+ const before=new Set(JSON.parse(readFileSync(new URL('./fixtures/legacy-missing-voices.json',import.meta.url),'utf8')).reachableBefore);
+ for(const row of trace.missing)assert.ok(before.has(row.lineKey),'No newly missing recording: '+row.lineKey);
+ assert.equal(trace.lines.size-trace.missing.length,VOICE_REVIEW_CATALOG.length,'Every reachable recording can be reviewed');
+ assert.ok(VOICE_REVIEW_CATALOG.some(row=>row.scene==='2:rewind'));
  const active=new Set(VOICE_REVIEW_CATALOG.map(row=>row.id));
  for(const row of trace.missing)assert.ok(!active.has(row.lineKey));
 });

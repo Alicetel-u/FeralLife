@@ -14,7 +14,7 @@ test('every first-act fire uses the same exterior and automatically enters rewin
    fireEndingHTML,save(){},openModal:html=>opened.push(html),modal:{querySelector:()=>({})},
    startFireEnding:(root,failure,finish)=>{complete=finish;return ()=>{};},beginRewind:afterFire=>rewinds.push(afterFire)};
   vm.createContext(context);vm.runInContext(source+'\nshowActEnding();',context);
-  assert.equal(opened.length,1);assert.match(opened[0],/unified-fire/);assert.match(opened[0],/first-fire-exterior\.png/);
+  assert.equal(opened.length,1);assert.match(opened[0],/unified-fire/);assert.match(opened[0],/first-fire-exterior\.webp/);
   assert.doesNotMatch(opened[0],/fire-room-background|data-act-rewind|act-ending-copy|showcase-word/);
   complete();assert.deepEqual(rewinds,[true]);assert.equal(opened.length,1,'no stopped result card or second fire');
  }

@@ -1,3 +1,4 @@
+import { COMIC_INSERTS, comicInsertFor, watchComicInserts } from './comic-insert.js';
 import {dialogueAdvanceHTML} from './dialogue-controls.js';
 import {actThreeStoryDebug} from './act-three-story.js';
 import {ACT_THREE_BASEMENT_CURSOR,actThreeHasUnreadBasement,actThreeHomeHTML,startActThreeHome} from './act-three-home-story.js';
@@ -133,26 +134,33 @@ function startWorldArt(){
   if(artStarted)return;
   artStarted=true;
   document.body.classList.add('world-art-started');
-  requestAnimationFrame(()=>{loadCharacterArt(onArtReady);loadRoomArt(onArtReady);});
+  requestAnimationFrame(()=>{loadCharacterArt(onArtReady,undefined,()=>!modal.open&&!document.hidden);loadRoomArt(onArtReady);});
 }
 function paintBootProgress(percent,label){window.kemonoBoot?.update(percent,label);}
 window.kemonoBoot?.modulesReady();
-// Keep the decoded elements themselves: START must reveal a complete poster.
-let titleArtImages=[],titleArtReady;
-function prepareTitleArt(){
-  if(titleArtReady)return titleArtReady;
-  const sources=['assets/apartments.png',EVENT_EXPRESSIONS.hostess.happy,EVENT_EXPRESSIONS.sister.happy,EVENT_EXPRESSIONS.cat.tired];
-  titleArtImages=sources.map(src=>{
-    const image=new Image();
-    image.alt='';image.decoding='async';image.fetchPriority='high';
-    image.src=src;
-    return image;
+// The START gate needs no poster data. Once it opens, fetch the hero and
+// background before the two supporting portraits. A broken optional image
+// must never stop the player from starting or resuming the game.
+const TITLE_ART_SOURCES=['assets/apartments.png',EVENT_EXPRESSIONS.hostess.happy,EVENT_EXPRESSIONS.sister.happy,EVENT_EXPRESSIONS.cat.tired];
+function mountTitleArt(poster){
+  if(!poster)return;
+  const images=[...poster.querySelectorAll('[data-title-art]')];
+  const insert=(index,priority)=>new Promise(resolve=>{
+    const image=images.find(el=>Number(el.dataset.titleArt)===index);
+    if(!poster.isConnected||!image){resolve();return;}
+    image.decoding='async';image.fetchPriority=priority;
+    image.addEventListener('load',()=>resolve(),{once:true});
+    image.addEventListener('error',()=>{image.removeAttribute('src');resolve();},{once:true});
+    image.src=TITLE_ART_SOURCES[index];
+    if(image.complete&&image.naturalWidth)resolve();
   });
-  titleArtReady=Promise.all(titleArtImages.map(image=>image.decode()));
-  return titleArtReady;
+  Promise.all([insert(0,'high'),insert(3,'high')]).then(()=>{
+    if(poster.isConnected){insert(1,'low');insert(2,'low');}
+  });
 }
 const talk = createTalk(restored ? (state.events[0]?.id || 0) : 0);
 const modal = $('modal');
+if(COMIC_INSERTS.length)watchComicInserts(modal);
 if(state.actOne){
   const goal=document.createElement('section');goal.className='act-objective';goal.id='act-objective';
   goal.innerHTML=`<div><small>けもの荘 / 第一幕</small><strong>${actOneTitle(state)}</strong><span id="act-progress"></span></div>`;
@@ -452,7 +460,8 @@ function showEvent(id,index=null,page=null,afterMorningBlackout=false,afterEpilo
   const forward=last&&e.actScene==='act2-prologue'&&state.actOne.prologuePending?'<button class="primary-button" data-act2-prologue-done aria-label="第二幕へ">'+eventIcon('next')+'</button>':last&&['epilogue','act2-epilogue'].includes(e.actScene)&&!state.actOne.epilogueSeen?'<button class="primary-button" data-epilogue-done aria-label="'+(state.actOne.chapter===2?'第二幕':'第一幕')+'を終える">'+eventIcon('next')+'</button>':last&&['rewind','act2-rewind'].includes(e.actScene)&&state.actOne.rewindIntroPending?'<button class="primary-button" data-rewind-resume aria-label="選択肢へ進む">'+eventIcon('next')+'</button>':last&&e.actScene==='prologue'?'<button class="primary-button" data-opening="3" aria-label="タイトル演出へ進む">'+eventIcon('next')+'</button>':last?(waiting?'<button class="event-return" data-close>返事は後で</button>':state.pending&&e.kind==='arrival'&&!e.rooms.length?'<button class="event-return" data-show-candidates>申込書を見る</button>':`<button class="primary-button" data-close aria-label="${firstStalker?'暗闇の先へ':firstFire?'火災の先へ':morningDirection?'結末へ':'観察に戻る'}">${eventIcon('next')}</button>`):dialogueAdvanceHTML();
   const showDebugDuelSplash=!!(e.duel&&debugDuelSplash?.id===e.id&&debugDuelSplash.index===cursor&&pageIndex===0);
   if(showDebugDuelSplash)debugDuelSplash=null;
-  const stageHTML=epilogueDirection?actTwoEpilogueStageHTML(e,state.residents,cursor,pageIndex):e.duel?duelStageHTML(showDebugDuelSplash?{...e,debugDuelSplash:true}:e,state.residents,cursor,pageIndex):firstStalker?firstStalkerStageHTML(e,state.residents,cursor,pageIndex):firstFire?firstFireStageHTML(e,state.residents,cursor,pageIndex):morningDirection?actTwoMorningStageHTML(e,state.residents,cursor,pageIndex):eventStageHTML(e,state.residents,cursor,pageIndex);
+  const comicInsert=comicInsertFor(e.actScene||e.caseId,lines[cursor],{page:pageIndex,blocked:Boolean(choices)});
+  const stageHTML=epilogueDirection?actTwoEpilogueStageHTML(e,state.residents,cursor,pageIndex,{comicInsert}):e.duel?duelStageHTML(showDebugDuelSplash?{...e,debugDuelSplash:true}:e,state.residents,cursor,pageIndex):firstStalker?firstStalkerStageHTML(e,state.residents,cursor,pageIndex):firstFire?firstFireStageHTML(e,state.residents,cursor,pageIndex):morningDirection?actTwoMorningStageHTML(e,state.residents,cursor,pageIndex):eventStageHTML(e,state.residents,cursor,pageIndex,{comicInsert});
   const toolbar=`<nav class="event-toolbar" aria-label="会話の操作"><button data-event-auto aria-pressed="${eventAuto}">${eventIcon('play')}<span>AUTO</span></button><button data-event-skip ${last?'disabled':''}>${eventIcon('skip')}<span>SKIP</span></button><button data-event-log aria-expanded="false">${eventIcon('log')}<span>LOG</span></button><button data-event-hide>${eventIcon('hide')}<span>HIDE</span></button><button data-event-menu aria-expanded="false">${eventIcon('menu')}<span>MENU</span></button></nav>`;
   openModal(`<h2 id="modal-title" class="conversation-title">${escape(c?.call&&e.kind==='trouble'?c.call:e.title)}</h2><div class="conversation-body" ${e.actScene==='act2-prologue'?'data-act-two-arrival':''} ${['bag','act2-rewind'].includes(e.actScene)&&state.actOne?.chapter===2?'data-act-two-stalker-exterior':''} ${e.actScene==='prologue'?'data-prologue':['rewind','act2-rewind'].includes(e.actScene)&&state.actOne.rewindIntroPending?'data-rewind-intro':''}>${trouble}${stageHTML}${choices}${toolbar}<details class="conversation-log"><summary>会話履歴を閉じる</summary>${lines.map(l=>`<p style="${speakerColorStyle(l)}"><strong>${escape(l.memoryVoice?'大家（過去の声）':l.innerVoice?'大家（心の声）':l.speaker==='mystery'?'謎の声':CHARACTERS[l.speaker]?.name||(l.speaker==='manager'?'管理人':'記録'))}</strong> ${escape(l.text)}</p>`).join('')}</details><button class="voice-settings-open" data-event-menu aria-label="ボイス・会話設定">⚙</button><div class="event-menu" hidden><button data-event-auto aria-pressed="${eventAuto}">AUTO</button><button data-event-skip ${last?'disabled':''}>SKIP</button><button data-voice-toggle aria-pressed="${characterVoice.enabled}">ボイス ${characterVoice.enabled?'ON':'OFF'}</button><button data-bgm-toggle aria-pressed="${normalBgm.enabled}">BGM ${normalBgm.enabled?'ON':'OFF'}</button><label>BGM音量 <input type="range" data-bgm-volume min="0" max="1" step="0.05" value="${normalBgm.volume}"></label><label>ボイス音量 <input type="range" data-voice-volume min="0" max="1" step="0.05" value="${characterVoice.volume}"></label><button data-dialogue-back ${cursor===0?'disabled':''}>前のセリフへ</button><button data-event-menu>会話を続ける</button><button ${e.actScene==='act2-prologue'&&state.actOne.prologuePending?'data-act2-prologue-done':e.actScene==='prologue'?'data-opening="3"':['epilogue','act2-epilogue'].includes(e.actScene)&&!state.actOne.epilogueSeen?'data-epilogue-done':['rewind','act2-rewind'].includes(e.actScene)&&state.actOne.rewindIntroPending?'data-rewind-resume':'data-close'}>${e.actScene==='act2-prologue'&&state.actOne.prologuePending?'第二幕へ進む':e.actScene==='prologue'?'タイトル演出へ進む':['epilogue','act2-epilogue'].includes(e.actScene)&&!state.actOne.epilogueSeen?'幕を終える':['rewind','act2-rewind'].includes(e.actScene)&&state.actOne.rewindIntroPending?'選択肢へ進む':waiting?'返事を保留して観察へ':'観察画面に戻る'}</button></div></div><div class="modal-footer">${forward}</div><button class="event-restore" data-event-hide hidden aria-label="会話UIを再表示">${eventIcon('hide')} 表示を戻す</button>`);
   modal.classList.toggle('choice-mode',Boolean(choices));
@@ -550,13 +559,8 @@ function showOpening(step = 0) {
 function showGameTitle(){
   debugTapCount=0;
   const continuing=!!state.actThree||state.actOne.started||state.actOne.chapter===2;
-  openModal(`<section class="act-screen game-title graphic-title title-refined"><button type="button" data-debug-hotspot aria-label=" " tabindex="-1" style="position:absolute;z-index:20;top:0;right:0;width:clamp(80px,12vw,150px);height:clamp(75px,12vh,130px);border:0;background:transparent;box-shadow:none;padding:0;opacity:0;cursor:default"></button><img class="title-city" src="assets/apartments.png" alt=""><div class="title-slash" aria-hidden="true"></div><div class="title-cast" aria-hidden="true"><div class="title-support title-luna"><img src="${EVENT_EXPRESSIONS.hostess.happy}" alt=""></div><div class="title-support title-nemu"><img src="${EVENT_EXPRESSIONS.sister.happy}" alt=""></div><img class="title-moku" src="${EVENT_EXPRESSIONS.cat.tired}" alt=""></div><div class="title-poster"><p class="title-label">住人観察 × 崩壊回避アドベンチャー</p><h2 id="modal-title" class="title-logo"><span>けもの<span class="title-logo-last">荘</span></span><small>～このアパート、問題しかない。～</small></h2><p class="title-hook">ロクでもない日常に、最悪の結末を。<br><strong>――させるかよ。</strong></p><nav class="title-actions" aria-label="ゲームタイトルメニュー">${continuing?'<button data-game-continue><span class="title-menu-mark" aria-hidden="true"></span><span>つづきから</span></button>':''}<button data-game-new><span class="title-menu-mark" aria-hidden="true"></span><span>はじめから</span></button><button data-title-help><span class="title-menu-mark" aria-hidden="true"></span><span>遊び方</span></button></nav><p class="title-record">${continuing?'前回の記録は自動保存されています。':'本日より、あなたが大家さん。'}</p></div></section>`);
-  modal.querySelectorAll('.game-title img').forEach((placeholder,index)=>{
-    const image=titleArtImages[index];
-    if(!image)return;
-    image.className=placeholder.className;image.alt=placeholder.alt;
-    placeholder.replaceWith(image);
-  });
+  openModal(`<section class="act-screen game-title graphic-title title-refined"><button type="button" data-debug-hotspot aria-label=" " tabindex="-1" style="position:absolute;z-index:20;top:0;right:0;width:clamp(80px,12vw,150px);height:clamp(75px,12vh,130px);border:0;background:transparent;box-shadow:none;padding:0;opacity:0;cursor:default"></button><img class="title-city" data-title-art="0" alt=""><div class="title-slash" aria-hidden="true"></div><div class="title-cast" aria-hidden="true"><div class="title-support title-luna"><img data-title-art="1" alt=""></div><div class="title-support title-nemu"><img data-title-art="2" alt=""></div><img class="title-moku" data-title-art="3" alt=""></div><div class="title-poster"><p class="title-label">住人観察 × 崩壊回避アドベンチャー</p><h2 id="modal-title" class="title-logo"><span>けもの<span class="title-logo-last">荘</span></span><small>～このアパート、問題しかない。～</small></h2><p class="title-hook">ロクでもない日常に、最悪の結末を。<br><strong>――させるかよ。</strong></p><nav class="title-actions" aria-label="ゲームタイトルメニュー">${continuing?'<button data-game-continue><span class="title-menu-mark" aria-hidden="true"></span><span>つづきから</span></button>':''}<button data-game-new><span class="title-menu-mark" aria-hidden="true"></span><span>はじめから</span></button><button data-title-help><span class="title-menu-mark" aria-hidden="true"></span><span>遊び方</span></button></nav><p class="title-record">${continuing?'前回の記録は自動保存されています。':'本日より、あなたが大家さん。'}</p></div></section>`);
+  mountTitleArt(modal.querySelector('.game-title'));
   modal.querySelector('.title-actions button')?.focus({preventScroll:true});
 }
 function showActTwoOpening(){
@@ -667,14 +671,13 @@ function showActThree(){
 }
 function showActThreeBridgeRewind(){
  const mapReady=prepareActThreeMapAssets().catch(()=>{});
- normalBgm.setSuppressed(true);
  state.actThree={phase:'bridge-rewind',mapStep:4};save();
  openModal(rewindTransitionHTML('',1,true,3,true));
  const sound=normalBgm.enabled,clockScreen=modal.querySelector('.rewind-screen');
  stopFireEnding=startRewindTransition(clockScreen,'',()=>{
   // Hold the clock's final frame until the return scene is decoded.
   mapReady.then(()=>{if(!modal.open||!clockScreen.isConnected||state.actThree.phase!=='bridge-rewind')return;state.actThree=actThreeStoryDebug('return');save();showActThreeMap();});
- },sound,1,17,true,normalBgm.clockAudio,sound?characterVoice.audioContext():null,{clockOnly:true});
+ },sound,1,17,true,sound?characterVoice.audioContext():null,{clockOnly:true});
 }
 function showActThreeMap(){
  const progress=state.actThree,homeAlreadyRead=!!progress?.homeBasementDone,oldHomeRead=!!progress?.homeStoryDone;
@@ -693,7 +696,7 @@ function showActThreeHome(){
 function showActThreeClock(){
   openModal(rewindTransitionHTML('',1,true,3,true));
   const sound=normalBgm.enabled;
-  stopFireEnding=startRewindTransition(modal.querySelector('.rewind-screen'),'',()=>{rewindWhiteoutPending=false;normalBgm.setSuppressed(false);state.actThree={phase:'title',shot:0};save();showActThreeTitle();},sound,1,17,true,normalBgm.clockAudio,sound?characterVoice.audioContext():null,{clockOnly:true});
+  stopFireEnding=startRewindTransition(modal.querySelector('.rewind-screen'),'',()=>{rewindWhiteoutPending=false;normalBgm.setSuppressed(false);state.actThree={phase:'title',shot:0};save();showActThreeTitle();},sound,1,17,true,sound?characterVoice.audioContext():null,{clockOnly:true});
 }
 function showActThreeTitle(){
   normalBgm.setSuppressed(false);openModal(actThreeTitleHTML());
@@ -710,7 +713,7 @@ function beginRewind(afterFire=false){
   const rollbackHour=storyCheckpointTarget(state).hour;
   openModal(rewindTransitionHTML(failure,state.actOne.attempt,afterFire,secondAct?2:1));
   const sound=$('sound-button').getAttribute('aria-pressed')==='true';
-  const stopTransition=startRewindTransition(modal.querySelector('.rewind-screen'),failure,()=>resetActState(secondAct?rewindActTwo(state):rewindBeforeFire(state),true),sound,state.actOne.attempt,rollbackHour,afterFire,normalBgm.clockAudio,sound?characterVoice.audioContext():null);
+  const stopTransition=startRewindTransition(modal.querySelector('.rewind-screen'),failure,()=>resetActState(secondAct?rewindActTwo(state):rewindBeforeFire(state),true),sound,state.actOne.attempt,rollbackHour,afterFire,sound?characterVoice.audioContext():null);
   stopFireEnding=()=>stopTransition();
 }
 let rewindWhiteoutPending=false;
@@ -1169,8 +1172,6 @@ document.addEventListener('visibilitychange',()=>{lastTime=performance.now();if(
 
 const normalBgm=createNormalBgm();
 if(silentPreview)normalBgm.setEnabled(false);
-// Fetch only the title bed while the image/START gate is still visible. No autoplay.
-normalBgm.preload('title');
 function paintSoundButton(){$('sound-button').setAttribute('aria-pressed',String(normalBgm.enabled));$('sound-button').innerHTML=normalBgm.label();}
 function syncNormalBgm(){
  if(modal.open&&modal.classList.contains('voice-review-mode')&&modal.querySelector('.vr-panel'))return normalBgm.setScene(true,'title');
@@ -1186,6 +1187,7 @@ function syncNormalBgm(){
   const firstFireDanger=firstFireStage&&!['trust','departure','collapse','plea','silence'].includes(firstFireStage.dataset.cut);
   const rewind=modal.querySelector('.rewind-screen');
   const clock=modal.open&&!!rewind&&(rewind.dataset.rewindPhase==='clock'||rewind.dataset.rewindPhase==='return');
+  if(clock)return normalBgm.fadeForRewind(!document.hidden);
   const bad=!clock&&modal.open&&!modal.querySelector('.act-title')&&(firstFireDanger||!!modal.querySelector('.fire-cinematic,.debt-cinematic,.act-burn,.rewind-screen,.duel-bad'));
   const title=!bad&&!clock&&modal.open&&!!modal.querySelector('.game-title,.title-help');
   const actTwoTitle=!bad&&!clock&&modal.open&&!!modal.querySelector('.act-title[data-chapter="2"]');
@@ -1218,7 +1220,7 @@ function syncNormalBgm(){
   const lunaVisible=!!activeDialogue&&!!modal.querySelector('.event-stage .stage-character[data-character="hostess"]');
   const mokuVisible=!!activeDialogue&&!!modal.querySelector('.event-stage .stage-character[data-character="cat"]');
   const firstActMokuConversation=firstActMokuDialogueTheme(activeDialogue,state.actOne);
-  return normalBgm.setScene(homeStairQuiet||actThreeCollapse||!!modal.querySelector('[data-act3-title],[data-act3-after],.act3-complete')||actThreeQuiet||document.hidden||epilogueQuiet||!!modal.querySelector('.first-stalker-preface')||morningQuiet||filmPaused||stalkerSilent||firstActMemorySilence||!!firstFireStage&&['departure','collapse','plea','silence'].includes(firstFireStage.dataset.cut), actThreePostRewind?'uneasy':modal.querySelector('[data-act3-map][data-scene="mimi"]')?'mimi':actThreeMapOpen?'act3map':actThreeFilm?'act3':clock?'clock':bad||yandereReveal||dominationEnding?'bad':title?'title':actTwoTitle?'luna':actOneTitle?'moku':opening?'opening':victory?'victory':morningStage&&['days','months'].includes(morningStage.dataset.cut)?'uneasy':firstStalkerUneasy?'uneasy':epilogueStage?epilogueStage.dataset.cue:duel?'duel':trouble?'trouble':firstRewindUneasy?'uneasy':lunaVisible?'luna':firstActMokuConversation||mokuVisible?'moku':bedCue(state?.actOne));
+  return normalBgm.setScene(homeStairQuiet||actThreeCollapse||!!modal.querySelector('[data-act3-title],[data-act3-after],.act3-complete')||actThreeQuiet||document.hidden||epilogueQuiet||!!modal.querySelector('.first-stalker-preface')||morningQuiet||filmPaused||stalkerSilent||firstActMemorySilence||!!firstFireStage&&['departure','collapse','plea','silence'].includes(firstFireStage.dataset.cut), actThreePostRewind?'uneasy':modal.querySelector('[data-act3-map][data-scene="mimi"]')?'mimi':actThreeMapOpen?'act3map':actThreeFilm?'act3':bad||yandereReveal||dominationEnding?'bad':title?'title':actTwoTitle?'luna':actOneTitle?'moku':opening?'opening':victory?'victory':morningStage&&['days','months'].includes(morningStage.dataset.cut)?'uneasy':firstStalkerUneasy?'uneasy':epilogueStage?epilogueStage.dataset.cue:duel?'duel':trouble?'trouble':firstRewindUneasy?'uneasy':lunaVisible?'luna':firstActMokuConversation||mokuVisible?'moku':bedCue(state?.actOne));
 }
 modal.addEventListener('luna-film-phase',()=>{syncNormalBgm();});
 modal.addEventListener('act3-film-phase',()=>{syncNormalBgm();});
@@ -1261,6 +1263,7 @@ function frame(now){
   const seconds=Math.min(.25,Math.max(0,(now-lastTime)/1000));lastTime=now;
   // Restored endings must wait for START and the title's Continue action.
   if(document.hidden||document.documentElement.classList.contains('game-booting')||document.querySelector('#entry-gate:not([hidden])')){renderer.last=now;requestAnimationFrame(frame);return;}
+  if(!modal.open)startWorldArt();
   if(now-lastResolutionCheck>500){lastResolutionCheck=now;if(renderer.resizeToDisplay())worldRenderGate.state=null;}
   const stopped=document.documentElement.classList.contains('game-booting')||paused||modal.open||!!state.ending||!!document.querySelector('#entry-gate:not([hidden])');
   const observationStopped=stopped||document.body.classList.contains('controls-expanded');
@@ -1332,16 +1335,6 @@ updateCamera();updateRooms();updateUI();updateJournal();save();requestAnimationF
 if(restored)toast('前回の観察記の続きから。住人たちは、ここで待っていました。');
 async function finishBoot(){
 
-if(!previewType){
-  paintBootProgress(95,'タイトル画像を準備しています');
-  try{await prepareTitleArt();}
-  catch{
-    paintBootProgress(95,'画像を読み込めませんでした。再読み込みしてください');
-    window.kemonoBoot?.fail?.('画像を読み込めませんでした。再読み込みしてください');
-    const retry=$('boot-retry');if(retry)retry.hidden=false;
-    return;
-  }
-}
 paintBootProgress(100,'準備完了');
 // Two animation frames allow the 100% state to paint before the exit transition.
 await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
@@ -1359,13 +1352,12 @@ if(entryGate && !previewType){
   entryGate.querySelector('#entry-start').addEventListener('click',()=>{
     // Open the title and unlock its soundtrack in the same trusted click.
     entryGate.remove();
-    startWorldArt();
-    if(state.actOne)showGameTitle();
+    if(state.actOne)showGameTitle();else startWorldArt();
     normalBgm.unlock().catch(()=>{});
   },{once:true});
 }else{
   entryGate?.remove();
-  startWorldArt();
+  if(!actThreePreview&&!actTwoOpeningPreview&&!firstFirePreview&&!firstStalkerPreview&&!firstRewindPreview)startWorldArt();
   if(actThreePreview&&new URLSearchParams(location.search).get('preview')==='act-three-map'){state.actThree=actThreeStoryDebug(new URLSearchParams(location.search).get('scene')||'departure');showActThreeMap();}
   else if(actThreePreview&&new URLSearchParams(location.search).get('preview')==='act-three-home'){const home=actThreeStoryDebug('homecoming');state.actThree={...home,mapScene:null,mapSeen:[...home.mapSeen,'homecoming']};showActThreeHome();}
   else if(actThreePreview){state.actThree||=new URLSearchParams(location.search).get('preview')==='act-three-after'?{phase:'after',cursor:0}:{phase:'film',shot:0};showActThree();}

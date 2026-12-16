@@ -1,6 +1,6 @@
 import {eventConversation,eventStageHTML} from './event-stage.js';
 
-export const EPILOGUE_ART={morning:'assets/events/epilogue/morning-v1.png',night:'assets/events/epilogue/night-v1.png',room:'assets/events/epilogue/room-night-v1.png',ledger:'assets/events/epilogue/ledger-v1.png',blank:'assets/events/epilogue/ledger-blank-v1.png'};
+export const EPILOGUE_ART={morning:'assets/events/epilogue-cel/morning-v1.webp',night:'assets/events/epilogue-cel/night-v1.webp',room:'assets/events/epilogue-cel/room-night-v1.webp',ledger:'assets/events/epilogue-cel/ledger-v1.webp',blank:'assets/events/epilogue-cel/ledger-blank-v1.webp'};
 let epilogueAssetsReady;
 export function prepareEpilogueAssets(){
  return epilogueAssetsReady||=Promise.all(Object.values(EPILOGUE_ART).map(src=>{const image=new Image();image.src=src;return image.decode();})).catch(error=>{epilogueAssetsReady=null;throw error;});
@@ -21,7 +21,7 @@ export function epilogueTransitionFor(event,previousIndex,index,page=0){
  if(previous?.scene==='night'&&next.scene==='secret')return null;
  return next.line.epilogueTransition||(['night','secret'].includes(next.scene)?'night':next.scene==='memory'?'white':'fade');
 }
-export function actTwoEpilogueStageHTML(event,residents,index=0,page=0){
+export function actTwoEpilogueStageHTML(event,residents,index=0,page=0,{comicInsert=null}={}){
  const direction=actTwoEpilogueDirection(event,index);if(!direction)return eventStageHTML(event,residents,index,page);
  const {scene,shot,cast,silent,cue}=direction;
  const memory=scene==='memory';
@@ -29,7 +29,7 @@ export function actTwoEpilogueStageHTML(event,residents,index=0,page=0){
  const background=`<div class="epilogue-backdrop" aria-hidden="true"><img src="${source}" alt=""></div>`;
  const flames=shot==='burn'?'<div class="epilogue-fire" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>':'';
  const lamps=shot==='outside'&&direction.line.epilogueTransition==='night'&&page===0?'<div class="epilogue-lamps" aria-hidden="true"><i></i><i></i><i></i><i></i></div>':'';
- const stage=eventStageHTML({...event,cast},residents,index,page,{hideCharacters:!cast.length,cinematic:true});
+ const stage=eventStageHTML({...event,cast},residents,index,page,{hideCharacters:!cast.length,cinematic:true,comicInsert});
  return stage.replace('class="event-stage ',`data-epilogue-scene="${scene}" data-epilogue-shot="${shot}" data-silent="${silent}" data-cue="${cue}" class="event-stage act-two-epilogue epilogue-${scene} epilogue-shot-${shot} ${direction.line.epilogueFocus?'epilogue-focus':''} `).replace(/^(<div[^>]*>)/,'$1'+background+lamps+flames);
 }
 export function actTwoEpilogueCompleteHTML(){

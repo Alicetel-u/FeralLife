@@ -23,7 +23,7 @@ test('landlord exits before smoke, then approaches the blocked entrance without 
   assert.ok(html.includes(line.text.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#39;')));
   if(cuts[i]!=='trust')assert.ok(!html.includes('data-character="cat"'));
   if(cuts[i]==='smoke')assert.ok(html.includes('けもの荘 · 屋外'));
-  if(cuts[i]==='blocked')assert.ok(html.includes('first-fire-entrance.png'));
+  if(cuts[i]==='blocked')assert.ok(html.includes('first-fire-entrance.webp'));
 
   assert.ok(!html.includes('assets/characters/manager'));
  }

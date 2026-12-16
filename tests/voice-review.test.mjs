@@ -19,8 +19,9 @@ test('future generated room numbers speak digit by digit without altering displa
 
 test('the voice review catalog contains only current playable lines and content fingerprints',()=>{
  const reachable=tracePlayableVoiceLines(VOICE_MANIFEST);
- const rows=extractCompleteVoiceScript().filter(row=>reachable.lines.has(row.lineKey));assert.equal(VOICE_REVIEW_CATALOG.length,rows.length);
- assert.deepEqual(new Set(VOICE_REVIEW_CATALOG.map(r=>r.id)),new Set(rows.map(r=>r.lineKey)));
+ const recorded=new Set([...reachable.lines].filter(([,witness])=>witness.recorded).map(([id])=>id));
+ assert.equal(VOICE_REVIEW_CATALOG.length,recorded.size);
+ assert.deepEqual(new Set(VOICE_REVIEW_CATALOG.map(r=>r.id)),recorded);
  for(const r of VOICE_REVIEW_CATALOG){assert.match(r.version,/^[a-f0-9]{20}$/);assert.ok([1,2,3].includes(r.chapter));assert.ok(r.sceneLabel);}
  assert.ok(VOICE_REVIEW_CATALOG.some(r=>r.scene==='2:observation2'));
 });
@@ -182,9 +183,9 @@ test('repair recheck excludes accepted and re-reported current audio, and keeps 
 });
 
 test('regenerated repairs include their concrete correction comments in the catalog',()=>{
- const rows=VOICE_REVIEW_CATALOG.filter(r=>VOICE_MANIFEST[r.id].repairReview&&!VOICE_MANIFEST[r.id].reviewRevision);
- assert.ok(rows.length>=5);
- for(const r of rows){assert.equal(r.repairComment,VOICE_MANIFEST[r.id].repairComment);assert.ok(r.repaired);assert.ok(/再生成|再収録/.test(r.repairComment)||(r.repairReview&&r.repairComment.length>=12&&/\.repair\.mp3$/.test(VOICE_MANIFEST[r.id].file)));}
+ const rows=VOICE_REVIEW_CATALOG.filter(r=>r.repairReview);
+ assert.ok(rows.length>=8);
+ for(const r of rows){assert.equal(r.repairComment,VOICE_MANIFEST[r.id].repairComment);assert.ok(r.repaired);assert.ok(r.repairComment.trim());if(VOICE_MANIFEST[r.id].reviewRevision?.startsWith('stage5'))assert.ok(r.repairComment.length>=12);}
 });
 
 test('repair recheck requires an actual flagged replacement, not historic mastering or OK audio',()=>{
@@ -261,5 +262,5 @@ test('every debug line resolves the exact recording including prologue inner mon
  assert.equal(new Set(VOICE_REVIEW_CATALOG.map(r=>r.reviewId)).size,VOICE_REVIEW_CATALOG.length);
  for(const r of VOICE_REVIEW_CATALOG){assert.match(r.reviewId,/^[a-f0-9]{16}$/);assert.equal(voiceLineKey(r.line),r.id,r.source);}
  const inner=VOICE_REVIEW_CATALOG.filter(r=>r.source.startsWith('prologue:'));
- assert.equal(inner.length,2);for(const r of inner){assert.equal(r.line.innerVoice,true);assert.equal(r.repairReview,true);}
+ assert.equal(inner.length,2);for(const r of inner){assert.equal(r.line.innerVoice,true);assert.equal(r.repairReview,VOICE_MANIFEST[r.id].repairReview);}
 });

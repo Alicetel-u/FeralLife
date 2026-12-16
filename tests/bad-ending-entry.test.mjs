@@ -20,7 +20,7 @@ test('first tragedy transition connects the two story backgrounds instead of end
  assert.match(app,/failure.startsWith\('bag-'\)/);
  assert.match(app,/showBadSceneCut\(id,cursor,page,badCut/);
  assert.doesNotMatch(app,/function enterBadEnding\(/);
- assert.match(stage,/first-fire-corridor.png/);
+ assert.match(stage,/first-fire-corridor.webp/);
  assert.match(stage,/if\(inside\)return eventStageHTML/);
 });
 test('silent transition waits for final voice and pauses while tab is hidden',()=>{

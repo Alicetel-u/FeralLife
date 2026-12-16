@@ -162,7 +162,10 @@ test('lively landlord keeps inner voice separate, uses audition settings and pre
  const unchanged=r=>!repairs.some(f=>f.speaker===r.speaker&&f.text===r.text);
  const assertPreservedOrOpeningV4=r=>{
   const clip=VOICE_MANIFEST[r.lineKey];
-  if(clip?.deliveryProfile?.startsWith('v3-inspired-v4:')){
+  if(clip?.model==='irodori-tts-v5'){
+   assert.equal(clip.speaker,r.speaker);assert.equal(clip.text,r.text);
+   assert.ok(clip.audioQuality.masteredForTrial);
+  }else if(clip?.deliveryProfile?.startsWith('v3-inspired-v4:')){
    assert.ok(r.source.startsWith('act1/opening:')||r.source.startsWith('foyer:'),'Only authorized first-act opening rerecorded');
    assert.equal(clip.model,'eleven_v4');
    assert.match(clip.file,/\.opening-v4\.mp3$/);

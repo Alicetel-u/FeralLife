@@ -3,15 +3,15 @@ import {eventStageHTML} from './event-stage.js';
 export const ACT_THREE_REVISION='2026.10.28.1';
 const act3Cue=(speaker,text,at,end)=>({speaker,text,at,end,voicePerformance:'act3-urgent'});
 export const ACT_THREE_SHOTS=[
- {id:'news',image:'assets/events/chapter3/chapter3_prologue_01.png',duration:8.4,zoom:1.03,events:[{at:8,type:'gun'}],cues:[act3Cue('announcer','緊急速報です！ 各地で原因不明の暴動が発生！',.3,4.4),act3Cue('announcer','感染は世界各国に拡大し、政府は――',4.5,8.35)]},
- {id:'defend',image:'assets/events/chapter3/chapter3_prologue_02.png',duration:7.8,zoom:1.12,events:[0,.16,.32,1.4,1.56,3.2,3.36,5.5,5.66,6.8].map(at=>({at,type:'gun'})),cues:[act3Cue('cat','まだ来るニャ！！',.3,2.6),act3Cue('hostess','多すぎるって！！',2.7,5),act3Cue('manager','下がってろ！！',5.1,7.6)]},
- {id:'empty',image:'assets/events/chapter3/chapter3_prologue_03.png',duration:3.7,zoom:1,events:[{at:.1,type:'empty'}],cues:[act3Cue('manager','……弾切れか',.65,3.5)]},
- {id:'throw',image:'assets/events/chapter3/chapter3_prologue_04.png',duration:1.3,zoom:1.06,events:[{at:.1,type:'throw'}],cues:[]},
- {id:'blast',image:'assets/events/chapter3/chapter3_prologue_05.png',duration:2.2,zoom:1.1,events:[{at:0,type:'blast'}],cues:[]},
- {id:'horde',image:'assets/events/chapter3/chapter3_prologue_06.png',duration:6,zoom:1.07,events:[],cues:[act3Cue('cat','減ってないニャ！！',.4,3),act3Cue('hostess','もう無理！！',3.1,5.8)]},
- {id:'escape',image:'assets/events/chapter3/chapter3_prologue_07.png',duration:14,zoom:1.06,pan:2,events:[],cues:[act3Cue('manager','モク、ルナ。裏から行け',.3,3.3),act3Cue('hostess','大家さんは！？',3.4,5.8),act3Cue('manager','俺が止める',5.9,8.1),act3Cue('cat','無茶だニャ！！',8.2,10.5),act3Cue('manager','いいから行け！！',10.6,13.8)]},
- {id:'knife',image:'assets/events/chapter3/chapter3_prologue_08.png',duration:3.3,zoom:1.05,events:[{at:.1,type:'knife'}],cues:[act3Cue('hostess','大家さん！！',.6,3.3)]},
- {id:'charge',image:'assets/events/chapter3/chapter3_prologue_09.png',duration:.8,zoom:1.28,events:[{at:0,type:'charge'}],cues:[]},
+ {id:'news',image:'assets/events/chapter3-cel/chapter3_prologue_01.webp',duration:8.4,zoom:1.03,events:[{at:8,type:'gun'}],cues:[act3Cue('announcer','緊急速報です！ 各地で原因不明の暴動が発生！',.3,4.4),act3Cue('announcer','感染は世界各国に拡大し、政府は――',4.5,8.35)]},
+ {id:'defend',image:'assets/events/chapter3-cel/chapter3_prologue_02.webp',duration:7.8,zoom:1.12,events:[0,.16,.32,1.4,1.56,3.2,3.36,5.5,5.66,6.8].map(at=>({at,type:'gun'})),cues:[act3Cue('cat','まだ来るニャ！！',.3,2.6),act3Cue('hostess','多すぎるって！！',2.7,5),act3Cue('manager','下がってろ！！',5.1,7.6)]},
+ {id:'empty',image:'assets/events/chapter3-cel/chapter3_prologue_03.webp',duration:3.7,zoom:1,events:[{at:.1,type:'empty'}],cues:[act3Cue('manager','……弾切れか',.65,3.5)]},
+ {id:'throw',image:'assets/events/chapter3-cel/chapter3_prologue_04.webp',duration:1.3,zoom:1.06,events:[{at:.1,type:'throw'}],cues:[]},
+ {id:'blast',image:'assets/events/chapter3-cel/chapter3_prologue_05.webp',duration:2.2,zoom:1.1,events:[{at:0,type:'blast'}],cues:[]},
+ {id:'horde',image:'assets/events/chapter3-cel/chapter3_prologue_06.webp',duration:6,zoom:1.07,events:[],cues:[act3Cue('cat','減ってないニャ！！',.4,3),act3Cue('hostess','もう無理！！',3.1,5.8)]},
+ {id:'escape',image:'assets/events/chapter3-cel/chapter3_prologue_07.webp',duration:14,zoom:1.06,pan:2,events:[],cues:[act3Cue('manager','モク、ルナ。裏から行け',.3,3.3),act3Cue('hostess','大家さんは！？',3.4,5.8),act3Cue('manager','俺が止める',5.9,8.1),act3Cue('cat','無茶だニャ！！',8.2,10.5),act3Cue('manager','いいから行け！！',10.6,13.8)]},
+ {id:'knife',image:'assets/events/chapter3-cel/chapter3_prologue_08.webp',duration:3.3,zoom:1.05,events:[{at:.1,type:'knife'}],cues:[act3Cue('hostess','大家さん！！',.6,3.3)]},
+ {id:'charge',image:'assets/events/chapter3-cel/chapter3_prologue_09.webp',duration:.8,zoom:1.28,events:[{at:0,type:'charge'}],cues:[]},
  {id:'white',duration:1.5,events:[],cues:[]}
 ];
 export function actThreeFrame(index,t,reduced=false){
@@ -90,13 +90,13 @@ export function startActThreeTitle(root,onDone,settings,shared){
 export function actThreeCompleteHTML(){return `<section class="act-screen act3-complete" data-chapter="3"><h2 id="modal-title" class="visually-hidden">第3幕 再生メニュー</h2><nav aria-label="再生終了メニュー"><button type="button" data-act3-map>街マップへ</button><button type="button" data-act3-replay>もう一度見る</button><button type="button" data-act3-after-replay>タイムリープ後から見る</button><button type="button" data-act-title>タイトルに戻る</button></nav></section>`;}
 
 export const ACT_THREE_AFTER_SCENES=[
- {id:'corridor',image:'assets/events/chapter3/chapter3-after-awake-v2.png',watchImage:'assets/events/chapter3/chapter3-after-watch-v2.png',lines:[
+ {id:'corridor',image:'assets/events/chapter3-cel/chapter3-after-awake-v2.webp',watchImage:'assets/events/chapter3-cel/chapter3-after-watch-v2.webp',lines:[
   {speaker:'narrator',text:'静寂に包まれたけもの荘。'},
   {speaker:'manager',text:'……また、駄目だったか'},
   {speaker:'narrator',text:'時計を確認する。'},
   {speaker:'manager',text:'戻り先は……今回は変わってないな'}
  ]},
- {id:'empty-room',image:'assets/events/chapter3/chapter3-after-room-v2.png',lines:[
+ {id:'empty-room',image:'assets/events/chapter3-cel/chapter3-after-room-v2.webp',lines:[
   {speaker:'narrator',text:'大家は無言で空き部屋へ向かう。'},
   {speaker:'narrator',text:'隠し場所を開け、武器と弾薬を確認する。'},
   {speaker:'manager',text:'銃も弾薬もある。準備はできてる'},

@@ -18,8 +18,8 @@ test('first night uses directed backgrounds and the original window without show
   assert.ok(!/stalker-clock|stalker-cinematic-copy|memory-whiteout/.test(html));
   if(cut!=='farewell'){assert.ok(html.includes('first-stalker-stage'));assert.ok(!html.includes('stage-character'));}
   else assert.equal(html,eventStageHTML(event,[],i));
-  if(['corridor','door'].includes(cut))assert.ok(html.includes('first-stalker-door.png'));
-  if(['room','silence','plea','behind'].includes(cut))assert.ok(html.includes('first-stalker-room.png'));
+  if(['corridor','door'].includes(cut))assert.ok(html.includes('first-stalker-door.webp'));
+  if(['room','silence','plea','behind'].includes(cut))assert.ok(html.includes('first-stalker-room.webp'));
   if(lines[i].speaker==='manager')assert.ok(VOICE_MANIFEST[voiceLineKey({...lines[i],voiceChapter:2})],'existing voice retained: '+lines[i].text);
  }
  assert.ok(!/血だらけ|倒れていた|ルナは動かない/.test(JSON.stringify(lines)));

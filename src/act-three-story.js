@@ -146,7 +146,7 @@ export const ACT_THREE_MAP_SCENES={
   act3Line('manager','…………え？',{collapse:true})
  ]}
 };
-export const ACT_THREE_STORE_INTERIOR='assets/events/chapter3/store-interior.png';
+export const ACT_THREE_STORE_INTERIOR='assets/events/chapter3-cel/store-interior.webp';
 export function actThreeStoryProgress(saved){
  if(![1,2,3,4,5].includes(saved?.mapStoryRevision))return {step:0,scene:'departure',cursor:0,page:0,seen:[],keyGiven:false};
  const legacy=saved.mapStoryRevision===1;

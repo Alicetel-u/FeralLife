@@ -19,8 +19,8 @@ test('home continuation preserves the agreed story, dialogue and stopping point'
  assert(!lines.some(l=>/死だけが、こっちに|前の大家は俺/.test(l.text)));
  for(const c of cuts.slice(-3))assert.ok(readFileSync(new URL('../'+c.image,import.meta.url)).length>10000);
  assert.ok(readFileSync(new URL('../assets/audio/act3-basement-steps.mp3',import.meta.url)).length>1000);
- assert.match(cuts.find(c=>c.id==='porch').image,/home-entrance\.png$/);
- for(const id of ['porch-close','porch-return','look-up'])assert.match(cuts.find(c=>c.id===id).image,/home-entrance-close\.png$/);
+ assert.match(cuts.find(c=>c.id==='porch').image,/home-entrance\.webp$/);
+ for(const id of ['porch-close','porch-return','look-up'])assert.match(cuts.find(c=>c.id===id).image,/home-entrance-close\.webp$/);
  assert(!lines.some(l=>/手ぶらだった|復元不可|それ、お前の部屋/.test(l.text)));
  assert(!cuts.some(c=>c.image.includes('assets/characters')));
 });

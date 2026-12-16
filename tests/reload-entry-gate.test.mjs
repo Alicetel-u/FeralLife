@@ -31,62 +31,50 @@ test('a restored fire waits at START without replaying or saving before the titl
   assert.equal(context.state.ending,true);
 });
 
-function titleBootHarness(){
-  const app=readFileSync(new URL('../src/app.js',import.meta.url),'utf8');
-  const setup=app.slice(app.indexOf('let titleArtImages='),app.indexOf('const talk ='));
-  const boot=app.slice(app.indexOf('async function finishBoot(){'),app.indexOf('\nfinishBoot();'));
-  const decodes=[],images=[],progress=[];
-  let start,shown=0,unlocks=0;
-  const gate={hidden:true,remove(){this.removed=true;},querySelector:()=>({addEventListener:(type,handler)=>{start=handler;}})};
-  const screen={classList:{add(){}},remove(){this.removed=true;}};
-  const retry={hidden:true};
-  const elements={'entry-gate':gate,'boot-screen':screen,'boot-retry':retry};
-  const context={Image:class{constructor(){images.push(this);}decode(){return new Promise((resolve,reject)=>decodes.push({resolve,reject}));}},
-    EVENT_EXPRESSIONS:{hostess:{happy:'luna.png'},sister:{happy:'nemu.png'},cat:{tired:'moku.png'}},
-    previewType:null,paintBootProgress:(percent,label)=>progress.push({percent,label}),$:id=>elements[id],
+test('START is available without poster downloads and unlocks sound only on the click',async()=>{
+ const app=readFileSync(new URL('../src/app.js',import.meta.url),'utf8');
+ const boot=app.slice(app.indexOf('async function finishBoot(){'),app.indexOf('\nfinishBoot();'));
+ let start,shown=0,unlocks=0,world=0;
+ const gate={hidden:true,remove(){this.removed=true;},querySelector:()=>({addEventListener:(type,handler)=>{start=handler;}})};
+ const screen={classList:{add(){}},remove(){this.removed=true;}};
+ const elements={'entry-gate':gate,'boot-screen':screen};
+ const context={previewType:null,paintBootProgress(){},$:id=>elements[id],
     requestAnimationFrame:fn=>fn(),setTimeout:fn=>fn(),matchMedia:()=>({matches:true}),
     document:{documentElement:{classList:{remove(){}}},getElementById:id=>elements[id]},
     window:{kemonoBoot:{destroy(){}}},location:{search:''},URLSearchParams,
-    state:{actOne:{}},startWorldArt(){},showGameTitle:()=>shown++,normalBgm:{unlock:()=>{unlocks++;return Promise.resolve();}}};
-  vm.createContext(context);vm.runInContext(setup+boot,context);
-  return {context,decodes,images,progress,gate,screen,retry,start:()=>start,shown:()=>shown,unlocks:()=>unlocks};
+    state:{actOne:{}},startWorldArt(){world++;},showGameTitle:()=>shown++,normalBgm:{unlock:()=>{unlocks++;return Promise.resolve();}}};
+ vm.createContext(context);vm.runInContext(boot,context);await context.finishBoot();
+ assert.equal(screen.removed,true);assert.equal(gate.hidden,false);assert.equal(shown,0);assert.equal(unlocks,0);
+ start();assert.equal(shown,1);assert.equal(unlocks,1);assert.equal(world,0);
+});
+
+function artHarness(){
+ const app=readFileSync(new URL('../src/app.js',import.meta.url),'utf8');
+ const source=app.slice(app.indexOf('const TITLE_ART_SOURCES='),app.indexOf('const talk ='));
+ const stores=Array.from({length:4},(_,i)=>({dataset:{titleArt:String(i)},handlers:{},addEventListener(n,fn){this.handlers[n]=fn;},removeAttribute(name){delete this[name];}}));
+ const poster={isConnected:true,querySelectorAll:()=>stores};
+ const ctx={EVENT_EXPRESSIONS:{hostess:{happy:'luna.png'},sister:{happy:'nemu.png'},cat:{tired:'moku.png'}}};
+ vm.createContext(ctx);vm.runInContext(source,ctx);
+ return {ctx,poster,stores};
 }
-
-test('START stays hidden until every title image is decoded, then opens the title in the audio-unlock click',async()=>{
-  const h=titleBootHarness(),pending=h.context.finishBoot();
-  assert.equal(h.images.length,4);
-  assert.deepEqual(h.images.map(image=>image.src),['assets/apartments.png','luna.png','nemu.png','moku.png']);
-  assert.equal(h.gate.hidden,true);assert.equal(h.screen.removed,undefined);
-  h.decodes.slice(0,3).forEach(decode=>decode.resolve());
-  await Promise.resolve();await Promise.resolve();
-  assert.equal(h.gate.hidden,true,'one undecoded image still holds the loading screen');
-  assert.ok(h.progress.every(step=>step.percent<100));
-  h.decodes[3].resolve();await pending;
-  assert.equal(h.gate.hidden,false);assert.equal(h.screen.removed,true);
-  assert.equal(h.shown(),0,'title still waits for the trusted START gesture');
-  await h.context.prepareTitleArt();assert.equal(h.images.length,4,'decoded images are retained');
-  h.start()();assert.equal(h.shown(),1);assert.equal(h.unlocks(),1);
+test('title city and Moku load before side portraits; one bad image never prevents the others',async()=>{
+ const {ctx,poster,stores}=artHarness();
+ ctx.mountTitleArt(poster);
+ assert.deepEqual(stores.map(x=>x.src),['assets/apartments.png',undefined,undefined,'moku.png']);
+ assert.equal(stores[0].fetchPriority,'high');
+ stores[0].handlers.error();stores[3].handlers.load();
+ await new Promise(resolve=>setImmediate(resolve));
+ assert.deepEqual(stores.map(x=>x.src),[undefined,'luna.png','nemu.png','moku.png']);
+ assert.equal(stores[1].fetchPriority,'low');
 });
-
-test('a failed title image offers retry without restoring the deleted diagnostics screen',async()=>{
-  const h=titleBootHarness(),pending=h.context.finishBoot();
-  h.decodes[0].reject(new Error('image download failed'));await pending;
-  assert.equal(h.gate.hidden,true);assert.equal(h.screen.removed,undefined);
-  assert.equal(h.retry.hidden,false);
-  assert.match(h.progress.at(-1).label,/再読み込み/);assert.equal(h.shown(),0);
+test('leaving the title cancels unsent side-portrait work',async()=>{
+ const {ctx,poster,stores}=artHarness();
+ ctx.mountTitleArt(poster);
+ poster.isConnected=false;
+ stores[0].handlers.load();stores[3].handlers.load();
+ await new Promise(resolve=>setImmediate(resolve));
+ assert.equal(stores[1].src,undefined);assert.equal(stores[2].src,undefined);
 });
-
-test('title uses the same decoded image elements on first display and return visits',()=>{
-  const app=readFileSync(new URL('../src/app.js',import.meta.url),'utf8');
-  const source=app.slice(app.indexOf('function showGameTitle(){'),app.indexOf('function showActTwoOpening(){'));
-  const images=Array.from({length:4},()=>({})),replaced=[];
-  const context={debugTapCount:0,state:{actOne:{started:false}},EVENT_EXPRESSIONS:{hostess:{happy:'luna'},sister:{happy:'nemu'},cat:{tired:'moku'}},
-    titleArtImages:images,openModal(){},modal:{querySelector:()=>null,querySelectorAll:()=>images.map((_,i)=>({className:i===0?'title-city':i===3?'title-moku':'',alt:'',replaceWith:image=>replaced.push(image)}))}};
-  vm.createContext(context);vm.runInContext(source+'\nshowGameTitle();showGameTitle();',context);
-  assert.deepEqual(replaced,[...images,...images]);
-  assert.equal(images[0].className,'title-city');assert.equal(images[3].className,'title-moku');
-});
-
 
 test('a load failure before the body exists still offers retry when the loading screen mounts',()=>{
  const html=readFileSync(new URL('../index.html',import.meta.url),'utf8'),script=html.match(/<script>([\s\S]*?)<\/script>/)[1];

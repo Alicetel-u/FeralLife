@@ -1,3 +1,4 @@
+import { comicInsertFor } from './comic-insert.js';
 import {messagePages} from './message-pages.js';
 import {eventStageHTML} from './event-stage.js';
 import {chapterDialogueControlsHTML,createChapterDialogueControls} from './dialogue-controls.js';
@@ -13,7 +14,7 @@ const homeThink=text=>homeM(text,{innerVoice:true});
 const homeShot=(id,image,alt,lines)=>({id,image,alt,lines});
 
 export const ACT_THREE_HOME_CUTS=[
- homeShot('porch','assets/events/chapter3/home-entrance.png','夕暮れ、けもの荘の表側の外階段に腰を下ろす大家',[
+ homeShot('porch','assets/events/chapter3-cel/home-entrance.webp','夕暮れ、けもの荘の表側の外階段に腰を下ろす大家',[
   homeN('四人は、けもの荘へ戻った。'),
   homeC('……はぁ。まさか、またここに帰ってくるとは思わなかったニャ'),
   homeL('ミミちゃん、足は大丈夫？'),
@@ -22,14 +23,14 @@ export const ACT_THREE_HOME_CUTS=[
   homeC('大家、入らないのかニャ？'),
   homeM('……先に行っててくれ')
  ]),
- homeShot('porch-close','assets/events/chapter3/home-entrance-close.png','表の外階段の下、縁石に座ってうつむく大家のアップ',[
+ homeShot('porch-close','assets/events/chapter3-cel/home-entrance-close.webp','表の外階段の下、縁石に座ってうつむく大家のアップ',[
   homeN('大家は表の外階段の下で、縁石に腰を下ろした。')
  ]),
- homeShot('memory','assets/events/chapter3/bridge-collapse-fall-v2.png','橋でモクとルナが崩れ落ちた記憶',[
+ homeShot('memory','assets/events/chapter3-cel/bridge-collapse-fall-v2.webp','橋でモクとルナが崩れ落ちた記憶',[
   homeC('生きて帰ったら祝杯ニャ！'),
   homeN('モクとルナが、同時に崩れ落ちる。')
  ]),
- homeShot('porch-return','assets/events/chapter3/home-entrance-close.png','表の外階段の下でうつむく大家のアップ',[
+ homeShot('porch-return','assets/events/chapter3-cel/home-entrance-close.webp','表の外階段の下でうつむく大家のアップ',[
   homeThink('交差点も、裏道も、今度は抜けられた。橋まで行けば、あとは渡るだけだと思ってた'),
   homeN('外廊下の先から、モクとルナの声が聞こえる。二人にとっては、コンビニから引き返してきただけだ。'),
   homeThink('……道が分かってても、あの二人を連れて出られねぇ'),
@@ -39,7 +40,7 @@ export const ACT_THREE_HOME_CUTS=[
   homeL('うん。じゃあ、ミミちゃんに部屋を案内してくるね'),
   homeN('ミミは階段に向かいかけて、一度だけ振り返る。コンビニでは何を聞いてもすぐ答えてくれた大家が、今は段に座ったまま、道路を見つめていた。')
  ]),
- homeShot('mimi-room','assets/events/chapter3/home-mimi-window.png','二階の空き部屋の窓辺に向かうミミ',[
+ homeShot('mimi-room','assets/events/chapter3-cel/home-mimi-window.webp','二階の空き部屋の窓辺に向かうミミ',[
   homeN('ミミはもらった鍵を差し込み、空き部屋の扉を開けた。'),
   homeL('無理に降りてこなくていいからね。何かあったら呼んで'),
   homeR('うん。……ねえ、ここから下、見えるかな'),
@@ -47,11 +48,11 @@ export const ACT_THREE_HOME_CUTS=[
   homeR('大家さん。まだ外にいるから'),
   homeN('ミミは足をかばいながら、窓のそばまで歩いた。')
  ]),
- homeShot('binoculars','assets/events/chapter3/home-mimi-window.png','窓辺に置かれた古い双眼鏡',[
+ homeShot('binoculars','assets/events/chapter3-cel/home-mimi-window.webp','窓辺に置かれた古い双眼鏡',[
   homeN('窓辺に、古い双眼鏡が置いてあった。'),
   homeN('ミミは外階段に座った大家を探す。軒に隠れて顔が見えない。')
  ]),
- homeShot('street','assets/events/chapter3/home-street.png','双眼鏡の先、交差点でふらつく人',[
+ homeShot('street','assets/events/chapter3-cel/home-street.webp','双眼鏡の先、交差点でふらつく人',[
   homeN('そのまま双眼鏡を少し上げると、交差点の手前を、ひとりの男がふらつきながら歩いていた。',{street:'distorted'}),
   homeN('男が横断歩道の白線をまたいだ。そこで足を止め、通りの向こうへ手を伸ばした。'),
   homeSay('mystery','……誰か'),
@@ -59,16 +60,16 @@ export const ACT_THREE_HOME_CUTS=[
   homeR('……もう一回、こっちに来て',{street:'distorted'}),
   homeN('男は前へ一歩。今度は自分の足元を見て、小さく「立てる」と言った。けれど、足を滑らせて白線の外へ戻ると、またさっきと同じになった。',{street:'relapse'})
  ]),
- homeShot('mimi-call','assets/events/chapter3/home-hall.png','ミミが大家を呼ぶ二階の廊下',[
+ homeShot('mimi-call','assets/events/chapter3-cel/home-hall.webp','ミミが大家を呼ぶ二階の廊下',[
   homeN('ミミは部屋を出て、廊下の反対側の窓ものぞく。裏道にも、似た動きをする人がいる。ただし、そこには白線なんかない。'),
   homeR('大家さん。上、来られる？'),
   homeN('返事がない。ミミは手すりにつかまって、もう一度呼んだ。'),
   homeR('ゾンビだった人が、人に戻ったの。二回も')
  ]),
- homeShot('look-up','assets/events/chapter3/home-entrance-close.png','表の外階段の下でミミの声を聞く大家のアップ',[
+ homeShot('look-up','assets/events/chapter3-cel/home-entrance-close.webp','表の外階段の下でミミの声を聞く大家のアップ',[
   homeN('下で、大家が顔を上げた。')
  ]),
- homeShot('check','assets/events/chapter3/home-hall.png','二階でミミから双眼鏡を受け取る大家',[
+ homeShot('check','assets/events/chapter3-cel/home-hall.webp','二階でミミから双眼鏡を受け取る大家',[
   homeN('大家はミミから双眼鏡を受け取る。交差点、裏道。離れた二か所なのに、どちらも、けもの荘に近づいたときだけ人の姿に戻っていた。')
  ]),
  homeShot('map-marks','assets/events/chapter3/home-map-marks.svg','交差点、裏道、橋に印をつけた地図',[
@@ -81,7 +82,7 @@ export const ACT_THREE_HOME_CUTS=[
   homeR('この建物が、真ん中なの？'),
   homeL('じゃあ……この家に、何かあるの？')
  ]),
- homeShot('moku-clue','assets/events/chapter3/home-hall.png','けもの荘の二階の踊り場',[
+ homeShot('moku-clue','assets/events/chapter3-cel/home-hall.webp','けもの荘の二階の踊り場',[
   homeN('大家は地図を押さえたまま、モクを見た。'),
   homeM('モク。お前、俺が大家になる前からここにいたよな。前の大家が、この家で変なことしてなかったか？'),
   homeC('夜中に裏の物置に入って、朝まで出てこないことがあったニャ'),
@@ -92,21 +93,21 @@ export const ACT_THREE_HOME_CUTS=[
   homeM('俺が戻るまで、さっきの二人を見ててくれるか？'),
   homeR('うん！')
  ]),
- homeShot('shed','assets/events/chapter3/home-shed.png','けもの荘の裏にある、まだ扉の閉じた物置',[
+ homeShot('shed','assets/events/chapter3-cel/home-shed.webp','けもの荘の裏にある、まだ扉の閉じた物置',[
   homeN('大家は表の階段を下り、建物の脇を回って裏の物置へ向かった。')
  ]),
- homeShot('basement-hatch','assets/events/chapter3/home-basement-hatch.png','裏の物置の床に開いた扉と、暗闇に続く階段',[
+ homeShot('basement-hatch','assets/events/chapter3-cel/home-basement-hatch.webp','裏の物置の床に開いた扉と、暗闇に続く階段',[
   homeN('物置を開けると、箱の脇の床に、見覚えのない取っ手があった。引き上げると、底の見えない階段が口を開けた。'),
   homeN('声をかけると、ルナが見張りを代わり、ミミが物置まで来た。'),
   homeR('……大家さん。この下、階段があります'),
   homeM('いや、絶対なかったぞ！　ここの荷物、俺が全部どかしたことあるんだ。そのときは、ただの床だった'),
   homeM('俺が先に行く。足元、気をつけろよ')
  ]),
- homeShot('basement-stairs','assets/events/chapter3/home-basement-stairs.png','懐中電灯を足元に向け、暗い地下へ慎重に降りる大家とミミ',[
+ homeShot('basement-stairs','assets/events/chapter3-cel/home-basement-stairs.webp','懐中電灯を足元に向け、暗い地下へ慎重に降りる大家とミミ',[
   homeN('一段。少し遅れて、ミミの足音。頭上の夕明かりはもう、足元まで届かない。'),
   homeN('大家が足を止める。足音の反響だけが、暗い先へ落ちていった。')
  ]),
- homeShot('basement-journal','assets/events/chapter3/home-basement-journal.png','地下室の机で、懐中電灯に照らされる元大家の古い手記',[
+ homeShot('basement-journal','assets/events/chapter3-cel/home-basement-journal.webp','地下室の机で、懐中電灯に照らされる元大家の古い手記',[
   homeN('階段の先には小さな机があった。古びた手記の表紙の裏に、前の大家の名前があった。'),
   homeN('手記には「橋を渡りきる前に、二人とも倒れた。やり直して、別の道を選んだ。それでも、けもの荘から同じくらい離れたところで倒れた」とある。'),
   homeR('……橋が原因じゃなかったんだ'),
@@ -126,7 +127,7 @@ export function actThreeHomeEntry(cursor=0,page=0){
  return {line,cut,cursor:i,page:homeBound(page,pages.length-1),pageCount:pages.length,last:i===homeEntries.length-1&&homeBound(page,pages.length-1)===pages.length-1};
 }
 export function actThreeHomeHTML(){return `<section class="act-screen act3-film act3-after" data-act3-home-story data-chapter="3" tabindex="-1" aria-label="第三幕 けもの荘帰還"><h2 id="modal-title" class="visually-hidden">第三幕 けもの荘帰還</h2><div class="act3-rig"><img class="act3-image" alt=""><svg data-home-optics hidden aria-hidden="true" viewBox="0 0 1000 560" preserveAspectRatio="xMidYMid slice" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none"><path fill="#040407" fill-opacity=".95" fill-rule="evenodd" d="M0 0H1000V560H0Z M500 145C340 25 135 103 135 280 S340 535 500 415 C660 535 865 457 865 280 S660 25 500 145Z"/></svg></div><div class="act3-dialogue" data-renderer="event-stage"></div>${chapterDialogueControlsHTML()}<div class="act3-loading" role="status"><span>画像を読み込んでいます…</span><button type="button" data-home-story-retry hidden>再読み込み</button></div></section>`;}
-const homeStreetAltered='assets/events/chapter3/home-street-altered.png';
+const homeStreetAltered='assets/events/chapter3-cel/home-street-altered.webp';
 const homeNames={manager:'大家',cat:'モク',hostess:'ルナ',rabbit:'ミミ',narrator:'けもの荘',mystery:'男'};
 const homePortraits=['cat','hostess','rabbit'];
 const homePictureOnly=['porch-close','porch-return','look-up','memory','mimi-room','binoculars','street','mimi-call','shed'];
@@ -192,7 +193,7 @@ export function startActThreeHome(root,onDone,{initialCursor=0,initialPage=0,onC
    }
   }
   const visible=homePortraits.includes(line.speaker)&&!homePictureOnly.includes(cut.id)&&!cut.id.startsWith('basement-')&&!cut.id.startsWith('map-');
-  dialogue.innerHTML=eventStageHTML({detail:homeLines[0].text,lines:homeLines,cast:visible?[line.speaker]:[]},[],cursor,page,{hideCharacters:!visible,cinematic:!visible});
+  dialogue.innerHTML=eventStageHTML({detail:homeLines[0].text,lines:homeLines,cast:visible?[line.speaker]:[]},[],cursor,page,{hideCharacters:!visible,cinematic:!visible,comicInsert:comicInsertFor('act3-home:'+cut.id,line,{page})});
   const name=dialogue.querySelector('.speaker-name');if(name)name.textContent=homeNames[line.speaker];
   if(spoken!==line){spoken=line;voice?.stop();if(line.speaker!=='narrator')voice?.play(line,'act3-home:'+cursor);}
   refreshHomeControls();onCursor(cursor,page);

@@ -5,7 +5,7 @@ export function fireEndingPhase(seconds) {
 
 export function fireEndingHTML(failure, options = {}) {
   const firstTragedy=options.firstTragedy===true;
-  const exterior='assets/events/first-fire-exterior.png';
+  const exterior='assets/events/fire-cel/first-fire-exterior.webp';
   return `<section class="act-screen fire-cinematic unified-fire ${firstTragedy?'first-tragedy-fire':''}" data-fire-phase="building"><div class="fire-camera"><img class="fire-building-background" src="${exterior}" alt="炎が広がるけもの荘"><canvas class="fire-canvas" width="960" height="540" aria-hidden="true"></canvas><div class="fire-soot"></div></div><div class="fire-letterbox top"></div><div class="fire-letterbox bottom"></div><h2 id="modal-title" class="visually-hidden">けもの荘の火災</h2><p class="fire-narration" aria-live="polite">${firstTragedy?'「……嘘だろ。さっきまで普通に話してたじゃねえか……。」':'昨日まで、ただ散らかっているだけの部屋だった。'}</p></section>`;
 }
 

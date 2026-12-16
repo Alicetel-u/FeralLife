@@ -1,4 +1,3 @@
-// Generated clips only.
 export const VOICE_MANIFEST = {
   "[\"manager\",\"古びた鍵と、一通の手紙。\\n……今日から、ここを俺が預かるのか。\",\"inner\",false]": {
     "file": "assets/voices/c507800565021222360396987c189344d17193cd470eb0ea21a0497e70628d9a.prologue-v4.mp3",
@@ -99,19 +98,17 @@ export const VOICE_MANIFEST = {
     }
   },
   "[\"manager\",\"換気扇より先にタバコ止めろよ！\",\"retort\",false]": {
-    "file": "assets/voices/e046ac54033e3b535c7233cf0887f156e1e305941adbbb07243171bcc1bcc593.opening-v4.mp3",
-    "hash": "e046ac54033e3b535c7233cf0887f156e1e305941adbbb07243171bcc1bcc593",
+    "file": "assets/voices/ec8a25da3364bf036d35b079039dc3ad6ede49db72775eae2f64d32c703292bf.mp3",
+    "hash": "ec8a25da3364bf036d35b079039dc3ad6ede49db72775eae2f64d32c703292bf",
     "source": "act1/opening:4",
     "speaker": "manager",
     "text": "換気扇より先にタバコ止めろよ！",
     "performance": "retort",
-    "deliveryProfile": "v3-inspired-v4:casual",
-    "model": "eleven_v4",
-    "repairReview": true,
-    "repairComment": "第一幕の観察開始前の会話を、採用済みV3寄せV4で再生成し、音量を調整。",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "model": "irodori-tts-v5",
     "audioQuality": {
       "masteredForTrial": true,
-      "durationSeconds": 3.369796
+      "durationSeconds": 2.507755
     }
   },
   "[\"manager\",\"まぁよろしく。……ずいぶん自由に暮らしてるな。\",\"normal\",false]": {
@@ -147,19 +144,17 @@ export const VOICE_MANIFEST = {
     }
   },
   "[\"manager\",\"部屋、少しは片づけたらどうだ？\",\"normal\",false]": {
-    "file": "assets/voices/32e1601ecedb473036550b0081b0622c54269a302e567c63eb1affb1a0ecdcfe.opening-v4.mp3",
-    "hash": "32e1601ecedb473036550b0081b0622c54269a302e567c63eb1affb1a0ecdcfe",
+    "file": "assets/voices/1b028109a0a752ea59c43f5a8f556a8db2a2bb58c0ac863a04e6223c9d506f6f.mp3",
+    "hash": "1b028109a0a752ea59c43f5a8f556a8db2a2bb58c0ac863a04e6223c9d506f6f",
     "source": "act1/opening:7",
     "speaker": "manager",
     "text": "部屋、少しは片づけたらどうだ？",
     "performance": "normal",
-    "deliveryProfile": "v3-inspired-v4:casual",
-    "model": "eleven_v4",
-    "repairReview": true,
-    "repairComment": "第一幕の観察開始前の会話を、採用済みV3寄せV4で再生成し、音量を調整。",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "model": "irodori-tts-v5",
     "audioQuality": {
       "masteredForTrial": true,
-      "durationSeconds": 3.369796
+      "durationSeconds": 2.690612
     }
   },
   "[\"cat\",\"明日からやるニャ。今日は準備の日ニャ。\",\"moku\",false]": {
@@ -179,19 +174,17 @@ export const VOICE_MANIFEST = {
     }
   },
   "[\"manager\",\"……何の準備だ？\",\"normal\",false]": {
-    "file": "assets/voices/b90e0aa9ac1efac67814955cd15b7f6226e5eb22025b7bf10e1e88e44bdcce4f.opening-v4.mp3",
-    "hash": "b90e0aa9ac1efac67814955cd15b7f6226e5eb22025b7bf10e1e88e44bdcce4f",
+    "file": "assets/voices/b92fe2a966a31db94093d7a19ff8600e19ff9c747480f9992e7d2db9559294a3.mp3",
+    "hash": "b92fe2a966a31db94093d7a19ff8600e19ff9c747480f9992e7d2db9559294a3",
     "source": "act1/opening:9",
     "speaker": "manager",
     "text": "……何の準備だ？",
     "performance": "normal",
-    "deliveryProfile": "v3-inspired-v4:casual",
-    "model": "eleven_v4",
-    "repairReview": true,
-    "repairComment": "第一幕の観察開始前の会話を、採用済みV3寄せV4で再生成し、音量を調整。",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "model": "irodori-tts-v5",
     "audioQuality": {
       "masteredForTrial": true,
-      "durationSeconds": 2.481633
+      "durationSeconds": 1.306122
     }
   },
   "[\"cat\",\"明日から頑張るために、今日は休む準備ニャ。\",\"moku\",false]": {
@@ -290,22 +283,32 @@ export const VOICE_MANIFEST = {
     "model": "eleven_v3"
   },
   "[\"manager\",\"なんだよ、今度は。\",\"normal\",false]": {
-    "file": "assets/voices/0552ea23f62a0aa5660e53330c95b794bde3334da1a062ba3e29b0a3362849be.mp3",
-    "hash": "0552ea23f62a0aa5660e53330c95b794bde3334da1a062ba3e29b0a3362849be",
+    "file": "assets/voices/c035489f95be14c1231faef0d0f9aa73dc49516f7d4fc0b618ce7dcb29259367.mp3",
+    "hash": "c035489f95be14c1231faef0d0f9aa73dc49516f7d4fc0b618ce7dcb29259367",
     "source": "act1/ash:2",
     "speaker": "manager",
     "text": "なんだよ、今度は。",
     "performance": "normal",
-    "model": "eleven_v3"
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 1.410612
+    }
   },
   "[\"cat\",\"灰皿いっぱいになったニャ。\",\"moku\",false]": {
-    "file": "assets/voices/60494b767e8f2a0d67d8ed31cd8a99331e43188d0a7605cb4dc3b00b41c86048.mp3",
-    "hash": "60494b767e8f2a0d67d8ed31cd8a99331e43188d0a7605cb4dc3b00b41c86048",
+    "file": "assets/voices/c62e5515b0d0103f50f3a25ff6bdbafa2408a415a77f55e42623f4681686fda3.mp3",
+    "hash": "c62e5515b0d0103f50f3a25ff6bdbafa2408a415a77f55e42623f4681686fda3",
     "source": "act1/ash:3",
     "speaker": "cat",
     "text": "灰皿いっぱいになったニャ。",
     "performance": "moku",
-    "model": "eleven_v3"
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 2.194286
+    }
   },
   "[\"manager\",\"捨てろよ。\",\"normal\",false]": {
     "file": "assets/voices/f63fb12e4e8d2181c02571528e7c0df27713afdd82883afa6d61342b6766f90b.mp3",
@@ -326,13 +329,18 @@ export const VOICE_MANIFEST = {
     "model": "eleven_v3"
   },
   "[\"manager\",\"だったらちゃんと火を消せよ！\",\"retort\",false]": {
-    "file": "assets/voices/a4017f5933540f1cdad5bf915bc6915b6d5b64a834c80c2e90dd32e06464b0e2.mp3",
-    "hash": "a4017f5933540f1cdad5bf915bc6915b6d5b64a834c80c2e90dd32e06464b0e2",
+    "file": "assets/voices/23ae5da6bc4ec0de705eb851cdf07878cdb589db216dab9c70279a033609214a.mp3",
+    "hash": "23ae5da6bc4ec0de705eb851cdf07878cdb589db216dab9c70279a033609214a",
     "source": "act1/ash:6",
     "speaker": "manager",
     "text": "だったらちゃんと火を消せよ！",
     "performance": "retort",
-    "model": "eleven_v3"
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 2.037551
+    }
   },
   "[\"cat\",\"めんどくさいから、大家が決めてニャ。\",\"moku\",false]": {
     "file": "assets/voices/ee4ada3f61f3acdf53ddc04d035f18ecb83dcb03b41ac40ba48f91621ed43e73.mp3",
@@ -344,13 +352,18 @@ export const VOICE_MANIFEST = {
     "model": "eleven_v3"
   },
   "[\"manager\",\"なんで俺が決めるんだよ……。\",\"retort\",false]": {
-    "file": "assets/voices/367a6f1750d2c3c60a3c2e86a2bfb34027650ea726f9cdab2e21d24b58e43239.mp3",
-    "hash": "367a6f1750d2c3c60a3c2e86a2bfb34027650ea726f9cdab2e21d24b58e43239",
+    "file": "assets/voices/ec9a64ac739bb6b57de2312dd3813de93a29b3698202f09d31cab1bcc57add81.mp3",
+    "hash": "ec9a64ac739bb6b57de2312dd3813de93a29b3698202f09d31cab1bcc57add81",
     "source": "act1/ash:8",
     "speaker": "manager",
     "text": "なんで俺が決めるんだよ……。",
     "performance": "retort",
-    "model": "eleven_v3"
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 1.828571
+    }
   },
   "[\"cat\",\"まだ熱いけど……まぁいいかニャ。\",\"moku\",false]": {
     "file": "assets/voices/c164c9566239b9f83e0e95a158717c658ecd5e08d7a210ced7d3ed327b9fb75d.mp3",
@@ -362,13 +375,18 @@ export const VOICE_MANIFEST = {
     "model": "eleven_v3"
   },
   "[\"cat\",\"よし！ 部屋が片づいたニャ！\",\"moku-happy\",false]": {
-    "file": "assets/voices/f901cc284ff93dcd5cb86c94a2ea763030d9d147a1c263efdb9271d82ebf7476.mp3",
-    "hash": "f901cc284ff93dcd5cb86c94a2ea763030d9d147a1c263efdb9271d82ebf7476",
+    "file": "assets/voices/8bba37b5cefdc8977d13fe96d6883e87c21651a251cf75eff0bdd7a7d30cf38b.mp3",
+    "hash": "8bba37b5cefdc8977d13fe96d6883e87c21651a251cf75eff0bdd7a7d30cf38b",
     "source": "act1/ash/trash:3",
     "speaker": "cat",
     "text": "よし！ 部屋が片づいたニャ！",
     "performance": "moku-happy",
-    "model": "eleven_v3"
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 2.56
+    }
   },
   "[\"cat\",\"……あれ？ ゴミって自分で燃えるんだっけニャ？\",\"moku-surprised\",false]": {
     "file": "assets/voices/587d745cfbebba2527ecd45fdbff8f0fe1a6ed9ef0fbd74076f56c9be7a3f74e.mp3",
@@ -389,13 +407,18 @@ export const VOICE_MANIFEST = {
     "model": "eleven_v3"
   },
   "[\"cat\",\"ニャ！？ ほんとだニャ！\",\"moku-surprised\",false]": {
-    "file": "assets/voices/3a67585a4bf100f46ba95fad879ba68372cd016c29c263937e734a0a81b16425.mp3",
-    "hash": "3a67585a4bf100f46ba95fad879ba68372cd016c29c263937e734a0a81b16425",
+    "file": "assets/voices/1db6f38a8e538c0632bd9387a259252ee12cbdc5784843721dc45c34277779d5.mp3",
+    "hash": "1db6f38a8e538c0632bd9387a259252ee12cbdc5784843721dc45c34277779d5",
     "source": "act1/ash/trash:10",
     "speaker": "cat",
     "text": "ニャ！？ ほんとだニャ！",
     "performance": "moku-surprised",
-    "model": "eleven_v3"
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 2.272653
+    }
   },
   "[\"cat\",\"えっ、でもテレビつけっぱなしニャ！\",\"moku-surprised\",false]": {
     "file": "assets/voices/d773646845a45e4b554dde4f4449bdf28351afc612b61005818b80a37930f781.mp3",
@@ -407,13 +430,21 @@ export const VOICE_MANIFEST = {
     "model": "eleven_v3"
   },
   "[\"cat\",\"……大家。\",\"moku\",false]": {
-    "file": "assets/voices/65d9ccfd9685d7fd17cd4a0e1161d1b55ffc9f62dd94e95c7eb232640c21747c.mp3",
-    "hash": "65d9ccfd9685d7fd17cd4a0e1161d1b55ffc9f62dd94e95c7eb232640c21747c",
+    "file": "assets/voices/46c82bfe7eb349eb79cc568d36d166a4164a2e88b700b7c68870a86ecf9ad66a.mp3",
+    "hash": "46c82bfe7eb349eb79cc568d36d166a4164a2e88b700b7c68870a86ecf9ad66a",
     "source": "act1/ash/freezer:22",
     "speaker": "cat",
     "text": "……大家。",
     "performance": "moku",
-    "model": "eleven_v3"
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 1.410612
+    },
+    "reviewRevision": "stage5b-prosody",
+    "repairComment": "モクの「……大家。」。以前決めた、おーやの最初を高めにして後ろを落とす読み方に対し、元音声は前後比較で上がっていた。再録で後ろが下がる形になり、呼びかけとして認識されることも再確認。",
+    "repairReview": true
   },
   "[\"cat\",\"……明日から、ちゃんと片づけるニャ。\",\"moku\",false]": {
     "file": "assets/voices/9bd24536e5d4934e7d7925369e5103fda11a6413250484cd8ab7b3d82b5f226b.mp3",
@@ -425,25 +456,35 @@ export const VOICE_MANIFEST = {
     "model": "eleven_v3"
   },
   "[\"cat\",\"おっ、証拠隠滅ニャ！\",\"moku-happy\",false]": {
-    "file": "assets/voices/52924db5e3501d5530b5f08d486e33c11bc54b6c61b50de4a7a8ea8a3774d4a9.mp3",
-    "hash": "52924db5e3501d5530b5f08d486e33c11bc54b6c61b50de4a7a8ea8a3774d4a9",
+    "file": "assets/voices/f04914651161b07568aa5c9fb97359a3149a6952566b790de70a40d5dd26799a.mp3",
+    "hash": "f04914651161b07568aa5c9fb97359a3149a6952566b790de70a40d5dd26799a",
     "source": "act1/ash/balcony:1",
     "speaker": "cat",
     "text": "おっ、証拠隠滅ニャ！",
     "performance": "moku-happy",
-    "model": "eleven_v3"
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 2.324898
+    }
   },
   "[\"cat\",\"これで灰皿スッキリニャ！\",\"moku-happy\",false]": {
-    "file": "assets/voices/9a9eff91429de2a1a670c1f462d84646f9ad24706f9b45a6d033d248a2601280.repair.mp3",
-    "hash": "9a9eff91429de2a1a670c1f462d84646f9ad24706f9b45a6d033d248a2601280",
+    "file": "assets/voices/ca75cfd80d3688768e609f211082805b2866195eca1d33058e637538070dc8dd.mp3",
+    "hash": "ca75cfd80d3688768e609f211082805b2866195eca1d33058e637538070dc8dd",
     "source": "act1/ash/balcony:3",
     "speaker": "cat",
     "text": "これで灰皿スッキリニャ！",
     "performance": "moku-happy",
-    "model": "eleven_v3",
+    "model": "irodori-tts-v5",
     "audioMastering": {
       "integratedLUFS": -18,
       "truePeakDBTP": -3
+    },
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 2.272653
     }
   },
   "[\"cat\",\"……大家。なんか下が明るいニャ。\",\"moku\",false]": {
@@ -519,13 +560,18 @@ export const VOICE_MANIFEST = {
     "model": "eleven_v3"
   },
   "[\"cat\",\"チャーハンは無事ニャ。\",\"moku\",false]": {
-    "file": "assets/voices/3c5b13556a2bfd70b1543f6793ea031fd282d9de7e6af4cfdb7ef5ea2e19e16c.mp3",
-    "hash": "3c5b13556a2bfd70b1543f6793ea031fd282d9de7e6af4cfdb7ef5ea2e19e16c",
+    "file": "assets/voices/7e9a0fd202ee1a9718b3f24a0dd63f68c82dba07fb869a0255d9195a880e59a4.mp3",
+    "hash": "7e9a0fd202ee1a9718b3f24a0dd63f68c82dba07fb869a0255d9195a880e59a4",
     "source": "act1/ash/freezer:9",
     "speaker": "cat",
     "text": "チャーハンは無事ニャ。",
     "performance": "moku",
-    "model": "eleven_v3"
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 1.802449
+    }
   },
   "[\"cat\",\"ニャ！？ 紙くずが燃えてるニャ！\",\"moku-surprised\",false]": {
     "file": "assets/voices/c5c23681b1992b5e4fb5f43d3fafbae9a990236698ff788824ade5f74318066c.mp3",
@@ -564,35 +610,50 @@ export const VOICE_MANIFEST = {
     "model": "eleven_v3"
   },
   "[\"cat\",\"灰皿を溺れさせるニャ！？\",\"moku-surprised\",false]": {
-    "file": "assets/voices/4429e91a891c6bfc316e5e57bd1dba82755ac9f1aaa780b15e29a3124d76fa0c.repair.mp3",
-    "hash": "4429e91a891c6bfc316e5e57bd1dba82755ac9f1aaa780b15e29a3124d76fa0c",
+    "file": "assets/voices/93bef9de3a455037029aaa42c092eaac8bc15801f32549ec86fa4d2c4f5fef23.mp3",
+    "hash": "93bef9de3a455037029aaa42c092eaac8bc15801f32549ec86fa4d2c4f5fef23",
     "source": "act1/ash/water:1",
     "speaker": "cat",
     "text": "灰皿を溺れさせるニャ！？",
     "performance": "moku-surprised",
-    "model": "eleven_v3",
+    "model": "irodori-tts-v5",
     "audioMastering": {
       "integratedLUFS": -18,
       "truePeakDBTP": -3
+    },
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 2.403265
     }
   },
   "[\"cat\",\"……最初からそう言えニャ！\",\"moku\",false]": {
-    "file": "assets/voices/2efd7fa26ba3fddf10fb699f3c1e004d3cbdc4f0e85abbe480048c3e24e17ce1.mp3",
-    "hash": "2efd7fa26ba3fddf10fb699f3c1e004d3cbdc4f0e85abbe480048c3e24e17ce1",
+    "file": "assets/voices/3e6eee66e65edec8665ee032d829e1daaf475a4dee1dc40afad42ce5b2eddda0.mp3",
+    "hash": "3e6eee66e65edec8665ee032d829e1daaf475a4dee1dc40afad42ce5b2eddda0",
     "source": "act1/ash/water:3",
     "speaker": "cat",
     "text": "……最初からそう言えニャ！",
     "performance": "moku",
-    "model": "eleven_v3"
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 2.272653
+    }
   },
   "[\"cat\",\"ふぅ……これで安心ニャ。\",\"moku-happy\",false]": {
-    "file": "assets/voices/8186d0393ec581e5efbddfa43b32213c49811a391d941d7431aedd4f53878915.mp3",
-    "hash": "8186d0393ec581e5efbddfa43b32213c49811a391d941d7431aedd4f53878915",
+    "file": "assets/voices/2a0ba8151da33794c91dbf016d774b8c25ccde0761410ac31a9f1f6124c63174.mp3",
+    "hash": "2a0ba8151da33794c91dbf016d774b8c25ccde0761410ac31a9f1f6124c63174",
     "source": "act1/ash/water:5",
     "speaker": "cat",
     "text": "ふぅ……これで安心ニャ。",
     "performance": "moku-happy",
-    "model": "eleven_v3"
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 2.586122
+    }
   },
   "[\"cat\",\"いやぁ、大家に聞いて正解だったニャ。\",\"moku-happy\",false]": {
     "file": "assets/voices/e972c1108b692f2b24912f067e96c3eee09a7f7ca9a898d3b4aec57b8eff1813.mp3",
@@ -622,13 +683,18 @@ export const VOICE_MANIFEST = {
     "model": "eleven_v3"
   },
   "[\"cat\",\"明日からちゃんとするニャ。\",\"moku\",false]": {
-    "file": "assets/voices/e5fb03cc544c216995ce2aba32d36b3c65aba65fcc3fcf8a4d1b9faa2d904981.mp3",
-    "hash": "e5fb03cc544c216995ce2aba32d36b3c65aba65fcc3fcf8a4d1b9faa2d904981",
+    "file": "assets/voices/2086452c0266b4e9e31f087377c9e2f05feef26b2762d678c253d819e8474967.mp3",
+    "hash": "2086452c0266b4e9e31f087377c9e2f05feef26b2762d678c253d819e8474967",
     "source": "act1/ash/water:13",
     "speaker": "cat",
     "text": "明日からちゃんとするニャ。",
     "performance": "moku",
-    "model": "eleven_v3"
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 2.089796
+    }
   },
   "[\"cat\",\"大家さ〜ん……腹減ったニャ……。\",\"moku\",false]": {
     "file": "assets/voices/31e9114690c75cfe92cf4687b37c632f041e5334132bd4fd694d9d0cc045e66f.mp3",
@@ -667,13 +733,18 @@ export const VOICE_MANIFEST = {
     "model": "eleven_v3"
   },
   "[\"cat\",\"……覚えてないニャ。\",\"moku\",false]": {
-    "file": "assets/voices/c44ef3a7c213c5231939060d44466ae6237870acfabed038a2f4e812e86edd40.mp3",
-    "hash": "c44ef3a7c213c5231939060d44466ae6237870acfabed038a2f4e812e86edd40",
+    "file": "assets/voices/87a0f251f9058444d0ce077e8840e70210ae2fee56cf1b6f604ed31b37da0ee0.mp3",
+    "hash": "87a0f251f9058444d0ce077e8840e70210ae2fee56cf1b6f604ed31b37da0ee0",
     "source": "act1/dinner:9",
     "speaker": "cat",
     "text": "……覚えてないニャ。",
     "performance": "moku",
-    "model": "eleven_v3"
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 1.671837
+    }
   },
   "[\"cat\",\"とりあえず……飯作るニャ……。\",\"moku\",false]": {
     "file": "assets/voices/b78aff8f248d4f733ae9867a5758228825ae257f356cf3671c6a7e5871ca71b6.mp3",
@@ -694,13 +765,18 @@ export const VOICE_MANIFEST = {
     "model": "eleven_v3"
   },
   "[\"cat\",\"……じゃあ片目だけにするニャ。\",\"moku\",false]": {
-    "file": "assets/voices/9a4e3bc6af02f377b6752d8b6ff3477a74717898b80a2a0b396c8d5349346438.mp3",
-    "hash": "9a4e3bc6af02f377b6752d8b6ff3477a74717898b80a2a0b396c8d5349346438",
+    "file": "assets/voices/fc9a082563812e9644296b1ac4c855d5e4cb8040d1821ac92401c3563761bae3.mp3",
+    "hash": "fc9a082563812e9644296b1ac4c855d5e4cb8040d1821ac92401c3563761bae3",
     "source": "act1/dinner:16",
     "speaker": "cat",
     "text": "……じゃあ片目だけにするニャ。",
     "performance": "moku",
-    "model": "eleven_v3"
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 2.429388
+    }
   },
   "[\"cat\",\"……大家、さっきから声でかいニャ。頭に響くニャ……。\",\"moku\",false]": {
     "file": "assets/voices/16a6a0f6a6b362ceea0fd6651c337312ea74dbb888bd6632bf8f3d45b69dac8d.mp3",
@@ -757,13 +833,18 @@ export const VOICE_MANIFEST = {
     "model": "eleven_v3"
   },
   "[\"cat\",\"すぅ……すぅ……。\",\"moku\",false]": {
-    "file": "assets/voices/4ee945034cdb8760c81f283fd07e62aba3705e8d817a221d35766cdbb8548aee.mp3",
-    "hash": "4ee945034cdb8760c81f283fd07e62aba3705e8d817a221d35766cdbb8548aee",
+    "file": "assets/voices/b4131180151e01eae423dcc499a41f3ae4d231b348dcdb43eeddfaa1b2928c3a.mp3",
+    "hash": "b4131180151e01eae423dcc499a41f3ae4d231b348dcdb43eeddfaa1b2928c3a",
     "source": "act1/dinner/coronation:9",
     "speaker": "cat",
     "text": "すぅ……すぅ……。",
     "performance": "moku",
-    "model": "eleven_v3"
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 2.690612
+    }
   },
   "[\"cat\",\"……んにゃ……大家……うるさいニャ……。\",\"moku\",false]": {
     "file": "assets/voices/7cd4ade4caa8c6ee97cfbb3ca7b64ac8fd171a428aef0755d683094d89cbc588.mp3",
@@ -784,13 +865,18 @@ export const VOICE_MANIFEST = {
     "model": "eleven_v3"
   },
   "[\"cat\",\"……ありがとニャ……。\",\"moku\",false]": {
-    "file": "assets/voices/ad9c21e8dea07896c56f729ea0bd76fe2b6ab62a48346fb6076dc9bea487658a.mp3",
-    "hash": "ad9c21e8dea07896c56f729ea0bd76fe2b6ab62a48346fb6076dc9bea487658a",
+    "file": "assets/voices/41eeebdcc7447ec6af5620506ca06182977b863c5f40e71c826615d67ec4cb69.mp3",
+    "hash": "41eeebdcc7447ec6af5620506ca06182977b863c5f40e71c826615d67ec4cb69",
     "source": "act1/dinner/coronation:22",
     "speaker": "cat",
     "text": "……ありがとニャ……。",
     "performance": "moku",
-    "model": "eleven_v3"
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 1.515102
+    }
   },
   "[\"cat\",\"おっ、今日は監督付きニャ。安心ニャ〜。\",\"moku-happy\",false]": {
     "file": "assets/voices/0ed2df8505dc18357c5aba646a77842f0df903b9dd73c0a2ae18e6a4a9439f04.mp3",
@@ -811,13 +897,18 @@ export const VOICE_MANIFEST = {
     "model": "eleven_v3"
   },
   "[\"cat\",\"今日はチャーハンにするニャ……。\",\"moku\",false]": {
-    "file": "assets/voices/dcb1c835aff1102840cbda51d6b129c33180d7fba20e1b93a1f41d95e1b07576.mp3",
-    "hash": "dcb1c835aff1102840cbda51d6b129c33180d7fba20e1b93a1f41d95e1b07576",
+    "file": "assets/voices/73490779322a479818d4d8ac617ea2c548e4b1ccdce0a7ef6f4cc87137a17447.mp3",
+    "hash": "73490779322a479818d4d8ac617ea2c548e4b1ccdce0a7ef6f4cc87137a17447",
     "source": "act1/dinner/turbo:5",
     "speaker": "cat",
     "text": "今日はチャーハンにするニャ……。",
     "performance": "moku",
-    "model": "eleven_v3"
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 2.35102
+    }
   },
   "[\"cat\",\"あれは非常食ニャ。今は通常時ニャ。\",\"moku\",false]": {
     "file": "assets/voices/dac2f21f21d552cd4d1dd78a88492d394d82ba0e737cec83201eee6c18d49db4.mp3",
@@ -847,13 +938,18 @@ export const VOICE_MANIFEST = {
     "model": "eleven_v3"
   },
   "[\"cat\",\"……ふぁぁ……。\",\"moku\",false]": {
-    "file": "assets/voices/f182bb0fcf81f77d83c490d78538df5f3d469f6072d925631969d70e225436eb.mp3",
-    "hash": "f182bb0fcf81f77d83c490d78538df5f3d469f6072d925631969d70e225436eb",
+    "file": "assets/voices/c7fc643a5e784138f68dd100df3fbab641fc913d6f7f0a18632596c3a999137a.mp3",
+    "hash": "c7fc643a5e784138f68dd100df3fbab641fc913d6f7f0a18632596c3a999137a",
     "source": "act1/dinner/turbo:14",
     "speaker": "cat",
     "text": "……ふぁぁ……。",
     "performance": "moku",
-    "model": "eleven_v3"
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 1.306122
+    }
   },
   "[\"cat\",\"……ニャ？ チャーハン、もうできたニャ……？\",\"moku-surprised\",false]": {
     "file": "assets/voices/38191869589e176cb74e09be19e0ef64be2439ecbce5304815369b4a5b1a7ffc.mp3",
@@ -910,13 +1006,18 @@ export const VOICE_MANIFEST = {
     "model": "eleven_v3"
   },
   "[\"cat\",\"……さて、飯作るかニャ。\",\"moku\",false]": {
-    "file": "assets/voices/d07c99dbc2f9dddc4198970f82858a9de63e4254c9b5694667ef15bd2e062644.mp3",
-    "hash": "d07c99dbc2f9dddc4198970f82858a9de63e4254c9b5694667ef15bd2e062644",
+    "file": "assets/voices/0917f59891f15f49eb027d64e9c7e325e1499d10b1a9598301cd99f58629aeee.mp3",
+    "hash": "0917f59891f15f49eb027d64e9c7e325e1499d10b1a9598301cd99f58629aeee",
     "source": "act1/dinner/show:9",
     "speaker": "cat",
     "text": "……さて、飯作るかニャ。",
     "performance": "moku",
-    "model": "eleven_v3"
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 2.716735
+    }
   },
   "[\"cat\",\"大家が帰ってくるまでに、ちょっと何か食べるニャ。\",\"moku\",false]": {
     "file": "assets/voices/1ce5cea610d582508a6725db262e4353d1f9c9e00e1efc7489fe7ba4230738d1.mp3",
@@ -928,13 +1029,18 @@ export const VOICE_MANIFEST = {
     "model": "eleven_v3"
   },
   "[\"cat\",\"おっ、ちょうどいいニャ。\",\"moku-happy\",false]": {
-    "file": "assets/voices/74a82423de2470a017b972725277e0507c6b709b318edc13d5d9635871f4b30a.mp3",
-    "hash": "74a82423de2470a017b972725277e0507c6b709b318edc13d5d9635871f4b30a",
+    "file": "assets/voices/217d99cbf0a95a5f0159ed185f2ba2c041af597c2b69011cf02a81546df6569c.mp3",
+    "hash": "217d99cbf0a95a5f0159ed185f2ba2c041af597c2b69011cf02a81546df6569c",
     "source": "act1/dinner/show:13",
     "speaker": "cat",
     "text": "おっ、ちょうどいいニャ。",
     "performance": "moku-happy",
-    "model": "eleven_v3"
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 2.037551
+    }
   },
   "[\"cat\",\"……焼けるまで、ちょっと座るニャ。\",\"moku\",false]": {
     "file": "assets/voices/b5e471aa6525a830985083ce901f843b343ba4489ba15fce044e8b276c2d5198.mp3",
@@ -955,13 +1061,18 @@ export const VOICE_MANIFEST = {
     "model": "eleven_v3"
   },
   "[\"cat\",\"……ちょっとソーセージを……。\",\"moku\",false]": {
-    "file": "assets/voices/33c15831b52c73f2159bd8811e83eb7a0ccf3b04ae240d6f466587a8cd2d6ce7.mp3",
-    "hash": "33c15831b52c73f2159bd8811e83eb7a0ccf3b04ae240d6f466587a8cd2d6ce7",
+    "file": "assets/voices/811388c9263366422ffc0c204d0e88fbe46450720944a6b066eb844d7089cefc.mp3",
+    "hash": "811388c9263366422ffc0c204d0e88fbe46450720944a6b066eb844d7089cefc",
     "source": "act1/dinner/show:25",
     "speaker": "cat",
     "text": "……ちょっとソーセージを……。",
     "performance": "moku",
-    "model": "eleven_v3"
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 1.959184
+    }
   },
   "[\"cat\",\"……大家、唐揚げ弁当は……？\",\"moku\",false]": {
     "file": "assets/voices/b19c30482860056faaac9590bdc596a8dd31eea795b0ae38c00881738294535d.mp3",
@@ -1063,22 +1174,32 @@ export const VOICE_MANIFEST = {
     "model": "eleven_v3"
   },
   "[\"cat\",\"灰皿？ そこにあるニャ。\",\"moku-surprised\",false]": {
-    "file": "assets/voices/3dac9b4ffc250b4dd14a5e60861a985969086001a0887b73553c687b9460a280.mp3",
-    "hash": "3dac9b4ffc250b4dd14a5e60861a985969086001a0887b73553c687b9460a280",
+    "file": "assets/voices/ecb89b13f260cf510741614d30c6b9bafe58c608dadc830681bdaedc8e090879.mp3",
+    "hash": "ecb89b13f260cf510741614d30c6b9bafe58c608dadc830681bdaedc8e090879",
     "source": "act1/runtime/attempt-1/ash/trash/restart/rewind:12",
     "speaker": "cat",
     "text": "灰皿？ そこにあるニャ。",
     "performance": "moku-surprised",
-    "model": "eleven_v3"
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 2.638367
+    }
   },
   "[\"cat\",\"大家？\",\"moku-surprised\",false]": {
-    "file": "assets/voices/e477e6780f9d60ec49b989607411c095c95ed88307d1c0971479b931744a4a45.mp3",
-    "hash": "e477e6780f9d60ec49b989607411c095c95ed88307d1c0971479b931744a4a45",
+    "file": "assets/voices/0158f53f93c41a26b73840d4efb7ee08ae748412b82ddfe096e566897aa06438.mp3",
+    "hash": "0158f53f93c41a26b73840d4efb7ee08ae748412b82ddfe096e566897aa06438",
     "source": "act1/runtime/attempt-1/ash/trash/restart/rewind:19",
     "speaker": "cat",
     "text": "大家？",
     "performance": "moku-surprised",
-    "model": "eleven_v3"
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 1.358367
+    }
   },
   "[\"cat\",\"ニャ？ なんか知らんけど、ありがとニャ。\",\"moku\",false]": {
     "file": "assets/voices/7dd71b181f76dd0b0b8f51e4d3be944981e74fab4003fd9d0e1e99eb8dd1669e.mp3",
@@ -1117,13 +1238,18 @@ export const VOICE_MANIFEST = {
     "model": "eleven_v3"
   },
   "[\"cat\",\"……大家、変な人ニャ。\",\"moku\",false]": {
-    "file": "assets/voices/43d64401d5b3c5cd6e5ca7d2ec574eebc93646f2f33fa392e2af067a95ab0001.mp3",
-    "hash": "43d64401d5b3c5cd6e5ca7d2ec574eebc93646f2f33fa392e2af067a95ab0001",
+    "file": "assets/voices/981fdd96c7ed669d048c9e2a28b15da24e3555665bc4652f80f0843969e70228.mp3",
+    "hash": "981fdd96c7ed669d048c9e2a28b15da24e3555665bc4652f80f0843969e70228",
     "source": "act1/runtime/attempt-2/ash/trash/restart/rewind:4",
     "speaker": "cat",
     "text": "……大家、変な人ニャ。",
     "performance": "moku",
-    "model": "eleven_v3"
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 2.638367
+    }
   },
   "[\"cat\",\"吸い殻の火は消したニャ。大家にまた怒鳴られるのはごめんニャ。\",\"moku\",false]": {
     "file": "assets/voices/d730b1f729de3c3817bd7724171436e112974a8008fb1e621931fbb53930d14d.mp3",
@@ -1243,13 +1369,18 @@ export const VOICE_MANIFEST = {
     "model": "eleven_v3"
   },
   "[\"cat\",\"……あと五分だけニャ。\",\"moku\",false]": {
-    "file": "assets/voices/e17a05f5245cb4735c9a4c4b1212e510223cad92e53cfee87fe8d493f709aac8.mp3",
-    "hash": "e17a05f5245cb4735c9a4c4b1212e510223cad92e53cfee87fe8d493f709aac8",
+    "file": "assets/voices/179ebcf4b61bfdb91537945ad0e03bcb1015a8a40d9e3071d56ddbdcccb965ad.mp3",
+    "hash": "179ebcf4b61bfdb91537945ad0e03bcb1015a8a40d9e3071d56ddbdcccb965ad",
     "source": "act1/ambient/runtime/attempt-2/ash/water/dinner/coronation/38.125:0",
     "speaker": "cat",
     "text": "……あと五分だけニャ。",
     "performance": "moku",
-    "model": "eleven_v3"
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 1.959184
+    }
   },
   "[\"cat\",\"廊下は涼しいニャ。部屋の空気も入れ替えるかニャ。\",\"moku\",false]": {
     "file": "assets/voices/98515a7ee80d5837e8970aa40a7e732717722551b0abf57f0fdf7d36a98aaa7f.mp3",
@@ -1261,13 +1392,18 @@ export const VOICE_MANIFEST = {
     "model": "eleven_v3"
   },
   "[\"cat\",\"そろそろ部屋に戻るニャ。\",\"moku\",false]": {
-    "file": "assets/voices/44fd840ab7251accc366140bb0c9598f8835aff6eace8a972bc321c70da961bb.mp3",
-    "hash": "44fd840ab7251accc366140bb0c9598f8835aff6eace8a972bc321c70da961bb",
+    "file": "assets/voices/cdca37bd4bb58a7d74d9630392e421e65c9766133e6c1cd747fbb7f3c75e02ba.mp3",
+    "hash": "cdca37bd4bb58a7d74d9630392e421e65c9766133e6c1cd747fbb7f3c75e02ba",
     "source": "act1/ambient/runtime/attempt-2/ash/water/dinner/coronation/44.875:0",
     "speaker": "cat",
     "text": "そろそろ部屋に戻るニャ。",
     "performance": "moku",
-    "model": "eleven_v3"
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 2.168163
+    }
   },
   "[\"cat\",\"今日はもう料理しないニャ。コンロもちゃんと消えてるニャ。\",\"moku\",false]": {
     "file": "assets/voices/90ae90884359eedc583f3a09cb183bff2e1de5e3acc3cfe836d67fd9e28e9009.mp3",
@@ -1315,13 +1451,18 @@ export const VOICE_MANIFEST = {
     "model": "eleven_v3"
   },
   "[\"cat\",\"ニャ？ 誰がニャ？\",\"moku-surprised\",false]": {
-    "file": "assets/voices/c51ad35e59d68917f342689bf8a354393a70fce1e2538de479a41f628b674e93.mp3",
-    "hash": "c51ad35e59d68917f342689bf8a354393a70fce1e2538de479a41f628b674e93",
+    "file": "assets/voices/356ecf180354d909f2d2be9c632de02a7b78a4aa96517d0e5f6c589970ba7dc5.mp3",
+    "hash": "356ecf180354d909f2d2be9c632de02a7b78a4aa96517d0e5f6c589970ba7dc5",
     "source": "act1/runtime/attempt-2/ash/water/dinner/coronation/epilogue:2",
     "speaker": "cat",
     "text": "ニャ？ 誰がニャ？",
     "performance": "moku-surprised",
-    "model": "eleven_v3"
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 2.115918
+    }
   },
   "[\"cat\",\"変な大家ニャ。アパートは生き物じゃないニャ。\",\"moku\",false]": {
     "file": "assets/voices/65897f1ec4f597b893a5bbcb7483bad1df07f2ad7059023cadab2710382b512f.qa.mp3",
@@ -1365,16 +1506,21 @@ export const VOICE_MANIFEST = {
     "model": "eleven_v3"
   },
   "[\"cat\",\"更年期かニャ？\",\"moku\",false]": {
-    "file": "assets/voices/36c3090d405b1180e8ec12b6f96c45eb2e2113b08836a03948dc832179759195.repair.mp3",
-    "hash": "36c3090d405b1180e8ec12b6f96c45eb2e2113b08836a03948dc832179759195",
+    "file": "assets/voices/7498e22c051e1c726f1535cd9212b6b89fc7ff923a81ae2f64df898920ed5b3c.mp3",
+    "hash": "7498e22c051e1c726f1535cd9212b6b89fc7ff923a81ae2f64df898920ed5b3c",
     "source": "act1/runtime/attempt-2/ash/water/dinner/coronation/epilogue:13",
     "speaker": "cat",
     "text": "更年期かニャ？",
     "performance": "moku",
-    "model": "eleven_v3",
+    "model": "irodori-tts-v5",
     "audioMastering": {
       "integratedLUFS": -18,
       "truePeakDBTP": -3
+    },
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 1.724082
     }
   },
   "[\"cat\",\"大家、なんか笑ってるニャ。\",\"moku-surprised\",false]": {
@@ -1387,67 +1533,102 @@ export const VOICE_MANIFEST = {
     "model": "eleven_v3"
   },
   "[\"cat\",\"気持ち悪いニャ。\",\"moku\",false]": {
-    "file": "assets/voices/475181a694a216c10fb0ab327b1e7b389fd6c833f0347f8f34f3f2119d6d6ff8.mp3",
-    "hash": "475181a694a216c10fb0ab327b1e7b389fd6c833f0347f8f34f3f2119d6d6ff8",
+    "file": "assets/voices/68e3fdaea0af433ba061d4b67dc9a0d3ea880c6da51664ce9dcde65943febc2b.mp3",
+    "hash": "68e3fdaea0af433ba061d4b67dc9a0d3ea880c6da51664ce9dcde65943febc2b",
     "source": "act1/runtime/attempt-2/ash/water/dinner/coronation/epilogue:20",
     "speaker": "cat",
     "text": "気持ち悪いニャ。",
     "performance": "moku",
-    "model": "eleven_v3"
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 1.645714
+    }
   },
   "[\"cat\",\"大家、呼んでるニャ。\",\"moku\",false]": {
-    "file": "assets/voices/a4848bd0f985cdd25ce080a7c68aabaa17d28760a72cd4b0678355a05a47974b.mp3",
-    "hash": "a4848bd0f985cdd25ce080a7c68aabaa17d28760a72cd4b0678355a05a47974b",
+    "file": "assets/voices/00ce52909a0a7d4e246b64b1b07e092a40e2acae5a461f9c1380a98c186faf7d.mp3",
+    "hash": "00ce52909a0a7d4e246b64b1b07e092a40e2acae5a461f9c1380a98c186faf7d",
     "source": "act1/runtime/attempt-2/ash/water/dinner/coronation/epilogue:25",
     "speaker": "cat",
     "text": "大家、呼んでるニャ。",
     "performance": "moku",
-    "model": "eleven_v3"
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 2.115918
+    }
   },
   "[\"cat\",\"なんだったニャ？\",\"moku\",false]": {
-    "file": "assets/voices/a1b37117ec7b8d408c09d38567829a3b986d0ca2cbee62b034e21a08fa64ada1.mp3",
-    "hash": "a1b37117ec7b8d408c09d38567829a3b986d0ca2cbee62b034e21a08fa64ada1",
+    "file": "assets/voices/6d5d74f9cb1c88dda41fe97d5de484e587496867c2ff5659eea39705bce1d68a.mp3",
+    "hash": "6d5d74f9cb1c88dda41fe97d5de484e587496867c2ff5659eea39705bce1d68a",
     "source": "act1/runtime/attempt-2/ash/water/dinner/coronation/epilogue:33",
     "speaker": "cat",
     "text": "なんだったニャ？",
     "performance": "moku",
-    "model": "eleven_v3"
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 1.410612
+    }
   },
   "[\"cat\",\"……正気かニャ？\",\"moku-surprised\",false]": {
-    "file": "assets/voices/fd2629a4c5f9ab65ac6627b33e4498ef9b443a45a5185799a638170b4f3002eb.mp3",
-    "hash": "fd2629a4c5f9ab65ac6627b33e4498ef9b443a45a5185799a638170b4f3002eb",
+    "file": "assets/voices/a101656b92d90a8ac85f1b7f878c4d48027f6919954c8d9338d1777b5a454920.mp3",
+    "hash": "a101656b92d90a8ac85f1b7f878c4d48027f6919954c8d9338d1777b5a454920",
     "source": "act1/runtime/attempt-2/ash/water/dinner/coronation/epilogue:35",
     "speaker": "cat",
     "text": "……正気かニャ？",
     "performance": "moku-surprised",
-    "model": "eleven_v3"
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 1.645714
+    }
   },
   "[\"cat\",\"モクはもう手遅れニャ。\",\"moku\",false]": {
-    "file": "assets/voices/bb02be3fe7dab5fb5f9fe4f7337fc2576c128c67a95ca1832394ef7227a70efc.mp3",
-    "hash": "bb02be3fe7dab5fb5f9fe4f7337fc2576c128c67a95ca1832394ef7227a70efc",
+    "file": "assets/voices/67d19f6229022f07e7f4c6a82f1671d4cef42dbf79dfc4e5df4e5a6cd13a5bc5.mp3",
+    "hash": "67d19f6229022f07e7f4c6a82f1671d4cef42dbf79dfc4e5df4e5a6cd13a5bc5",
     "source": "act1/runtime/attempt-2/ash/water/dinner/coronation/epilogue:37",
     "speaker": "cat",
     "text": "モクはもう手遅れニャ。",
     "performance": "moku",
-    "model": "eleven_v3"
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 2.194286
+    }
   },
   "[\"cat\",\"新しい住人が来るニャ？\",\"moku-surprised\",false]": {
-    "file": "assets/voices/496167a38fded2dd9d8b4b1271bdd4c0afee3408d377e329cdd3aed9a0913c85.mp3",
-    "hash": "496167a38fded2dd9d8b4b1271bdd4c0afee3408d377e329cdd3aed9a0913c85",
+    "file": "assets/voices/4eaf341bcccda752748d5e35d4898f7b4c1478522f23ac544d3a385c8bab2207.mp3",
+    "hash": "4eaf341bcccda752748d5e35d4898f7b4c1478522f23ac544d3a385c8bab2207",
     "source": "act1/runtime/attempt-2/ash/water/dinner/coronation/epilogue:41",
     "speaker": "cat",
     "text": "新しい住人が来るニャ？",
     "performance": "moku-surprised",
-    "model": "eleven_v3"
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 2.690612
+    }
   },
   "[\"cat\",\"静かな人がいいニャ。\",\"moku\",false]": {
-    "file": "assets/voices/09caedddfcf30a75f6353d31c794ef4f204ef94ef6e90027ecde83efd1f62a3e.mp3",
-    "hash": "09caedddfcf30a75f6353d31c794ef4f204ef94ef6e90027ecde83efd1f62a3e",
+    "file": "assets/voices/37729a4b8e8e207e03dc4a44f4aecef5e4022b419843393ddd2583a3022f8c5a.mp3",
+    "hash": "37729a4b8e8e207e03dc4a44f4aecef5e4022b419843393ddd2583a3022f8c5a",
     "source": "act1/runtime/attempt-2/ash/water/dinner/coronation/epilogue:43",
     "speaker": "cat",
     "text": "静かな人がいいニャ。",
     "performance": "moku",
-    "model": "eleven_v3"
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 2.089796
+    }
   },
   "[\"cat\",\"タバコ吸っても怒らない人がいいニャ。\",\"moku\",false]": {
     "file": "assets/voices/40b50a01d432c534885a356b9b076bb07746e0d92d108452452c74eeda5b9193.mp3",
@@ -1459,13 +1640,18 @@ export const VOICE_MANIFEST = {
     "model": "eleven_v3"
   },
   "[\"cat\",\"大家。歓迎会するニャ？\",\"moku-happy\",false]": {
-    "file": "assets/voices/c73415f3e81eac61ee5ebe21de50521831c8f2fbc17d9dc3b97bda75f166d2a5.mp3",
-    "hash": "c73415f3e81eac61ee5ebe21de50521831c8f2fbc17d9dc3b97bda75f166d2a5",
+    "file": "assets/voices/04a17318b19673d72bcf2050476fa49b8f92bee1eb58d7bc7bb492161a9de888.mp3",
+    "hash": "04a17318b19673d72bcf2050476fa49b8f92bee1eb58d7bc7bb492161a9de888",
     "source": "act1/runtime/attempt-2/ash/water/dinner/coronation/epilogue:48",
     "speaker": "cat",
     "text": "大家。歓迎会するニャ？",
     "performance": "moku-happy",
-    "model": "eleven_v3"
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 2.716735
+    }
   },
   "[\"cat\",\"酒代は大家持ちで。\",\"moku-happy\",false]": {
     "file": "assets/voices/1d71a776897ecca1c1111e613b7cdc5e0d4faeb71d6307851c103320dc288838.mp3",
@@ -1490,40 +1676,60 @@ export const VOICE_MANIFEST = {
     }
   },
   "[\"cat\",\"じゃあ酒買ってきてニャ。\",\"moku-happy\",false]": {
-    "file": "assets/voices/f840e0d6b20015c5f4b54a8ed9f7f93e7dd38a99a952eabce4825f38bce32576.mp3",
-    "hash": "f840e0d6b20015c5f4b54a8ed9f7f93e7dd38a99a952eabce4825f38bce32576",
+    "file": "assets/voices/d7e4e38f173b38636146be15edf41b964f6d9ee8c0803657728e2d946f46b134.mp3",
+    "hash": "d7e4e38f173b38636146be15edf41b964f6d9ee8c0803657728e2d946f46b134",
     "source": "act1/runtime/attempt-2/ash/water/dinner/coronation/epilogue:61",
     "speaker": "cat",
     "text": "じゃあ酒買ってきてニャ。",
     "performance": "moku-happy",
-    "model": "eleven_v3"
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 1.959184
+    }
   },
   "[\"manager\",\"なんで俺が決めるんだよ……。\",\"weary\",false]": {
-    "file": "assets/voices/bc92f4c5b694db15e16f3efb497a15d72fb58492cdf709bde7c92d9b6fe007ca.mp3",
-    "hash": "bc92f4c5b694db15e16f3efb497a15d72fb58492cdf709bde7c92d9b6fe007ca",
+    "file": "assets/voices/6aa819d03a0e4b87ced2ba81f6c94214f79689e8940d21f079cf364842b4fd6b.mp3",
+    "hash": "6aa819d03a0e4b87ced2ba81f6c94214f79689e8940d21f079cf364842b4fd6b",
     "source": "act1/ash:8",
     "speaker": "manager",
     "text": "なんで俺が決めるんだよ……。",
     "performance": "weary",
-    "model": "eleven_v3"
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 1.959184
+    }
   },
   "[\"manager\",\"もうゴミと一緒に捨てちまえ！\",\"normal\",false]": {
-    "file": "assets/voices/f3bc58c438440ab0811d576c51db3a7f6e057f269d0c8ba82373cc0ad308392a.mp3",
-    "hash": "f3bc58c438440ab0811d576c51db3a7f6e057f269d0c8ba82373cc0ad308392a",
+    "file": "assets/voices/c4003429412b03a032a2c012c5ad82352a440269edb9fade06dbd34c54b7440e.mp3",
+    "hash": "c4003429412b03a032a2c012c5ad82352a440269edb9fade06dbd34c54b7440e",
     "source": "act1/ash/trash:0",
     "speaker": "manager",
     "text": "もうゴミと一緒に捨てちまえ！",
     "performance": "normal",
-    "model": "eleven_v3"
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 2.115918
+    }
   },
   "[\"manager\",\"……は？ 何言ってんだ、お前。\",\"normal\",false]": {
-    "file": "assets/voices/da70093a706fcbca54b8c7af05fa07548488e985259ffcb0a4a730f625ba75b8.mp3",
-    "hash": "da70093a706fcbca54b8c7af05fa07548488e985259ffcb0a4a730f625ba75b8",
+    "file": "assets/voices/943999e06f80618238c56efab6cb1cec1bb95c7eb307a61fe4950ea58c248281.mp3",
+    "hash": "943999e06f80618238c56efab6cb1cec1bb95c7eb307a61fe4950ea58c248281",
     "source": "act1/ash/trash:6",
     "speaker": "manager",
     "text": "……は？ 何言ってんだ、お前。",
     "performance": "normal",
-    "model": "eleven_v3"
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 2.35102
+    }
   },
   "[\"manager\",\"煙……？\",\"normal\",false]": {
     "file": "assets/voices/ea17fdcf8f5abbf2e8797b5831b547ed8c6d5041ef649a3257075875b9466ea5.repair.mp3",
@@ -1544,13 +1750,18 @@ export const VOICE_MANIFEST = {
     }
   },
   "[\"manager\",\"……って、おい！！ 燃えてんじゃねぇか！！\",\"normal\",false]": {
-    "file": "assets/voices/f699b3ad00992d9ee1422a6da410619628ea13cc00a41dc0894b678539b3ded4.mp3",
-    "hash": "f699b3ad00992d9ee1422a6da410619628ea13cc00a41dc0894b678539b3ded4",
+    "file": "assets/voices/e6131175de257da823b0c44be8d9b6b0dc3b57fe87533ff3789281001a5e57ad.mp3",
+    "hash": "e6131175de257da823b0c44be8d9b6b0dc3b57fe87533ff3789281001a5e57ad",
     "source": "act1/ash/trash:9",
     "speaker": "manager",
     "text": "……って、おい！！ 燃えてんじゃねぇか！！",
     "performance": "normal",
-    "model": "eleven_v3"
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 2.507755
+    }
   },
   "[\"manager\",\"くそっ、もう無理だ！ モク、逃げるぞ！！\",\"normal\",false]": {
     "file": "assets/voices/7f4a68cc738e62620874c326104e473aac89ad6d62ec266c153d91095cf19e96.mp3",
@@ -1571,13 +1782,18 @@ export const VOICE_MANIFEST = {
     "model": "eleven_v3"
   },
   "[\"manager\",\"なんだよ！ 今度は！！\",\"normal\",false]": {
-    "file": "assets/voices/d38254631e1e006cf3020f0aa01c434dcfe49b88a714e20a330d89e3301293eb.mp3",
-    "hash": "d38254631e1e006cf3020f0aa01c434dcfe49b88a714e20a330d89e3301293eb",
+    "file": "assets/voices/a66f8fc8f36e6c42d7776d7a74d6441b25b86b94ed7718aad5943b81f8bbc960.mp3",
+    "hash": "a66f8fc8f36e6c42d7776d7a74d6441b25b86b94ed7718aad5943b81f8bbc960",
     "source": "act1/ash/trash:17",
     "speaker": "manager",
     "text": "なんだよ！ 今度は！！",
     "performance": "normal",
-    "model": "eleven_v3"
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 1.645714
+    }
   },
   "[\"manager\",\"だから今日やれって言ってんだろぉぉ！！\",\"normal\",false]": {
     "file": "assets/voices/85ac3846c62f45540446868073b7ca9cd454bf2042c3a1b9abe6e275254f12c2.mp3",
@@ -1589,13 +1805,18 @@ export const VOICE_MANIFEST = {
     "model": "eleven_v3"
   },
   "[\"manager\",\"ベランダからポイしとけ！\",\"normal\",false]": {
-    "file": "assets/voices/ea4058c69a9f1be32d13bdb8be88b306f3a39351eabbc1314bee88e4bcf5d9b1.mp3",
-    "hash": "ea4058c69a9f1be32d13bdb8be88b306f3a39351eabbc1314bee88e4bcf5d9b1",
+    "file": "assets/voices/b0976865d275795ba06ee5ef006e72b9b36cf9625b0a1733192911f74ea19451.mp3",
+    "hash": "b0976865d275795ba06ee5ef006e72b9b36cf9625b0a1733192911f74ea19451",
     "source": "act1/ash/balcony:0",
     "speaker": "manager",
     "text": "ベランダからポイしとけ！",
     "performance": "normal",
-    "model": "eleven_v3"
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 1.724082
+    }
   },
   "[\"manager\",\"……は！？ おいおいおい！ 下、燃えてんじゃねぇか！！\",\"normal\",false]": {
     "file": "assets/voices/31d49fb1d9550f1524914cd8358e4f4ef889dd4ed02bc356d3ef43ea1db56cfc.mp3",
@@ -1697,22 +1918,32 @@ export const VOICE_MANIFEST = {
     "model": "eleven_v3"
   },
   "[\"manager\",\"じゃあ中のもん出せばいいだろ！\",\"normal\",false]": {
-    "file": "assets/voices/2f5def8a7faabc0fbbbecdedb1fa662b1415082a9cdcd844c63e7734c03c0a1d.mp3",
-    "hash": "2f5def8a7faabc0fbbbecdedb1fa662b1415082a9cdcd844c63e7734c03c0a1d",
+    "file": "assets/voices/b48028141cb0b5a30bbc86560439cbf99a3d68df34fd79040e7fff317a2f6461.mp3",
+    "hash": "b48028141cb0b5a30bbc86560439cbf99a3d68df34fd79040e7fff317a2f6461",
     "source": "act1/ash/freezer:4",
     "speaker": "manager",
     "text": "じゃあ中のもん出せばいいだろ！",
     "performance": "normal",
-    "model": "eleven_v3"
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 2.194286
+    }
   },
   "[\"manager\",\"……何やってんだ？\",\"normal\",false]": {
-    "file": "assets/voices/80df7278174eea338a68bb0ceb570cd2f13968f6e9f482341d2e3138e206954d.mp3",
-    "hash": "80df7278174eea338a68bb0ceb570cd2f13968f6e9f482341d2e3138e206954d",
+    "file": "assets/voices/ca7a8b433265213e42a840ea1b768f90a12ade8d0b5066d9c423b7496deabc55.mp3",
+    "hash": "ca7a8b433265213e42a840ea1b768f90a12ade8d0b5066d9c423b7496deabc55",
     "source": "act1/ash/freezer:8",
     "speaker": "manager",
     "text": "……何やってんだ？",
     "performance": "normal",
-    "model": "eleven_v3"
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 1.28
+    }
   },
   "[\"manager\",\"チャーハンの心配してる場合かよ！ 火！ 火がついてんぞ！！\",\"normal\",false]": {
     "file": "assets/voices/8a9156bcc2c4c5dace27cc40bbeb34e6067addadc0bc2d4f5d616a991dac7677.mp3",
@@ -1724,13 +1955,18 @@ export const VOICE_MANIFEST = {
     "model": "eleven_v3"
   },
   "[\"manager\",\"とにかく水！ 早く持ってこい！\",\"normal\",false]": {
-    "file": "assets/voices/9a5f4baf3d3fbc3106d38fc14a24434bef237ff475b47b542173f81e48a6823e.mp3",
-    "hash": "9a5f4baf3d3fbc3106d38fc14a24434bef237ff475b47b542173f81e48a6823e",
+    "file": "assets/voices/a57e9ceef382e720191705750fcf69e48fe6975841cd3afbf5605202f84faf95.mp3",
+    "hash": "a57e9ceef382e720191705750fcf69e48fe6975841cd3afbf5605202f84faf95",
     "source": "act1/ash/freezer:12",
     "speaker": "manager",
     "text": "とにかく水！ 早く持ってこい！",
     "performance": "normal",
-    "model": "eleven_v3"
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 2.56
+    }
   },
   "[\"manager\",\"……確かに。なんで冷凍庫なんて言ったんだ、俺。\",\"inner\",false]": {
     "file": "assets/voices/a6d3d942b09e4351463f6dcc02d93ac529e09712716158ddcd030918a78d3a4c.repair.mp3",
@@ -1796,72 +2032,95 @@ export const VOICE_MANIFEST = {
     "model": "eleven_v3"
   },
   "[\"manager\",\"……帰る場所もなくなりそうなんだぞ。\",\"normal\",false]": {
-    "file": "assets/voices/7422ba381ffa196bf7ec8b014f4f8deccd46592ebf7d0d9d402da4b8e6e2b722.mp3",
-    "hash": "7422ba381ffa196bf7ec8b014f4f8deccd46592ebf7d0d9d402da4b8e6e2b722",
+    "file": "assets/voices/38fb7e8bd1e7494ba21809fa643828bd4103809b0052799fab01321836ef5760.mp3",
+    "hash": "38fb7e8bd1e7494ba21809fa643828bd4103809b0052799fab01321836ef5760",
     "source": "act1/ash/freezer:25",
     "speaker": "manager",
     "text": "……帰る場所もなくなりそうなんだぞ。",
     "performance": "normal",
-    "model": "eleven_v3"
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 2.272653
+    }
   },
   "[\"manager\",\"灰皿ごと水に沈めろ！\",\"normal\",false]": {
-    "file": "assets/voices/3761e67ffaf39b2e09d117caf81b55f7c6db44ec027a877e7cd3850c9be43a29.repair.mp3",
-    "hash": "3761e67ffaf39b2e09d117caf81b55f7c6db44ec027a877e7cd3850c9be43a29",
+    "file": "assets/voices/a60431afdba6a8a05c6e16de619b3d028c47c707a696671cbbd4f9209675a065.mp3",
+    "hash": "a60431afdba6a8a05c6e16de619b3d028c47c707a696671cbbd4f9209675a065",
     "source": "act1/ash/water:0",
     "speaker": "manager",
     "text": "灰皿ごと水に沈めろ！",
     "performance": "normal",
-    "model": "eleven_v3",
-    "repairReview": true,
-    "repairComment": "再生成済み。音割れ補正",
+    "model": "irodori-tts-v5",
     "audioMastering": {
       "integratedLUFS": -18,
       "truePeakDBTP": -6,
       "tailPaddingSeconds": 0.25,
       "fadeInSeconds": 0.004,
       "fadeOutSeconds": 0.016
+    },
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 2.115918
     }
   },
   "[\"manager\",\"火を消すんだよ！\",\"normal\",false]": {
-    "file": "assets/voices/244aafc2a473397185a79a4da949a0244b823e2618b757c66a1ef4268bfdcd18.mp3",
-    "hash": "244aafc2a473397185a79a4da949a0244b823e2618b757c66a1ef4268bfdcd18",
+    "file": "assets/voices/feba607735918383f3fc556feecae5139a485bcab7a566c35d1cc96be85c20ee.mp3",
+    "hash": "feba607735918383f3fc556feecae5139a485bcab7a566c35d1cc96be85c20ee",
     "source": "act1/ash/water:2",
     "speaker": "manager",
     "text": "火を消すんだよ！",
     "performance": "normal",
-    "model": "eleven_v3"
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 1.410612
+    }
   },
   "[\"manager\",\"最初からやれよ！\",\"normal\",false]": {
-    "file": "assets/voices/e7b66726d585e52e9e27c818a72499e8a370e46fdc17d45d5452f8cca32bb71e.qa.mp3",
-    "hash": "e7b66726d585e52e9e27c818a72499e8a370e46fdc17d45d5452f8cca32bb71e",
+    "file": "assets/voices/002d772812fef3a7414d3b9fa06148a7efebd9351bbf2996f992a03f16c339b4.mp3",
+    "hash": "002d772812fef3a7414d3b9fa06148a7efebd9351bbf2996f992a03f16c339b4",
     "source": "act1/ash/water:6",
     "speaker": "manager",
     "text": "最初からやれよ！",
     "performance": "normal",
-    "model": "eleven_v3",
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
     "audioQuality": {
-      "edgeSilenceTrimmed": true,
-      "peakReductionDB": 0,
-      "durationSeconds": 1.373605
+      "masteredForTrial": true,
+      "durationSeconds": 1.593469
     }
   },
   "[\"manager\",\"こんなことで毎回呼ぶなよ……。\",\"normal\",false]": {
-    "file": "assets/voices/85b974086b44b491645aaa7f17377904d049e3fd93c884645b8b38fb2de81843.mp3",
-    "hash": "85b974086b44b491645aaa7f17377904d049e3fd93c884645b8b38fb2de81843",
+    "file": "assets/voices/455d2c7fa2e938e15657ed298b78f70b95b424fecc89fe372d7ff07c35707ad5.mp3",
+    "hash": "455d2c7fa2e938e15657ed298b78f70b95b424fecc89fe372d7ff07c35707ad5",
     "source": "act1/ash/water:8",
     "speaker": "manager",
     "text": "こんなことで毎回呼ぶなよ……。",
     "performance": "normal",
-    "model": "eleven_v3"
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 2.324898
+    }
   },
   "[\"manager\",\"……それはそうだけどよ。\",\"normal\",false]": {
-    "file": "assets/voices/51f68874edb05fc3e6a89aba2102c695ec8534e6b168f0689c335d370bc8a3fc.mp3",
-    "hash": "51f68874edb05fc3e6a89aba2102c695ec8534e6b168f0689c335d370bc8a3fc",
+    "file": "assets/voices/4a1cdafd7a26119d75ecf059605446fc78909e24885d00091807108a9ab81bd0.mp3",
+    "hash": "4a1cdafd7a26119d75ecf059605446fc78909e24885d00091807108a9ab81bd0",
     "source": "act1/ash/water:10",
     "speaker": "manager",
     "text": "……それはそうだけどよ。",
     "performance": "normal",
-    "model": "eleven_v3"
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 1.880816
+    }
   },
   "[\"manager\",\"なんかうまいこと使われてる気がする……。\",\"normal\",false]": {
     "file": "assets/voices/97bc5279a53bb0407ba8517760605388a4c1561682c512f536dd1b3cae389fbc.mp3",
@@ -1891,13 +2150,18 @@ export const VOICE_MANIFEST = {
     "model": "eleven_v3"
   },
   "[\"manager\",\"ちょっと？ 何時まで起きてたんだよ。\",\"normal\",false]": {
-    "file": "assets/voices/8796ed4120802d1ece7c035ae9c7cbdb488af71f20d18c01171c4aee0b8ee7e7.mp3",
-    "hash": "8796ed4120802d1ece7c035ae9c7cbdb488af71f20d18c01171c4aee0b8ee7e7",
+    "file": "assets/voices/24d8f4eada7ec5eef8e0c2ffd4b9a8eb3b5b417b772d0d4095d5ed337674eb85.mp3",
+    "hash": "24d8f4eada7ec5eef8e0c2ffd4b9a8eb3b5b417b772d0d4095d5ed337674eb85",
     "source": "act1/dinner:4",
     "speaker": "manager",
     "text": "ちょっと？ 何時まで起きてたんだよ。",
     "performance": "normal",
-    "model": "eleven_v3"
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 2.638367
+    }
   },
   "[\"manager\",\"それもう夜更かしじゃねぇだろ！ 朝まで何やってたんだ！？\",\"normal\",false]": {
     "file": "assets/voices/3e20fab5b55d651250c25dba9e13238c3e90b4a904b951015631e50d3c8b498a.mp3",
@@ -1909,22 +2173,32 @@ export const VOICE_MANIFEST = {
     "model": "eleven_v3"
   },
   "[\"manager\",\"何本見たんだよ……。\",\"normal\",false]": {
-    "file": "assets/voices/4bd7e5f204a5e069ebb4ae6d5dfeb9db4cbeaa6b09a0b808a2af9e1c24a1229e.mp3",
-    "hash": "4bd7e5f204a5e069ebb4ae6d5dfeb9db4cbeaa6b09a0b808a2af9e1c24a1229e",
+    "file": "assets/voices/1a21b935d62672f4b2dc7933f9b3b70c0c48eb37db9a02d10b48ab0b5ab90aa7.mp3",
+    "hash": "1a21b935d62672f4b2dc7933f9b3b70c0c48eb37db9a02d10b48ab0b5ab90aa7",
     "source": "act1/dinner:8",
     "speaker": "manager",
     "text": "何本見たんだよ……。",
     "performance": "normal",
-    "model": "eleven_v3"
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 1.593469
+    }
   },
   "[\"manager\",\"そこまで見たらもう修行だろ！！\",\"normal\",false]": {
-    "file": "assets/voices/887d3ea9a0616837ac81d37ed21d9b559de0ef1df5ffde6bdd01632d5a168589.mp3",
-    "hash": "887d3ea9a0616837ac81d37ed21d9b559de0ef1df5ffde6bdd01632d5a168589",
+    "file": "assets/voices/b8ba757b199881bcb8f18861b45e280767472788521694a94ce8f66057259b99.mp3",
+    "hash": "b8ba757b199881bcb8f18861b45e280767472788521694a94ce8f66057259b99",
     "source": "act1/dinner:10",
     "speaker": "manager",
     "text": "そこまで見たらもう修行だろ！！",
     "performance": "normal",
-    "model": "eleven_v3"
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 2.272653
+    }
   },
   "[\"manager\",\"おい待て。その状態で火使う気か！？\",\"normal\",false]": {
     "file": "assets/voices/afbd0314260ec66f29ed26829c20d61142f84f3e42103c5689c2736912fbe1b1.mp3",
@@ -1936,31 +2210,46 @@ export const VOICE_MANIFEST = {
     "model": "eleven_v3"
   },
   "[\"manager\",\"目つぶるな！！ 寝るだろ！！\",\"normal\",false]": {
-    "file": "assets/voices/a216cb8a756444d1e5bff976c8663a267b1bf03ebe47be0a399803b0aecfb977.mp3",
-    "hash": "a216cb8a756444d1e5bff976c8663a267b1bf03ebe47be0a399803b0aecfb977",
+    "file": "assets/voices/e65de7f85f5c6440d2077c00f081e7f6c0448278746b5690db2d13732f9df139.mp3",
+    "hash": "e65de7f85f5c6440d2077c00f081e7f6c0448278746b5690db2d13732f9df139",
     "source": "act1/dinner:15",
     "speaker": "manager",
     "text": "目つぶるな！！ 寝るだろ！！",
     "performance": "normal",
-    "model": "eleven_v3"
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 2.246531
+    }
   },
   "[\"manager\",\"そういう問題じゃねぇ！！\",\"normal\",false]": {
-    "file": "assets/voices/de330a27d4177e074c28c00e99652ff931b474ac0a765f6ffd1d002bf6a97c39.mp3",
-    "hash": "de330a27d4177e074c28c00e99652ff931b474ac0a765f6ffd1d002bf6a97c39",
+    "file": "assets/voices/1dda59e94451229d4634f2879367b51aebca491c06ed446931c740be84436d71.mp3",
+    "hash": "1dda59e94451229d4634f2879367b51aebca491c06ed446931c740be84436d71",
     "source": "act1/dinner:17",
     "speaker": "manager",
     "text": "そういう問題じゃねぇ！！",
     "performance": "normal",
-    "model": "eleven_v3"
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 1.750204
+    }
   },
   "[\"manager\",\"誰のせいだよ！！\",\"retort\",false]": {
-    "file": "assets/voices/d537fbfaa8d790c53bf766d698af94c7e165331321c54cc41ad32d2805f3b565.mp3",
-    "hash": "d537fbfaa8d790c53bf766d698af94c7e165331321c54cc41ad32d2805f3b565",
+    "file": "assets/voices/8f8f6d3189fe0bb3f7ba2ea9e1827f6cdf8630a55bf1701e6998eee8e56cabd8.mp3",
+    "hash": "8f8f6d3189fe0bb3f7ba2ea9e1827f6cdf8630a55bf1701e6998eee8e56cabd8",
     "source": "act1/dinner:19",
     "speaker": "manager",
     "text": "誰のせいだよ！！",
     "performance": "retort",
-    "model": "eleven_v3"
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 1.28
+    }
   },
   "[\"manager\",\"はぁ……結局、俺が決めるのかよ……。\",\"weary\",false]": {
     "file": "assets/voices/f72e6dce5167abc889d3d92c60db9cdcf3cce7e123e8cfbb91b9320cba4606a7.mp3",
@@ -1972,13 +2261,18 @@ export const VOICE_MANIFEST = {
     "model": "eleven_v3"
   },
   "[\"manager\",\"先にタバコでも吸って落ち着け！\",\"normal\",false]": {
-    "file": "assets/voices/528ef892859cec05d8d31d70cd3af9baef17beb0a72d4c8c4f9441bf62c0721d.mp3",
-    "hash": "528ef892859cec05d8d31d70cd3af9baef17beb0a72d4c8c4f9441bf62c0721d",
+    "file": "assets/voices/dbe74036c9ce15e7e907fbaf2ebc5b2bceb54847d2a92caafab238efaad6a969.mp3",
+    "hash": "dbe74036c9ce15e7e907fbaf2ebc5b2bceb54847d2a92caafab238efaad6a969",
     "source": "act1/dinner/coronation:0",
     "speaker": "manager",
     "text": "先にタバコでも吸って落ち着け！",
     "performance": "normal",
-    "model": "eleven_v3"
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 2.403265
+    }
   },
   "[\"manager\",\"ただしコンロには触るなよ！ まずその眠気をどうにかしろ！\",\"normal\",false]": {
     "file": "assets/voices/5f901465b3433f9fce5f0da49a2f88c617a4abadf66c55370302d9b251d3ec21.mp3",
@@ -1990,49 +2284,74 @@ export const VOICE_MANIFEST = {
     "model": "eleven_v3"
   },
   "[\"manager\",\"……おい、目が閉じかけてるぞ。\",\"normal\",false]": {
-    "file": "assets/voices/964bce19730bf9416876bd3fbcc35a8e353a087872a4bc8f33c900006df73057.mp3",
-    "hash": "964bce19730bf9416876bd3fbcc35a8e353a087872a4bc8f33c900006df73057",
+    "file": "assets/voices/f9b0e15aba62b6953ec5958cd338705d4f60ad8ce7c4e52391e14ce9dbe03bec.mp3",
+    "hash": "f9b0e15aba62b6953ec5958cd338705d4f60ad8ce7c4e52391e14ce9dbe03bec",
     "source": "act1/dinner/coronation:6",
     "speaker": "manager",
     "text": "……おい、目が閉じかけてるぞ。",
     "performance": "normal",
-    "model": "eleven_v3"
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 2.324898
+    }
   },
   "[\"manager\",\"だからタバコ持ったまま寝るなって……。\",\"normal\",false]": {
-    "file": "assets/voices/881ff05a0312146fcc2a8bd74717ad6bf44b80cfba616e20e45fcfb51990f115.mp3",
-    "hash": "881ff05a0312146fcc2a8bd74717ad6bf44b80cfba616e20e45fcfb51990f115",
+    "file": "assets/voices/e815d1f34cde1c8d3aa1ae1cc9f60a38c4f9cba64314fc2428f90072bbd804a1.mp3",
+    "hash": "e815d1f34cde1c8d3aa1ae1cc9f60a38c4f9cba64314fc2428f90072bbd804a1",
     "source": "act1/dinner/coronation:8",
     "speaker": "manager",
     "text": "だからタバコ持ったまま寝るなって……。",
     "performance": "normal",
-    "model": "eleven_v3"
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 2.690612
+    }
   },
   "[\"manager\",\"寝てんじゃねぇか！！\",\"normal\",false]": {
-    "file": "assets/voices/91ad2684c5628f634b7dd5a792fce7a7dcd083ac6bb8eca6b4d2dad437776eb3.mp3",
-    "hash": "91ad2684c5628f634b7dd5a792fce7a7dcd083ac6bb8eca6b4d2dad437776eb3",
+    "file": "assets/voices/0904836946f52984d533715cfc20e3fb0e6ba93b2e151f41c69d0f8e5e8314a8.mp3",
+    "hash": "0904836946f52984d533715cfc20e3fb0e6ba93b2e151f41c69d0f8e5e8314a8",
     "source": "act1/dinner/coronation:10",
     "speaker": "manager",
     "text": "寝てんじゃねぇか！！",
     "performance": "normal",
-    "model": "eleven_v3"
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 1.436735
+    }
   },
   "[\"manager\",\"……っ！！ 危ねぇ！！\",\"normal\",false]": {
-    "file": "assets/voices/5b9b18d23e552416216f9e0088c78ac22c8cf9a90e74f5dc51dcf32d23ee8ad5.mp3",
-    "hash": "5b9b18d23e552416216f9e0088c78ac22c8cf9a90e74f5dc51dcf32d23ee8ad5",
+    "file": "assets/voices/cb216c4cd28f787e484c06fdf0a6fc5b85437e08e8ec299a3f806a1555a3288e.mp3",
+    "hash": "cb216c4cd28f787e484c06fdf0a6fc5b85437e08e8ec299a3f806a1555a3288e",
     "source": "act1/dinner/coronation:12",
     "speaker": "manager",
     "text": "……っ！！ 危ねぇ！！",
     "performance": "normal",
-    "model": "eleven_v3"
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 1.410612
+    }
   },
   "[\"manager\",\"あっっっっちぃぃぃぃ！！！！\",\"normal\",false]": {
-    "file": "assets/voices/ed9d4deec0d1d56f6ebd20e9dfcb36d2e3a1cda15f720aadccc4301e9531f729.mp3",
-    "hash": "ed9d4deec0d1d56f6ebd20e9dfcb36d2e3a1cda15f720aadccc4301e9531f729",
+    "file": "assets/voices/07ad4ff903b5a5fddfdc3e7746296127d87dc61cab34ecdcfd3c533f5ac911f7.mp3",
+    "hash": "07ad4ff903b5a5fddfdc3e7746296127d87dc61cab34ecdcfd3c533f5ac911f7",
     "source": "act1/dinner/coronation:14",
     "speaker": "manager",
     "text": "あっっっっちぃぃぃぃ！！！！",
     "performance": "normal",
-    "model": "eleven_v3"
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 1.593469
+    }
   },
   "[\"manager\",\"何してんだこのバカ猫！！ 火事になるだろうがぁぁ！！\",\"normal\",false]": {
     "file": "assets/voices/94e4b293775dbefc124aa74f141f6c0fc958bca2032758790e70660e15d9de1e.mp3",
@@ -2044,13 +2363,18 @@ export const VOICE_MANIFEST = {
     "model": "eleven_v3"
   },
   "[\"manager\",\"誰のせいで騒いでると思ってんだよ！！\",\"normal\",false]": {
-    "file": "assets/voices/e678e78a00eae24f6014a69df9791323586d2baa0eaa41432216854b5ea9e5bf.mp3",
-    "hash": "e678e78a00eae24f6014a69df9791323586d2baa0eaa41432216854b5ea9e5bf",
+    "file": "assets/voices/c545037335f730770660a368574518dce4a2069d4cbd89519c1a5d1c6fed7950.mp3",
+    "hash": "c545037335f730770660a368574518dce4a2069d4cbd89519c1a5d1c6fed7950",
     "source": "act1/dinner/coronation:18",
     "speaker": "manager",
     "text": "誰のせいで騒いでると思ってんだよ！！",
     "performance": "normal",
-    "model": "eleven_v3"
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 2.690612
+    }
   },
   "[\"manager\",\"五分で足りるか！！ 今日はもう寝てろ！！ 料理は禁止だ！！\",\"normal\",false]": {
     "file": "assets/voices/a31a07abb48be601b0263b8c6245cf67e04d82a0de71b77aef58101c40b16e95.mp3",
@@ -2071,22 +2395,32 @@ export const VOICE_MANIFEST = {
     "model": "eleven_v3"
   },
   "[\"manager\",\"……腹減ってんのは俺もなんだけどな。\",\"normal\",false]": {
-    "file": "assets/voices/4287f607f3b4ef5fadd3f83029a9521e1199cb278aaa1540a9909be6bf3fff81.mp3",
-    "hash": "4287f607f3b4ef5fadd3f83029a9521e1199cb278aaa1540a9909be6bf3fff81",
+    "file": "assets/voices/59eb39b6e97f876e174f2523175d0d753ef5dc9828701dc69cbd2e47b48c62f5.mp3",
+    "hash": "59eb39b6e97f876e174f2523175d0d753ef5dc9828701dc69cbd2e47b48c62f5",
     "source": "act1/dinner/coronation:25",
     "speaker": "manager",
     "text": "……腹減ってんのは俺もなんだけどな。",
     "performance": "normal",
-    "model": "eleven_v3"
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 2.507755
+    }
   },
   "[\"manager\",\"俺が見張ってるから好きに作れ！\",\"normal\",false]": {
-    "file": "assets/voices/bdd74a34bfcaece04adb86ea1502a9b4dd1e88ff82c755d8afab1aa0a290b4e5.mp3",
-    "hash": "bdd74a34bfcaece04adb86ea1502a9b4dd1e88ff82c755d8afab1aa0a290b4e5",
+    "file": "assets/voices/d3d0d350866cdcb5b7a81b17dd0385a1dec09a493f657d645c4fe67e34f414d4.mp3",
+    "hash": "d3d0d350866cdcb5b7a81b17dd0385a1dec09a493f657d645c4fe67e34f414d4",
     "source": "act1/dinner/turbo:0",
     "speaker": "manager",
     "text": "俺が見張ってるから好きに作れ！",
     "performance": "normal",
-    "model": "eleven_v3"
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 2.194286
+    }
   },
   "[\"manager\",\"ただし、寝そうになったら即中止だからな！\",\"normal\",false]": {
     "file": "assets/voices/075cb203b85f6e11e141d413ca4f75154971bd358fada2506474722e4adc6914.mp3",
@@ -2107,31 +2441,46 @@ export const VOICE_MANIFEST = {
     "model": "eleven_v3"
   },
   "[\"manager\",\"非常事態みてぇな顔してんだろうが！\",\"normal\",false]": {
-    "file": "assets/voices/ea9706ee8b9335f7fae347c8b288579d6f3ee3cf8eee164136bde0db619d4ad3.mp3",
-    "hash": "ea9706ee8b9335f7fae347c8b288579d6f3ee3cf8eee164136bde0db619d4ad3",
+    "file": "assets/voices/de7d44edafb5e850f9749b63e825deb95388c2c37a2e1f4171197516633fbb68.mp3",
+    "hash": "de7d44edafb5e850f9749b63e825deb95388c2c37a2e1f4171197516633fbb68",
     "source": "act1/dinner/turbo:8",
     "speaker": "manager",
     "text": "非常事態みてぇな顔してんだろうが！",
     "performance": "normal",
-    "model": "eleven_v3"
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 2.56
+    }
   },
   "[\"manager\",\"今度はなんだよ。\",\"normal\",false]": {
-    "file": "assets/voices/08d87d9a604c53788657a0af327e4c9a16c66f072f07613c8e0f1f3ba69f43be.mp3",
-    "hash": "08d87d9a604c53788657a0af327e4c9a16c66f072f07613c8e0f1f3ba69f43be",
+    "file": "assets/voices/7ae61a03de9601e3e1c634d3274e9d2e3b1e34001725c2281cf21c632bfb7896.mp3",
+    "hash": "7ae61a03de9601e3e1c634d3274e9d2e3b1e34001725c2281cf21c632bfb7896",
     "source": "act1/dinner/turbo:10",
     "speaker": "manager",
     "text": "今度はなんだよ。",
     "performance": "normal",
-    "model": "eleven_v3"
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 1.28
+    }
   },
   "[\"manager\",\"自分で取れよ……。ったく。\",\"normal\",false]": {
-    "file": "assets/voices/159b7d3d72aee7814a23cedbeab9b37f6c0708a5ccae5c36f69345642c8f7297.mp3",
-    "hash": "159b7d3d72aee7814a23cedbeab9b37f6c0708a5ccae5c36f69345642c8f7297",
+    "file": "assets/voices/0ce137405cfe5db28aebc3973cbb848ff63a614ed97b63409115f7e294ce603e.mp3",
+    "hash": "0ce137405cfe5db28aebc3973cbb848ff63a614ed97b63409115f7e294ce603e",
     "source": "act1/dinner/turbo:12",
     "speaker": "manager",
     "text": "自分で取れよ……。ったく。",
     "performance": "normal",
-    "model": "eleven_v3"
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 2.35102
+    }
   },
   "[\"manager\",\"おい、麦茶……って、寝てんじゃねぇか！！\",\"normal\",false]": {
     "file": "assets/voices/9d18dc74ca6c844120f6c7af11e810b22ab43b8a7df43eb92f05ecf9e7c38949.mp3",
@@ -2170,31 +2519,46 @@ export const VOICE_MANIFEST = {
     "model": "eleven_v3"
   },
   "[\"manager\",\"モク！！ もういい、逃げるぞ！！\",\"normal\",false]": {
-    "file": "assets/voices/b78732d440997b80f1434dcf126c16322c7fb3f1f63384d395ed24ac94805ec0.mp3",
-    "hash": "b78732d440997b80f1434dcf126c16322c7fb3f1f63384d395ed24ac94805ec0",
+    "file": "assets/voices/d38cb500362cd6021653f67571e9290853163d303803c7ea32068dfb60829d73.mp3",
+    "hash": "d38cb500362cd6021653f67571e9290853163d303803c7ea32068dfb60829d73",
     "source": "act1/dinner/turbo:23",
     "speaker": "manager",
     "text": "モク！！ もういい、逃げるぞ！！",
     "performance": "normal",
-    "model": "eleven_v3"
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 2.507755
+    }
   },
   "[\"manager\",\"こんな時に飯の心配すんな！！\",\"normal\",false]": {
-    "file": "assets/voices/7754334cf198ddaf3a50362b140cd1fbf87332e8710a398bafc8ab1066181280.mp3",
-    "hash": "7754334cf198ddaf3a50362b140cd1fbf87332e8710a398bafc8ab1066181280",
+    "file": "assets/voices/12ae97fde30e8b872e5728500f0f65bc8252e34bdadc4efdb228d227506e9225.mp3",
+    "hash": "12ae97fde30e8b872e5728500f0f65bc8252e34bdadc4efdb228d227506e9225",
     "source": "act1/dinner/turbo:25",
     "speaker": "manager",
     "text": "こんな時に飯の心配すんな！！",
     "performance": "normal",
-    "model": "eleven_v3"
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 2.429388
+    }
   },
   "[\"manager\",\"腹減ってんなら俺をパシれ！\",\"normal\",false]": {
-    "file": "assets/voices/637e19d8617218ae7f3351df73703c9b6a99a60fb4080e9dc5f694c829b396be.mp3",
-    "hash": "637e19d8617218ae7f3351df73703c9b6a99a60fb4080e9dc5f694c829b396be",
+    "file": "assets/voices/157a0d933ffeb2783a1f8e97599e7b05a1825a3bb7571ff313f2c567e8a8afe6.mp3",
+    "hash": "157a0d933ffeb2783a1f8e97599e7b05a1825a3bb7571ff313f2c567e8a8afe6",
     "source": "act1/dinner/show:0",
     "speaker": "manager",
     "text": "腹減ってんなら俺をパシれ！",
     "performance": "normal",
-    "model": "eleven_v3"
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 2.115918
+    }
   },
   "[\"manager\",\"お前にコンロ使わせるよりマシだろ。何食いたい？\",\"normal\",false]": {
     "file": "assets/voices/7b523eedd80e53356a059a807986379e99a626a1dd32b82fbe2078c7bfb9d2f5.mp3",
@@ -2206,13 +2570,18 @@ export const VOICE_MANIFEST = {
     "model": "eleven_v3"
   },
   "[\"manager\",\"遠慮って言葉、知ってるか？\",\"normal\",false]": {
-    "file": "assets/voices/fa22f6ea53e951f7f649427537a97fe9890bf407834c787693373a425ea93cdc.mp3",
-    "hash": "fa22f6ea53e951f7f649427537a97fe9890bf407834c787693373a425ea93cdc",
+    "file": "assets/voices/c2c7a45cd5f5403f710d43dafcf17d8aa8bc15139250f6b15dd0a61425eeb1c0.mp3",
+    "hash": "c2c7a45cd5f5403f710d43dafcf17d8aa8bc15139250f6b15dd0a61425eeb1c0",
     "source": "act1/dinner/show:4",
     "speaker": "manager",
     "text": "遠慮って言葉、知ってるか？",
     "performance": "normal",
-    "model": "eleven_v3"
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 2.324898
+    }
   },
   "[\"manager\",\"……ったく。絶対に火使うなよ！ 弁当買ってくるから！\",\"normal\",false]": {
     "file": "assets/voices/6a65bb1c5ed9b7241f7acf238b4e9bebdac272a2561cb774b614f0e442b97ebc.mp3",
@@ -2224,13 +2593,18 @@ export const VOICE_MANIFEST = {
     "model": "eleven_v3"
   },
   "[\"manager\",\"……ん？ なんだ、あの煙……。\",\"normal\",false]": {
-    "file": "assets/voices/26d649920d4e0db523de397bdadc5d9270d8976c9040fb794db2b5029ded208c.mp3",
-    "hash": "26d649920d4e0db523de397bdadc5d9270d8976c9040fb794db2b5029ded208c",
+    "file": "assets/voices/30eaaa9a56b1f33fb63f519ce798f982cce084379408022aabdffc52cb5e32a7.mp3",
+    "hash": "30eaaa9a56b1f33fb63f519ce798f982cce084379408022aabdffc52cb5e32a7",
     "source": "act1/dinner/show:19",
     "speaker": "manager",
     "text": "……ん？ なんだ、あの煙……。",
     "performance": "normal",
-    "model": "eleven_v3"
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 2.56
+    }
   },
   "[\"manager\",\"……って、おい！！ 俺のアパートじゃねぇか！！\",\"normal\",false]": {
     "file": "assets/voices/687f096559fc1ea8563d0d92c2cf04dfbb59a1cb8fcafdc678d04326eecf3c0f.repair.mp3",
@@ -2251,13 +2625,18 @@ export const VOICE_MANIFEST = {
     }
   },
   "[\"manager\",\"モク！！ 起きろ！！ 火事だぞ！！\",\"normal\",false]": {
-    "file": "assets/voices/1a2c0f66e30ea6da658b1dcd885d30144a31a650013e57b29e6ba3433694ffa6.mp3",
-    "hash": "1a2c0f66e30ea6da658b1dcd885d30144a31a650013e57b29e6ba3433694ffa6",
+    "file": "assets/voices/8c17b14aa5eeb96c6a0f1c1ed725ccb17721bba52b871c5d5b1a1d082d6fbb35.mp3",
+    "hash": "8c17b14aa5eeb96c6a0f1c1ed725ccb17721bba52b871c5d5b1a1d082d6fbb35",
     "source": "act1/dinner/show:22",
     "speaker": "manager",
     "text": "モク！！ 起きろ！！ 火事だぞ！！",
     "performance": "normal",
-    "model": "eleven_v3"
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 2.690612
+    }
   },
   "[\"manager\",\"買い物すら行けてねぇよ！！ お前、火使ったな！？\",\"normal\",false]": {
     "file": "assets/voices/8ddd8b8f1f114aee70cf18b4558e578ce68143186ea4f04ac3c6456fac8afcd1.mp3",
@@ -2269,13 +2648,18 @@ export const VOICE_MANIFEST = {
     "model": "eleven_v3"
   },
   "[\"manager\",\"あれだけ使うなって言っただろうが！！\",\"normal\",false]": {
-    "file": "assets/voices/afc17642be1f554e5fde90231fd47c4ddde37a0ba4356a53a09a1bbd3e5796c9.mp3",
-    "hash": "afc17642be1f554e5fde90231fd47c4ddde37a0ba4356a53a09a1bbd3e5796c9",
+    "file": "assets/voices/2d34e391b7b1ea45b86faeaa067c1edb0a2b73f9ad59b1ac1562b958db466210.mp3",
+    "hash": "2d34e391b7b1ea45b86faeaa067c1edb0a2b73f9ad59b1ac1562b958db466210",
     "source": "act1/dinner/show:26",
     "speaker": "manager",
     "text": "あれだけ使うなって言っただろうが！！",
     "performance": "normal",
-    "model": "eleven_v3"
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 2.35102
+    }
   },
   "[\"manager\",\"アパート燃やしといて弁当の心配かよ！！\",\"normal\",false]": {
     "file": "assets/voices/16622ffb74333345644a1e8e6906534ed9b755ecb10d0d283cde329c51daaebf.mp3",
@@ -2296,31 +2680,46 @@ export const VOICE_MANIFEST = {
     "model": "eleven_v3"
   },
   "[\"manager\",\"……なんだ？ 何が起きた……？\",\"inner\",false]": {
-    "file": "assets/voices/9c5a65cbe20d60ce73f67dcedfbf58d72c090d255552ec39cb9fb75c383edb99.mp3",
-    "hash": "9c5a65cbe20d60ce73f67dcedfbf58d72c090d255552ec39cb9fb75c383edb99",
+    "file": "assets/voices/c0a8620d9d9b0cce3708dae50af58dd7d4bb532fd0d6083ab37bb8962e4895c7.mp3",
+    "hash": "c0a8620d9d9b0cce3708dae50af58dd7d4bb532fd0d6083ab37bb8962e4895c7",
     "source": "act1/runtime/attempt-1/ash/trash/rewind/rewind:4",
     "speaker": "manager",
     "text": "……なんだ？ 何が起きた……？",
     "performance": "inner",
-    "model": "eleven_v3"
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 2.089796
+    }
   },
   "[\"manager\",\"……はっ！ はぁっ……はぁっ……！\",\"normal\",false]": {
-    "file": "assets/voices/c1e0f49cc398c30ebd35a01034dbfe929383d6483fbca9fffddce0f1f523b0ff.mp3",
-    "hash": "c1e0f49cc398c30ebd35a01034dbfe929383d6483fbca9fffddce0f1f523b0ff",
+    "file": "assets/voices/2f5cde868721ca47d2b97beee0ccf91bbae060829a525248e6cda6deb828ab0c.mp3",
+    "hash": "2f5cde868721ca47d2b97beee0ccf91bbae060829a525248e6cda6deb828ab0c",
     "source": "act1/runtime/attempt-1/ash/trash/rewind/rewind:6",
     "speaker": "manager",
     "text": "……はっ！ はぁっ……はぁっ……！",
     "performance": "normal",
-    "model": "eleven_v3"
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 2.481633
+    }
   },
   "[\"manager\",\"……火は！？ モクはどこだ！？\",\"normal\",false]": {
-    "file": "assets/voices/e3990c3b41e15c1449e140cea7a7ee129e96de7835ae17680e7218fc41fa5d65.mp3",
-    "hash": "e3990c3b41e15c1449e140cea7a7ee129e96de7835ae17680e7218fc41fa5d65",
+    "file": "assets/voices/532872ee4a9474f29e047432a2ae4774c6368f90173ff44a8705b16d9710ecac.mp3",
+    "hash": "532872ee4a9474f29e047432a2ae4774c6368f90173ff44a8705b16d9710ecac",
     "source": "act1/runtime/attempt-1/ash/trash/rewind/rewind:7",
     "speaker": "manager",
     "text": "……火は！？ モクはどこだ！？",
     "performance": "normal",
-    "model": "eleven_v3"
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 2.037551
+    }
   },
   "[\"manager\",\"……モク！？\",\"normal\",false]": {
     "file": "assets/voices/9f10211e2aeee065034fb0b324eb25956665c0f4744b316ae4f027477ed4f43f.mp3",
@@ -2332,13 +2731,18 @@ export const VOICE_MANIFEST = {
     "model": "eleven_v3"
   },
   "[\"manager\",\"お前……無事なのか！？\",\"normal\",false]": {
-    "file": "assets/voices/625606ad9ef1c028b9eb7dc78ccd1dfb5bd859f2bcbee7b83cb03321050f46cd.mp3",
-    "hash": "625606ad9ef1c028b9eb7dc78ccd1dfb5bd859f2bcbee7b83cb03321050f46cd",
+    "file": "assets/voices/627f0e38357e83465f71c2e7d72739094cf78c56d83aed861a3353570aaabae9.mp3",
+    "hash": "627f0e38357e83465f71c2e7d72739094cf78c56d83aed861a3353570aaabae9",
     "source": "act1/runtime/attempt-1/ash/trash/rewind/rewind:11",
     "speaker": "manager",
     "text": "お前……無事なのか！？",
     "performance": "normal",
-    "model": "eleven_v3"
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 1.906939
+    }
   },
   "[\"manager\",\"いや、だって……さっきまで火事で……！\",\"normal\",false]": {
     "file": "assets/voices/00482ce7cb0b73b4592a51f39d810808ff3f4492d8330a5b35d9171da4cf0f20.mp3",
@@ -2404,49 +2808,67 @@ export const VOICE_MANIFEST = {
     "model": "eleven_v3"
   },
   "[\"manager\",\"……戻ってる？ 時間が……？\",\"inner\",false]": {
-    "file": "assets/voices/a6b8b5caa3575983f561860ca7361849ed0949d3d0ee21cbbe68925d2f97202e.repair.mp3",
-    "hash": "a6b8b5caa3575983f561860ca7361849ed0949d3d0ee21cbbe68925d2f97202e",
+    "file": "assets/voices/557c7036dd058c5350fdd9c2a2a1a740737ae98efdf62b848eb6564b37e5d363.mp3",
+    "hash": "557c7036dd058c5350fdd9c2a2a1a740737ae98efdf62b848eb6564b37e5d363",
     "source": "act1/runtime/attempt-1/ash/trash/rewind/rewind:11",
     "speaker": "manager",
     "text": "……戻ってる？ 時間が……？",
     "performance": "inner",
-    "model": "eleven_v3",
-    "repairReview": true,
-    "repairComment": "再生成。戸惑いを保ちながら声を明瞭に前へ出す。",
+    "model": "irodori-tts-v5",
     "audioMastering": {
       "integratedLUFS": -18,
       "truePeakDBTP": -6,
       "tailPaddingSeconds": 0.25,
       "fadeInSeconds": 0.004,
       "fadeOutSeconds": 0.016
+    },
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 2.507755
     }
   },
   "[\"manager\",\"……ああ。そうだな……。\",\"normal\",false]": {
-    "file": "assets/voices/c88a0427c81f105660bad2748ceaf1de9ed0702d3d8763e121a449cdf9a212d3.mp3",
-    "hash": "c88a0427c81f105660bad2748ceaf1de9ed0702d3d8763e121a449cdf9a212d3",
+    "file": "assets/voices/5aacd15c63a1c858c48f50ab738fadc93f8e612c98d931baa90c53785ce440c2.mp3",
+    "hash": "5aacd15c63a1c858c48f50ab738fadc93f8e612c98d931baa90c53785ce440c2",
     "source": "act1/runtime/attempt-1/ash/trash/rewind/rewind:25",
     "speaker": "manager",
     "text": "……ああ。そうだな……。",
     "performance": "normal",
-    "model": "eleven_v3"
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 1.828571
+    }
   },
   "[\"manager\",\"……もし、また同じことが起きたら？\",\"inner\",false]": {
-    "file": "assets/voices/792ed5f238759ddec9696d626cd7e74a71c7956b8c7fdbd73b793362dce3d74f.mp3",
-    "hash": "792ed5f238759ddec9696d626cd7e74a71c7956b8c7fdbd73b793362dce3d74f",
+    "file": "assets/voices/5e1db96ad2b3c7723015c1ce75d21632d1c63fb820aa9b9384769a1fac5985ad.mp3",
+    "hash": "5e1db96ad2b3c7723015c1ce75d21632d1c63fb820aa9b9384769a1fac5985ad",
     "source": "act1/runtime/attempt-1/ash/trash/rewind/rewind:27",
     "speaker": "manager",
     "text": "……もし、また同じことが起きたら？",
     "performance": "inner",
-    "model": "eleven_v3"
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 2.35102
+    }
   },
   "[\"manager\",\"……もし、今度は逃げられなかったら？\",\"inner\",false]": {
-    "file": "assets/voices/eabb8beacec3b6017fa9e4c9217df0bc575ec879d60c5606dcd41c8d759771ec.mp3",
-    "hash": "eabb8beacec3b6017fa9e4c9217df0bc575ec879d60c5606dcd41c8d759771ec",
+    "file": "assets/voices/c808e3c2adc83e36191b1880228c6e2dd69615f6d4d84a6379653b672bede748.mp3",
+    "hash": "c808e3c2adc83e36191b1880228c6e2dd69615f6d4d84a6379653b672bede748",
     "source": "act1/runtime/attempt-1/ash/trash/rewind/rewind:28",
     "speaker": "manager",
     "text": "……もし、今度は逃げられなかったら？",
     "performance": "inner",
-    "model": "eleven_v3"
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 2.507755
+    }
   },
   "[\"manager\",\"……あいつは覚えてない。俺だけが、あの火事を覚えてる。\",\"inner\",false]": {
     "file": "assets/voices/7f78c15166681ef886a7ef9afb07fea35525a98da58d13b161444c58e7b73e50.mp3",
@@ -2485,13 +2907,21 @@ export const VOICE_MANIFEST = {
     "model": "eleven_v3"
   },
   "[\"manager\",\"……火の始末だけは、ちゃんとしてくれよ。\",\"normal\",false]": {
-    "file": "assets/voices/696301b0e525ced24285a6c0eec7be93a6c819ab4096b654d3a945e543ebfde8.mp3",
-    "hash": "696301b0e525ced24285a6c0eec7be93a6c819ab4096b654d3a945e543ebfde8",
+    "file": "assets/voices/152e85b458fb45e6d59893f4c6a168df2a6013c6c57d9d1d5cf97653a108c503.mp3",
+    "hash": "152e85b458fb45e6d59893f4c6a168df2a6013c6c57d9d1d5cf97653a108c503",
     "source": "act1/runtime/attempt-1/ash/trash/rewind/rewind:35",
     "speaker": "manager",
     "text": "……火の始末だけは、ちゃんとしてくれよ。",
     "performance": "normal",
-    "model": "eleven_v3"
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 2.481633
+    },
+    "reviewRevision": "stage5-acoustics",
+    "repairComment": "「火の始末だけは、ちゃんとしてくれよ」の末尾が音の残った位置で終わっていた。語尾後の余裕がある再収録を選び、台詞の続きも再照合。",
+    "repairReview": true
   },
   "[\"manager\",\"……そうかよ。\",\"normal\",false]": {
     "file": "assets/voices/5bd94286149b404c50eae77f4ba147d69826e31fe471e8bc71bf0beb0100f94d.mp3",
@@ -2503,13 +2933,18 @@ export const VOICE_MANIFEST = {
     "model": "eleven_v3"
   },
   "[\"manager\",\"……絶対に、もう燃やさせねぇ。\",\"inner\",false]": {
-    "file": "assets/voices/8b1793d7cc1bc01cbce0ec37a6b09b1b1e1e868492f824ae7c66c0dcd37333ec.mp3",
-    "hash": "8b1793d7cc1bc01cbce0ec37a6b09b1b1e1e868492f824ae7c66c0dcd37333ec",
+    "file": "assets/voices/19e196f8f1f9bf23f79205920b82a3aa17596c96381723c84bfc0d3ffb831b33.mp3",
+    "hash": "19e196f8f1f9bf23f79205920b82a3aa17596c96381723c84bfc0d3ffb831b33",
     "source": "act1/runtime/attempt-1/ash/trash/rewind/rewind:38",
     "speaker": "manager",
     "text": "……絶対に、もう燃やさせねぇ。",
     "performance": "inner",
-    "model": "eleven_v3"
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 2.403265
+    }
   },
   "[\"manager\",\"…………は？\",\"normal\",false]": {
     "file": "assets/voices/7fea3445fce839dfacff475427922149574d99461bb89ae126f4d520d7cb30f5.mp3",
@@ -2521,13 +2956,18 @@ export const VOICE_MANIFEST = {
     "model": "eleven_v3"
   },
   "[\"manager\",\"お、お前……生きてるのか！？\",\"normal\",false]": {
-    "file": "assets/voices/c40a8436775ab8bab3792a899f78359cf9e7a772e59d449ecfad38617885cbe6.mp3",
-    "hash": "c40a8436775ab8bab3792a899f78359cf9e7a772e59d449ecfad38617885cbe6",
+    "file": "assets/voices/5db2412846c71b2818dc1dafc617a3df5b850bf2256c522b63a9e8b94c640949.mp3",
+    "hash": "5db2412846c71b2818dc1dafc617a3df5b850bf2256c522b63a9e8b94c640949",
     "source": "act1/runtime/attempt-1/ash/trash/restart/rewind:3",
     "speaker": "manager",
     "text": "お、お前……生きてるのか！？",
     "performance": "normal",
-    "model": "eleven_v3"
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 2.690612
+    }
   },
   "[\"manager\",\"いや、だって……ここ、燃えて……！\",\"normal\",false]": {
     "file": "assets/voices/59a3e87d48c28b60e03552684894b0b12642f34b7fc07a7b01d35513bd2b2066.mp3",
@@ -2557,40 +2997,60 @@ export const VOICE_MANIFEST = {
     "model": "eleven_v3"
   },
   "[\"manager\",\"全部、覚えてる。\",\"inner\",false]": {
-    "file": "assets/voices/cf06ceaa66c08d83d8697f60c908991477c48fb8aa2b1bfc0e30c8266dce5599.mp3",
-    "hash": "cf06ceaa66c08d83d8697f60c908991477c48fb8aa2b1bfc0e30c8266dce5599",
+    "file": "assets/voices/8445241e8aa2734b25469ab5a61632e1abcfddf5f0ef9ed938231308b3671d0d.mp3",
+    "hash": "8445241e8aa2734b25469ab5a61632e1abcfddf5f0ef9ed938231308b3671d0d",
     "source": "act1/runtime/attempt-1/ash/trash/restart/rewind:9",
     "speaker": "manager",
     "text": "全部、覚えてる。",
     "performance": "inner",
-    "model": "eleven_v3"
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 1.358367
+    }
   },
   "[\"manager\",\"……お前、さっき灰皿どうした？\",\"normal\",false]": {
-    "file": "assets/voices/3a51ae8832e18167c508aecb336a3656877612148e31abc2c8045169920765d1.mp3",
-    "hash": "3a51ae8832e18167c508aecb336a3656877612148e31abc2c8045169920765d1",
+    "file": "assets/voices/9557c9267a1eb09de0938e80c86d68ccc747c785df37cdf490f7684928317f36.mp3",
+    "hash": "9557c9267a1eb09de0938e80c86d68ccc747c785df37cdf490f7684928317f36",
     "source": "act1/runtime/attempt-1/ash/trash/restart/rewind:11",
     "speaker": "manager",
     "text": "……お前、さっき灰皿どうした？",
     "performance": "normal",
-    "model": "eleven_v3"
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 2.35102
+    }
   },
   "[\"manager\",\"いや、そうじゃなくて……！\",\"normal\",false]": {
-    "file": "assets/voices/05b963e6b2bae4192a6a4e81f6a7706824b9af6346cb4491c0a485ec88c8d9b6.mp3",
-    "hash": "05b963e6b2bae4192a6a4e81f6a7706824b9af6346cb4491c0a485ec88c8d9b6",
+    "file": "assets/voices/575275505081e0e8cf3c223e487c4a62217dd42d92cf082dc6308e00c1987cb7.mp3",
+    "hash": "575275505081e0e8cf3c223e487c4a62217dd42d92cf082dc6308e00c1987cb7",
     "source": "act1/runtime/attempt-1/ash/trash/restart/rewind:13",
     "speaker": "manager",
     "text": "いや、そうじゃなくて……！",
     "performance": "normal",
-    "model": "eleven_v3"
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 1.724082
+    }
   },
   "[\"manager\",\"……時間が、戻ってる？\",\"inner\",false]": {
-    "file": "assets/voices/2eb8b5941fcf5a88b2057daafa8f54cbed861cb1845424fc57430c03c4a6d22f.mp3",
-    "hash": "2eb8b5941fcf5a88b2057daafa8f54cbed861cb1845424fc57430c03c4a6d22f",
+    "file": "assets/voices/29136ff036ece9c17ef348acb20ce45c4b9212cbc3821cd91698079f8ee1cfc8.mp3",
+    "hash": "29136ff036ece9c17ef348acb20ce45c4b9212cbc3821cd91698079f8ee1cfc8",
     "source": "act1/runtime/attempt-1/ash/trash/restart/rewind:16",
     "speaker": "manager",
     "text": "……時間が、戻ってる？",
     "performance": "inner",
-    "model": "eleven_v3"
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 1.959184
+    }
   },
   "[\"manager\",\"あのとき俺が、まともな指示を出していれば……。\",\"inner\",false]": {
     "file": "assets/voices/e714a1e427585ff2b01703dc726cb81de43335ae6c1af0efb8f65d856111afee.mp3",
@@ -2611,22 +3071,32 @@ export const VOICE_MANIFEST = {
     "model": "eleven_v3"
   },
   "[\"manager\",\"……いや、なんでもない。\",\"normal\",false]": {
-    "file": "assets/voices/738c145f01d50996495aee72b1e3df568a5c56e2cbb013ec8ab607034cd8514f.mp3",
-    "hash": "738c145f01d50996495aee72b1e3df568a5c56e2cbb013ec8ab607034cd8514f",
+    "file": "assets/voices/d6d6a52d1b2d919f0e7deafeda7fb092ba3abf47c90403776afdccdffb2cd17e.mp3",
+    "hash": "d6d6a52d1b2d919f0e7deafeda7fb092ba3abf47c90403776afdccdffb2cd17e",
     "source": "act1/runtime/attempt-1/ash/trash/restart/rewind:20",
     "speaker": "manager",
     "text": "……いや、なんでもない。",
     "performance": "normal",
-    "model": "eleven_v3"
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 1.750204
+    }
   },
   "[\"manager\",\"とりあえず……生きててよかった。\",\"normal\",false]": {
-    "file": "assets/voices/572071fb6d20dc904faf5ee9e5e0ae241e25bbccb50f6e6b668f95119756b674.mp3",
-    "hash": "572071fb6d20dc904faf5ee9e5e0ae241e25bbccb50f6e6b668f95119756b674",
+    "file": "assets/voices/baea3905d284239eaafba7b2fe88ad19934ff5c002f345083004a1d3543b6457.mp3",
+    "hash": "baea3905d284239eaafba7b2fe88ad19934ff5c002f345083004a1d3543b6457",
     "source": "act1/runtime/attempt-1/ash/trash/restart/rewind:21",
     "speaker": "manager",
     "text": "とりあえず……生きててよかった。",
     "performance": "normal",
-    "model": "eleven_v3"
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 2.638367
+    }
   },
   "[\"manager\",\"……もう二度と、あんな光景は見たくねぇ。\",\"inner\",false]": {
     "file": "assets/voices/626982746163ba94fa0c1c7925f3002ce9b75995ab69e60c0fb6ec3841581309.mp3",
@@ -2683,13 +3153,18 @@ export const VOICE_MANIFEST = {
     "model": "eleven_v3"
   },
   "[\"manager\",\"こっちは何回も会ってんだよ……。\",\"normal\",false]": {
-    "file": "assets/voices/62f8b8a76f912ca0e5a53465a574a5fba583dccce405d9fb71e81cc369953849.mp3",
-    "hash": "62f8b8a76f912ca0e5a53465a574a5fba583dccce405d9fb71e81cc369953849",
+    "file": "assets/voices/1a398f7b1e1ad61cee77fe42441de81c83066f724cfb397d994ebab17ec9c818.mp3",
+    "hash": "1a398f7b1e1ad61cee77fe42441de81c83066f724cfb397d994ebab17ec9c818",
     "source": "act1/runtime/attempt-2/ash/trash/restart/rewind:3",
     "speaker": "manager",
     "text": "こっちは何回も会ってんだよ……。",
     "performance": "normal",
-    "model": "eleven_v3"
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 2.194286
+    }
   },
   "[\"manager\",\"……生き残った。\",\"normal\",false]": {
     "file": "assets/voices/d551a3b35d7b3cbc9fa83bc9f8f61cf598d3ba7a6ad94293be12db1a35a5a171.mp3",
@@ -2701,58 +3176,81 @@ export const VOICE_MANIFEST = {
     "model": "eleven_v3"
   },
   "[\"manager\",\"このアパートだよ！\",\"normal\",false]": {
-    "file": "assets/voices/8f23f08024b7e0e21964c010e2f6edb5d29c63e82c0ee17df52ec74f4c01431e.repair.mp3",
-    "hash": "8f23f08024b7e0e21964c010e2f6edb5d29c63e82c0ee17df52ec74f4c01431e",
+    "file": "assets/voices/b960c7ba030de62683e35522850e7d4f84c2cfe6915199151d96c4036c7e373f.mp3",
+    "hash": "b960c7ba030de62683e35522850e7d4f84c2cfe6915199151d96c4036c7e373f",
     "source": "act1/runtime/attempt-2/ash/water/dinner/coronation/epilogue:3",
     "speaker": "manager",
     "text": "このアパートだよ！",
     "performance": "normal",
-    "model": "eleven_v3",
-    "repairReview": true,
-    "repairComment": "再生成。優しい言い方から勢いのある強めのツッコミへ。",
+    "model": "irodori-tts-v5",
     "audioMastering": {
       "integratedLUFS": -18,
       "truePeakDBTP": -6,
       "tailPaddingSeconds": 0.25,
       "fadeInSeconds": 0.004,
       "fadeOutSeconds": 0.016
+    },
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 1.436735
     }
   },
   "[\"manager\",\"そういう意味じゃねぇよ……。\",\"normal\",false]": {
-    "file": "assets/voices/3093249211336a888606c68cde9ee3c328521747e3df78a449332579b2f71ffd.mp3",
-    "hash": "3093249211336a888606c68cde9ee3c328521747e3df78a449332579b2f71ffd",
+    "file": "assets/voices/7b0a927c4e8d405c83537bbbc29d2a571b21235bc821f7702ed9433d06665a47.mp3",
+    "hash": "7b0a927c4e8d405c83537bbbc29d2a571b21235bc821f7702ed9433d06665a47",
     "source": "act1/runtime/attempt-2/ash/water/dinner/coronation/epilogue:5",
     "speaker": "manager",
     "text": "そういう意味じゃねぇよ……。",
     "performance": "normal",
-    "model": "eleven_v3"
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 1.750204
+    }
   },
   "[\"manager\",\"……朝9時だぞ。\",\"normal\",false]": {
-    "file": "assets/voices/fa9a372a326c640fc875e878c3c8b8962209bc7fe27e94dd4fb77bcb95fa655b.mp3",
-    "hash": "fa9a372a326c640fc875e878c3c8b8962209bc7fe27e94dd4fb77bcb95fa655b",
+    "file": "assets/voices/de2e71a60d426be0a3090a54aac67e354aa4d726adf3a0e8f87a37fb3ca5d4f7.mp3",
+    "hash": "de2e71a60d426be0a3090a54aac67e354aa4d726adf3a0e8f87a37fb3ca5d4f7",
     "source": "act1/runtime/attempt-2/ash/water/dinner/coronation/epilogue:7",
     "speaker": "manager",
     "text": "……朝9時だぞ。",
     "performance": "normal",
-    "model": "eleven_v3"
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 1.306122
+    }
   },
   "[\"manager\",\"じゃあなんで酒飲んでんだよ！\",\"normal\",false]": {
-    "file": "assets/voices/08b154484aa36c887e28ab897f3dda972ddab7f857cf6522330bed6c74afa178.mp3",
-    "hash": "08b154484aa36c887e28ab897f3dda972ddab7f857cf6522330bed6c74afa178",
+    "file": "assets/voices/80101640115e059db6e7ed7f954714a6463ca7b4f2eaa8751539b36b050b1193.mp3",
+    "hash": "80101640115e059db6e7ed7f954714a6463ca7b4f2eaa8751539b36b050b1193",
     "source": "act1/runtime/attempt-2/ash/water/dinner/coronation/epilogue:9",
     "speaker": "manager",
     "text": "じゃあなんで酒飲んでんだよ！",
     "performance": "normal",
-    "model": "eleven_v3"
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 2.089796
+    }
   },
   "[\"manager\",\"誰のせいだと思ってんだ……。\",\"weary\",false]": {
-    "file": "assets/voices/60e56e578bcb22f70dfac704810dec6e0778461e506b98564a146e706c537ec8.mp3",
-    "hash": "60e56e578bcb22f70dfac704810dec6e0778461e506b98564a146e706c537ec8",
+    "file": "assets/voices/125b87d5dc4d26964864da2b356b6a19025f50e261797afd81502b6b9b4874c4.mp3",
+    "hash": "125b87d5dc4d26964864da2b356b6a19025f50e261797afd81502b6b9b4874c4",
     "source": "act1/runtime/attempt-2/ash/water/dinner/coronation/epilogue:12",
     "speaker": "manager",
     "text": "誰のせいだと思ってんだ……。",
     "performance": "weary",
-    "model": "eleven_v3"
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 1.959184
+    }
   },
   "[\"manager\",\"ぶっ飛ばすぞ！！\",\"normal\",false]": {
     "file": "assets/voices/55c5e1463d9fe44a99c2c1831b387a1c942bdded3129d4100a0d177e012784c1.mp3",
@@ -2782,21 +3280,24 @@ export const VOICE_MANIFEST = {
     "model": "eleven_v3"
   },
   "[\"manager\",\"笑ってねぇよ。\",\"normal\",false]": {
-    "file": "assets/voices/529ec3ed242cc37e035b62843a5c2e6ffd22146c624495cfe003a2972b860c7e.repair.mp3",
-    "hash": "529ec3ed242cc37e035b62843a5c2e6ffd22146c624495cfe003a2972b860c7e",
+    "file": "assets/voices/f2b1abc0762f3117eedef4ee2c3fc3b41f854dd9f8c057501f86abd8d3f1db5e.mp3",
+    "hash": "f2b1abc0762f3117eedef4ee2c3fc3b41f854dd9f8c057501f86abd8d3f1db5e",
     "source": "act1/runtime/attempt-2/ash/water/dinner/coronation/epilogue:19",
     "speaker": "manager",
     "text": "笑ってねぇよ。",
     "performance": "normal",
-    "model": "eleven_v3",
-    "repairReview": true,
-    "repairComment": "再生成。自然な反論として抑揚を強める。",
+    "model": "irodori-tts-v5",
     "audioMastering": {
       "integratedLUFS": -18,
       "truePeakDBTP": -6,
       "tailPaddingSeconds": 0.25,
       "fadeInSeconds": 0.004,
       "fadeOutSeconds": 0.016
+    },
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 1.227755
     }
   },
   "[\"manager\",\"せっかくいい気分だったのに台無しだよ！\",\"normal\",false]": {
@@ -2809,22 +3310,32 @@ export const VOICE_MANIFEST = {
     "model": "eleven_v3"
   },
   "[\"manager\",\"ん？ 郵便？\",\"normal\",false]": {
-    "file": "assets/voices/c6ae81816dd40957bfebc2f852aa338d09d5751de07a78ca3ea6ee8ee3606562.mp3",
-    "hash": "c6ae81816dd40957bfebc2f852aa338d09d5751de07a78ca3ea6ee8ee3606562",
+    "file": "assets/voices/f76de39e89453c260a7f2b1726ec255772ff422595f03fefb14ee284bd8f4c2a.mp3",
+    "hash": "f76de39e89453c260a7f2b1726ec255772ff422595f03fefb14ee284bd8f4c2a",
     "source": "act1/runtime/attempt-2/ash/water/dinner/coronation/epilogue:24",
     "speaker": "manager",
     "text": "ん？ 郵便？",
     "performance": "normal",
-    "model": "eleven_v3"
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 1.567347
+    }
   },
   "[\"manager\",\"わかったよ。ちょっと行ってくる。\",\"normal\",false]": {
-    "file": "assets/voices/adb9e7c244ea15a74b34d47040b9fbbafab61132f00097cea44fc0d74b23fc80.mp3",
-    "hash": "adb9e7c244ea15a74b34d47040b9fbbafab61132f00097cea44fc0d74b23fc80",
+    "file": "assets/voices/1fbf0ce7b4e5abff9e438e35b25584f313cfab0fd6de7e911c20aa05733cda70.mp3",
+    "hash": "1fbf0ce7b4e5abff9e438e35b25584f313cfab0fd6de7e911c20aa05733cda70",
     "source": "act1/runtime/attempt-2/ash/water/dinner/coronation/epilogue:26",
     "speaker": "manager",
     "text": "わかったよ。ちょっと行ってくる。",
     "performance": "normal",
-    "model": "eleven_v3"
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 2.194286
+    }
   },
   "[\"manager\",\"どうもー。\",\"normal\",false]": {
     "file": "assets/voices/6f0ded09bfb77732fae3caa3ebc4ccac08b4de6ad6b84cf08213313e192d8239.mp3",
@@ -2836,67 +3347,95 @@ export const VOICE_MANIFEST = {
     "model": "eleven_v3"
   },
   "[\"manager\",\"……入居申込書？\",\"normal\",false]": {
-    "file": "assets/voices/cee899bc510c69e5d8949abcf50c7fe78498b876893a46446d69967fb6e34f71.repair.mp3",
-    "hash": "cee899bc510c69e5d8949abcf50c7fe78498b876893a46446d69967fb6e34f71",
+    "file": "assets/voices/f05d2eb62facbbe72dae25ca872e78a201bf979d93467ce6b5c324e262b6e30c.mp3",
+    "hash": "f05d2eb62facbbe72dae25ca872e78a201bf979d93467ce6b5c324e262b6e30c",
     "source": "act1/runtime/attempt-2/ash/water/dinner/coronation/epilogue:30",
     "speaker": "manager",
     "text": "……入居申込書？",
     "performance": "normal",
-    "model": "eleven_v3",
-    "repairReview": true,
-    "repairComment": "再生成。入居申込書への驚きと疑問を自然な抑揚で表現。",
+    "model": "irodori-tts-v5",
     "audioMastering": {
       "integratedLUFS": -18,
       "truePeakDBTP": -6,
       "tailPaddingSeconds": 0.25,
       "fadeInSeconds": 0.004,
       "fadeOutSeconds": 0.016
+    },
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 1.724082
     }
   },
   "[\"manager\",\"こんなボロアパートに？\",\"normal\",false]": {
-    "file": "assets/voices/5151854ffbc6e33e1fbf4d5887d9dc3724d6322921c2b415dea1539aeb12573a.mp3",
-    "hash": "5151854ffbc6e33e1fbf4d5887d9dc3724d6322921c2b415dea1539aeb12573a",
+    "file": "assets/voices/bbb83a9ed68cd5eb6e556feeeb09165c0d4d7a6e697d53dc48910079c202b946.mp3",
+    "hash": "bbb83a9ed68cd5eb6e556feeeb09165c0d4d7a6e697d53dc48910079c202b946",
     "source": "act1/runtime/attempt-2/ash/water/dinner/coronation/epilogue:31",
     "speaker": "manager",
     "text": "こんなボロアパートに？",
     "performance": "normal",
-    "model": "eleven_v3"
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 1.645714
+    }
   },
   "[\"manager\",\"入居希望者だってさ。\",\"normal\",false]": {
-    "file": "assets/voices/19f2523ea3a6ad7bb95fd755825c669bc7afe17488cbfda2e81ca5a58541a235.mp3",
-    "hash": "19f2523ea3a6ad7bb95fd755825c669bc7afe17488cbfda2e81ca5a58541a235",
+    "file": "assets/voices/f17d20eb728a4edfec7fa583489a488bce46033bf409a26e824b590a0172e2e5.mp3",
+    "hash": "f17d20eb728a4edfec7fa583489a488bce46033bf409a26e824b590a0172e2e5",
     "source": "act1/runtime/attempt-2/ash/water/dinner/coronation/epilogue:34",
     "speaker": "manager",
     "text": "入居希望者だってさ。",
     "performance": "normal",
-    "model": "eleven_v3"
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 1.750204
+    }
   },
   "[\"manager\",\"お前も住んでんだろ！！\",\"normal\",false]": {
-    "file": "assets/voices/b6b015d13da5b596f51b73f76f6f9acc512686d2694eb8048aeda33c7f0791db.mp3",
-    "hash": "b6b015d13da5b596f51b73f76f6f9acc512686d2694eb8048aeda33c7f0791db",
+    "file": "assets/voices/2c6cc74f784e901112047a739e943452f94adb24b7ae0c364bc648b7e8dd1c83.mp3",
+    "hash": "2c6cc74f784e901112047a739e943452f94adb24b7ae0c364bc648b7e8dd1c83",
     "source": "act1/runtime/attempt-2/ash/water/dinner/coronation/epilogue:36",
     "speaker": "manager",
     "text": "お前も住んでんだろ！！",
     "performance": "normal",
-    "model": "eleven_v3"
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 1.645714
+    }
   },
   "[\"manager\",\"自覚あったのかよ！\",\"normal\",false]": {
-    "file": "assets/voices/a30a66260a7cb375a8396e160aa7dbea378fbf80bc583ac5f459796700fea94a.mp3",
-    "hash": "a30a66260a7cb375a8396e160aa7dbea378fbf80bc583ac5f459796700fea94a",
+    "file": "assets/voices/985a0b4248872d260c5a1ebc39baad0a69a454c9cd9d329f26272c4403c99d33.mp3",
+    "hash": "985a0b4248872d260c5a1ebc39baad0a69a454c9cd9d329f26272c4403c99d33",
     "source": "act1/runtime/attempt-2/ash/water/dinner/coronation/epilogue:38",
     "speaker": "manager",
     "text": "自覚あったのかよ！",
     "performance": "normal",
-    "model": "eleven_v3"
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 1.645714
+    }
   },
   "[\"manager\",\"……入居希望者か。\",\"normal\",false]": {
-    "file": "assets/voices/eee16f88c762e5b6ad6ab552fe64fdac05f6b08220ccefb63018876654e62409.mp3",
-    "hash": "eee16f88c762e5b6ad6ab552fe64fdac05f6b08220ccefb63018876654e62409",
+    "file": "assets/voices/b5600ddb591e97f9e89b2f24c7c565d8c1ba5fa67b653b8e0f626cd33f858e5b.mp3",
+    "hash": "b5600ddb591e97f9e89b2f24c7c565d8c1ba5fa67b653b8e0f626cd33f858e5b",
     "source": "act1/runtime/attempt-2/ash/water/dinner/coronation/epilogue:40",
     "speaker": "manager",
     "text": "……入居希望者か。",
     "performance": "normal",
-    "model": "eleven_v3"
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 1.48898
+    }
   },
   "[\"manager\",\"ああ。どうやら、ここに住みたい奴がいるらしい。\",\"normal\",false]": {
     "file": "assets/voices/925b898760a53b59dce607983f58c673a3d058409c8edd4f4e73c34540429eb0.mp3",
@@ -2908,31 +3447,46 @@ export const VOICE_MANIFEST = {
     "model": "eleven_v3"
   },
   "[\"manager\",\"お前が一番うるせぇよ。\",\"normal\",false]": {
-    "file": "assets/voices/1b25a71aceff4b190307b30a371546d12d42e0da91ba074835d3cf81ff1a820c.mp3",
-    "hash": "1b25a71aceff4b190307b30a371546d12d42e0da91ba074835d3cf81ff1a820c",
+    "file": "assets/voices/8a7cb6791716718c6e2152908ab9eaaa6b1875fd8b75ca8aa58e8cb68cb2ec0e.mp3",
+    "hash": "8a7cb6791716718c6e2152908ab9eaaa6b1875fd8b75ca8aa58e8cb68cb2ec0e",
     "source": "act1/runtime/attempt-2/ash/water/dinner/coronation/epilogue:44",
     "speaker": "manager",
     "text": "お前が一番うるせぇよ。",
     "performance": "normal",
-    "model": "eleven_v3"
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 1.828571
+    }
   },
   "[\"manager\",\"もっと無理だろ！\",\"normal\",false]": {
-    "file": "assets/voices/25c47f3ac2f7574ac6e4555d374da5268653dcde83d8730e27ff2bcd3bc8112b.mp3",
-    "hash": "25c47f3ac2f7574ac6e4555d374da5268653dcde83d8730e27ff2bcd3bc8112b",
+    "file": "assets/voices/610910f5383c43a509e16f92fe739bcd0cf4df91b2e8a1e2874c949c92f97d0a.mp3",
+    "hash": "610910f5383c43a509e16f92fe739bcd0cf4df91b2e8a1e2874c949c92f97d0a",
     "source": "act1/runtime/attempt-2/ash/water/dinner/coronation/epilogue:46",
     "speaker": "manager",
     "text": "もっと無理だろ！",
     "performance": "normal",
-    "model": "eleven_v3"
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 1.436735
+    }
   },
   "[\"manager\",\"……頼むから、まともな奴であってくれ。\",\"inner\",false]": {
-    "file": "assets/voices/a58ca7c7c533c3e3feedcab8502e8ddaff5e2cff30dbbd19388680239ba51e29.mp3",
-    "hash": "a58ca7c7c533c3e3feedcab8502e8ddaff5e2cff30dbbd19388680239ba51e29",
+    "file": "assets/voices/53a1522bfe852111f45561ec136538e04878f25c5acc398721f20d51f426ecbe.mp3",
+    "hash": "53a1522bfe852111f45561ec136538e04878f25c5acc398721f20d51f426ecbe",
     "source": "act1/runtime/attempt-2/ash/water/dinner/coronation/epilogue:47",
     "speaker": "manager",
     "text": "……頼むから、まともな奴であってくれ。",
     "performance": "inner",
-    "model": "eleven_v3"
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 2.638367
+    }
   },
   "[\"manager\",\"お、珍しくまともなこと言うじゃねぇか。\",\"normal\",false]": {
     "file": "assets/voices/4c4629cb6a8a72e38c3425a18b9b4bdec4d8c613cfe50f281e9dcf1ad4871479.mp3",
@@ -2944,13 +3498,18 @@ export const VOICE_MANIFEST = {
     "model": "eleven_v3"
   },
   "[\"manager\",\"やっぱりお前は黙ってろ！！\",\"normal\",false]": {
-    "file": "assets/voices/bb5f77db0a56301084561d2707df60cca186eebf58f4e99929388cf63412272b.mp3",
-    "hash": "bb5f77db0a56301084561d2707df60cca186eebf58f4e99929388cf63412272b",
+    "file": "assets/voices/f231e79e83cdc8c19ed2c25350eb2e218c552ed905164a624fb8d9cc0fafd171.mp3",
+    "hash": "f231e79e83cdc8c19ed2c25350eb2e218c552ed905164a624fb8d9cc0fafd171",
     "source": "act1/runtime/attempt-2/ash/water/dinner/coronation/epilogue:51",
     "speaker": "manager",
     "text": "やっぱりお前は黙ってろ！！",
     "performance": "normal",
-    "model": "eleven_v3"
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 1.828571
+    }
   },
   "[\"manager\",\"……っ！？\",\"normal\",false]": {
     "file": "assets/voices/d83e1ea3799ad1b20de1d455d6db9f88bb126f25ff61d8a9ac3d42a1b7eb9e17.mp3",
@@ -2962,31 +3521,46 @@ export const VOICE_MANIFEST = {
     "model": "eleven_v3"
   },
   "[\"manager\",\"……誰だ？ 今の声……。\",\"normal\",false]": {
-    "file": "assets/voices/c075ff3c33fa4ab2491b6c10217b4bbc795372e7d33548b3a9dc536a14acff69.mp3",
-    "hash": "c075ff3c33fa4ab2491b6c10217b4bbc795372e7d33548b3a9dc536a14acff69",
+    "file": "assets/voices/8944418ce48ad774679a02481a750364acfa24febb4f4c79e0f923e8e49e3efa.mp3",
+    "hash": "8944418ce48ad774679a02481a750364acfa24febb4f4c79e0f923e8e49e3efa",
     "source": "act1/runtime/attempt-2/ash/water/dinner/coronation/epilogue:57",
     "speaker": "manager",
     "text": "……誰だ？ 今の声……。",
     "performance": "normal",
-    "model": "eleven_v3"
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 1.880816
+    }
   },
   "[\"manager\",\"……いや、なんでもねぇ。\",\"normal\",false]": {
-    "file": "assets/voices/dc7c6eb026b07099d92291cf23063163cd8ea6b964e271158787da6ff93a5200.mp3",
-    "hash": "dc7c6eb026b07099d92291cf23063163cd8ea6b964e271158787da6ff93a5200",
+    "file": "assets/voices/b63fd54e886d64627fb6189ff4e80d959f41c078735af644074d2bcaac41bdd0.mp3",
+    "hash": "b63fd54e886d64627fb6189ff4e80d959f41c078735af644074d2bcaac41bdd0",
     "source": "act1/runtime/attempt-2/ash/water/dinner/coronation/epilogue:60",
     "speaker": "manager",
     "text": "……いや、なんでもねぇ。",
     "performance": "normal",
-    "model": "eleven_v3"
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 1.750204
+    }
   },
   "[\"manager\",\"お前はそればっかりか！！\",\"normal\",false]": {
-    "file": "assets/voices/5624bc003fc7b55546322f7db8250acd7cee814477361e4f04f065360a19b113.mp3",
-    "hash": "5624bc003fc7b55546322f7db8250acd7cee814477361e4f04f065360a19b113",
+    "file": "assets/voices/6cd206e1a857f35a7cd06984a87f78bd10ce43c93dc4811b44a12c8622ed0992.mp3",
+    "hash": "6cd206e1a857f35a7cd06984a87f78bd10ce43c93dc4811b44a12c8622ed0992",
     "source": "act1/runtime/attempt-2/ash/water/dinner/coronation/epilogue:62",
     "speaker": "manager",
     "text": "お前はそればっかりか！！",
     "performance": "normal",
-    "model": "eleven_v3"
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 1.828571
+    }
   },
   "[\"manager\",\"とりあえず、ゴミ袋にまとめて捨てとけ。\",\"normal\",false]": {
     "file": "assets/voices/64f2a0d6a50c1002617e95de5145ef51902d26991ca9e452fd65a081bc16328a.repair.mp3",
@@ -3002,22 +3576,21 @@ export const VOICE_MANIFEST = {
     }
   },
   "[\"cat\",\"ゴミ袋でいいのかニャ？\",\"moku\",false]": {
-    "file": "assets/voices/eeff1d457a58d6549dcb006571234cd2d623570077a3f9d033e157105f4ff640.qa.mp3",
-    "hash": "eeff1d457a58d6549dcb006571234cd2d623570077a3f9d033e157105f4ff640",
+    "file": "assets/voices/469f6d7e094e45b41d214797786a162fcfce360df5839bbc93c8af2f87808cb0.mp3",
+    "hash": "469f6d7e094e45b41d214797786a162fcfce360df5839bbc93c8af2f87808cb0",
     "source": "act1/runtime/attempt-1/ash/trash/reply:1",
     "speaker": "cat",
     "text": "ゴミ袋でいいのかニャ？",
     "performance": "moku",
-    "model": "eleven_v3",
+    "model": "irodori-tts-v5",
     "audioMastering": {
       "integratedLUFS": -18,
       "truePeakDBTP": -3
     },
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
     "audioQuality": {
-      "edgeSilenceTrimmed": false,
-      "peakReductionDB": 0,
-      "durationSeconds": 1.6,
-      "restoredFrom": "assets/voices/bb9e5906bd870db15687f5f93db7a2930bf9d4b8a8eea44e9458a1df1a3e3c4b.mp3"
+      "masteredForTrial": true,
+      "durationSeconds": 2.115918
     }
   },
   "[\"manager\",\"ああ。いつまでも灰皿いっぱいにしておくわけにもいかねえだろ。\",\"normal\",false]": {
@@ -3047,16 +3620,21 @@ export const VOICE_MANIFEST = {
     }
   },
   "[\"manager\",\"……なんだよ、妙に素直だな。\",\"normal\",false]": {
-    "file": "assets/voices/856fdadffe82eac8f56ae8609efcb04d04c2dd7884fee956c5f2bc8d5611ae07.repair.mp3",
-    "hash": "856fdadffe82eac8f56ae8609efcb04d04c2dd7884fee956c5f2bc8d5611ae07",
+    "file": "assets/voices/cfd4494cb43a1bf7c45fea46a803fe06a5817503a5108c5045b243c3ed6d413e.mp3",
+    "hash": "cfd4494cb43a1bf7c45fea46a803fe06a5817503a5108c5045b243c3ed6d413e",
     "source": "act1/runtime/attempt-1/ash/trash/reply:4",
     "speaker": "manager",
     "text": "……なんだよ、妙に素直だな。",
     "performance": "normal",
-    "model": "eleven_v3",
+    "model": "irodori-tts-v5",
     "audioMastering": {
       "integratedLUFS": -18,
       "truePeakDBTP": -3
+    },
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 2.56
     }
   },
   "[\"cat\",\"だって大家だろ？ 信用してるニャ。\",\"moku-happy\",false]": {
@@ -3099,57 +3677,80 @@ export const VOICE_MANIFEST = {
     }
   },
   "[\"manager\",\"……なんだ、あの煙？\",\"tragedy-shock\",false]": {
-    "file": "assets/voices/b13f1653c889b1daeb7ba85892a65d83db1c3024fa96a32b06e9c34c6ee5f4c3.mp3",
-    "hash": "b13f1653c889b1daeb7ba85892a65d83db1c3024fa96a32b06e9c34c6ee5f4c3",
+    "file": "assets/voices/ba86acafdb6adde5fee06409d7967e4d5f42c40ee84edb8eab2e73ecf2cdd756.mp3",
+    "hash": "ba86acafdb6adde5fee06409d7967e4d5f42c40ee84edb8eab2e73ecf2cdd756",
     "source": "act1/runtime/attempt-1/ash/trash/reply:10",
     "speaker": "manager",
     "text": "……なんだ、あの煙？",
     "performance": "tragedy-shock",
-    "model": "eleven_v3"
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 1.724082
+    }
   },
   "[\"manager\",\"おい、嘘だろ！？ モク！！\",\"tragedy-panic\",false]": {
-    "file": "assets/voices/b9e36060d0838335dce778797a1d2454bb3e46787ce6a2e1de53f972fbf601b2.mp3",
-    "hash": "b9e36060d0838335dce778797a1d2454bb3e46787ce6a2e1de53f972fbf601b2",
+    "file": "assets/voices/2ad25d8c16215175b35fb66bd4eefd519abca842767825c6d7ccc8b4319e834d.mp3",
+    "hash": "2ad25d8c16215175b35fb66bd4eefd519abca842767825c6d7ccc8b4319e834d",
     "source": "act1/runtime/attempt-1/ash/trash/reply:12",
     "speaker": "manager",
     "text": "おい、嘘だろ！？ モク！！",
     "performance": "tragedy-panic",
-    "model": "eleven_v3"
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 2.011429
+    }
   },
   "[\"manager\",\"火事だ！！ 早く逃げろ！！\",\"tragedy-panic\",false]": {
-    "file": "assets/voices/88536b41a061a174843106ed52a12a69151e4b1b84d83d74d0a01a16e26c9b07.mp3",
-    "hash": "88536b41a061a174843106ed52a12a69151e4b1b84d83d74d0a01a16e26c9b07",
+    "file": "assets/voices/2663a2ae8dd5670f3850f5a61c0d0ec147fc0cb2e7301b407ce1c41c30c7d598.mp3",
+    "hash": "2663a2ae8dd5670f3850f5a61c0d0ec147fc0cb2e7301b407ce1c41c30c7d598",
     "source": "act1/runtime/attempt-1/ash/trash/reply:13",
     "speaker": "manager",
     "text": "火事だ！！ 早く逃げろ！！",
     "performance": "tragedy-panic",
-    "model": "eleven_v3"
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 1.959184
+    }
   },
   "[\"cat\",\"ゲホッ……大家……！\",\"tragedy-choking\",false]": {
-    "file": "assets/voices/817bfef424cf15566a28a47d0a239a6c426a385bd45b2fb68b54c018c3c5f627.mp3",
-    "hash": "817bfef424cf15566a28a47d0a239a6c426a385bd45b2fb68b54c018c3c5f627",
+    "file": "assets/voices/9b068d3a37cddeba75cad965b15826f7856da28b110ea8a99512dfce7ca14aa9.mp3",
+    "hash": "9b068d3a37cddeba75cad965b15826f7856da28b110ea8a99512dfce7ca14aa9",
     "source": "act1/runtime/attempt-1/ash/trash/reply:14",
     "speaker": "cat",
     "text": "ゲホッ……大家……！",
     "performance": "tragedy-choking",
-    "model": "eleven_v3"
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 1.959184
+    }
   },
   "[\"manager\",\"モク！？ まだ中にいるのか！？\",\"tragedy-panic\",false]": {
-    "file": "assets/voices/1f882f4891039815c383be2bd8bb061dda356064fae791f1bf11e7ba0731ad63.repair.mp3",
-    "hash": "1f882f4891039815c383be2bd8bb061dda356064fae791f1bf11e7ba0731ad63",
+    "file": "assets/voices/c508eadeb8dca4ad61381f2abd7facad52d481ec4f324b69bbae71438a24f62c.mp3",
+    "hash": "c508eadeb8dca4ad61381f2abd7facad52d481ec4f324b69bbae71438a24f62c",
     "source": "act1/runtime/attempt-1/ash/trash/reply:15",
     "speaker": "manager",
     "text": "モク！？ まだ中にいるのか！？",
     "performance": "tragedy-panic",
-    "model": "eleven_v3",
-    "repairReview": true,
-    "repairComment": "再生成済み。後半の異音を避けるため音声を再生成し、切迫した確認の呼びかけを明瞭にする。",
+    "model": "irodori-tts-v5",
     "audioMastering": {
       "integratedLUFS": -18,
       "truePeakDBTP": -6,
       "tailPaddingSeconds": 0.25,
       "fadeInSeconds": 0.004,
       "fadeOutSeconds": 0.016
+    },
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 2.56
     }
   },
   "[\"cat\",\"煙が……前が見えないニャ……！\",\"tragedy-fear\",false]": {
@@ -3166,27 +3767,37 @@ export const VOICE_MANIFEST = {
     }
   },
   "[\"manager\",\"待ってろ！！ 今そっちに——！\",\"tragedy-panic\",false]": {
-    "file": "assets/voices/96c0db3458892694f23b034617652e99cf5e2555320dd2a1075fc13f5619fa80.repair.mp3",
-    "hash": "96c0db3458892694f23b034617652e99cf5e2555320dd2a1075fc13f5619fa80",
+    "file": "assets/voices/c3f2c5ae7c4fb2454fed7367bee106dd41af8eaa76ae8927b5d5b00755228c68.mp3",
+    "hash": "c3f2c5ae7c4fb2454fed7367bee106dd41af8eaa76ae8927b5d5b00755228c68",
     "source": "act1/runtime/attempt-1/ash/trash/reply:17",
     "speaker": "manager",
     "text": "待ってろ！！ 今そっちに——！",
     "performance": "tragedy-panic",
-    "model": "eleven_v3",
+    "model": "irodori-tts-v5",
     "volumeGain": 0.5,
     "audioMastering": {
       "integratedLUFS": -20,
       "truePeakDBTP": -6
+    },
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 2.089796
     }
   },
   "[\"cat\",\"大家……助け……\",\"tragedy-fading\",false]": {
-    "file": "assets/voices/5f1bcb9f2eb3607ee4894fa79128ffb3d325741c4b8efa07de17b3c92a882b4b.mp3",
-    "hash": "5f1bcb9f2eb3607ee4894fa79128ffb3d325741c4b8efa07de17b3c92a882b4b",
+    "file": "assets/voices/783f7edea2b2fe49302746bcd5a5646c432dbd79f24a1260c59b37d058f9f597.mp3",
+    "hash": "783f7edea2b2fe49302746bcd5a5646c432dbd79f24a1260c59b37d058f9f597",
     "source": "act1/runtime/attempt-1/ash/trash/reply:19",
     "speaker": "cat",
     "text": "大家……助け……",
     "performance": "tragedy-fading",
-    "model": "eleven_v3"
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 2.35102
+    }
   },
   "[\"manager\",\"モク！！\",\"tragedy-panic\",false]": {
     "file": "assets/voices/c56b35a6abccafeb0af7ec7532ff9d3db48d41651aa1dadc8e92571e6358f8ca.mp3",
@@ -3198,21 +3809,24 @@ export const VOICE_MANIFEST = {
     "model": "eleven_v3"
   },
   "[\"manager\",\"おい……返事しろよ……！\",\"tragedy-grief\",false]": {
-    "file": "assets/voices/7d7463f4f0d762c522273851543f04a882cf7483400f19fd69e0813ed7e77cab.repair.mp3",
-    "hash": "7d7463f4f0d762c522273851543f04a882cf7483400f19fd69e0813ed7e77cab",
+    "file": "assets/voices/27155e0bedee63f5a5ac7bf8052b58797bbab6d621ed566bcbbf0b5a7e4c5de2.mp3",
+    "hash": "27155e0bedee63f5a5ac7bf8052b58797bbab6d621ed566bcbbf0b5a7e4c5de2",
     "source": "act1/runtime/attempt-1/ash/trash/reply:22",
     "speaker": "manager",
     "text": "おい……返事しろよ……！",
     "performance": "tragedy-grief",
-    "model": "eleven_v3",
-    "repairReview": true,
-    "repairComment": "再生成済み。威圧や叱責を避け、安否を案じて震える声で返事を懇願する演技へ変更。",
+    "model": "irodori-tts-v5",
     "audioMastering": {
       "integratedLUFS": -18,
       "truePeakDBTP": -6,
       "tailPaddingSeconds": 0.25,
       "fadeInSeconds": 0.004,
       "fadeOutSeconds": 0.016
+    },
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 2.115918
     }
   },
   "[\"manager\",\"モク……頼む、返事をしてくれ。\",\"tragedy-grief\",false]": {
@@ -3225,22 +3839,35 @@ export const VOICE_MANIFEST = {
     "model": "eleven_v3"
   },
   "[\"hostess\",\"……はぁ、はぁ……っ。\",\"luna-breathless\",false]": {
-    "file": "assets/voices/bc065bcb56bcc11149c776ffdc763178ba28e2c5096b3db08da7dca3fcc688b1.mp3",
-    "hash": "bc065bcb56bcc11149c776ffdc763178ba28e2c5096b3db08da7dca3fcc688b1",
+    "file": "assets/voices/56291e77674a92e9c95f5d0c2e321a715fb2986ac858e323ca59e2403fd3c611.mp3",
+    "hash": "56291e77674a92e9c95f5d0c2e321a715fb2986ac858e323ca59e2403fd3c611",
     "source": "act2/film/heel:0",
     "speaker": "hostess",
     "text": "……はぁ、はぁ……っ。",
     "performance": "luna-breathless",
-    "model": "eleven_v3"
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 2.037551
+    },
+    "reviewRevision": "stage5-acoustics",
+    "repairComment": "元音声は最後に強い音が1回だけ残っていた。再収録で息の山が2回に分かれ、音量の突出と末尾の切れも解消。",
+    "repairReview": true
   },
   "[\"hostess\",\"……ここまで来れば……。\",\"luna-quiet\",false]": {
-    "file": "assets/voices/fdc4b55b1509c8586d8da3915fedbe50dc5a552b0a037f52fda86705c9d60246.mp3",
-    "hash": "fdc4b55b1509c8586d8da3915fedbe50dc5a552b0a037f52fda86705c9d60246",
+    "file": "assets/voices/69393b0fb49d32244fdf88aff1b3a551e505fd0da12bc66521d067579161ea51.mp3",
+    "hash": "69393b0fb49d32244fdf88aff1b3a551e505fd0da12bc66521d067579161ea51",
     "source": "act2/film/listen:0",
     "speaker": "hostess",
     "text": "……ここまで来れば……。",
     "performance": "luna-quiet",
-    "model": "eleven_v3"
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 1.750204
+    }
   },
   "[\"hostess\",\"……しつこい……。\",\"luna-firm\",false]": {
     "file": "assets/voices/3e192c6b6f95c89628baf1a7708c9a7a9c69e79078f25e2ab3f4ddd5b513f253.mp3",
@@ -3261,22 +3888,32 @@ export const VOICE_MANIFEST = {
     "model": "eleven_v3"
   },
   "[\"hostess\",\"……入居者、募集……？\",\"luna-quiet\",false]": {
-    "file": "assets/voices/f72c55c9392c6a52df0a67ed43716fb7a1099c45d557bcdb1bd3c01ec4231642.mp3",
-    "hash": "f72c55c9392c6a52df0a67ed43716fb7a1099c45d557bcdb1bd3c01ec4231642",
+    "file": "assets/voices/6581aff1b3f188b2082dce672dcff8a25508714875038ffc1f8806cee3aeb662.mp3",
+    "hash": "6581aff1b3f188b2082dce672dcff8a25508714875038ffc1f8806cee3aeb662",
     "source": "act2/film/notice:0",
     "speaker": "hostess",
     "text": "……入居者、募集……？",
     "performance": "luna-quiet",
-    "model": "eleven_v3"
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 2.324898
+    }
   },
   "[\"hostess\",\"……ここなら……。\",\"luna-quiet\",false]": {
-    "file": "assets/voices/406b241ee63d62a67e91c29e81b5d4980d04dad157e4d2f858e3f664c05b0561.mp3",
-    "hash": "406b241ee63d62a67e91c29e81b5d4980d04dad157e4d2f858e3f664c05b0561",
+    "file": "assets/voices/3f8ff3d9c52cca4ffc596fa2545302949c23118bc6bdf83036fa895ea75c888a.mp3",
+    "hash": "3f8ff3d9c52cca4ffc596fa2545302949c23118bc6bdf83036fa895ea75c888a",
     "source": "act2/film/reveal:0",
     "speaker": "hostess",
     "text": "……ここなら……。",
     "performance": "luna-quiet",
-    "model": "eleven_v3"
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 1.306122
+    }
   },
   "[\"hostess\",\"こんにちはー！ 今日からお世話になります、金城ルナです♡\",\"luna-happy\",false]": {
     "file": "assets/voices/4d4c57d907b827582a747f4111eaa46b0947a036b5c07431c1f374f5fd0065e7.mp3",
@@ -3306,13 +3943,18 @@ export const VOICE_MANIFEST = {
     "model": "eleven_v3"
   },
   "[\"manager\",\"そんなに急いで引っ越したかったのか？\",\"act2-manager\",false]": {
-    "file": "assets/voices/abd96e1da81e0f9e8016e0775efd1f7141c98200df4acdeb042df92ef7308411.mp3",
-    "hash": "abd96e1da81e0f9e8016e0775efd1f7141c98200df4acdeb042df92ef7308411",
+    "file": "assets/voices/7254d37b24e98b32f4830e4ebfb364d40104f713c7bd9898faf2830e32ef2b10.mp3",
+    "hash": "7254d37b24e98b32f4830e4ebfb364d40104f713c7bd9898faf2830e32ef2b10",
     "source": "act2/opening:4",
     "speaker": "manager",
     "text": "そんなに急いで引っ越したかったのか？",
     "performance": "act2-manager",
-    "model": "eleven_v3"
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 2.403265
+    }
   },
   "[\"hostess\",\"えっ？\",\"luna-surprised\",false]": {
     "file": "assets/voices/53758cc2a01a2f693009bcd99f203ba81e572bca3b890c7cd5c245e02a73539a.mp3",
@@ -3342,13 +3984,18 @@ export const VOICE_MANIFEST = {
     "model": "eleven_v3"
   },
   "[\"cat\",\"安さ以外にも取り柄はあるニャ。\",\"act2-moku\",false]": {
-    "file": "assets/voices/ac4120f3940a6349165863cb1e5b393357f3cfc4ea276304f8381cf22689a509.mp3",
-    "hash": "ac4120f3940a6349165863cb1e5b393357f3cfc4ea276304f8381cf22689a509",
+    "file": "assets/voices/ced0e25fda0ac21d50f1c4e3a653f758cef30fcc6997bbdae97991c5136ac2c9.mp3",
+    "hash": "ced0e25fda0ac21d50f1c4e3a653f758cef30fcc6997bbdae97991c5136ac2c9",
     "source": "act2/opening:10",
     "speaker": "cat",
     "text": "安さ以外にも取り柄はあるニャ。",
     "performance": "act2-moku",
-    "model": "eleven_v3"
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 2.638367
+    }
   },
   "[\"manager\",\"例えば？\",\"act2-manager\",false]": {
     "file": "assets/voices/a060086fc94ae32b1d1899da784c373cdfc6590375576dd0ad2876c3d01f6e83.mp3",
@@ -3360,13 +4007,18 @@ export const VOICE_MANIFEST = {
     "model": "eleven_v3"
   },
   "[\"cat\",\"家賃を待ってくれるニャ。\",\"act2-moku-happy\",false]": {
-    "file": "assets/voices/9a509d61dbefea72416371e824aaf86ce3f747b1ba1518fe4b02337ded7607a2.mp3",
-    "hash": "9a509d61dbefea72416371e824aaf86ce3f747b1ba1518fe4b02337ded7607a2",
+    "file": "assets/voices/f76bef6198199d8491b71675391a9c8af021f7b9a44919b93cc37c9d18da921f.mp3",
+    "hash": "f76bef6198199d8491b71675391a9c8af021f7b9a44919b93cc37c9d18da921f",
     "source": "act2/opening:12",
     "speaker": "cat",
     "text": "家賃を待ってくれるニャ。",
     "performance": "act2-moku-happy",
-    "model": "eleven_v3"
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 2.037551
+    }
   },
   "[\"manager\",\"待たねぇよ！！\",\"act2-manager\",false]": {
     "file": "assets/voices/b759aaae75cd60ae6ed720d5b596f4dd234016471952ab354787d931b43410db.mp3",
@@ -3423,21 +4075,24 @@ export const VOICE_MANIFEST = {
     }
   },
   "[\"manager\",\"ああ、101号室の隣だ。\",\"act2-manager\",false]": {
-    "file": "assets/voices/bab39476a5c5697aef21b3ff789c102604daf14b68003a32ec3c761acf4a5b15.repair.mp3",
-    "hash": "bab39476a5c5697aef21b3ff789c102604daf14b68003a32ec3c761acf4a5b15",
+    "file": "assets/voices/d069cf6fecb737de1fe180b342fb4106962ebe5d1327e807ae72f2cc618fe9b1.mp3",
+    "hash": "d069cf6fecb737de1fe180b342fb4106962ebe5d1327e807ae72f2cc618fe9b1",
     "source": "act2/opening:20",
     "speaker": "manager",
     "text": "ああ、101号室の隣だ。",
     "performance": "act2-manager",
-    "model": "eleven_v3",
-    "repairReview": true,
-    "repairComment": "再生成。101号室を「いちまるいちごうしつ」と発音。",
+    "model": "irodori-tts-v5",
     "audioMastering": {
       "integratedLUFS": -18,
       "truePeakDBTP": -6,
       "tailPaddingSeconds": 0.25,
       "fadeInSeconds": 0.004,
       "fadeOutSeconds": 0.016
+    },
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 2.690612
     }
   },
   "[\"cat\",\"隣人のモクですニャ。よろしくニャ。\",\"act2-moku\",false]": {
@@ -3450,72 +4105,102 @@ export const VOICE_MANIFEST = {
     "model": "eleven_v3"
   },
   "[\"hostess\",\"モクちゃんね！ よろしく♡\",\"luna-happy\",false]": {
-    "file": "assets/voices/b9dd71db226c8794a327da381a6e5547bc9b47537dde6de8552412dee6042d5b.mp3",
-    "hash": "b9dd71db226c8794a327da381a6e5547bc9b47537dde6de8552412dee6042d5b",
+    "file": "assets/voices/fdb5718730a8cfb0b97868a83de5fe1650418e36b0802260dbde5fc845870670.mp3",
+    "hash": "fdb5718730a8cfb0b97868a83de5fe1650418e36b0802260dbde5fc845870670",
     "source": "act2/opening:22",
     "speaker": "hostess",
     "text": "モクちゃんね！ よろしく♡",
     "performance": "luna-happy",
-    "model": "eleven_v3"
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 2.638367
+    }
   },
   "[\"cat\",\"ちゃん……悪くないニャ。\",\"act2-moku-happy\",false]": {
-    "file": "assets/voices/29aae8555f60655320911891c5d169051622baf5380b702cbc034c682cef86e9.mp3",
-    "hash": "29aae8555f60655320911891c5d169051622baf5380b702cbc034c682cef86e9",
+    "file": "assets/voices/29f9edc5f459248d87efd9686ed82ae89e2d97c3e3bb5614cfc40ed91f0504e0.mp3",
+    "hash": "29f9edc5f459248d87efd9686ed82ae89e2d97c3e3bb5614cfc40ed91f0504e0",
     "source": "act2/opening:23",
     "speaker": "cat",
     "text": "ちゃん……悪くないニャ。",
     "performance": "act2-moku-happy",
-    "model": "eleven_v3"
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 2.35102
+    }
   },
   "[\"manager\",\"調子に乗るな。\",\"act2-manager\",false]": {
-    "file": "assets/voices/f76cd568c7d017d8d982dcda4d7b8f6a4da5b3bb36ae33ab6e62fcd4576b3a36.mp3",
-    "hash": "f76cd568c7d017d8d982dcda4d7b8f6a4da5b3bb36ae33ab6e62fcd4576b3a36",
+    "file": "assets/voices/34c1d81c51cd78994dfe505ee1690ed7ae3796d03a6527e55e23cc0c5c1efd8e.mp3",
+    "hash": "34c1d81c51cd78994dfe505ee1690ed7ae3796d03a6527e55e23cc0c5c1efd8e",
     "source": "act2/opening:24",
     "speaker": "manager",
     "text": "調子に乗るな。",
     "performance": "act2-manager",
-    "model": "eleven_v3"
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 1.358367
+    }
   },
   "[\"hostess\",\"……ここから、やり直さなきゃ。\",\"luna-serious\",false]": {
-    "file": "assets/voices/82276457e33062484db1f51ccd3144fef67ec220e7beaa68c3f73c3554d59843.mp3",
-    "hash": "82276457e33062484db1f51ccd3144fef67ec220e7beaa68c3f73c3554d59843",
+    "file": "assets/voices/ddf0f4164a3e7eb7556c9cb24aff5e18eafbbb7a7d65764e537102fac9b2ee75.mp3",
+    "hash": "ddf0f4164a3e7eb7556c9cb24aff5e18eafbbb7a7d65764e537102fac9b2ee75",
     "source": "act2/opening:26",
     "speaker": "hostess",
     "text": "……ここから、やり直さなきゃ。",
     "performance": "luna-serious",
-    "model": "eleven_v3"
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 2.507755
+    }
   },
   "[\"manager\",\"ん？ 何か言ったか？\",\"act2-manager\",false]": {
-    "file": "assets/voices/7f6588192cf66c1766cf6327d5ba46d6dc1ef4b482d0d2eb8001ff1a5b35194c.mp3",
-    "hash": "7f6588192cf66c1766cf6327d5ba46d6dc1ef4b482d0d2eb8001ff1a5b35194c",
+    "file": "assets/voices/f39af7f23bbd9366ae9c7bddae85137e843688167baf88c8b7af413f46707bf1.mp3",
+    "hash": "f39af7f23bbd9366ae9c7bddae85137e843688167baf88c8b7af413f46707bf1",
     "source": "act2/opening:27",
     "speaker": "manager",
     "text": "ん？ 何か言ったか？",
     "performance": "act2-manager",
-    "model": "eleven_v3"
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 1.959184
+    }
   },
   "[\"hostess\",\"ううん！ なんでもない♡\",\"luna-happy\",false]": {
-    "file": "assets/voices/a5a94918c62c344b5dc3aba1c38e274403e2f0f29be97ea6dbf5f91987aeb674.qa.mp3",
-    "hash": "a5a94918c62c344b5dc3aba1c38e274403e2f0f29be97ea6dbf5f91987aeb674",
+    "file": "assets/voices/25c01cc6a510ddd9a40439874fd691b66f0b4b0268ae7858d3308b7e0a988ff4.mp3",
+    "hash": "25c01cc6a510ddd9a40439874fd691b66f0b4b0268ae7858d3308b7e0a988ff4",
     "source": "act2/opening:28",
     "speaker": "hostess",
     "text": "ううん！ なんでもない♡",
     "performance": "luna-happy",
-    "model": "eleven_v3",
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
     "audioQuality": {
-      "edgeSilenceTrimmed": true,
-      "peakReductionDB": 0,
-      "durationSeconds": 1.952154
+      "masteredForTrial": true,
+      "durationSeconds": 2.429388
     }
   },
   "[\"hostess\",\"忘れ物、ないよね。\",\"luna-normal\",false]": {
-    "file": "assets/voices/b3ee3518053d43edd63d2208a8921adec1f1ea8f9b5791c631886a19252e046a.mp3",
-    "hash": "b3ee3518053d43edd63d2208a8921adec1f1ea8f9b5791c631886a19252e046a",
+    "file": "assets/voices/0a01d0df9acbabf9e8e9c5f76b2ef29c57f7d3591e91ca08aa700f390bc639bf.mp3",
+    "hash": "0a01d0df9acbabf9e8e9c5f76b2ef29c57f7d3591e91ca08aa700f390bc639bf",
     "source": "act2/ambient:0",
     "speaker": "hostess",
     "text": "忘れ物、ないよね。",
     "performance": "luna-normal",
-    "model": "eleven_v3"
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 2.324898
+    }
   },
   "[\"hostess\",\"仕事で使う荷物、そろそろ届くかな。\",\"luna-normal\",false]": {
     "file": "assets/voices/a507a0716c963c2a5dd0d0923683b96fc571f06fb28103012a446e4d4472b64a.mp3",
@@ -3590,63 +4275,88 @@ export const VOICE_MANIFEST = {
     "model": "eleven_v3"
   },
   "[\"hostess\",\"……なんで……ここが……。\",\"luna-surprised\",false]": {
-    "file": "assets/voices/39777d41d2aa01e1cf7a83ed6fbaa0207e9144b3538ce4e636d38a01902f6c44.mp3",
-    "hash": "39777d41d2aa01e1cf7a83ed6fbaa0207e9144b3538ce4e636d38a01902f6c44",
+    "file": "assets/voices/ef513375e0e5ad35817e94095e07f7cfa1e1f80ceadf42483e8412e69c003bcc.mp3",
+    "hash": "ef513375e0e5ad35817e94095e07f7cfa1e1f80ceadf42483e8412e69c003bcc",
     "source": "act2/bag/attempt-1:5",
     "speaker": "hostess",
     "text": "……なんで……ここが……。",
     "performance": "luna-surprised",
-    "model": "eleven_v3"
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 2.403265
+    }
   },
   "[\"hostess\",\"……もう、お店は辞めたから。\",\"luna-serious\",false]": {
-    "file": "assets/voices/8f020a73376c68e41097fb5e40b751466dddc992cbb928d4d8d60fee8eedb565.qa.mp3",
-    "hash": "8f020a73376c68e41097fb5e40b751466dddc992cbb928d4d8d60fee8eedb565",
+    "file": "assets/voices/90d5602ecb1b74936b4539e46aa66d114ad3fb120c5cd368bf003b49d147505d.mp3",
+    "hash": "90d5602ecb1b74936b4539e46aa66d114ad3fb120c5cd368bf003b49d147505d",
     "source": "act2/bag/attempt-1:7",
     "speaker": "hostess",
     "text": "……もう、お店は辞めたから。",
     "performance": "luna-serious",
-    "model": "eleven_v3",
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
     "audioQuality": {
-      "edgeSilenceTrimmed": true,
-      "peakReductionDB": 0,
-      "durationSeconds": 2.340658
+      "masteredForTrial": true,
+      "durationSeconds": 2.56
     }
   },
   "[\"hostess\",\"……そんな関係じゃない！\",\"luna-firm\",false]": {
-    "file": "assets/voices/6ece9659a08e545b954c3980e4f8edf94295632e238def2d3eaba371d3053793.mp3",
-    "hash": "6ece9659a08e545b954c3980e4f8edf94295632e238def2d3eaba371d3053793",
+    "file": "assets/voices/12d50e00ce08d0436f0db7dba9415fef7ac121ce65d187906ea365d14da0ead9.mp3",
+    "hash": "12d50e00ce08d0436f0db7dba9415fef7ac121ce65d187906ea365d14da0ead9",
     "source": "act2/bag/attempt-1:9",
     "speaker": "hostess",
     "text": "……そんな関係じゃない！",
     "performance": "luna-firm",
-    "model": "eleven_v3"
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 1.959184
+    }
   },
   "[\"hostess\",\"……お願い。もう帰って。\",\"luna-serious\",false]": {
-    "file": "assets/voices/39504f233f839c0f4dade065d73de703bef08b13d4df8ea8f7d793fa45609959.mp3",
-    "hash": "39504f233f839c0f4dade065d73de703bef08b13d4df8ea8f7d793fa45609959",
+    "file": "assets/voices/2ab874cd8e2673cc3ce2ce52d37076d082d9bfe1e7c9320de24705197f4074d3.mp3",
+    "hash": "2ab874cd8e2673cc3ce2ce52d37076d082d9bfe1e7c9320de24705197f4074d3",
     "source": "act2/bag/attempt-1:12",
     "speaker": "hostess",
     "text": "……お願い。もう帰って。",
     "performance": "luna-serious",
-    "model": "eleven_v3"
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 2.481633
+    }
   },
   "[\"manager\",\"おい、あんた。何やってるんだ？\",\"act2-manager\",false]": {
-    "file": "assets/voices/e558cf4d0f92fd8263c0827d2a92ca07c65dfe82a455ab545b00fa7d6e28808a.mp3",
-    "hash": "e558cf4d0f92fd8263c0827d2a92ca07c65dfe82a455ab545b00fa7d6e28808a",
+    "file": "assets/voices/e8b0158d947ebbd956caebf8c9f9a190ef7ffc867b6e119b9d1bfeef08fa1fa4.mp3",
+    "hash": "e8b0158d947ebbd956caebf8c9f9a190ef7ffc867b6e119b9d1bfeef08fa1fa4",
     "source": "act2/bag/attempt-1:14",
     "speaker": "manager",
     "text": "おい、あんた。何やってるんだ？",
     "performance": "act2-manager",
-    "model": "eleven_v3"
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 2.481633
+    }
   },
   "[\"manager\",\"ここの大家だ。\",\"act2-manager\",false]": {
-    "file": "assets/voices/ea33a52ba8950a314384e1e4758e55863c317d0d18ed367eb199d54989eb0a49.mp3",
-    "hash": "ea33a52ba8950a314384e1e4758e55863c317d0d18ed367eb199d54989eb0a49",
+    "file": "assets/voices/4c31555c6add044e6c5c6d977590aa19da4f22970fb70839800ae77698d5b5c3.mp3",
+    "hash": "4c31555c6add044e6c5c6d977590aa19da4f22970fb70839800ae77698d5b5c3",
     "source": "act2/bag/attempt-1:16",
     "speaker": "manager",
     "text": "ここの大家だ。",
     "performance": "act2-manager",
-    "model": "eleven_v3"
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 1.48898
+    }
   },
   "[\"hostess\",\"……大家さん。それだけだよ。\",\"luna-serious\",false]": {
     "file": "assets/voices/cadb2a15b0fe53d840a93897d2e48543eef82c970b218a6fbdd8bb9e3c4cbe8b.mp3",
@@ -3685,22 +4395,32 @@ export const VOICE_MANIFEST = {
     "model": "eleven_v3"
   },
   "[\"manager\",\"あっ……そうだった。\",\"act2-manager\",false]": {
-    "file": "assets/voices/feacc12ccf698ded2ce60de9946bc9f8a3310872f4262af47baee2e6097b7ea8.mp3",
-    "hash": "feacc12ccf698ded2ce60de9946bc9f8a3310872f4262af47baee2e6097b7ea8",
+    "file": "assets/voices/cef25ee1fc05969f876640f39b433c13c1d3f9f65bf255a077ac79a3b63d6c85.mp3",
+    "hash": "cef25ee1fc05969f876640f39b433c13c1d3f9f65bf255a077ac79a3b63d6c85",
     "source": "act2/bag/runtime/2/loan:2",
     "speaker": "manager",
     "text": "あっ……そうだった。",
     "performance": "act2-manager",
-    "model": "eleven_v3"
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 1.593469
+    }
   },
   "[\"cat\",\"忘れるなニャ！！\",\"act2-moku-firm\",false]": {
-    "file": "assets/voices/0122d9bba412948084a70404f7dd6c7accdadbacc7c4050000f7e79a1e2d0910.mp3",
-    "hash": "0122d9bba412948084a70404f7dd6c7accdadbacc7c4050000f7e79a1e2d0910",
+    "file": "assets/voices/80e3521b709bc8b33474106ee47a79e8a680cd951d866b59a98f030469ddaeff.mp3",
+    "hash": "80e3521b709bc8b33474106ee47a79e8a680cd951d866b59a98f030469ddaeff",
     "source": "act2/bag/runtime/2/loan:3",
     "speaker": "cat",
     "text": "忘れるなニャ！！",
     "performance": "act2-moku-firm",
-    "model": "eleven_v3"
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 1.515102
+    }
   },
   "[\"manager\",\"あー……実は俺がルナの彼氏だ！\",\"act2-manager\",false]": {
     "file": "assets/voices/b961e8f29ab506efa224a2e66506df21fe0ab705bdc693294fcbfcddd14a6154.mp3",
@@ -3721,13 +4441,18 @@ export const VOICE_MANIFEST = {
     "model": "eleven_v3"
   },
   "[\"hostess\",\"……言う必要ないでしょ。\",\"luna-normal\",false]": {
-    "file": "assets/voices/9db22033c156cbabfae062e397734eab21927796da8cb1dedf60bc84443d1b50.mp3",
-    "hash": "9db22033c156cbabfae062e397734eab21927796da8cb1dedf60bc84443d1b50",
+    "file": "assets/voices/a0590e67eb1ea70d1497f45676b8df02655ed58c3d7f38ae58c0fef5df751915.mp3",
+    "hash": "a0590e67eb1ea70d1497f45676b8df02655ed58c3d7f38ae58c0fef5df751915",
     "source": "act2/bag/runtime/2/loan:9",
     "speaker": "hostess",
     "text": "……言う必要ないでしょ。",
     "performance": "luna-normal",
-    "model": "eleven_v3"
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 1.959184
+    }
   },
   "[\"hostess\",\"そうなの♡ この人があたしの彼氏。\",\"luna-flirt\",false]": {
     "file": "assets/voices/e15562153b66e51dfe2b58a320b7dc993ff3c50c96a32745c5f7d2c57d804429.mp3",
@@ -3748,22 +4473,32 @@ export const VOICE_MANIFEST = {
     "model": "eleven_v3"
   },
   "[\"cat\",\"大家、顔が赤いニャ。\",\"act2-moku\",false]": {
-    "file": "assets/voices/5aab41581cf4d0e554a0590e5b5d4b3ce6ca1bf0dd21a7bcac489ce6eb9695c3.mp3",
-    "hash": "5aab41581cf4d0e554a0590e5b5d4b3ce6ca1bf0dd21a7bcac489ce6eb9695c3",
+    "file": "assets/voices/a3154bc1d847cf65b84b507dbc501827865617325acffb9ac7185774f3ac74f8.mp3",
+    "hash": "a3154bc1d847cf65b84b507dbc501827865617325acffb9ac7185774f3ac74f8",
     "source": "act2/bag/runtime/2/loan:13",
     "speaker": "cat",
     "text": "大家、顔が赤いニャ。",
     "performance": "act2-moku",
-    "model": "eleven_v3"
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 2.638367
+    }
   },
   "[\"manager\",\"うるせぇ！ 今は黙ってろ！\",\"act2-retort\",false]": {
-    "file": "assets/voices/d6c68c6a282ced6f47f1190f24e38a805107e11dc4962e39b6f8c7ffc4807cf8.mp3",
-    "hash": "d6c68c6a282ced6f47f1190f24e38a805107e11dc4962e39b6f8c7ffc4807cf8",
+    "file": "assets/voices/94a69f051e318c3987983380f10b9fe108e513463530c8782a50595d233b66e5.mp3",
+    "hash": "94a69f051e318c3987983380f10b9fe108e513463530c8782a50595d233b66e5",
     "source": "act2/bag/runtime/2/loan:14",
     "speaker": "manager",
     "text": "うるせぇ！ 今は黙ってろ！",
     "performance": "act2-retort",
-    "model": "eleven_v3"
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 2.037551
+    }
   },
   "[\"hostess\",\"だから、待ってなんて頼んでない！\",\"luna-firm\",false]": {
     "file": "assets/voices/60a80a200634ea94019f3e10053c0fa873a71069fa7fee54e5098b08170a5c1c.mp3",
@@ -3793,67 +4528,102 @@ export const VOICE_MANIFEST = {
     "model": "eleven_v3"
   },
   "[\"cat\",\"……ルナが嫌がってるニャ。\",\"act2-moku-firm\",false]": {
-    "file": "assets/voices/7555394ee3ca293c3f8c7cd5af7308481958f0f410bcc1e3b75994a4dc729dac.mp3",
-    "hash": "7555394ee3ca293c3f8c7cd5af7308481958f0f410bcc1e3b75994a4dc729dac",
+    "file": "assets/voices/24127f09f4bc6af8d437f34452339a2859966e0c6854d648827ff51ff92191fe.mp3",
+    "hash": "24127f09f4bc6af8d437f34452339a2859966e0c6854d648827ff51ff92191fe",
     "source": "act2/bag/runtime/2/loan:26",
     "speaker": "cat",
     "text": "……ルナが嫌がってるニャ。",
     "performance": "act2-moku-firm",
-    "model": "eleven_v3"
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 2.037551
+    }
   },
   "[\"cat\",\"……聞こえなかったのかニャ？\",\"act2-moku-firm\",false]": {
-    "file": "assets/voices/bf2e97998da7bdf691c3826620e8b19dd3119f6a03da0622c8c51eeae5205a21.mp3",
-    "hash": "bf2e97998da7bdf691c3826620e8b19dd3119f6a03da0622c8c51eeae5205a21",
+    "file": "assets/voices/634af8fc90126914615b39fb5233cd680546a399668a35f9d7042ff579f5002d.mp3",
+    "hash": "634af8fc90126914615b39fb5233cd680546a399668a35f9d7042ff579f5002d",
     "source": "act2/bag/runtime/2/loan:28",
     "speaker": "cat",
     "text": "……聞こえなかったのかニャ？",
     "performance": "act2-moku-firm",
-    "model": "eleven_v3"
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 2.011429
+    }
   },
   "[\"cat\",\"帰れって言ってんだニャ！！\",\"act2-moku-firm\",false]": {
-    "file": "assets/voices/ca0d7901d28f75467de0b689122381bba167c15f135f8900bc99584e2f33bc3e.mp3",
-    "hash": "ca0d7901d28f75467de0b689122381bba167c15f135f8900bc99584e2f33bc3e",
+    "file": "assets/voices/968c1eadeb154c632faef19b406f0a92da341487220be2a7b39352023dbf0824.mp3",
+    "hash": "968c1eadeb154c632faef19b406f0a92da341487220be2a7b39352023dbf0824",
     "source": "act2/bag/runtime/2/loan:30",
     "speaker": "cat",
     "text": "帰れって言ってんだニャ！！",
     "performance": "act2-moku-firm",
-    "model": "eleven_v3"
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 2.037551
+    }
   },
   "[\"manager\",\"俺の彼女に二度と近づくな。\",\"act2-manager-firm\",false]": {
-    "file": "assets/voices/773a69779a093eb481453078316556b6feafb0950ba8cc35d4f4b63db385966e.mp3",
-    "hash": "773a69779a093eb481453078316556b6feafb0950ba8cc35d4f4b63db385966e",
+    "file": "assets/voices/beab26364a2cebac9aa3bf4283d7204c7da9ff5ac124eae887d63d8166e21fd7.mp3",
+    "hash": "beab26364a2cebac9aa3bf4283d7204c7da9ff5ac124eae887d63d8166e21fd7",
     "source": "act2/bag/runtime/2/loan:33",
     "speaker": "manager",
     "text": "俺の彼女に二度と近づくな。",
     "performance": "act2-manager-firm",
-    "model": "eleven_v3"
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 2.115918
+    }
   },
   "[\"cat\",\"次はこんなもんじゃ済まないニャ。\",\"act2-moku-firm\",false]": {
-    "file": "assets/voices/fedabd5eac12f9b95d66bbb9be45c1e167345284d6f377ef30b59a6e9f831c07.mp3",
-    "hash": "fedabd5eac12f9b95d66bbb9be45c1e167345284d6f377ef30b59a6e9f831c07",
+    "file": "assets/voices/c9ef6479fbdc7595ba2bf7118392990cd7431925d3f213f732dd077227cfc1e5.mp3",
+    "hash": "c9ef6479fbdc7595ba2bf7118392990cd7431925d3f213f732dd077227cfc1e5",
     "source": "act2/bag/runtime/2/loan:34",
     "speaker": "cat",
     "text": "次はこんなもんじゃ済まないニャ。",
     "performance": "act2-moku-firm",
-    "model": "eleven_v3"
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 2.481633
+    }
   },
   "[\"manager\",\"……ふぅ。行ったか。\",\"act2-manager\",false]": {
-    "file": "assets/voices/ef8b0466597d8ef3dee984b297926aa25e99ad553887e99d6a9917a961a44b8e.mp3",
-    "hash": "ef8b0466597d8ef3dee984b297926aa25e99ad553887e99d6a9917a961a44b8e",
+    "file": "assets/voices/3e20999c88768823bbca1cd8aee34e36f20185367f05d4ffed7b9ce7bedb69ac.mp3",
+    "hash": "3e20999c88768823bbca1cd8aee34e36f20185367f05d4ffed7b9ce7bedb69ac",
     "source": "act2/bag/runtime/2/loan:37",
     "speaker": "manager",
     "text": "……ふぅ。行ったか。",
     "performance": "act2-manager",
-    "model": "eleven_v3"
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 1.828571
+    }
   },
   "[\"hostess\",\"……ねえ、大家さん♡\",\"luna-happy\",false]": {
-    "file": "assets/voices/f4a40a3cfd55b3eb9ddc45c6d6a9204c90826093ef38f1010a3652269046c0c3.mp3",
-    "hash": "f4a40a3cfd55b3eb9ddc45c6d6a9204c90826093ef38f1010a3652269046c0c3",
+    "file": "assets/voices/c621f501d45a254f7bc6549f8ce435014e74eaab33663edb64ffdfb88c948e23.mp3",
+    "hash": "c621f501d45a254f7bc6549f8ce435014e74eaab33663edb64ffdfb88c948e23",
     "source": "act2/bag/runtime/2/loan:38",
     "speaker": "hostess",
     "text": "……ねえ、大家さん♡",
     "performance": "luna-happy",
-    "model": "eleven_v3"
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 2.194286
+    }
   },
   "[\"manager\",\"ん？\",\"act2-manager\",false]": {
     "file": "assets/voices/4d3aadb88ffc40af293a5a50aff21d4a3d6d5bbe72f975258add176faeb791c6.mp3",
@@ -3888,13 +4658,18 @@ export const VOICE_MANIFEST = {
     "model": "eleven_v3"
   },
   "[\"hostess\",\"ふふっ♡ 分かってるよ。\",\"luna-happy\",false]": {
-    "file": "assets/voices/4341d6c6a738d9af5319ddb74d3a7b5e5279cff60b602b1c9beb72bc76f89074.mp3",
-    "hash": "4341d6c6a738d9af5319ddb74d3a7b5e5279cff60b602b1c9beb72bc76f89074",
+    "file": "assets/voices/dcfb02e0ce5bb66ad0923d18d57d2c63f9e451d6314f24c3d3d7f4e607333a0a.mp3",
+    "hash": "dcfb02e0ce5bb66ad0923d18d57d2c63f9e451d6314f24c3d3d7f4e607333a0a",
     "source": "act2/bag/runtime/2/loan:42",
     "speaker": "hostess",
     "text": "ふふっ♡ 分かってるよ。",
     "performance": "luna-happy",
-    "model": "eleven_v3"
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 2.481633
+    }
   },
   "[\"hostess\",\"……でも、ちょっと嬉しかったな♡\",\"luna-flirt\",false]": {
     "file": "assets/voices/f72283042edb728995626ed144cedf1a0ce214b0904a4a57734b29ed99efbaba.repair.mp3",
@@ -3915,22 +4690,32 @@ export const VOICE_MANIFEST = {
     }
   },
   "[\"manager\",\"……そ、そうか。\",\"act2-manager\",false]": {
-    "file": "assets/voices/3f7bfbbaeb14b9e0c460a7918738ff96b7d60e103504786e33714c6ebd0cac98.mp3",
-    "hash": "3f7bfbbaeb14b9e0c460a7918738ff96b7d60e103504786e33714c6ebd0cac98",
+    "file": "assets/voices/f633b6548c3892a1bdc3c0c05346c0941d212b68f395140b606bd685ee5ac246.mp3",
+    "hash": "f633b6548c3892a1bdc3c0c05346c0941d212b68f395140b606bd685ee5ac246",
     "source": "act2/bag/runtime/2/loan:44",
     "speaker": "manager",
     "text": "……そ、そうか。",
     "performance": "act2-manager",
-    "model": "eleven_v3"
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 1.410612
+    }
   },
   "[\"cat\",\"大家、顔が真っ赤ニャ。\",\"act2-moku\",false]": {
-    "file": "assets/voices/f288fa7d23f012cd4f2e69a99cf06bdca0dd1b3f47d29afec0a8416a2a3d7342.mp3",
-    "hash": "f288fa7d23f012cd4f2e69a99cf06bdca0dd1b3f47d29afec0a8416a2a3d7342",
+    "file": "assets/voices/5a0acd339efdae1dcfc974b17e895af90acecaa7eaaba9e135bc5ef97247fb5d.mp3",
+    "hash": "5a0acd339efdae1dcfc974b17e895af90acecaa7eaaba9e135bc5ef97247fb5d",
     "source": "act2/bag/runtime/2/loan:45",
     "speaker": "cat",
     "text": "大家、顔が真っ赤ニャ。",
     "performance": "act2-moku",
-    "model": "eleven_v3"
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 2.716735
+    }
   },
   "[\"manager\",\"うるせぇ！！\",\"act2-retort\",false]": {
     "file": "assets/voices/b43ba50fa85dd9ed63d44fd327e49d8d7b796e941f178da5bf08b9ffb1e07525.mp3",
@@ -3951,31 +4736,39 @@ export const VOICE_MANIFEST = {
     "model": "eleven_v3"
   },
   "[\"manager\",\"……前も、あいつは帰っていった。\",\"inner\",false]": {
-    "file": "assets/voices/93517e4da829365cd1c64a4d24464cac4b28e678fe5b8732cfff28a8616e31b5.repair.mp3",
-    "hash": "93517e4da829365cd1c64a4d24464cac4b28e678fe5b8732cfff28a8616e31b5",
+    "file": "assets/voices/a412dd740d3a5acd5a0916079e1e9a97a516f38096b9aa560f0c4e6a0c49df77.mp3",
+    "hash": "a412dd740d3a5acd5a0916079e1e9a97a516f38096b9aa560f0c4e6a0c49df77",
     "source": "act2/bag/runtime/2/loan:49",
     "speaker": "manager",
     "text": "……前も、あいつは帰っていった。",
     "performance": "inner",
-    "model": "eleven_v3",
-    "repairReview": true,
-    "repairComment": "再生成済み。読み補正",
+    "model": "irodori-tts-v5",
     "audioMastering": {
       "integratedLUFS": -18,
       "truePeakDBTP": -6,
       "tailPaddingSeconds": 0.25,
       "fadeInSeconds": 0.004,
       "fadeOutSeconds": 0.016
+    },
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 2.246531
     }
   },
   "[\"manager\",\"……でも、あの夜……。\",\"inner\",false]": {
-    "file": "assets/voices/85335d6d83bb626c81e3448f33426dba6dd6d57e6fee45e1e87f21936e3f7637.mp3",
-    "hash": "85335d6d83bb626c81e3448f33426dba6dd6d57e6fee45e1e87f21936e3f7637",
+    "file": "assets/voices/8ec52287c8bc5d2e9e65c5a3b1d3a12d1eca7e584b9500926ec031c2ae9f371a.mp3",
+    "hash": "8ec52287c8bc5d2e9e65c5a3b1d3a12d1eca7e584b9500926ec031c2ae9f371a",
     "source": "act2/bag/runtime/2/loan:50",
     "speaker": "manager",
     "text": "……でも、あの夜……。",
     "performance": "inner",
-    "model": "eleven_v3"
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 1.436735
+    }
   },
   "[\"manager\",\"……ルナ。今日は1人で過ごすな、俺も部屋に泊まる。\",\"act2-manager\",false]": {
     "file": "assets/voices/8682d5b7324b9e0d88a4b2090e151d41891e3b7e7888841dc1a6232c8184cda9.mp3",
@@ -4046,30 +4839,38 @@ export const VOICE_MANIFEST = {
     "model": "eleven_v3"
   },
   "[\"manager\",\"ルナまで茶化すな！！\",\"act2-manager\",false]": {
-    "file": "assets/voices/45d6304403d5f95d94a952e209cafd605024066ef7f03b3cf82819b5893efb4c.mp3",
-    "hash": "45d6304403d5f95d94a952e209cafd605024066ef7f03b3cf82819b5893efb4c",
+    "file": "assets/voices/78d7a315e75d5c278ebac548aaafdd3efbf18e97c6f572bdca3d3328a7ebbdad.mp3",
+    "hash": "78d7a315e75d5c278ebac548aaafdd3efbf18e97c6f572bdca3d3328a7ebbdad",
     "source": "act2/bag/runtime/2/loan:58",
     "speaker": "manager",
     "text": "ルナまで茶化すな！！",
     "performance": "act2-manager",
-    "model": "eleven_v3"
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 1.671837
+    }
   },
   "[\"cat\",\"……じゃあモクも泊まるニャ。\",\"act2-moku\",false]": {
-    "file": "assets/voices/fdc1c3d03b060dfd74fbc44c7f4dc0c29737659f7539df32331634ef508296ba.repair.mp3",
-    "hash": "fdc1c3d03b060dfd74fbc44c7f4dc0c29737659f7539df32331634ef508296ba",
+    "file": "assets/voices/a381d05276262436a1bbc6e080cafc4416bd7730da01314f995c4e0600c02404.mp3",
+    "hash": "a381d05276262436a1bbc6e080cafc4416bd7730da01314f995c4e0600c02404",
     "source": "act2/bag/runtime/2/loan:59",
     "speaker": "cat",
     "text": "……じゃあモクも泊まるニャ。",
     "performance": "act2-moku",
-    "model": "eleven_v3",
-    "repairReview": true,
-    "repairComment": "再生成済み。異音補正",
+    "model": "irodori-tts-v5",
     "audioMastering": {
       "integratedLUFS": -18,
       "truePeakDBTP": -6,
       "tailPaddingSeconds": 0.25,
       "fadeInSeconds": 0.004,
       "fadeOutSeconds": 0.016
+    },
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 2.194286
     }
   },
   "[\"manager\",\"……お前も？\",\"act2-manager\",false]": {
@@ -4091,21 +4892,24 @@ export const VOICE_MANIFEST = {
     "model": "eleven_v3"
   },
   "[\"manager\",\"見張る相手が違うだろ！！\",\"act2-retort\",false]": {
-    "file": "assets/voices/57faf36209d7e2b08e4194fc5640547eb9f656df8294c9fd2a29290b479b654e.repair.mp3",
-    "hash": "57faf36209d7e2b08e4194fc5640547eb9f656df8294c9fd2a29290b479b654e",
+    "file": "assets/voices/8721300952d4cb8593cd9059aed044a0501f8856cf2034c30e40e19e27abd09d.mp3",
+    "hash": "8721300952d4cb8593cd9059aed044a0501f8856cf2034c30e40e19e27abd09d",
     "source": "act2/bag/runtime/2/loan:62",
     "speaker": "manager",
     "text": "見張る相手が違うだろ！！",
     "performance": "act2-retort",
-    "model": "eleven_v3",
-    "repairReview": true,
-    "repairComment": "再生成済み。演技補正",
+    "model": "irodori-tts-v5",
     "audioMastering": {
       "integratedLUFS": -18,
       "truePeakDBTP": -6,
       "tailPaddingSeconds": 0.25,
       "fadeInSeconds": 0.004,
       "fadeOutSeconds": 0.016
+    },
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 1.906939
     }
   },
   "[\"hostess\",\"あははっ♡ 二人ともありがとう。\",\"luna-happy\",false]": {
@@ -4136,13 +4940,18 @@ export const VOICE_MANIFEST = {
     "model": "eleven_v3"
   },
   "[\"manager\",\"お前、真っ先に寝てただろ！！\",\"act2-retort\",false]": {
-    "file": "assets/voices/660d00cd7e60e05248bda84cbf5c954c58930a1dd67a4c9a031125a0083b6294.mp3",
-    "hash": "660d00cd7e60e05248bda84cbf5c954c58930a1dd67a4c9a031125a0083b6294",
+    "file": "assets/voices/18542e3e81ad634c6cd2e4a35ab68b0d5aa2a41b9a3e71407dd74afeec53c1af.mp3",
+    "hash": "18542e3e81ad634c6cd2e4a35ab68b0d5aa2a41b9a3e71407dd74afeec53c1af",
     "source": "act2/bag/runtime/2/loan:67",
     "speaker": "manager",
     "text": "お前、真っ先に寝てただろ！！",
     "performance": "act2-retort",
-    "model": "eleven_v3"
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 2.115918
+    }
   },
   "[\"manager\",\"……よかった。今度は守れたんだ。\",\"inner\",false]": {
     "file": "assets/voices/71de4ea21616938c2d4eba0350c6ea0de93ac61b17e732f9b385519bc87ad5f9.mp3",
@@ -4154,13 +4963,18 @@ export const VOICE_MANIFEST = {
     "model": "eleven_v3"
   },
   "[\"manager\",\"……関係あるさ。\",\"act2-manager\",false]": {
-    "file": "assets/voices/db6654f424740634f63fb88e095db35a7e2c2ba659589163e65cf617a831a649.mp3",
-    "hash": "db6654f424740634f63fb88e095db35a7e2c2ba659589163e65cf617a831a649",
+    "file": "assets/voices/f0c5e8720a999b6aa375155735db5374a153276dc59036242ed245686bcdf016.mp3",
+    "hash": "f0c5e8720a999b6aa375155735db5374a153276dc59036242ed245686bcdf016",
     "source": "act2/bag/runtime/2/guarantee:1",
     "speaker": "manager",
     "text": "……関係あるさ。",
     "performance": "act2-manager",
-    "model": "eleven_v3"
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 1.306122
+    }
   },
   "[\"manager\",\"俺がルナの彼氏だ。文句あるか！\",\"act2-manager\",false]": {
     "file": "assets/voices/be6e4dc8077cc1398fe592997c5f600dd1297eed63f7815f23cbd80b1198215f.mp3",
@@ -4190,13 +5004,18 @@ export const VOICE_MANIFEST = {
     "model": "eleven_v3"
   },
   "[\"hostess\",\"……大家さん……。\",\"luna-surprised\",false]": {
-    "file": "assets/voices/cb3d5bf1373c24c62e136c54f27da089832ac50a6e032c814e56c54073ac2155.mp3",
-    "hash": "cb3d5bf1373c24c62e136c54f27da089832ac50a6e032c814e56c54073ac2155",
+    "file": "assets/voices/789dbb2e2fa98e1c1124bb658b2654366120c433ec19132508e225e79d2ca0e4.mp3",
+    "hash": "789dbb2e2fa98e1c1124bb658b2654366120c433ec19132508e225e79d2ca0e4",
     "source": "act2/bag/runtime/2/guarantee:8",
     "speaker": "hostess",
     "text": "……大家さん……。",
     "performance": "luna-surprised",
-    "model": "eleven_v3"
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 1.828571
+    }
   },
   "[\"manager\",\"知らねぇよ。ルナは最初から、お前と付き合ってねぇだろ。\",\"act2-manager\",false]": {
     "file": "assets/voices/b3b614a4e897741d6a75c53d4b8bd78aa600078c49ecbda2c1bf49ea92b2e225.mp3",
@@ -4208,13 +5027,18 @@ export const VOICE_MANIFEST = {
     "model": "eleven_v3"
   },
   "[\"manager\",\"だから何だよ。\",\"act2-manager\",false]": {
-    "file": "assets/voices/3ce7c490677c4bd80a9312f4c4e399b0f09610045ef11158fb41411207b30075.mp3",
-    "hash": "3ce7c490677c4bd80a9312f4c4e399b0f09610045ef11158fb41411207b30075",
+    "file": "assets/voices/2e711f2e509e019845ec70a7b5895e648eea5718614a5a3eb40b40e8ee358efc.mp3",
+    "hash": "2e711f2e509e019845ec70a7b5895e648eea5718614a5a3eb40b40e8ee358efc",
     "source": "act2/bag/runtime/2/guarantee:13",
     "speaker": "manager",
     "text": "だから何だよ。",
     "performance": "act2-manager",
-    "model": "eleven_v3"
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 1.227755
+    }
   },
   "[\"manager\",\"好きだからって、嫌がる相手を追い回していい理由にはならねぇだろ。\",\"act2-manager-firm\",false]": {
     "file": "assets/voices/1b074d3d2b7c27a117ea41b5c485cb7cb696a14a19045065c3d9ac0f9300c888.mp3",
@@ -4235,17 +5059,17 @@ export const VOICE_MANIFEST = {
     "model": "eleven_v3"
   },
   "[\"hostess\",\"……ずるいなぁ。\",\"luna-flirt\",false]": {
-    "file": "assets/voices/254d976eabda560b280766051c4c9d6e543c29a54646b840211bee2a5bb74308.qa.mp3",
-    "hash": "254d976eabda560b280766051c4c9d6e543c29a54646b840211bee2a5bb74308",
+    "file": "assets/voices/457323f3ca2dd5a916961182e66468b1deb5511f558280daad25eac9bdfdd43b.mp3",
+    "hash": "457323f3ca2dd5a916961182e66468b1deb5511f558280daad25eac9bdfdd43b",
     "source": "act2/bag/runtime/2/guarantee:22",
     "speaker": "hostess",
     "text": "……ずるいなぁ。",
     "performance": "luna-flirt",
-    "model": "eleven_v3",
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
     "audioQuality": {
-      "edgeSilenceTrimmed": true,
-      "peakReductionDB": 0,
-      "durationSeconds": 1.344649
+      "masteredForTrial": true,
+      "durationSeconds": 1.48898
     }
   },
   "[\"hostess\",\"大家さん、今日は本当にありがとう♡\",\"luna-flirt\",false]": {
@@ -4267,22 +5091,32 @@ export const VOICE_MANIFEST = {
     }
   },
   "[\"manager\",\"ああ。まあ、無事でよかったよ。\",\"act2-manager\",false]": {
-    "file": "assets/voices/b0bb9177f128c76c5e3d81c14f796bbb85dfbd030a38921dbd3e60034c9b0e86.mp3",
-    "hash": "b0bb9177f128c76c5e3d81c14f796bbb85dfbd030a38921dbd3e60034c9b0e86",
+    "file": "assets/voices/efd7bc22889c514e2887b6e0bf5ad31273e20c9f8f6ecd5bdd1091413ad3407d.mp3",
+    "hash": "efd7bc22889c514e2887b6e0bf5ad31273e20c9f8f6ecd5bdd1091413ad3407d",
     "source": "act2/bag/runtime/2/guarantee:25",
     "speaker": "manager",
     "text": "ああ。まあ、無事でよかったよ。",
     "performance": "act2-manager",
-    "model": "eleven_v3"
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 2.690612
+    }
   },
   "[\"hostess\",\"ねえ……大家さん。\",\"luna-flirt\",false]": {
-    "file": "assets/voices/fcbab59c7468fc4c6d79e3c47f406e4d3caef5bd71a595297fa23a0cc5f96d61.mp3",
-    "hash": "fcbab59c7468fc4c6d79e3c47f406e4d3caef5bd71a595297fa23a0cc5f96d61",
+    "file": "assets/voices/373e7467ec29f7b922c4e2ccb762a4fde8054b0526aa65ba9dfcadb02560de21.mp3",
+    "hash": "373e7467ec29f7b922c4e2ccb762a4fde8054b0526aa65ba9dfcadb02560de21",
     "source": "act2/bag/runtime/2/guarantee:26",
     "speaker": "hostess",
     "text": "ねえ……大家さん。",
     "performance": "luna-flirt",
-    "model": "eleven_v3"
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 2.194286
+    }
   },
   "[\"hostess\",\"ちょっと、二人きりで相談したいことがあるんだけど……♡\",\"luna-flirt\",false]": {
     "file": "assets/voices/93b9b454285a7dc5558d403f12f6b6b615e13b331ac5f886239bbc876a60a038.mp3",
@@ -4294,13 +5128,18 @@ export const VOICE_MANIFEST = {
     "model": "eleven_v3"
   },
   "[\"manager\",\"ここじゃ駄目なのか？\",\"act2-manager\",false]": {
-    "file": "assets/voices/80b6d67ec3dacfb5759fd3db6508a6beb3c02937fba3beed1378b584d793cd81.mp3",
-    "hash": "80b6d67ec3dacfb5759fd3db6508a6beb3c02937fba3beed1378b584d793cd81",
+    "file": "assets/voices/67101bfea7413d7c642dd4c3b4bf86719e415a723e8af38f2c473b25abc4cb0b.mp3",
+    "hash": "67101bfea7413d7c642dd4c3b4bf86719e415a723e8af38f2c473b25abc4cb0b",
     "source": "act2/bag/runtime/2/guarantee:29",
     "speaker": "manager",
     "text": "ここじゃ駄目なのか？",
     "performance": "act2-manager",
-    "model": "eleven_v3"
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 1.515102
+    }
   },
   "[\"hostess\",\"……駄目。二人だけの秘密にしたいの。\",\"luna-flirt\",false]": {
     "file": "assets/voices/1a06e3316e654506495ebbbc791c77f0f1502bb00cf40779695042394ab4dc9a.mp3",
@@ -4321,21 +5160,24 @@ export const VOICE_MANIFEST = {
     "model": "eleven_v3"
   },
   "[\"manager\",\"……ん……？ もう朝か……。\",\"act2-manager\",false]": {
-    "file": "assets/voices/569c0ade5d7a4a1c1625747ccab7ca9a82affb93b565278a6a3d62e5532785f4.repair.mp3",
-    "hash": "569c0ade5d7a4a1c1625747ccab7ca9a82affb93b565278a6a3d62e5532785f4",
+    "file": "assets/voices/f5fa7111aa0dde37d5bd0f15f130a4ae48107496798b7dbb8fc36932e07edf43.mp3",
+    "hash": "f5fa7111aa0dde37d5bd0f15f130a4ae48107496798b7dbb8fc36932e07edf43",
     "source": "act2/bag/runtime/2/return:33",
     "speaker": "manager",
     "text": "……ん……？ もう朝か……。",
     "performance": "act2-manager",
-    "model": "eleven_v3",
-    "repairReview": true,
-    "repairComment": "再生成済み。異音補正",
+    "model": "irodori-tts-v5",
     "audioMastering": {
       "integratedLUFS": -18,
       "truePeakDBTP": -6,
       "tailPaddingSeconds": 0.25,
       "fadeInSeconds": 0.004,
       "fadeOutSeconds": 0.016
+    },
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 2.56
     }
   },
   "[\"manager\",\"……ルナ？\",\"act2-manager\",false]": {
@@ -4348,22 +5190,32 @@ export const VOICE_MANIFEST = {
     "model": "eleven_v3"
   },
   "[\"cat\",\"大家ー！ 朝ニャ！\",\"act2-moku\",false]": {
-    "file": "assets/voices/d1a4778017d39553f9260a654886df5c621a26311c383a2f4919ecec962689dd.mp3",
-    "hash": "d1a4778017d39553f9260a654886df5c621a26311c383a2f4919ecec962689dd",
+    "file": "assets/voices/62b486662b8993614865cec9ec21947e94a41b348301f63f0bba333ad7bb95d8.mp3",
+    "hash": "62b486662b8993614865cec9ec21947e94a41b348301f63f0bba333ad7bb95d8",
     "source": "act2/bag/runtime/2/guarantee:40",
     "speaker": "cat",
     "text": "大家ー！ 朝ニャ！",
     "performance": "act2-moku",
-    "model": "eleven_v3"
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 2.246531
+    }
   },
   "[\"manager\",\"……ん？ ああ、おはよう。\",\"act2-manager\",false]": {
-    "file": "assets/voices/1b024ae9ca0791a19f0b3325cd60f7bbbad5ab6a51d3773a412ad4b15da06df4.mp3",
-    "hash": "1b024ae9ca0791a19f0b3325cd60f7bbbad5ab6a51d3773a412ad4b15da06df4",
+    "file": "assets/voices/10a86161655182be0ec63e6b432ac5667afc409a28d52444d9295c8ae11eb9c1.mp3",
+    "hash": "10a86161655182be0ec63e6b432ac5667afc409a28d52444d9295c8ae11eb9c1",
     "source": "act2/bag/runtime/2/guarantee:41",
     "speaker": "manager",
     "text": "……ん？ ああ、おはよう。",
     "performance": "act2-manager",
-    "model": "eleven_v3"
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 2.403265
+    }
   },
   "[\"cat\",\"……大家、なんで何も着てないニャ？\",\"act2-moku-surprised\",false]": {
     "file": "assets/voices/a81ba142d1346df1c161a2455e4767e21ebc9b9f39b099557a5f88aee4235a07.mp3",
@@ -4384,22 +5236,32 @@ export const VOICE_MANIFEST = {
     "model": "eleven_v3"
   },
   "[\"cat\",\"ヘンタイニャ！！\",\"act2-moku-firm\",false]": {
-    "file": "assets/voices/447c1651d006693a434c32d485ff904eacafebb0bed7389ab79a19df37088692.mp3",
-    "hash": "447c1651d006693a434c32d485ff904eacafebb0bed7389ab79a19df37088692",
+    "file": "assets/voices/d3bbffc261d877b4650ec3b33a417d40a5370e17dc931328156a54cff4810c57.mp3",
+    "hash": "d3bbffc261d877b4650ec3b33a417d40a5370e17dc931328156a54cff4810c57",
     "source": "act2/bag/runtime/2/return:41",
     "speaker": "cat",
     "text": "ヘンタイニャ！！",
     "performance": "act2-moku-firm",
-    "model": "eleven_v3"
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 1.227755
+    }
   },
   "[\"manager\",\"ち、違うんだーーー！！\",\"act2-retort\",false]": {
-    "file": "assets/voices/11b89f25b9c9c25c8f79188ebcde05f034a3ca1fb8727cf0193cad2884dccad9.mp3",
-    "hash": "11b89f25b9c9c25c8f79188ebcde05f034a3ca1fb8727cf0193cad2884dccad9",
+    "file": "assets/voices/520016a1f7f390b9df65bd17de075bc8b94692eb2ecaaeac4a622d67e97a6892.mp3",
+    "hash": "520016a1f7f390b9df65bd17de075bc8b94692eb2ecaaeac4a622d67e97a6892",
     "source": "act2/bag/runtime/2/guarantee:45",
     "speaker": "manager",
     "text": "ち、違うんだーーー！！",
     "performance": "act2-retort",
-    "model": "eleven_v3"
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 1.724082
+    }
   },
   "[\"cat\",\"…………。\",\"act2-moku-surprised\",false]": {
     "file": "assets/voices/96e8b76e5937c01bf4e0c89f931151389fc3eda76c4e3cc476de8a285ba9fe2a.mp3",
@@ -4411,13 +5273,18 @@ export const VOICE_MANIFEST = {
     "model": "eleven_v3"
   },
   "[\"manager\",\"……今度は何だよ？\",\"act2-manager\",false]": {
-    "file": "assets/voices/715252d4ae1922bffccb688cca77dad9e1ee00f9e342a71e6fddc307e5d1c17a.mp3",
-    "hash": "715252d4ae1922bffccb688cca77dad9e1ee00f9e342a71e6fddc307e5d1c17a",
+    "file": "assets/voices/57be67ece7ed557042ca67a484de96cd7debdc5774d27b8cb885a298d54ef331.mp3",
+    "hash": "57be67ece7ed557042ca67a484de96cd7debdc5774d27b8cb885a298d54ef331",
     "source": "act2/bag/runtime/2/guarantee:48",
     "speaker": "manager",
     "text": "……今度は何だよ？",
     "performance": "act2-manager",
-    "model": "eleven_v3"
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 1.48898
+    }
   },
   "[\"cat\",\"……バ、バケモノニャーーー！！\",\"act2-moku-surprised\",false]": {
     "file": "assets/voices/91cc2253459935bb503f16495f0b4dc9eca70f14c61e4826cb54eec32f7d5e29.mp3",
@@ -4429,13 +5296,18 @@ export const VOICE_MANIFEST = {
     "model": "eleven_v3"
   },
   "[\"manager\",\"何がバケモノだーーー！！\",\"act2-retort\",false]": {
-    "file": "assets/voices/85526e35ab24b9b760418fb17718448722dd855afda4c986958da579135b684e.mp3",
-    "hash": "85526e35ab24b9b760418fb17718448722dd855afda4c986958da579135b684e",
+    "file": "assets/voices/62b21ee152f18ca21b8441e74e5807cdbd8e0aacb011dfa7e8ba8144eda73962.mp3",
+    "hash": "62b21ee152f18ca21b8441e74e5807cdbd8e0aacb011dfa7e8ba8144eda73962",
     "source": "act2/bag/runtime/2/guarantee:51",
     "speaker": "manager",
     "text": "何がバケモノだーーー！！",
     "performance": "act2-retort",
-    "model": "eleven_v3"
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 1.671837
+    }
   },
   "[\"manager\",\"……ったく……。\",\"act2-manager\",false]": {
     "file": "assets/voices/bdf3b3b78f6a410d3cc733e7c063101e7a07ef77d0b89d4ce32aff5658aa59ac.mp3",
@@ -4447,13 +5319,18 @@ export const VOICE_MANIFEST = {
     "model": "eleven_v3"
   },
   "[\"manager\",\"……そういや、ルナはどこ行ったんだ？\",\"act2-manager\",false]": {
-    "file": "assets/voices/b5a670077fe5466c823fdf273ecfd6b51e882bddf9adee1b1b814b578755c99f.mp3",
-    "hash": "b5a670077fe5466c823fdf273ecfd6b51e882bddf9adee1b1b814b578755c99f",
+    "file": "assets/voices/c4549c12514033ffbf1c10dda8c01ae04f5007d840e10f6ca83d04409b9ef373.mp3",
+    "hash": "c4549c12514033ffbf1c10dda8c01ae04f5007d840e10f6ca83d04409b9ef373",
     "source": "act2/bag/runtime/2/guarantee:54",
     "speaker": "manager",
     "text": "……そういや、ルナはどこ行ったんだ？",
     "performance": "act2-manager",
-    "model": "eleven_v3"
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 2.690612
+    }
   },
   "[\"manager\",\"……嘘だろ……。\",\"act2-manager-serious\",false]": {
     "file": "assets/voices/9f177afe8d39bbb1c2d99695c8d157e68e8f7f60e14876564acecffddcabea66.mp3",
@@ -4501,22 +5378,32 @@ export const VOICE_MANIFEST = {
     "model": "eleven_v3"
   },
   "[\"manager\",\"ルナが帰ってくるかもしれないだろ。\",\"act2-manager-serious\",false]": {
-    "file": "assets/voices/315bf814955f58a2fcd6271efbe8e1094cdf645003a6e729c78efb80e1b7c4d1.mp3",
-    "hash": "315bf814955f58a2fcd6271efbe8e1094cdf645003a6e729c78efb80e1b7c4d1",
+    "file": "assets/voices/e4f08e157d7a71326c095b7f782dd3d2cc00cd2e19cb6a0333001ffabee4b7ca.mp3",
+    "hash": "e4f08e157d7a71326c095b7f782dd3d2cc00cd2e19cb6a0333001ffabee4b7ca",
     "source": "act2/bag/runtime/2/guarantee:62",
     "speaker": "manager",
     "text": "ルナが帰ってくるかもしれないだろ。",
     "performance": "act2-manager-serious",
-    "model": "eleven_v3"
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 2.115918
+    }
   },
   "[\"cat\",\"……いつ帰ってくるニャ？\",\"act2-moku\",false]": {
-    "file": "assets/voices/b9f0a5c921f7bdb1fa3c00e27f8088a7b136378b3b2ba162ec092a150bcb213f.mp3",
-    "hash": "b9f0a5c921f7bdb1fa3c00e27f8088a7b136378b3b2ba162ec092a150bcb213f",
+    "file": "assets/voices/26f42386525c1153dde16a05f9dac1197700614f20724d1b416620aecfb441ba.mp3",
+    "hash": "26f42386525c1153dde16a05f9dac1197700614f20724d1b416620aecfb441ba",
     "source": "act2/bag/runtime/2/guarantee:63",
     "speaker": "cat",
     "text": "……いつ帰ってくるニャ？",
     "performance": "act2-moku",
-    "model": "eleven_v3"
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 1.906939
+    }
   },
   "[\"manager\",\"……分からねぇ。\",\"act2-manager-serious\",false]": {
     "file": "assets/voices/08204ec2e6d5442569112484c1a8cd412a7e162eab5d5c9a4d027e1812ed2e71.mp3",
@@ -4528,22 +5415,32 @@ export const VOICE_MANIFEST = {
     "model": "eleven_v3"
   },
   "[\"cat\",\"じゃあ、いつまで空けておくニャ？\",\"act2-moku\",false]": {
-    "file": "assets/voices/2417ebff2a20610d2c8d25490fdf4e97b0daf3b824074fa89d1df8f07c20eeb3.mp3",
-    "hash": "2417ebff2a20610d2c8d25490fdf4e97b0daf3b824074fa89d1df8f07c20eeb3",
+    "file": "assets/voices/5d723fa2949dcb5e5d79489388299076d894de48fa47fc39a763d810161357cf.mp3",
+    "hash": "5d723fa2949dcb5e5d79489388299076d894de48fa47fc39a763d810161357cf",
     "source": "act2/bag/runtime/2/guarantee:65",
     "speaker": "cat",
     "text": "じゃあ、いつまで空けておくニャ？",
     "performance": "act2-moku",
-    "model": "eleven_v3"
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 2.481633
+    }
   },
   "[\"manager\",\"……帰ってくるまでだ。\",\"act2-manager-serious\",false]": {
-    "file": "assets/voices/1f48be86bfbbe7a124055c69e521e145f852a874dc82e29b2b46374d3e09dc62.mp3",
-    "hash": "1f48be86bfbbe7a124055c69e521e145f852a874dc82e29b2b46374d3e09dc62",
+    "file": "assets/voices/3f0fc2d63c96c929a35bf9e28e3d0c758fe988bfa6a5d0857365ab3c105aeada.mp3",
+    "hash": "3f0fc2d63c96c929a35bf9e28e3d0c758fe988bfa6a5d0857365ab3c105aeada",
     "source": "act2/bag/runtime/2/guarantee:66",
     "speaker": "manager",
     "text": "……帰ってくるまでだ。",
     "performance": "act2-manager-serious",
-    "model": "eleven_v3"
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 1.410612
+    }
   },
   "[\"cat\",\"大家！ また入居希望が来てたニャ！\",\"act2-moku-firm\",false]": {
     "file": "assets/voices/29469e98ce0aaf32f5772c8f74a7bb0b9788f739b1db765d31aecf0bc7278652.mp3",
@@ -4591,13 +5488,18 @@ export const VOICE_MANIFEST = {
     "model": "eleven_v3"
   },
   "[\"cat\",\"空いてる部屋はほかにもあるニャ！！\",\"act2-moku-firm\",false]": {
-    "file": "assets/voices/90debf0abc65224ad29a9df332eedd8e6f3353d65d8b7f029d3a2a8882d093ac.mp3",
-    "hash": "90debf0abc65224ad29a9df332eedd8e6f3353d65d8b7f029d3a2a8882d093ac",
+    "file": "assets/voices/8a18d690072a7cfa669afcfdc0b3e0ca205723e99e8c2f51b8af5c215986e274.mp3",
+    "hash": "8a18d690072a7cfa669afcfdc0b3e0ca205723e99e8c2f51b8af5c215986e274",
     "source": "act2/bag/runtime/2/guarantee:73",
     "speaker": "cat",
     "text": "空いてる部屋はほかにもあるニャ！！",
     "performance": "act2-moku-firm",
-    "model": "eleven_v3"
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 2.429388
+    }
   },
   "[\"manager\",\"……ルナが知らないやつと同じアパートに住みたくないかもしれないだろ。\",\"act2-manager-serious\",false]": {
     "file": "assets/voices/09b867e6ab610f8a08e2a35db5fefc59cab91cfb7b97decfd283425659351c83.repair.mp3",
@@ -4645,26 +5547,31 @@ export const VOICE_MANIFEST = {
     "model": "eleven_v3"
   },
   "[\"manager\",\"ルナ、俺の後ろに隠れてろ！\",\"act2-manager\",false]": {
-    "file": "assets/voices/4011ad117f16bee6d83fd78d80a05d3e54d6f1175d7d1278776b13d17064a979.mp3",
-    "hash": "4011ad117f16bee6d83fd78d80a05d3e54d6f1175d7d1278776b13d17064a979",
+    "file": "assets/voices/f1c1557e6bca6743065713fcfb34c6130301746f744ecd2770657c5f1ce3a2a2.mp3",
+    "hash": "f1c1557e6bca6743065713fcfb34c6130301746f744ecd2770657c5f1ce3a2a2",
     "source": "act2/bag/runtime/2/return:0",
     "speaker": "manager",
     "text": "ルナ、俺の後ろに隠れてろ！",
     "performance": "act2-manager",
-    "model": "eleven_v3"
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 2.403265
+    }
   },
   "[\"hostess\",\"……大家さん？\",\"luna-surprised\",false]": {
-    "file": "assets/voices/64316f2da6c810976e424353d2a5133cb3268c950b60973a8b80a4c9f6f9ee2f.qa.mp3",
-    "hash": "64316f2da6c810976e424353d2a5133cb3268c950b60973a8b80a4c9f6f9ee2f",
+    "file": "assets/voices/0d1e7bbc8b0ce5290b2d307c01ecd9c7b90f167c14c7b28515d1425e080a1332.mp3",
+    "hash": "0d1e7bbc8b0ce5290b2d307c01ecd9c7b90f167c14c7b28515d1425e080a1332",
     "source": "act2/bag/runtime/2/return:2",
     "speaker": "hostess",
     "text": "……大家さん？",
     "performance": "luna-surprised",
-    "model": "eleven_v3",
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
     "audioQuality": {
-      "edgeSilenceTrimmed": true,
-      "peakReductionDB": 0,
-      "durationSeconds": 1.044875
+      "masteredForTrial": true,
+      "durationSeconds": 1.645714
     }
   },
   "[\"manager\",\"女の子一人を寄ってたかって追い回すんじゃねぇ！\",\"act2-manager\",false]": {
@@ -4677,22 +5584,32 @@ export const VOICE_MANIFEST = {
     "model": "eleven_v3"
   },
   "[\"cat\",\"確かに一人ニャ。\",\"act2-moku\",false]": {
-    "file": "assets/voices/9277e2c1f8b1d141c6f5e16fa420ec28e25b13baabc415077289e459a9dfeab6.mp3",
-    "hash": "9277e2c1f8b1d141c6f5e16fa420ec28e25b13baabc415077289e459a9dfeab6",
+    "file": "assets/voices/09eb056183bce5a6448facf91d597930d3ab2697f625926ccf68442cca0b7280.mp3",
+    "hash": "09eb056183bce5a6448facf91d597930d3ab2697f625926ccf68442cca0b7280",
     "source": "act2/bag/runtime/2/return:5",
     "speaker": "cat",
     "text": "確かに一人ニャ。",
     "performance": "act2-moku",
-    "model": "eleven_v3"
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 1.750204
+    }
   },
   "[\"manager\",\"そこは黙ってろ！！\",\"act2-retort\",false]": {
-    "file": "assets/voices/0169a482461c1430d80822aea94f445d04a9977a99974213429ee8b406d04579.mp3",
-    "hash": "0169a482461c1430d80822aea94f445d04a9977a99974213429ee8b406d04579",
+    "file": "assets/voices/31ef791b0043c22deedac7a3b7ed2b315b53deac2875ba3fa13838d763b02329.mp3",
+    "hash": "31ef791b0043c22deedac7a3b7ed2b315b53deac2875ba3fa13838d763b02329",
     "source": "act2/bag/runtime/2/return:6",
     "speaker": "manager",
     "text": "そこは黙ってろ！！",
     "performance": "act2-retort",
-    "model": "eleven_v3"
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 1.410612
+    }
   },
   "[\"manager\",\"当たり前だ。俺はここの大家だからな！\",\"act2-manager\",false]": {
     "file": "assets/voices/ce46aeb11d14f697b30e7e9769cd444aca7f65cd82996a8673c4c5acfb5f6ca0.mp3",
@@ -4713,13 +5630,18 @@ export const VOICE_MANIFEST = {
     "model": "eleven_v3"
   },
   "[\"manager\",\"今いいところなんだよ！！\",\"act2-retort\",false]": {
-    "file": "assets/voices/cda0b715aa3e4c6f058dca25d39e9ca6b78c14f19228e71abeb7b1cf00a5ffd0.mp3",
-    "hash": "cda0b715aa3e4c6f058dca25d39e9ca6b78c14f19228e71abeb7b1cf00a5ffd0",
+    "file": "assets/voices/836d7e858f0fe59fd9462423f0846ba6e65f9f7ca6ead0dca945ac3b15552e1f.mp3",
+    "hash": "836d7e858f0fe59fd9462423f0846ba6e65f9f7ca6ead0dca945ac3b15552e1f",
     "source": "act2/bag/runtime/2/return:10",
     "speaker": "manager",
     "text": "今いいところなんだよ！！",
     "performance": "act2-retort",
-    "model": "eleven_v3"
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 1.671837
+    }
   },
   "[\"hostess\",\"……ふふっ。大家さんって、こういう人なんだ♡\",\"luna-flirt\",false]": {
     "file": "assets/voices/f98b9f1b7260febe7e8c081bd7bd64b3f5f9b6626f43a2ad9cd8b94a1d67d5d0.mp3",
@@ -4749,30 +5671,38 @@ export const VOICE_MANIFEST = {
     "model": "eleven_v3"
   },
   "[\"cat\",\"また来るって言ってたニャ。\",\"act2-moku\",false]": {
-    "file": "assets/voices/77f9265039505a05d12759246f08f44c92ec55f0bf7191ea7080af3654a0632c.mp3",
-    "hash": "77f9265039505a05d12759246f08f44c92ec55f0bf7191ea7080af3654a0632c",
+    "file": "assets/voices/ec64ac40d99f04929a595d296b863be7ded2f7d592ef8bbe2468c0251835db65.mp3",
+    "hash": "ec64ac40d99f04929a595d296b863be7ded2f7d592ef8bbe2468c0251835db65",
     "source": "act2/bag/runtime/2/return:17",
     "speaker": "cat",
     "text": "また来るって言ってたニャ。",
     "performance": "act2-moku",
-    "model": "eleven_v3"
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 2.115918
+    }
   },
   "[\"manager\",\"余計なこと言うな！！\",\"act2-manager\",false]": {
-    "file": "assets/voices/eedc3a132ad4698ea9b79df9bec6070ad84aab8d3f9aa5b25c7483ae6df2b803.repair.mp3",
-    "hash": "eedc3a132ad4698ea9b79df9bec6070ad84aab8d3f9aa5b25c7483ae6df2b803",
+    "file": "assets/voices/2b36244d156119dcc3c7fcd98265090c77f287739b10353405c6829797673e18.mp3",
+    "hash": "2b36244d156119dcc3c7fcd98265090c77f287739b10353405c6829797673e18",
     "source": "act2/bag/runtime/2/return:18",
     "speaker": "manager",
     "text": "余計なこと言うな！！",
     "performance": "act2-manager",
-    "model": "eleven_v3",
-    "repairReview": true,
-    "repairComment": "再生成済み。演技補正",
+    "model": "irodori-tts-v5",
     "audioMastering": {
       "integratedLUFS": -18,
       "truePeakDBTP": -6,
       "tailPaddingSeconds": 0.25,
       "fadeInSeconds": 0.004,
       "fadeOutSeconds": 0.016
+    },
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 1.593469
     }
   },
   "[\"hostess\",\"……本当にありがとう。あたし、誰かに守ってもらったの、久しぶりで……。\",\"luna-flirt\",false]": {
@@ -4830,13 +5760,18 @@ export const VOICE_MANIFEST = {
     "model": "eleven_v3"
   },
   "[\"manager\",\"ニヤけてねぇよ！\",\"act2-retort\",false]": {
-    "file": "assets/voices/8b90ae7fe17143c302996a1490fc218a89fdf374a54d29c123b9893c979c911e.mp3",
-    "hash": "8b90ae7fe17143c302996a1490fc218a89fdf374a54d29c123b9893c979c911e",
+    "file": "assets/voices/bc06eb9eb5a8494c597cf8014cae36b5d19ba709b0b956546b76ba3c50a2e8ca.mp3",
+    "hash": "bc06eb9eb5a8494c597cf8014cae36b5d19ba709b0b956546b76ba3c50a2e8ca",
     "source": "act2/bag/runtime/2/return:26",
     "speaker": "manager",
     "text": "ニヤけてねぇよ！",
     "performance": "act2-retort",
-    "model": "eleven_v3"
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 1.358367
+    }
   },
   "[\"hostess\",\"ふふっ。行こ、大家さん♡\",\"luna-flirt\",false]": {
     "file": "assets/voices/b437d5f37ed2d73f3900bf45f1719db362158f17a1e4bf705a3926c5432fc387.mp3",
@@ -4848,13 +5783,18 @@ export const VOICE_MANIFEST = {
     "model": "eleven_v3"
   },
   "[\"cat\",\"……うわぁ……ニャ。\",\"act2-moku\",false]": {
-    "file": "assets/voices/8e072079ef6c7461886a7d3f5b7f60907cca3d17e34e054032053dda65afaad0.mp3",
-    "hash": "8e072079ef6c7461886a7d3f5b7f60907cca3d17e34e054032053dda65afaad0",
+    "file": "assets/voices/0e820fc7ee2bf6b5b6675a3779d82cf05a030c75df9b28422339c0b082c9d438.mp3",
+    "hash": "0e820fc7ee2bf6b5b6675a3779d82cf05a030c75df9b28422339c0b082c9d438",
     "source": "act2/bag/runtime/2/return:29",
     "speaker": "cat",
     "text": "……うわぁ……ニャ。",
     "performance": "act2-moku",
-    "model": "eleven_v3"
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 1.959184
+    }
   },
   "[\"cat\",\"……大家、なんで服着てないニャ？\",\"act2-moku-surprised\",false]": {
     "file": "assets/voices/50b4068ed4c5fdf8b56a8652cefa32b335c700cffe34c3d71b12a4f454f2dbb2.mp3",
@@ -4875,13 +5815,18 @@ export const VOICE_MANIFEST = {
     "model": "eleven_v3"
   },
   "[\"manager\",\"違うんだーーー！！\",\"act2-retort\",false]": {
-    "file": "assets/voices/04158fb3cc0901e9bac0dc8626df51a3ac3dcc348ad1ee9b59ab9a8967def227.mp3",
-    "hash": "04158fb3cc0901e9bac0dc8626df51a3ac3dcc348ad1ee9b59ab9a8967def227",
+    "file": "assets/voices/1c0bd0b8a9ae4a756ae02e7d266699286481cdd6bc37f31ea2657820226afed9.mp3",
+    "hash": "1c0bd0b8a9ae4a756ae02e7d266699286481cdd6bc37f31ea2657820226afed9",
     "source": "act2/bag/runtime/2/return:42",
     "speaker": "manager",
     "text": "違うんだーーー！！",
     "performance": "act2-retort",
-    "model": "eleven_v3"
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 1.358367
+    }
   },
   "[\"cat\",\"大家、今日も仕事しないのかニャ？\",\"act2-moku\",false]": {
     "file": "assets/voices/abaa137cb99f045180c9bebb9ed7297b47346b9232928c8902ecf005f91e5cbc.mp3",
@@ -4902,22 +5847,32 @@ export const VOICE_MANIFEST = {
     "model": "eleven_v3"
   },
   "[\"cat\",\"家賃の集金はどうするニャ？\",\"act2-moku\",false]": {
-    "file": "assets/voices/26361e2dd628a062f7d031304fa37843707857d5d71851de47501bb1c1158e7a.mp3",
-    "hash": "26361e2dd628a062f7d031304fa37843707857d5d71851de47501bb1c1158e7a",
+    "file": "assets/voices/7b0770f24eab2c865bb646b67f3b77e864324438efc07e67ada02114d87d32ec.mp3",
+    "hash": "7b0770f24eab2c865bb646b67f3b77e864324438efc07e67ada02114d87d32ec",
     "source": "act2/bag/runtime/2/return:50",
     "speaker": "cat",
     "text": "家賃の集金はどうするニャ？",
     "performance": "act2-moku",
-    "model": "eleven_v3"
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 2.586122
+    }
   },
   "[\"cat\",\"……重症ニャ。\",\"act2-moku\",false]": {
-    "file": "assets/voices/603ba82a9863f8d2530dc04ef56ee5a39d5cda200a6d3636358fce9ae9ccb1f3.mp3",
-    "hash": "603ba82a9863f8d2530dc04ef56ee5a39d5cda200a6d3636358fce9ae9ccb1f3",
+    "file": "assets/voices/565abdb101fa976702cc2248b6e37ef9c22477b7397b4f5bb34865ec56bc2843.mp3",
+    "hash": "565abdb101fa976702cc2248b6e37ef9c22477b7397b4f5bb34865ec56bc2843",
     "source": "act2/bag/runtime/2/return:52",
     "speaker": "cat",
     "text": "……重症ニャ。",
     "performance": "act2-moku",
-    "model": "eleven_v3"
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 1.567347
+    }
   },
   "[\"cat\",\"大家、女ひとりでアパート失ったニャ。\",\"act2-moku\",false]": {
     "file": "assets/voices/4f5a53ee2f63697863331a37d73b803eaddd5c8471b87e3bdbdf32e383af8560.mp3",
@@ -4938,40 +5893,53 @@ export const VOICE_MANIFEST = {
     "model": "eleven_v3"
   },
   "[\"cat\",\"恋は盲目ニャ。\",\"act2-moku\",false]": {
-    "file": "assets/voices/f5be178e9e70f3f1610f363fd1196b17b8e82fbecc9794f23607505e38b0a9b4.mp3",
-    "hash": "f5be178e9e70f3f1610f363fd1196b17b8e82fbecc9794f23607505e38b0a9b4",
+    "file": "assets/voices/ba65e1acaac874d5953bb389bb3515958dc5da1283045f6da0c8e544a1b83f1a.mp3",
+    "hash": "ba65e1acaac874d5953bb389bb3515958dc5da1283045f6da0c8e544a1b83f1a",
     "source": "act2/bag/runtime/2/return:58",
     "speaker": "cat",
     "text": "恋は盲目ニャ。",
     "performance": "act2-moku",
-    "model": "eleven_v3"
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 1.828571
+    }
   },
   "[\"manager\",\"お前がまともなこと言うなよ……。\",\"act2-manager\",false]": {
-    "file": "assets/voices/3c3fb6398297594eee1ccdad761629ccd76980585e0c8d1cff9a3554895634c8.repair.mp3",
-    "hash": "3c3fb6398297594eee1ccdad761629ccd76980585e0c8d1cff9a3554895634c8",
+    "file": "assets/voices/435b23dfb34e99df8694a173a6726464ff1321ff9e9a8a55256cde4c248f66fd.mp3",
+    "hash": "435b23dfb34e99df8694a173a6726464ff1321ff9e9a8a55256cde4c248f66fd",
     "source": "act2/bag/runtime/2/return:59",
     "speaker": "manager",
     "text": "お前がまともなこと言うなよ……。",
     "performance": "act2-manager",
-    "model": "eleven_v3",
-    "repairReview": true,
-    "repairComment": "再生成済み。異音補正",
+    "model": "irodori-tts-v5",
     "audioMastering": {
       "integratedLUFS": -18,
       "truePeakDBTP": -6,
       "tailPaddingSeconds": 0.25,
       "fadeInSeconds": 0.004,
       "fadeOutSeconds": 0.016
+    },
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 2.246531
     }
   },
   "[\"cat\",\"……ルナが帰れって言ってるニャ。\",\"act2-moku-firm\",false]": {
-    "file": "assets/voices/69e7f5adca3f4e21955c7cc6c4f24efdbf840bb1cd3c69ff07f1837d21dba19c.mp3",
-    "hash": "69e7f5adca3f4e21955c7cc6c4f24efdbf840bb1cd3c69ff07f1837d21dba19c",
+    "file": "assets/voices/dc34c73d0363284d6003b1fed05b552ff9550d53c32242b48158fa9780f9cbad.mp3",
+    "hash": "dc34c73d0363284d6003b1fed05b552ff9550d53c32242b48158fa9780f9cbad",
     "source": "act2/bag/runtime/1/guarantee:4",
     "speaker": "cat",
     "text": "……ルナが帰れって言ってるニャ。",
     "performance": "act2-moku-firm",
-    "model": "eleven_v3"
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 2.429388
+    }
   },
   "[\"manager\",\"……お前、そんな怖い顔できたのか。\",\"act2-manager\",false]": {
     "file": "assets/voices/6254484037e277d206f5ac8022a309d11a99dd461e7fbe619bc438cccdc8597d.mp3",
@@ -4983,48 +5951,66 @@ export const VOICE_MANIFEST = {
     "model": "eleven_v3"
   },
   "[\"cat\",\"モクはいつも優しいニャ。\",\"act2-moku\",false]": {
-    "file": "assets/voices/0a892afd1967f3e142fb1e5668daca42746707c846ef250dde557e9275f7d127.mp3",
-    "hash": "0a892afd1967f3e142fb1e5668daca42746707c846ef250dde557e9275f7d127",
+    "file": "assets/voices/9eac759c228bb7493f5ed142974ebe34a2d0191053dd9d0c187d700282602ba0.mp3",
+    "hash": "9eac759c228bb7493f5ed142974ebe34a2d0191053dd9d0c187d700282602ba0",
     "source": "act2/bag/runtime/1/guarantee:13",
     "speaker": "cat",
     "text": "モクはいつも優しいニャ。",
     "performance": "act2-moku",
-    "model": "eleven_v3"
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 2.403265
+    }
   },
   "[\"manager\",\"自分で言うなよ……。\",\"act2-manager\",false]": {
-    "file": "assets/voices/f567c5e8345d19766d42814cba102d409567e35387d0db7eb72d56cf07eaa20a.mp3",
-    "hash": "f567c5e8345d19766d42814cba102d409567e35387d0db7eb72d56cf07eaa20a",
+    "file": "assets/voices/40ff95d47fd7d45111c4b7173a87e05ac527eea3065d84d1e17ae96f14698ea4.mp3",
+    "hash": "40ff95d47fd7d45111c4b7173a87e05ac527eea3065d84d1e17ae96f14698ea4",
     "source": "act2/bag/runtime/1/guarantee:14",
     "speaker": "manager",
     "text": "自分で言うなよ……。",
     "performance": "act2-manager",
-    "model": "eleven_v3"
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 1.567347
+    }
   },
   "[\"hostess\",\"……モクちゃん、ありがとう……。\",\"luna-serious\",false]": {
-    "file": "assets/voices/d8b71c137e9351077b592c84c0bcc8756b109568bd4b8cfb80a1cf1d4d3610ad.mp3",
-    "hash": "d8b71c137e9351077b592c84c0bcc8756b109568bd4b8cfb80a1cf1d4d3610ad",
+    "file": "assets/voices/dd81e8d118a5ee256920754e74c3f5ce91569ae49f2c85603eb419c50eb41f77.mp3",
+    "hash": "dd81e8d118a5ee256920754e74c3f5ce91569ae49f2c85603eb419c50eb41f77",
     "source": "act2/bag/runtime/1/guarantee:15",
     "speaker": "hostess",
     "text": "……モクちゃん、ありがとう……。",
     "performance": "luna-serious",
-    "model": "eleven_v3"
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 2.56
+    }
   },
   "[\"cat\",\"当然ニャ！\",\"act2-moku-happy\",false]": {
-    "file": "assets/voices/70e3f80b4d2754993983bbb6ee8f7b7a96833bf9a40a767a80a8f1d1fa0893ed.repair.mp3",
-    "hash": "70e3f80b4d2754993983bbb6ee8f7b7a96833bf9a40a767a80a8f1d1fa0893ed",
+    "file": "assets/voices/147bd720ac3e80c3825a6169ca1dbbdba913a664061f2fb39e1db14ab9cae748.mp3",
+    "hash": "147bd720ac3e80c3825a6169ca1dbbdba913a664061f2fb39e1db14ab9cae748",
     "source": "act2/bag/attempt-1:42",
     "speaker": "cat",
     "text": "当然ニャ！",
     "performance": "act2-moku-happy",
-    "model": "eleven_v3",
-    "repairReview": true,
-    "repairComment": "再生成。当然を「とうぜん」と明示。",
+    "model": "irodori-tts-v5",
     "audioMastering": {
       "integratedLUFS": -18,
       "truePeakDBTP": -6,
       "tailPaddingSeconds": 0.25,
       "fadeInSeconds": 0.004,
       "fadeOutSeconds": 0.016
+    },
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 1.306122
     }
   },
   "[\"hostess\",\"……本当に、もう来ないかな……。\",\"luna-serious\",false]": {
@@ -5055,58 +6041,88 @@ export const VOICE_MANIFEST = {
     "model": "eleven_v3"
   },
   "[\"cat\",\"また来たらモクが追い払うニャ！\",\"act2-moku-happy\",false]": {
-    "file": "assets/voices/622280dd124fe7b83bf249ba34504a15ca1e59566b0c1b9f29812dbd31411f64.mp3",
-    "hash": "622280dd124fe7b83bf249ba34504a15ca1e59566b0c1b9f29812dbd31411f64",
+    "file": "assets/voices/55e92f3d45f841dc39a6553bb98730e8987df8e8b7e7131d0330c14098171324.mp3",
+    "hash": "55e92f3d45f841dc39a6553bb98730e8987df8e8b7e7131d0330c14098171324",
     "source": "act2/bag/runtime/1/guarantee:21",
     "speaker": "cat",
     "text": "また来たらモクが追い払うニャ！",
     "performance": "act2-moku-happy",
-    "model": "eleven_v3"
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 2.481633
+    }
   },
   "[\"manager\",\"ははっ。頼りにしてるぞ。\",\"act2-manager\",false]": {
-    "file": "assets/voices/c85af74cc15c02501052caed36827c6b449987198086f8dad66e5c3c156bfd41.mp3",
-    "hash": "c85af74cc15c02501052caed36827c6b449987198086f8dad66e5c3c156bfd41",
+    "file": "assets/voices/925554a482129b79b836e7966824dcc30877d4a4abc67633c540b24da0fd7736.mp3",
+    "hash": "925554a482129b79b836e7966824dcc30877d4a4abc67633c540b24da0fd7736",
     "source": "act2/bag/runtime/1/guarantee:22",
     "speaker": "manager",
     "text": "ははっ。頼りにしてるぞ。",
     "performance": "act2-manager",
-    "model": "eleven_v3"
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 2.324898
+    }
   },
   "[\"hostess\",\"……じゃあ、おやすみなさい。\",\"luna-serious\",false]": {
-    "file": "assets/voices/8bf474158a4f7ca8b11b6eed9680640a00f3f64f3989a012854e53623ad088a9.mp3",
-    "hash": "8bf474158a4f7ca8b11b6eed9680640a00f3f64f3989a012854e53623ad088a9",
+    "file": "assets/voices/601326e90e47207eeff43202058592ca2f99cfaec128962046f8df4e87da5dcc.mp3",
+    "hash": "601326e90e47207eeff43202058592ca2f99cfaec128962046f8df4e87da5dcc",
     "source": "act2/bag/runtime/1/guarantee:23",
     "speaker": "hostess",
     "text": "……じゃあ、おやすみなさい。",
     "performance": "luna-serious",
-    "model": "eleven_v3"
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 2.403265
+    }
   },
   "[\"manager\",\"……ん？ ルナ？\",\"act2-manager\",false]": {
-    "file": "assets/voices/594be0995143602b432cd6402bf288d850bb252ec35c382d9f7195973bc99387.mp3",
-    "hash": "594be0995143602b432cd6402bf288d850bb252ec35c382d9f7195973bc99387",
+    "file": "assets/voices/a3ffffbf68f3f6c4dc39d8afad3e4f19d0153a360c1bb1862d4add83581aee6c.mp3",
+    "hash": "a3ffffbf68f3f6c4dc39d8afad3e4f19d0153a360c1bb1862d4add83581aee6c",
     "source": "act2/bag/runtime/1/guarantee:27",
     "speaker": "manager",
     "text": "……ん？ ルナ？",
     "performance": "act2-manager",
-    "model": "eleven_v3"
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 1.645714
+    }
   },
   "[\"manager\",\"……おい、開けっぱなしだぞ。\",\"act2-manager\",false]": {
-    "file": "assets/voices/5159223b1439041b45804e6cd5ec72bf82c36bed835cf5deaeb4d07c36c1cc0e.mp3",
-    "hash": "5159223b1439041b45804e6cd5ec72bf82c36bed835cf5deaeb4d07c36c1cc0e",
+    "file": "assets/voices/5784e4a93338002dedc5f749574cded2802eae0a5c0635d3db414aa659cc6e77.mp3",
+    "hash": "5784e4a93338002dedc5f749574cded2802eae0a5c0635d3db414aa659cc6e77",
     "source": "act2/bag/runtime/1/guarantee:29",
     "speaker": "manager",
     "text": "……おい、開けっぱなしだぞ。",
     "performance": "act2-manager",
-    "model": "eleven_v3"
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 2.037551
+    }
   },
   "[\"manager\",\"……なんだ、これ……。\",\"act2-manager\",false]": {
-    "file": "assets/voices/efdb7197a5ff3a1f60ab0a0b9b76eeca58cdcafbcb959e747404186dac5df561.mp3",
-    "hash": "efdb7197a5ff3a1f60ab0a0b9b76eeca58cdcafbcb959e747404186dac5df561",
+    "file": "assets/voices/998849f9173e7161b13d1254a2715132e868b7ecfa0f051e64aee812e43539f7.mp3",
+    "hash": "998849f9173e7161b13d1254a2715132e868b7ecfa0f051e64aee812e43539f7",
     "source": "act2/bag/runtime/1/guarantee:31",
     "speaker": "manager",
     "text": "……なんだ、これ……。",
     "performance": "act2-manager",
-    "model": "eleven_v3"
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 1.358367
+    }
   },
   "[\"manager\",\"…………ルナ？\",\"tragedy-shock\",false]": {
     "file": "assets/voices/a4fefe7ce9a63eefa42247204fe630fd47be9c16ee73d21e15f7488b696efa88.mp3",
@@ -5127,40 +6143,53 @@ export const VOICE_MANIFEST = {
     "model": "eleven_v3"
   },
   "[\"manager\",\"ルナ！！ しっかりしろ！！\",\"tragedy-panic\",false]": {
-    "file": "assets/voices/1cae09cf6c64bafa0c83ea0a824096d294301b6a9b3972a36eb8a7f80ff9eeea.mp3",
-    "hash": "1cae09cf6c64bafa0c83ea0a824096d294301b6a9b3972a36eb8a7f80ff9eeea",
+    "file": "assets/voices/7511ded8075b96d36e74b83bccf3ab557f6c1f5d267cf8d349dc810ffcfc8023.mp3",
+    "hash": "7511ded8075b96d36e74b83bccf3ab557f6c1f5d267cf8d349dc810ffcfc8023",
     "source": "act2/bag/runtime/1/guarantee:39",
     "speaker": "manager",
     "text": "ルナ！！ しっかりしろ！！",
     "performance": "tragedy-panic",
-    "model": "eleven_v3"
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 1.906939
+    }
   },
   "[\"manager\",\"頼む……目を開けてくれ……！\",\"tragedy-grief\",false]": {
-    "file": "assets/voices/4466e0ca292284a8da2fa881644637f8edc9ce4baef0c222ed7611ac8e1a3e2d.repair.mp3",
-    "hash": "4466e0ca292284a8da2fa881644637f8edc9ce4baef0c222ed7611ac8e1a3e2d",
+    "file": "assets/voices/62403efa6201f839042d4bda00c6be3dfe74b2afe2dd8aa062d19ccbe7697c02.mp3",
+    "hash": "62403efa6201f839042d4bda00c6be3dfe74b2afe2dd8aa062d19ccbe7697c02",
     "source": "act2/bag/runtime/1/guarantee:21",
     "speaker": "manager",
     "text": "頼む……目を開けてくれ……！",
     "performance": "tragedy-grief",
-    "model": "eleven_v3",
-    "repairReview": true,
-    "repairComment": "「頼む」を「たのむ」と明示し、切迫した懇願に。",
+    "model": "irodori-tts-v5",
     "audioMastering": {
       "integratedLUFS": -18,
       "truePeakDBTP": -6,
       "tailPaddingSeconds": 0.25,
       "fadeInSeconds": 0.004,
       "fadeOutSeconds": 0.016
+    },
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 2.403265
     }
   },
   "[\"manager\",\"……くそっ！ 救急車……！\",\"tragedy-panic\",false]": {
-    "file": "assets/voices/8b8472979c5ebe8bf6e13e0bd05ee843d939e5ef60742c8a5d8754355ee40026.mp3",
-    "hash": "8b8472979c5ebe8bf6e13e0bd05ee843d939e5ef60742c8a5d8754355ee40026",
+    "file": "assets/voices/f10d6cfa61e815b88ba12283153084cc8f76fc296a7504e4f4a2a70f9ae6f3cc.mp3",
+    "hash": "f10d6cfa61e815b88ba12283153084cc8f76fc296a7504e4f4a2a70f9ae6f3cc",
     "source": "act2/bag/runtime/1/guarantee:42",
     "speaker": "manager",
     "text": "……くそっ！ 救急車……！",
     "performance": "tragedy-panic",
-    "model": "eleven_v3"
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 1.802449
+    }
   },
   "[\"manager\",\"……っ！？\",\"tragedy-shock\",false]": {
     "file": "assets/voices/a35cdc75671d24e6013656fcb204f688404a948722f2f3be308e9f197c0791da.mp3",
@@ -5213,22 +6242,32 @@ export const VOICE_MANIFEST = {
     }
   },
   "[\"hostess\",\"えっ？ 何言ってるの？\",\"luna-surprised\",false]": {
-    "file": "assets/voices/57270a5b3d52fe14a7e63550056c43641f2ecfb565d85ebb375bedc1716e9e7f.mp3",
-    "hash": "57270a5b3d52fe14a7e63550056c43641f2ecfb565d85ebb375bedc1716e9e7f",
+    "file": "assets/voices/fce4aceade9f096985190aa5fafa0d0a751d58a7e15adc225f0fd33bfb4caa08.mp3",
+    "hash": "fce4aceade9f096985190aa5fafa0d0a751d58a7e15adc225f0fd33bfb4caa08",
     "source": "act2/bag/rewind/1/return:9",
     "speaker": "hostess",
     "text": "えっ？ 何言ってるの？",
     "performance": "luna-surprised",
-    "model": "eleven_v3"
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 2.403265
+    }
   },
   "[\"manager\",\"……俺は……確か……。\",\"act2-manager\",false]": {
-    "file": "assets/voices/824b2d49c17b1a23f0015b8fe20864ba20ba50af496972e35a41351939d34c6d.mp3",
-    "hash": "824b2d49c17b1a23f0015b8fe20864ba20ba50af496972e35a41351939d34c6d",
+    "file": "assets/voices/5b2e925043f546e18682dd970ceb38fa81ae25c3aa7e1250fa2c44d80d87f169.mp3",
+    "hash": "5b2e925043f546e18682dd970ceb38fa81ae25c3aa7e1250fa2c44d80d87f169",
     "source": "act2/bag/rewind/1/return:10",
     "speaker": "manager",
     "text": "……俺は……確か……。",
     "performance": "act2-manager",
-    "model": "eleven_v3"
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 1.750204
+    }
   },
   "[\"manager\",\"……っ！\",\"tragedy-shock\",false]": {
     "file": "assets/voices/448f0d011cc8f0061c882eaaca61e67a5e4c04ec2ea88b79ccc0d8dcf3b27d40.mp3",
@@ -5240,31 +6279,31 @@ export const VOICE_MANIFEST = {
     "model": "eleven_v3"
   },
   "[\"hostess\",\"大家さん！？\",\"luna-surprised\",false]": {
-    "file": "assets/voices/e65de566d3ec8feeaa8ab7e358ebd632a165c926d4d5a3dce1a6a17fcc13707d.qa.mp3",
-    "hash": "e65de566d3ec8feeaa8ab7e358ebd632a165c926d4d5a3dce1a6a17fcc13707d",
+    "file": "assets/voices/d8d94629ea0ca91ac59feefb8206962121cc04438983e4f3f5241a7bac2cc934.mp3",
+    "hash": "d8d94629ea0ca91ac59feefb8206962121cc04438983e4f3f5241a7bac2cc934",
     "source": "act2/bag/rewind/1/return:13",
     "speaker": "hostess",
     "text": "大家さん！？",
     "performance": "luna-surprised",
-    "model": "eleven_v3",
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
     "audioQuality": {
-      "edgeSilenceTrimmed": true,
-      "peakReductionDB": 0,
-      "durationSeconds": 1.197551
+      "masteredForTrial": true,
+      "durationSeconds": 1.515102
     }
   },
   "[\"manager\",\"……夢……だったのか……？\",\"inner\",false]": {
-    "file": "assets/voices/3b45be666ce71f9e839665f44b23374f747a201d4366e67c3b8eb0848ce30f84.qa.mp3",
-    "hash": "3b45be666ce71f9e839665f44b23374f747a201d4366e67c3b8eb0848ce30f84",
+    "file": "assets/voices/9920afb365dc439e505ba97603debac6a68ed673700817f2b5dee3749fa30b69.mp3",
+    "hash": "9920afb365dc439e505ba97603debac6a68ed673700817f2b5dee3749fa30b69",
     "source": "act2/bag/rewind/1/return:14",
     "speaker": "manager",
     "text": "……夢……だったのか……？",
     "performance": "inner",
-    "model": "eleven_v3",
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
     "audioQuality": {
-      "edgeSilenceTrimmed": true,
-      "peakReductionDB": 0,
-      "durationSeconds": 1.708685
+      "masteredForTrial": true,
+      "durationSeconds": 1.802449
     }
   },
   "[\"manager\",\"……いや……違う。この男も……この時間も……全部、同じだ……。\",\"inner\",false]": {
@@ -5277,13 +6316,18 @@ export const VOICE_MANIFEST = {
     "model": "eleven_v3"
   },
   "[\"manager\",\"……こいつが……ルナを……？\",\"inner\",false]": {
-    "file": "assets/voices/3a87587a74e679cc5d2a803fe6701419a4c2184d24a55d83d9479efea757617e.mp3",
-    "hash": "3a87587a74e679cc5d2a803fe6701419a4c2184d24a55d83d9479efea757617e",
+    "file": "assets/voices/ec6f98e4da97c214522dc062fd0e28e046bab7b6c3b801b1a922d6abfcfc09ce.mp3",
+    "hash": "ec6f98e4da97c214522dc062fd0e28e046bab7b6c3b801b1a922d6abfcfc09ce",
     "source": "act2/bag/rewind/1/return:18",
     "speaker": "manager",
     "text": "……こいつが……ルナを……？",
     "performance": "inner",
-    "model": "eleven_v3"
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 1.828571
+    }
   },
   "[\"manager\",\"……いや、決めつけるな。俺だって、何が起きたのか分かってねぇ……。\",\"inner\",false]": {
     "file": "assets/voices/9fe5d0f7b6387e5374302896286d1aef82af2086e528aaeff806d9a65cfca6c9.mp3",
@@ -5313,39 +6357,52 @@ export const VOICE_MANIFEST = {
     "model": "eleven_v3"
   },
   "[\"manager\",\"……また同じことが起きるかもしれない……。\",\"inner\",false]": {
-    "file": "assets/voices/92e19b99a182dd9cb83868f4b12084179f00b2da53043ddfac37d31d82bb2b69.mp3",
-    "hash": "92e19b99a182dd9cb83868f4b12084179f00b2da53043ddfac37d31d82bb2b69",
+    "file": "assets/voices/05a0947b8eb3118507d6cb995ff92af2807c5edef23e9e729bd375e4ff2df4e6.mp3",
+    "hash": "05a0947b8eb3118507d6cb995ff92af2807c5edef23e9e729bd375e4ff2df4e6",
     "source": "act2/bag/rewind/1/return:23",
     "speaker": "manager",
     "text": "……また同じことが起きるかもしれない……。",
     "performance": "inner",
-    "model": "eleven_v3"
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 2.507755
+    }
   },
   "[\"manager\",\"……絶対に、あんな目には遭わせねぇ。\",\"act2-manager-firm\",false]": {
-    "file": "assets/voices/e99f74745ebc280500e4611795e304d6e4b7a6167ddfaf580b8740935fe6442a.mp3",
-    "hash": "e99f74745ebc280500e4611795e304d6e4b7a6167ddfaf580b8740935fe6442a",
+    "file": "assets/voices/c1cc7d795a7a46b475531a450609c5e725611e0c88d687fbfbe652ba658efe60.mp3",
+    "hash": "c1cc7d795a7a46b475531a450609c5e725611e0c88d687fbfbe652ba658efe60",
     "source": "act2/bag/rewind/1/return:24",
     "speaker": "manager",
     "text": "……絶対に、あんな目には遭わせねぇ。",
     "performance": "act2-manager-firm",
-    "model": "eleven_v3"
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 2.429388
+    }
   },
   "[\"manager\",\"……今度は、どうする……？\",\"act2-manager\",false]": {
-    "file": "assets/voices/c65325fa5f0da88622251ef044cd32a8648450b0513dcb43e608cdc620d4d073.repair.mp3",
-    "hash": "c65325fa5f0da88622251ef044cd32a8648450b0513dcb43e608cdc620d4d073",
+    "file": "assets/voices/440ff753402eb2461276b6d85445f0264c113d950b6e67c40ef42712face611a.mp3",
+    "hash": "440ff753402eb2461276b6d85445f0264c113d950b6e67c40ef42712face611a",
     "source": "act2/bag/attempt-2:4",
     "speaker": "manager",
     "text": "……今度は、どうする……？",
     "performance": "act2-manager",
-    "model": "eleven_v3",
-    "repairReview": true,
-    "repairComment": "再生成。深刻な問いかけを保ち、末尾の異音と音割れを修正。",
+    "model": "irodori-tts-v5",
     "audioMastering": {
       "integratedLUFS": -18,
       "truePeakDBTP": -6,
       "tailPaddingSeconds": 0.25,
       "fadeInSeconds": 0.004,
       "fadeOutSeconds": 0.016
+    },
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 1.802449
     }
   },
   "[\"manager\",\"……また戻った。今度こそルナを守る。\",\"act2-manager-firm\",false]": {
@@ -5381,70 +6438,84 @@ export const VOICE_MANIFEST = {
     "model": "eleven_v3"
   },
   "[\"cat\",\"大家、寝不足ニャ？\",\"act2-moku\",false]": {
-    "file": "assets/voices/51cd4317aa0f866c1189e8b4017deef5ed516404b28e009357d2cc9fd4ba83d0.mp3",
-    "hash": "51cd4317aa0f866c1189e8b4017deef5ed516404b28e009357d2cc9fd4ba83d0",
+    "file": "assets/voices/213fa6367583a69526c5cb21bace2ca24595d42ddce2436b24facc125b78df7f.mp3",
+    "hash": "213fa6367583a69526c5cb21bace2ca24595d42ddce2436b24facc125b78df7f",
     "source": "act2/bag/rewind/2/return:4",
     "speaker": "cat",
     "text": "大家、寝不足ニャ？",
     "performance": "act2-moku",
-    "model": "eleven_v3"
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 2.403265
+    }
   },
   "[\"manager\",\"お前らのせいでな！！\",\"act2-manager\",false]": {
-    "file": "assets/voices/06966dcbbe546ce9e2fabaa19f91cfad128bad82ff73a44a6606f67e4320d2fc.mp3",
-    "hash": "06966dcbbe546ce9e2fabaa19f91cfad128bad82ff73a44a6606f67e4320d2fc",
+    "file": "assets/voices/92c71aadd91429344d8c3fb7b416b0bdc1058c52fe0ab60397f3e8c59876afa7.mp3",
+    "hash": "92c71aadd91429344d8c3fb7b416b0bdc1058c52fe0ab60397f3e8c59876afa7",
     "source": "act2/bag/rewind/2/return:5",
     "speaker": "manager",
     "text": "お前らのせいでな！！",
     "performance": "act2-manager",
-    "model": "eleven_v3"
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 1.645714
+    }
   },
   "[\"hostess\",\"……はぁ、はぁ……っ。\",\"luna-film-tense\",false]": {
-    "file": "assets/voices/09085802963e3e511731ee6a61d8044a039b4ef3f2ff129a0794b6202905ce38.repair.mp3",
-    "hash": "09085802963e3e511731ee6a61d8044a039b4ef3f2ff129a0794b6202905ce38",
+    "file": "assets/voices/56291e77674a92e9c95f5d0c2e321a715fb2986ac858e323ca59e2403fd3c611.mp3",
+    "hash": "56291e77674a92e9c95f5d0c2e321a715fb2986ac858e323ca59e2403fd3c611",
     "source": "act2/film/heel:0",
     "speaker": "hostess",
     "text": "……はぁ、はぁ……っ。",
     "performance": "luna-film-tense",
-    "model": "eleven_v3",
-    "repairReview": true,
-    "repairComment": "再生成。走った息遣いを自然にし、末尾の異音を修正。",
-    "audioMastering": {
-      "integratedLUFS": -18,
-      "truePeakDBTP": -6,
-      "tailPaddingSeconds": 0.25,
-      "fadeInSeconds": 0.004,
-      "fadeOutSeconds": 0.016
-    }
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 2.037551
+    },
+    "reviewRevision": "stage5-acoustics",
+    "repairComment": "元音声は最後に強い音が1回だけ残っていた。再収録で息の山が2回に分かれ、音量の突出と末尾の切れも解消。",
+    "repairReview": true
   },
   "[\"hostess\",\"……ここまで来れば……。\",\"luna-film-tense\",false]": {
-    "file": "assets/voices/873ca173c99c7b243ce5a748b111b1148dc4da0c6ea37da0ca33bc1703de2c9a.film.mp3",
-    "hash": "873ca173c99c7b243ce5a748b111b1148dc4da0c6ea37da0ca33bc1703de2c9a",
+    "file": "assets/voices/b304ef2f617ea2dbfd9d7e3115a19dcd8d6e4678aa87068f05ee2b19822225c6.mp3",
+    "hash": "b304ef2f617ea2dbfd9d7e3115a19dcd8d6e4678aa87068f05ee2b19822225c6",
     "source": "act2/film/listen:0",
     "speaker": "hostess",
     "text": "……ここまで来れば……。",
     "performance": "luna-film-tense",
-    "model": "eleven_v3",
-    "audioMastering": {
-      "integratedLUFS": -14,
-      "truePeakDBTP": -1.5
-    }
-  },
-  "[\"hostess\",\"……しつこい……。\",\"luna-film-tense\",false]": {
-    "file": "assets/voices/532e548e354d1fd6efbcb1de80f78f2c8661de5ef252af99753be0239af0bc6f.qa.mp3",
-    "hash": "532e548e354d1fd6efbcb1de80f78f2c8661de5ef252af99753be0239af0bc6f",
-    "source": "act2/film/call:0",
-    "speaker": "hostess",
-    "text": "……しつこい……。",
-    "performance": "luna-film-tense",
-    "model": "eleven_v3",
+    "model": "irodori-tts-v5",
     "audioMastering": {
       "integratedLUFS": -14,
       "truePeakDBTP": -1.5
     },
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
     "audioQuality": {
-      "edgeSilenceTrimmed": true,
-      "peakReductionDB": 0,
-      "durationSeconds": 1.142608
+      "masteredForTrial": true,
+      "durationSeconds": 1.750204
+    }
+  },
+  "[\"hostess\",\"……しつこい……。\",\"luna-film-tense\",false]": {
+    "file": "assets/voices/c15f6c4d64ff253f6c75184458fd27c28d110574f6e9fca41550e71c15c36c88.mp3",
+    "hash": "c15f6c4d64ff253f6c75184458fd27c28d110574f6e9fca41550e71c15c36c88",
+    "source": "act2/film/call:0",
+    "speaker": "hostess",
+    "text": "……しつこい……。",
+    "performance": "luna-film-tense",
+    "model": "irodori-tts-v5",
+    "audioMastering": {
+      "integratedLUFS": -14,
+      "truePeakDBTP": -1.5
+    },
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 1.306122
     }
   },
   "[\"hostess\",\"……あたし、そんなに悪いことしたかな……。\",\"luna-film-tense\",false]": {
@@ -5461,34 +6532,42 @@ export const VOICE_MANIFEST = {
     }
   },
   "[\"hostess\",\"……入居者、募集……？\",\"luna-film-tense\",false]": {
-    "file": "assets/voices/e4cede4e888b276329e1c17d5d877d836a633cd137c894018069317a78045301.repair.mp3",
-    "hash": "e4cede4e888b276329e1c17d5d877d836a633cd137c894018069317a78045301",
+    "file": "assets/voices/c71c1a6eae7123ce4c9c92574af27ccf0f667dcde9faeae55e3abe60be3b5ccc.mp3",
+    "hash": "c71c1a6eae7123ce4c9c92574af27ccf0f667dcde9faeae55e3abe60be3b5ccc",
     "source": "act2/film/notice:0",
     "speaker": "hostess",
     "text": "……入居者、募集……？",
     "performance": "luna-film-tense",
-    "model": "eleven_v3",
-    "repairReview": true,
-    "repairComment": "再生成。入居者の読みを明示し、募集を見つけた疑問の抑揚へ。",
+    "model": "irodori-tts-v5",
     "audioMastering": {
       "integratedLUFS": -18,
       "truePeakDBTP": -6,
       "tailPaddingSeconds": 0.25,
       "fadeInSeconds": 0.004,
       "fadeOutSeconds": 0.016
+    },
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 2.324898
     }
   },
   "[\"hostess\",\"……ここなら……。\",\"luna-film-tense\",false]": {
-    "file": "assets/voices/483cea1a45ba1a088e1eee7d08956b3a38ac1ffb7c76d194b4e92f5d229d3691.film.mp3",
-    "hash": "483cea1a45ba1a088e1eee7d08956b3a38ac1ffb7c76d194b4e92f5d229d3691",
+    "file": "assets/voices/e98471d68bc36cb6c8c2494c0c84f49d3b47d13976a6d8625cb6c840df7426ce.mp3",
+    "hash": "e98471d68bc36cb6c8c2494c0c84f49d3b47d13976a6d8625cb6c840df7426ce",
     "source": "act2/film/reveal:0",
     "speaker": "hostess",
     "text": "……ここなら……。",
     "performance": "luna-film-tense",
-    "model": "eleven_v3",
+    "model": "irodori-tts-v5",
     "audioMastering": {
       "integratedLUFS": -14,
       "truePeakDBTP": -1.5
+    },
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 1.306122
     }
   },
   "[\"hostess\",\"好みの話が、いつの間にか婚姻届に……。\",\"duel-luna\",false]": {
@@ -5537,16 +6616,14 @@ export const VOICE_MANIFEST = {
     }
   },
   "[\"manager\",\"こいつの明日は、俺が守る！\",\"duel-manager-attack\",false]": {
-    "file": "assets/voices/e1d5d1fc9efcc98d23fd2b5a64f34ba0d5b59c6e7409ec1200647a654daa6166.duel-v4.mp3",
-    "hash": "e1d5d1fc9efcc98d23fd2b5a64f34ba0d5b59c6e7409ec1200647a654daa6166",
+    "file": "assets/voices/252d7944946ac114754c0b9977d4f9673332be1b928c2519b7fffc7a33c65373.mp3",
+    "hash": "252d7944946ac114754c0b9977d4f9673332be1b928c2519b7fffc7a33c65373",
     "source": "act2/duel/0/vow:0",
     "speaker": "manager",
     "text": "こいつの明日は、俺が守る！",
     "performance": "duel-manager-attack",
-    "deliveryProfile": "v3-inspired-v4:tense",
-    "model": "eleven_v4",
-    "repairReview": true,
-    "repairComment": "四天王ミニゲームの掛け合い・攻撃・援護・勝利を採用済みV3寄せV4で再収録。語尾の保護と音量調整。",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "model": "irodori-tts-v5",
     "audioMastering": {
       "integratedLUFS": -18,
       "truePeakDBTP": -5,
@@ -5554,9 +6631,9 @@ export const VOICE_MANIFEST = {
     },
     "audioQuality": {
       "masteredForTrial": true,
-      "durationSeconds": 3.056327
+      "durationSeconds": 2.272653
     },
-    "fastFile": "assets/voices/e1d5d1fc9efcc98d23fd2b5a64f34ba0d5b59c6e7409ec1200647a654daa6166.duel-v4.attack.mp3"
+    "fastFile": "assets/voices/252d7944946ac114754c0b9977d4f9673332be1b928c2519b7fffc7a33c65373.attack.mp3"
   },
   "[\"hostess\",\"明日も守ってくれるんだ……♡ じゃあ、朝いちばんに会いに行ってもいい？\",\"duel-luna\",false]": {
     "file": "assets/voices/ef508b6a098315d08dc863e1d845a28272b7d20f9619d80d4e88abf99c790f37.duel-v4.mp3",
@@ -5715,17 +6792,14 @@ export const VOICE_MANIFEST = {
     }
   },
   "[\"cat\",\"その縁談、お断りニャ！！\",\"duel-moku-attack\",false]": {
-    "file": "assets/voices/67b9af8889c2c391dc329de7aab96cef6e0c6f3ce34494d17b69bf2509f1c47a.duel-v4.mp3",
-    "fastFile": "assets/voices/67b9af8889c2c391dc329de7aab96cef6e0c6f3ce34494d17b69bf2509f1c47a.duel-v4.attack.mp3",
-    "hash": "67b9af8889c2c391dc329de7aab96cef6e0c6f3ce34494d17b69bf2509f1c47a",
+    "file": "assets/voices/7d6adca0753588187971adac8d86f11f40cf050c17bc2ce41059ddc992f025fa.mp3",
+    "hash": "7d6adca0753588187971adac8d86f11f40cf050c17bc2ce41059ddc992f025fa",
     "source": "act2/duel/0/help:2",
     "speaker": "cat",
     "text": "その縁談、お断りニャ！！",
     "performance": "duel-moku-attack",
-    "deliveryProfile": "v3-inspired-v4:tense",
-    "model": "eleven_v4",
-    "repairReview": true,
-    "repairComment": "台本の文字だけを入力して自然な会話テンションで再収録。勝手な笑い声・掛け声・ニャの付け足し指示なし。",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "model": "irodori-tts-v5",
     "audioMastering": {
       "integratedLUFS": -18,
       "truePeakDBTP": -5,
@@ -5734,8 +6808,9 @@ export const VOICE_MANIFEST = {
     },
     "audioQuality": {
       "masteredForTrial": true,
-      "durationSeconds": 2.586122
-    }
+      "durationSeconds": 2.403265
+    },
+    "fastFile": "assets/voices/7d6adca0753588187971adac8d86f11f40cf050c17bc2ce41059ddc992f025fa.attack.mp3"
   },
   "[\"hostess\",\"あたしの代わりにモクちゃんを差し出すの……？ 大家さん、そこは頑張ってよ。\",\"duel-luna\",false]": {
     "file": "assets/voices/7f06e5606b88f83a1d4c46580415f8f5301dead99a3c6afdef440cf45c85d84d.duel-v4.mp3",
@@ -5783,16 +6858,14 @@ export const VOICE_MANIFEST = {
     }
   },
   "[\"hostess\",\"そんなに買ってたの……？\",\"duel-luna\",false]": {
-    "file": "assets/voices/21daf0d4b67deca51d2ddf4e4771e518ead0d28d78a82b9464114bd963a867d7.duel-v4.mp3",
-    "hash": "21daf0d4b67deca51d2ddf4e4771e518ead0d28d78a82b9464114bd963a867d7",
+    "file": "assets/voices/ad5642845fa38035bf7c371d712801c43247a3a308ee2a504519e420eb11be51.mp3",
+    "hash": "ad5642845fa38035bf7c371d712801c43247a3a308ee2a504519e420eb11be51",
     "source": "act2/duel/round-1:1",
     "speaker": "hostess",
     "text": "そんなに買ってたの……？",
     "performance": "duel-luna",
-    "deliveryProfile": "v3-inspired-v4:tense",
-    "model": "eleven_v4",
-    "repairReview": true,
-    "repairComment": "四天王ミニゲームの掛け合い・攻撃・援護・勝利を採用済みV3寄せV4で再収録。語尾の保護と音量調整。",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "model": "irodori-tts-v5",
     "audioMastering": {
       "integratedLUFS": -18,
       "truePeakDBTP": -5,
@@ -5800,9 +6873,9 @@ export const VOICE_MANIFEST = {
     },
     "audioQuality": {
       "masteredForTrial": true,
-      "durationSeconds": 2.35102
+      "durationSeconds": 2.011429
     },
-    "fastFile": "assets/voices/21daf0d4b67deca51d2ddf4e4771e518ead0d28d78a82b9464114bd963a867d7.duel-v4.pace.mp3"
+    "fastFile": "assets/voices/ad5642845fa38035bf7c371d712801c43247a3a308ee2a504519e420eb11be51.pace.mp3"
   },
   "[\"manager\",\"待て。その抱き枕、誰が売った。\",\"duel-manager\",false]": {
     "file": "assets/voices/b351ff729ac401235a5000406b3394b87f6c5e83b966de737e2a1ca56a2547e9.duel-v4.mp3",
@@ -5827,16 +6900,14 @@ export const VOICE_MANIFEST = {
     "fastFile": "assets/voices/b351ff729ac401235a5000406b3394b87f6c5e83b966de737e2a1ca56a2547e9.duel-v4.pace.mp3"
   },
   "[\"hostess\",\"……通販って便利だよね♡\",\"duel-luna\",false]": {
-    "file": "assets/voices/e9651fddf9c3b9d82e1aac458a0839a9dcd9a4affca8e620beea006a2696b960.duel-v4.mp3",
-    "hash": "e9651fddf9c3b9d82e1aac458a0839a9dcd9a4affca8e620beea006a2696b960",
+    "file": "assets/voices/e8bffda4cbb3d8219842bc41c9d487d00bbdf47310b29cf6f224f518a6fbe216.mp3",
+    "hash": "e8bffda4cbb3d8219842bc41c9d487d00bbdf47310b29cf6f224f518a6fbe216",
     "source": "act2/duel/round-1:3",
     "speaker": "hostess",
     "text": "……通販って便利だよね♡",
     "performance": "duel-luna",
-    "deliveryProfile": "v3-inspired-v4:casual",
-    "model": "eleven_v4",
-    "repairReview": true,
-    "repairComment": "四天王ミニゲームの掛け合い・攻撃・援護・勝利を採用済みV3寄せV4で再収録。語尾の保護と音量調整。",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "model": "irodori-tts-v5",
     "audioMastering": {
       "integratedLUFS": -18,
       "truePeakDBTP": -5,
@@ -5844,9 +6915,9 @@ export const VOICE_MANIFEST = {
     },
     "audioQuality": {
       "masteredForTrial": true,
-      "durationSeconds": 3.213061
+      "durationSeconds": 2.638367
     },
-    "fastFile": "assets/voices/e9651fddf9c3b9d82e1aac458a0839a9dcd9a4affca8e620beea006a2696b960.duel-v4.pace.mp3"
+    "fastFile": "assets/voices/e8bffda4cbb3d8219842bc41c9d487d00bbdf47310b29cf6f224f518a6fbe216.pace.mp3"
   },
   "[\"cat\",\"本人より先に枕が入居しそうニャ。\",\"duel-moku\",false]": {
     "file": "assets/voices/aab6d5460a39c6ca9c2aa7e2987ae6b1beb92421543e70edf9fff94939385aa4.duel-v4.mp3",
@@ -5872,16 +6943,14 @@ export const VOICE_MANIFEST = {
     }
   },
   "[\"manager\",\"金額でこいつの笑顔は買わせねぇ！\",\"duel-manager-attack\",false]": {
-    "file": "assets/voices/679f490dd5381e912749945bb702c04bc6a0b78545d037f05fe1ac8500b14bcd.duel-v4.mp3",
-    "hash": "679f490dd5381e912749945bb702c04bc6a0b78545d037f05fe1ac8500b14bcd",
+    "file": "assets/voices/0af7413cf7fab0169cc179d1b96b23426c54c1b2082056fafda1fdffece4e749.mp3",
+    "hash": "0af7413cf7fab0169cc179d1b96b23426c54c1b2082056fafda1fdffece4e749",
     "source": "act2/duel/1/shield:0",
     "speaker": "manager",
     "text": "金額でこいつの笑顔は買わせねぇ！",
     "performance": "duel-manager-attack",
-    "deliveryProfile": "v3-inspired-v4:tense",
-    "model": "eleven_v4",
-    "repairReview": true,
-    "repairComment": "四天王ミニゲームの掛け合い・攻撃・援護・勝利を採用済みV3寄せV4で再収録。語尾の保護と音量調整。",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "model": "irodori-tts-v5",
     "audioMastering": {
       "integratedLUFS": -18,
       "truePeakDBTP": -5,
@@ -5889,9 +6958,9 @@ export const VOICE_MANIFEST = {
     },
     "audioQuality": {
       "masteredForTrial": true,
-      "durationSeconds": 3.056327
+      "durationSeconds": 2.56
     },
-    "fastFile": "assets/voices/679f490dd5381e912749945bb702c04bc6a0b78545d037f05fe1ac8500b14bcd.duel-v4.attack.mp3"
+    "fastFile": "assets/voices/0af7413cf7fab0169cc179d1b96b23426c54c1b2082056fafda1fdffece4e749.attack.mp3"
   },
   "[\"hostess\",\"じゃあ、この笑顔は大家さんにあげる♡ ……お金じゃ買えないんだもんね？\",\"duel-luna\",false]": {
     "file": "assets/voices/ae1a2b7a7858dd3ed54ec4556cd7733ac1a1285f0ee510cec49bab2e7dcb2ff0.duel-v4.mp3",
@@ -5961,16 +7030,14 @@ export const VOICE_MANIFEST = {
     "fastFile": "assets/voices/91b2607a98e1d678416ae32213454f1b4487b391ff8690c2e8dc2de7ec7f710d.duel-v4.pace.mp3"
   },
   "[\"manager\",\"贈り物と交際は別会計だ！\",\"duel-manager-attack\",false]": {
-    "file": "assets/voices/1d5121053df780b07db4e2b8ac2754c8bbb9db0bf8d35c4f146c13e857071ce3.duel-v4.mp3",
-    "hash": "1d5121053df780b07db4e2b8ac2754c8bbb9db0bf8d35c4f146c13e857071ce3",
+    "file": "assets/voices/0d814ab8c8c9f6cbed5280fc995bf8fa76e0e0a72ecffdfe10988b619e55c271.mp3",
+    "hash": "0d814ab8c8c9f6cbed5280fc995bf8fa76e0e0a72ecffdfe10988b619e55c271",
     "source": "act2/duel/1/receipt:0",
     "speaker": "manager",
     "text": "贈り物と交際は別会計だ！",
     "performance": "duel-manager-attack",
-    "deliveryProfile": "v3-inspired-v4:tense",
-    "model": "eleven_v4",
-    "repairReview": true,
-    "repairComment": "四天王ミニゲームの掛け合い・攻撃・援護・勝利を採用済みV3寄せV4で再収録。語尾の保護と音量調整。",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "model": "irodori-tts-v5",
     "audioMastering": {
       "integratedLUFS": -18,
       "truePeakDBTP": -5,
@@ -5978,9 +7045,9 @@ export const VOICE_MANIFEST = {
     },
     "audioQuality": {
       "masteredForTrial": true,
-      "durationSeconds": 3.056327
+      "durationSeconds": 2.481633
     },
-    "fastFile": "assets/voices/1d5121053df780b07db4e2b8ac2754c8bbb9db0bf8d35c4f146c13e857071ce3.duel-v4.attack.mp3"
+    "fastFile": "assets/voices/0d814ab8c8c9f6cbed5280fc995bf8fa76e0e0a72ecffdfe10988b619e55c271.attack.mp3"
   },
   "[\"hostess\",\"贈り物を受け取ったら、断っちゃいけない気がしてた。……そこは別でいいんだね。\",\"duel-luna\",false]": {
     "file": "assets/voices/8f70acac3e1bb01dda09c1dc43054594ad198b5e0bdc1e26c92b2e6d7a07dad1.duel-v4.mp3",
@@ -6207,17 +7274,14 @@ export const VOICE_MANIFEST = {
     }
   },
   "[\"cat\",\"迷惑営業、おやすみニャ！！\",\"duel-moku-attack\",false]": {
-    "file": "assets/voices/79a56b59379409996a265ad48264c90e5ba8828a113cafec302a1bd74454a73a.duel-v4.mp3",
-    "fastFile": "assets/voices/79a56b59379409996a265ad48264c90e5ba8828a113cafec302a1bd74454a73a.duel-v4.attack.mp3",
-    "hash": "79a56b59379409996a265ad48264c90e5ba8828a113cafec302a1bd74454a73a",
+    "file": "assets/voices/7500920c39fc06dc7ee66431a167ab1c86c20edfdecc08183a53755598b74a48.mp3",
+    "hash": "7500920c39fc06dc7ee66431a167ab1c86c20edfdecc08183a53755598b74a48",
     "source": "act2/duel/2/sleep:2",
     "speaker": "cat",
     "text": "迷惑営業、おやすみニャ！！",
     "performance": "duel-moku-attack",
-    "deliveryProfile": "v3-inspired-v4:tense",
-    "model": "eleven_v4",
-    "repairReview": true,
-    "repairComment": "台本の文字だけを入力して自然な会話テンションで再収録。勝手な笑い声・掛け声・ニャの付け足し指示なし。",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "model": "irodori-tts-v5",
     "audioMastering": {
       "integratedLUFS": -18,
       "truePeakDBTP": -5,
@@ -6226,8 +7290,9 @@ export const VOICE_MANIFEST = {
     },
     "audioQuality": {
       "masteredForTrial": true,
-      "durationSeconds": 2.690612
-    }
+      "durationSeconds": 2.481633
+    },
+    "fastFile": "assets/voices/7500920c39fc06dc7ee66431a167ab1c86c20edfdecc08183a53755598b74a48.attack.mp3"
   },
   "[\"hostess\",\"大家さん、断るところまでモクちゃんに丸投げ……。無料だからって頼りすぎじゃない？\",\"duel-luna\",false]": {
     "file": "assets/voices/f8a7b2e6273272128ad8dbcb4da1464a1121d23dffbe7389e4ce45deae1e7852.duel-v4.mp3",
@@ -6275,16 +7340,14 @@ export const VOICE_MANIFEST = {
     }
   },
   "[\"manager\",\"さっきまで普通に起きてただろ！\",\"duel-manager\",false]": {
-    "file": "assets/voices/5eaa1990fb5e38e564b034d5af2126aa43496793c132c12f4a2149f6f0976f53.duel-v4.mp3",
-    "hash": "5eaa1990fb5e38e564b034d5af2126aa43496793c132c12f4a2149f6f0976f53",
+    "file": "assets/voices/a753b227529c2c721d36b8f667202692e2df5dd60f91bb7bab6edd36c9e1f8e2.mp3",
+    "hash": "a753b227529c2c721d36b8f667202692e2df5dd60f91bb7bab6edd36c9e1f8e2",
     "source": "act2/duel/2/sleep:6",
     "speaker": "manager",
     "text": "さっきまで普通に起きてただろ！",
     "performance": "duel-manager",
-    "deliveryProfile": "v3-inspired-v4:casual",
-    "model": "eleven_v4",
-    "repairReview": true,
-    "repairComment": "四天王ミニゲームの掛け合い・攻撃・援護・勝利を採用済みV3寄せV4で再収録。語尾の保護と音量調整。",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "model": "irodori-tts-v5",
     "audioMastering": {
       "integratedLUFS": -18,
       "truePeakDBTP": -5,
@@ -6292,9 +7355,9 @@ export const VOICE_MANIFEST = {
     },
     "audioQuality": {
       "masteredForTrial": true,
-      "durationSeconds": 2.899592
+      "durationSeconds": 2.324898
     },
-    "fastFile": "assets/voices/5eaa1990fb5e38e564b034d5af2126aa43496793c132c12f4a2149f6f0976f53.duel-v4.pace.mp3"
+    "fastFile": "assets/voices/a753b227529c2c721d36b8f667202692e2df5dd60f91bb7bab6edd36c9e1f8e2.pace.mp3"
   },
   "[\"hostess\",\"あれはお店で忘れ物を受け取る話！ 働きに戻るとは言ってない！\",\"duel-luna\",false]": {
     "file": "assets/voices/d0dcfc9f0765ac12ec0451bddb8d2ea462a1b904c4e433849152e6db8e73112e.duel-v4.mp3",
@@ -6319,16 +7382,14 @@ export const VOICE_MANIFEST = {
     "fastFile": "assets/voices/d0dcfc9f0765ac12ec0451bddb8d2ea462a1b904c4e433849152e6db8e73112e.duel-v4.pace.mp3"
   },
   "[\"manager\",\"大家流超絶漢気奥義！\",\"duel-manager-attack\",false]": {
-    "file": "assets/voices/9e3096f7f98b41b6d45be04a53ccf13f4dad02c5691c08409b71b94f81f930f0.duel-v4.mp3",
-    "hash": "9e3096f7f98b41b6d45be04a53ccf13f4dad02c5691c08409b71b94f81f930f0",
+    "file": "assets/voices/e0f4f19318de84598d17d864abeb5da763acd9385a36412b528674d87c3d40ac.mp3",
+    "hash": "e0f4f19318de84598d17d864abeb5da763acd9385a36412b528674d87c3d40ac",
     "source": "act2/duel/3/ultimate:0",
     "speaker": "manager",
     "text": "大家流超絶漢気奥義！",
     "performance": "duel-manager-attack",
-    "deliveryProfile": "v3-inspired-v4:tense",
-    "model": "eleven_v4",
-    "repairReview": true,
-    "repairComment": "四天王ミニゲームの掛け合い・攻撃・援護・勝利を採用済みV3寄せV4で再収録。語尾の保護と音量調整。",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "model": "irodori-tts-v5",
     "audioMastering": {
       "integratedLUFS": -18,
       "truePeakDBTP": -5,
@@ -6336,9 +7397,9 @@ export const VOICE_MANIFEST = {
     },
     "audioQuality": {
       "masteredForTrial": true,
-      "durationSeconds": 2.977959
+      "durationSeconds": 2.638367
     },
-    "fastFile": "assets/voices/9e3096f7f98b41b6d45be04a53ccf13f4dad02c5691c08409b71b94f81f930f0.duel-v4.attack.mp3"
+    "fastFile": "assets/voices/e0f4f19318de84598d17d864abeb5da763acd9385a36412b528674d87c3d40ac.attack.mp3"
   },
   "[\"hostess\",\"……あたしのために、そこまでしてくれるんだ。今の大家さん、ずっと見てたい……♡\",\"duel-luna\",false]": {
     "file": "assets/voices/330ad1aa6cd772aa018c45a225430807d37a510f9892b44f2c8c5a0508b99ab3.duel-v4.mp3",
@@ -6453,16 +7514,14 @@ export const VOICE_MANIFEST = {
     }
   },
   "[\"manager\",\"お前は最初からそう暮らしてるだろ。\",\"duel-manager\",false]": {
-    "file": "assets/voices/16320fa1570c466ec7121028dd2afba8070d2a99cb80b8f98908925450a8cae9.duel-v4.mp3",
-    "hash": "16320fa1570c466ec7121028dd2afba8070d2a99cb80b8f98908925450a8cae9",
+    "file": "assets/voices/3844c5263f8c542b2bf7491e7af8cebaa5ea22c49ece2ccb1e8223d92d043f90.mp3",
+    "hash": "3844c5263f8c542b2bf7491e7af8cebaa5ea22c49ece2ccb1e8223d92d043f90",
     "source": "act2/duel/3/leave:4",
     "speaker": "manager",
     "text": "お前は最初からそう暮らしてるだろ。",
     "performance": "duel-manager",
-    "deliveryProfile": "v3-inspired-v4:casual",
-    "model": "eleven_v4",
-    "repairReview": true,
-    "repairComment": "四天王ミニゲームの掛け合い・攻撃・援護・勝利を採用済みV3寄せV4で再収録。語尾の保護と音量調整。",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "model": "irodori-tts-v5",
     "audioMastering": {
       "integratedLUFS": -18,
       "truePeakDBTP": -5,
@@ -6470,9 +7529,9 @@ export const VOICE_MANIFEST = {
     },
     "audioQuality": {
       "masteredForTrial": true,
-      "durationSeconds": 3.291429
+      "durationSeconds": 2.429388
     },
-    "fastFile": "assets/voices/16320fa1570c466ec7121028dd2afba8070d2a99cb80b8f98908925450a8cae9.duel-v4.pace.mp3"
+    "fastFile": "assets/voices/3844c5263f8c542b2bf7491e7af8cebaa5ea22c49ece2ccb1e8223d92d043f90.pace.mp3"
   },
   "[\"cat\",\"煙幕代はツナ缶三つニャ。目、閉じとくニャ！\",\"duel-moku\",false]": {
     "file": "assets/voices/e4a23953dc5e56cb15f99a73318da0da49a77e4c5f69f216ca2828d509045e08.duel-v4.mp3",
@@ -6566,16 +7625,14 @@ export const VOICE_MANIFEST = {
     "fastFile": "assets/voices/e3ca56b8f4744959b0562c168c9ce82e3518a278e1b22e7ee0aa8eb0a3e50449.duel-v4.pace.mp3"
   },
   "[\"manager\",\"……全員、帰った！\",\"duel-manager\",false]": {
-    "file": "assets/voices/e80f14f717d3910694926a33465c237316d94502468de9d01858fd6cbac8dd20.duel-v4.mp3",
-    "hash": "e80f14f717d3910694926a33465c237316d94502468de9d01858fd6cbac8dd20",
+    "file": "assets/voices/e0aae547b397319190a5bf2a60d940db10e5e501665456e93656c58a985a43ea.mp3",
+    "hash": "e0aae547b397319190a5bf2a60d940db10e5e501665456e93656c58a985a43ea",
     "source": "act2/duel/victory:1",
     "speaker": "manager",
     "text": "……全員、帰った！",
     "performance": "duel-manager",
-    "deliveryProfile": "v3-inspired-v4:casual",
-    "model": "eleven_v4",
-    "repairReview": true,
-    "repairComment": "四天王ミニゲームの掛け合い・攻撃・援護・勝利を採用済みV3寄せV4で再収録。語尾の保護と音量調整。",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "model": "irodori-tts-v5",
     "audioMastering": {
       "integratedLUFS": -18,
       "truePeakDBTP": -5,
@@ -6583,9 +7640,9 @@ export const VOICE_MANIFEST = {
     },
     "audioQuality": {
       "masteredForTrial": true,
-      "durationSeconds": 3.369796
+      "durationSeconds": 1.515102
     },
-    "fastFile": "assets/voices/e80f14f717d3910694926a33465c237316d94502468de9d01858fd6cbac8dd20.duel-v4.pace.mp3"
+    "fastFile": "assets/voices/e0aae547b397319190a5bf2a60d940db10e5e501665456e93656c58a985a43ea.pace.mp3"
   },
   "[\"cat\",\"玄関前の渋滞解消ニャ。\",\"duel-moku\",false]": {
     "file": "assets/voices/2dd479033955345237917852ac5f79d3352dbbd764a945226da69809e8bc9e37.duel-v4.mp3",
@@ -6611,14 +7668,18 @@ export const VOICE_MANIFEST = {
     }
   },
   "[\"manager\",\"なんでお前まで参加するんだよ！！\",\"act2-manager\",false]": {
-    "file": "assets/voices/65b5d0c336bfd0da4f7e1684865ff5b776f54a90256627c3e992ffdee91e2519.mp3",
-    "hash": "65b5d0c336bfd0da4f7e1684865ff5b776f54a90256627c3e992ffdee91e2519",
+    "file": "assets/voices/8850db293637cfbd8877627b7939e88b0d75998fe0baad785864226e4d5f9323.mp3",
+    "hash": "8850db293637cfbd8877627b7939e88b0d75998fe0baad785864226e4d5f9323",
     "source": "act2/runtime/attempt-1/bag/loan/duel/act2-epilogue:15",
     "speaker": "manager",
     "text": "なんでお前まで参加するんだよ！！",
     "performance": "act2-manager",
-    "model": "eleven_v3",
-    "deliveryProfile": "duel-manager"
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 2.35102
+    }
   },
   "[\"cat\",\"毎日ツナ缶を買って、掃除して、家賃も払ってくれる彼氏がいいニャ。\",\"act2-moku\",false]": {
     "file": "assets/voices/98b35f130f5f141ab5b6cc2d8b9c208b67710a362e35f0ff40ece2bf5da31f6e.mp3",
@@ -6651,14 +7712,18 @@ export const VOICE_MANIFEST = {
     "deliveryProfile": "duel-moku"
   },
   "[\"hostess\",\"見てただけで？\",\"luna-normal\",false]": {
-    "file": "assets/voices/97f9bfd6aa3f2732eb6af01926871f0de725beb81d42f9318509aa15a79a12c2.mp3",
-    "hash": "97f9bfd6aa3f2732eb6af01926871f0de725beb81d42f9318509aa15a79a12c2",
+    "file": "assets/voices/47b9c2fb306343d81f0bdba135f3e664da87ee065b817b881cd9093708b5a8df.mp3",
+    "hash": "47b9c2fb306343d81f0bdba135f3e664da87ee065b817b881cd9093708b5a8df",
     "source": "act2/observation/act2-chat-tea:2",
     "speaker": "hostess",
     "text": "見てただけで？",
     "performance": "luna-normal",
-    "model": "eleven_v3",
-    "deliveryProfile": "duel-luna"
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 1.671837
+    }
   },
   "[\"cat\",\"心の中では、ずっと応援してたニャ。\",\"act2-moku\",false]": {
     "file": "assets/voices/e54d3858a4aa510d980dcfe801bc4215d28417bce0f5862896df6b3b917e48ab.mp3",
@@ -6681,14 +7746,18 @@ export const VOICE_MANIFEST = {
     "deliveryProfile": "duel-luna"
   },
   "[\"cat\",\"……急に眠くなってきたニャ。\",\"act2-moku\",false]": {
-    "file": "assets/voices/4bae49968162c530e6c9c5a9de914f962373cf27891a02ce5fe0f3faa478fffb.mp3",
-    "hash": "4bae49968162c530e6c9c5a9de914f962373cf27891a02ce5fe0f3faa478fffb",
+    "file": "assets/voices/5be9537e6c18c215fbc264a3be521de88f8d68d614ad0f37d15fe53fb863b80f.mp3",
+    "hash": "5be9537e6c18c215fbc264a3be521de88f8d68d614ad0f37d15fe53fb863b80f",
     "source": "act2/observation/act2-chat-tea:5",
     "speaker": "cat",
     "text": "……急に眠くなってきたニャ。",
     "performance": "act2-moku",
-    "model": "eleven_v3",
-    "deliveryProfile": "duel-moku"
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 2.690612
+    }
   },
   "[\"cat\",\"新しい大家も来たし、今日は片づけるニャ。\",\"moku\",false]": {
     "file": "assets/voices/4ac597efbb166a356be667ed0c7847ff403059e10106e30bcbc184c94b484eb6.mp3",
@@ -6751,79 +7820,101 @@ export const VOICE_MANIFEST = {
     "deliveryProfile": "duel-moku"
   },
   "[\"cat\",\"大家、いい知らせニャ。\",\"moku-happy\",false]": {
-    "file": "assets/voices/f23c55a609bdf1dc8c655391cf3f5a04f0ada489d1090fed2bc15f39975941ad.repair.mp3",
-    "hash": "f23c55a609bdf1dc8c655391cf3f5a04f0ada489d1090fed2bc15f39975941ad",
+    "file": "assets/voices/83c5733e01a3b6c3d22778185bc9da35d82d6d1fe5679ce6f37f89bae74d2800.mp3",
+    "hash": "83c5733e01a3b6c3d22778185bc9da35d82d6d1fe5679ce6f37f89bae74d2800",
     "source": "act1/observation/outside:0",
     "speaker": "cat",
     "text": "大家、いい知らせニャ。",
     "performance": "moku-happy",
-    "model": "eleven_v3",
-    "repairReview": true,
-    "repairComment": "後半の異音の指摘に合わせて再生成。読みをかなで明示し、前後の短いフェードと末尾余白を追加。",
+    "model": "irodori-tts-v5",
     "audioMastering": {
       "integratedLUFS": -18,
       "truePeakDBTP": -6,
       "tailPaddingSeconds": 0.25,
       "fadeInSeconds": 0.004,
       "fadeOutSeconds": 0.016
+    },
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 2.35102
     }
   },
   "[\"manager\",\"お、部屋を片づけたのか？\",\"normal\",false]": {
-    "file": "assets/voices/e54b400800aca548adc3f144c1d7fd08e2b07401b89c5ec2c8b8a502e2d785a4.mp3",
-    "hash": "e54b400800aca548adc3f144c1d7fd08e2b07401b89c5ec2c8b8a502e2d785a4",
+    "file": "assets/voices/d485127fc3741731d0fe79a281c568fa47f98cae82efac7356c806a13762820b.mp3",
+    "hash": "d485127fc3741731d0fe79a281c568fa47f98cae82efac7356c806a13762820b",
     "source": "act1/observation/outside:1",
     "speaker": "manager",
     "text": "お、部屋を片づけたのか？",
     "performance": "normal",
-    "model": "eleven_v3",
-    "deliveryProfile": "duel-manager"
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 2.246531
+    }
   },
   "[\"cat\",\"ちゃんと床が見えたニャ！\",\"moku-happy\",false]": {
-    "file": "assets/voices/8ff926551b6482b758e23f458c37b2b574f726ff7a7e055abdb46e581ab46413.mp3",
-    "hash": "8ff926551b6482b758e23f458c37b2b574f726ff7a7e055abdb46e581ab46413",
+    "file": "assets/voices/dd683c44eb629f0bacd03804e0406f754f2bce84686c411fe82f047f9673b4f0.mp3",
+    "hash": "dd683c44eb629f0bacd03804e0406f754f2bce84686c411fe82f047f9673b4f0",
     "source": "act1/observation/outside:2",
     "speaker": "cat",
     "text": "ちゃんと床が見えたニャ！",
     "performance": "moku-happy",
-    "model": "eleven_v3",
-    "deliveryProfile": "duel-moku"
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 2.115918
+    }
   },
   "[\"manager\",\"おお！ どのくらい？\",\"normal\",false]": {
-    "file": "assets/voices/ad5db5c6d72639c8987bbceb9e99dcd30d82f9677b3e70579d4a1773d747b0c3.mp3",
-    "hash": "ad5db5c6d72639c8987bbceb9e99dcd30d82f9677b3e70579d4a1773d747b0c3",
+    "file": "assets/voices/768e5c8b0eda725f150a027b45891657f0cb09273fed182101c62535d9e87216.mp3",
+    "hash": "768e5c8b0eda725f150a027b45891657f0cb09273fed182101c62535d9e87216",
     "source": "act1/observation/outside:3",
     "speaker": "manager",
     "text": "おお！ どのくらい？",
     "performance": "normal",
-    "model": "eleven_v3",
-    "deliveryProfile": "duel-manager"
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 1.724082
+    }
   },
   "[\"cat\",\"足の裏くらいニャ。\",\"moku\",false]": {
-    "file": "assets/voices/00a9343ce1cdfb1338994b28f0f48c1b4894f8ec9863d4df73005d435da589b4.mp3",
-    "hash": "00a9343ce1cdfb1338994b28f0f48c1b4894f8ec9863d4df73005d435da589b4",
+    "file": "assets/voices/537c79d26774ba76204a1993aeb9f526d7703fc1297eba75709a913a38ee8b64.mp3",
+    "hash": "537c79d26774ba76204a1993aeb9f526d7703fc1297eba75709a913a38ee8b64",
     "source": "act1/observation/outside:4",
     "speaker": "cat",
     "text": "足の裏くらいニャ。",
     "performance": "moku",
-    "model": "eleven_v3",
-    "deliveryProfile": "duel-moku"
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 1.880816
+    }
   },
   "[\"manager\",\"立ってた場所だけじゃねぇか！\",\"normal\",false]": {
-    "file": "assets/voices/cc1bbb5df1170e8cc408e57e62e345889141f3b4f792bbb904e5eedbcb8b4ca8.repair.mp3",
-    "hash": "cc1bbb5df1170e8cc408e57e62e345889141f3b4f792bbb904e5eedbcb8b4ca8",
+    "file": "assets/voices/5ba88ffba514251a079d33e0d4cec33edb69d3d6628193f34e87adb49476585e.mp3",
+    "hash": "5ba88ffba514251a079d33e0d4cec33edb69d3d6628193f34e87adb49476585e",
     "source": "act1/observation/outside:5",
     "speaker": "manager",
     "text": "立ってた場所だけじゃねぇか！",
     "performance": "normal",
-    "model": "eleven_v3",
-    "repairReview": true,
-    "repairComment": "「立ってた場所」を「たってた、ばしょ」と明示して再生成。表示台詞は維持。",
+    "model": "irodori-tts-v5",
     "audioMastering": {
       "integratedLUFS": -18,
       "truePeakDBTP": -6,
       "tailPaddingSeconds": 0.25,
       "fadeInSeconds": 0.004,
       "fadeOutSeconds": 0.016
+    },
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 1.959184
     }
   },
   "[\"cat\",\"明日はもう片足ぶん頑張るニャ。\",\"moku-happy\",false]": {
@@ -6837,21 +7928,24 @@ export const VOICE_MANIFEST = {
     "deliveryProfile": "duel-moku"
   },
   "[\"manager\",\"せめて両足ぶんは今日やれ！\",\"normal\",false]": {
-    "file": "assets/voices/9524ff5a91f0de6d3ae59bc3e5f4a289f2df0bbe2ba747b20bf170a250e8a1b8.repair.mp3",
-    "hash": "9524ff5a91f0de6d3ae59bc3e5f4a289f2df0bbe2ba747b20bf170a250e8a1b8",
+    "file": "assets/voices/f4c39bcbe4b015ae33502cab67bc374ad3db814f39ca5601cf1bc1c9e4cd4839.mp3",
+    "hash": "f4c39bcbe4b015ae33502cab67bc374ad3db814f39ca5601cf1bc1c9e4cd4839",
     "source": "act1/observation/outside:7",
     "speaker": "manager",
     "text": "せめて両足ぶんは今日やれ！",
     "performance": "normal",
-    "model": "eleven_v3",
-    "repairReview": true,
-    "repairComment": "「せめて」の区切りを調整し、自然な呆れのツッコミとして再生成。",
+    "model": "irodori-tts-v5",
     "audioMastering": {
       "integratedLUFS": -18,
       "truePeakDBTP": -6,
       "tailPaddingSeconds": 0.25,
       "fadeInSeconds": 0.004,
       "fadeOutSeconds": 0.016
+    },
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 2.246531
     }
   },
   "[\"cat\",\"もう一本……灰皿が山盛りニャ。\",\"moku-surprised\",false]": {
@@ -6919,50 +8013,60 @@ export const VOICE_MANIFEST = {
     "deliveryProfile": "duel-moku"
   },
   "[\"cat\",\"……スマホどこやったかニャ？\",\"moku\",false]": {
-    "file": "assets/voices/25eae8fcc6b70b1294871c6517c5ef0ae6dce69d1729917c9c67ff76753ddc1b.repair.mp3",
-    "hash": "25eae8fcc6b70b1294871c6517c5ef0ae6dce69d1729917c9c67ff76753ddc1b",
+    "file": "assets/voices/3a61a87e3736d655e829a9016b43f120d83123c4731ef6b0d6ae2b941d1e3b8e.mp3",
+    "hash": "3a61a87e3736d655e829a9016b43f120d83123c4731ef6b0d6ae2b941d1e3b8e",
     "source": "act1/observation/phone-search:0",
     "speaker": "cat",
     "text": "……スマホどこやったかニャ？",
     "performance": "moku",
-    "model": "eleven_v3",
-    "repairReview": true,
-    "repairComment": "音割れの指摘に合わせて再生成。ピークを抑え、録音の前後を短くフェードして末尾に余白を追加。",
+    "model": "irodori-tts-v5",
     "audioMastering": {
       "integratedLUFS": -18,
       "truePeakDBTP": -6,
       "tailPaddingSeconds": 0.25,
       "fadeInSeconds": 0.004,
       "fadeOutSeconds": 0.016
+    },
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 2.324898
     }
   },
   "[\"cat\",\"……ないニャ。\",\"moku\",false]": {
-    "file": "assets/voices/1920a5da40aee5a3765fb90660775aa792e704da66280ed3c94822e391e33be2.repair.mp3",
-    "hash": "1920a5da40aee5a3765fb90660775aa792e704da66280ed3c94822e391e33be2",
+    "file": "assets/voices/a480c34a45820cd1fabffbddea7453a037ecbb4843969b9eae7ae69d2d3c401c.mp3",
+    "hash": "a480c34a45820cd1fabffbddea7453a037ecbb4843969b9eae7ae69d2d3c401c",
     "source": "act1/observation/phone-search:1",
     "speaker": "cat",
     "text": "……ないニャ。",
     "performance": "moku",
-    "model": "eleven_v3",
-    "repairReview": true,
-    "repairComment": "音割れの指摘に合わせて再生成。ピークを抑え、録音の前後を短くフェードして末尾に余白を追加。",
+    "model": "irodori-tts-v5",
     "audioMastering": {
       "integratedLUFS": -18,
       "truePeakDBTP": -6,
       "tailPaddingSeconds": 0.25,
       "fadeInSeconds": 0.004,
       "fadeOutSeconds": 0.016
+    },
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 1.227755
     }
   },
   "[\"cat\",\"……持ってたニャ。\",\"moku\",false]": {
-    "file": "assets/voices/fc1096302639e305404e9eb44e742f942b714eefb5b96fe75bfb8f70801ceddb.mp3",
-    "hash": "fc1096302639e305404e9eb44e742f942b714eefb5b96fe75bfb8f70801ceddb",
+    "file": "assets/voices/b5f5eb2b9060d2faa8d3fd8de8964bddadf51a16b514655dd6d5fc06b859a1b8.mp3",
+    "hash": "b5f5eb2b9060d2faa8d3fd8de8964bddadf51a16b514655dd6d5fc06b859a1b8",
     "source": "act1/observation/phone-search:2",
     "speaker": "cat",
     "text": "……持ってたニャ。",
     "performance": "moku",
-    "model": "eleven_v3",
-    "deliveryProfile": "duel-moku"
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 1.48898
+    }
   },
   "[\"cat\",\"そういえば、昨日の動画の続き見てなかったニャ。\",\"moku\",false]": {
     "file": "assets/voices/d3d138d3341fa2382624e5be2b2ff85dc74a35e55f472d95fb0a1708f9d30018.mp3",
@@ -6975,24 +8079,32 @@ export const VOICE_MANIFEST = {
     "deliveryProfile": "duel-moku"
   },
   "[\"cat\",\"ちょっとだけ見るかニャ。\",\"moku\",false]": {
-    "file": "assets/voices/0772de367174488b58f63fef6decc4910196c218af4ba1e148512105fcf4b9e4.mp3",
-    "hash": "0772de367174488b58f63fef6decc4910196c218af4ba1e148512105fcf4b9e4",
+    "file": "assets/voices/c1aa6aeaf63691339f473bda2821185e0c69f38028ebe3281296ffc08cf83a40.mp3",
+    "hash": "c1aa6aeaf63691339f473bda2821185e0c69f38028ebe3281296ffc08cf83a40",
     "source": "act1/observation/tv-late:1",
     "speaker": "cat",
     "text": "ちょっとだけ見るかニャ。",
     "performance": "moku",
-    "model": "eleven_v3",
-    "deliveryProfile": "duel-moku"
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 1.959184
+    }
   },
   "[\"cat\",\"……腹減ったニャ。\",\"moku\",false]": {
-    "file": "assets/voices/d7288d0faf0f04a7ba5274a890b223b6c948ddb50f1ed91cb55d6a01609b7b7a.mp3",
-    "hash": "d7288d0faf0f04a7ba5274a890b223b6c948ddb50f1ed91cb55d6a01609b7b7a",
+    "file": "assets/voices/63d071bdd74207100e710518841e7a4ada16015ba475d6801796e69f73e5c055.mp3",
+    "hash": "63d071bdd74207100e710518841e7a4ada16015ba475d6801796e69f73e5c055",
     "source": "act1/observation/before-dinner:0",
     "speaker": "cat",
     "text": "……腹減ったニャ。",
     "performance": "moku",
-    "model": "eleven_v3",
-    "deliveryProfile": "duel-moku"
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 1.645714
+    }
   },
   "[\"cat\",\"そういえば、昨日から何も食べてない気がするニャ……。\",\"moku\",false]": {
     "file": "assets/voices/406e5154be0013b76e55a41731a25dc0698f203aa9f6436af80e1b06ca0c4732.mp3",
@@ -7005,24 +8117,32 @@ export const VOICE_MANIFEST = {
     "deliveryProfile": "duel-moku"
   },
   "[\"cat\",\"……なんか作るかニャ。\",\"moku\",false]": {
-    "file": "assets/voices/7afcdbf8fee9e7f8fed3478c9b51819f793606dec7bb68414b31670afc2f77f5.mp3",
-    "hash": "7afcdbf8fee9e7f8fed3478c9b51819f793606dec7bb68414b31670afc2f77f5",
+    "file": "assets/voices/4db714bd0ddc01fde4ec95c0d0eaf1a56cd226eb0da2dbe0cda6234b1e7ed6ac.mp3",
+    "hash": "4db714bd0ddc01fde4ec95c0d0eaf1a56cd226eb0da2dbe0cda6234b1e7ed6ac",
     "source": "act1/observation/before-dinner:2",
     "speaker": "cat",
     "text": "……なんか作るかニャ。",
     "performance": "moku",
-    "model": "eleven_v3",
-    "deliveryProfile": "duel-moku"
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 1.880816
+    }
   },
   "[\"cat\",\"……あと五分ニャ。\",\"moku\",false]": {
-    "file": "assets/voices/3fbb039af7c3f086e78f52e5aa4f1a4054804b95a4561feddc5cf67f43bde073.mp3",
-    "hash": "3fbb039af7c3f086e78f52e5aa4f1a4054804b95a4561feddc5cf67f43bde073",
+    "file": "assets/voices/498397c66ddcf764e2b11a972e6cb164f0a662ec5dc1265d23b64373636b51c6.mp3",
+    "hash": "498397c66ddcf764e2b11a972e6cb164f0a662ec5dc1265d23b64373636b51c6",
     "source": "act1/observation/blanket:0",
     "speaker": "cat",
     "text": "……あと五分ニャ。",
     "performance": "moku",
-    "model": "eleven_v3",
-    "deliveryProfile": "duel-moku"
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 1.567347
+    }
   },
   "[\"cat\",\"……五分って、こんなに短かったかニャ。\",\"moku\",false]": {
     "file": "assets/voices/6886d69efb9c738a8ef74e49ff0856e6629beb54a1d896b46de2a16bb137d2b3.mp3",
@@ -7045,14 +8165,18 @@ export const VOICE_MANIFEST = {
     "deliveryProfile": "duel-moku"
   },
   "[\"manager\",\"お、起きたのか。\",\"normal\",false]": {
-    "file": "assets/voices/087900669034931ec1825e47f8a3d4e38dff9e8894577391848aae7fe546578e.mp3",
-    "hash": "087900669034931ec1825e47f8a3d4e38dff9e8894577391848aae7fe546578e",
+    "file": "assets/voices/7059b6b1578004d2b5a7c131a30368abfa614c8ad514e0cb77bba20b51a1bd71.mp3",
+    "hash": "7059b6b1578004d2b5a7c131a30368abfa614c8ad514e0cb77bba20b51a1bd71",
     "source": "act1/observation/hall:0",
     "speaker": "manager",
     "text": "お、起きたのか。",
     "performance": "normal",
-    "model": "eleven_v3",
-    "deliveryProfile": "duel-manager"
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 1.48898
+    }
   },
   "[\"cat\",\"寝すぎて疲れたから、気分転換ニャ。\",\"moku\",false]": {
     "file": "assets/voices/fcad3c75a892a7600499bb01be53a7c299cffb34de841e9ea356923c83c56fc2.mp3",
@@ -7065,14 +8189,18 @@ export const VOICE_MANIFEST = {
     "deliveryProfile": "duel-moku"
   },
   "[\"manager\",\"休憩のあとに休憩するなよ。\",\"normal\",false]": {
-    "file": "assets/voices/e020da34e17b2e0b3e58971068a390b544f299a12e95a2ef418a8fe3382e83fe.mp3",
-    "hash": "e020da34e17b2e0b3e58971068a390b544f299a12e95a2ef418a8fe3382e83fe",
+    "file": "assets/voices/27648b713155882c37c7a3bfc8391a8cf5fd5e01094180c39f2f22c9202cf5e8.mp3",
+    "hash": "27648b713155882c37c7a3bfc8391a8cf5fd5e01094180c39f2f22c9202cf5e8",
     "source": "act1/observation/hall:2",
     "speaker": "manager",
     "text": "休憩のあとに休憩するなよ。",
     "performance": "normal",
-    "model": "eleven_v3",
-    "deliveryProfile": "duel-manager"
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 2.246531
+    }
   },
   "[\"cat\",\"歩いてるニャ。今はかなり活動的ニャ。\",\"moku\",false]": {
     "file": "assets/voices/1758c970b5e66714f5fb8c3fbc760a8fe8c15e66a5ffe492d87e9ed2f2290581.mp3",
@@ -7085,14 +8213,18 @@ export const VOICE_MANIFEST = {
     "deliveryProfile": "duel-moku"
   },
   "[\"manager\",\"……まあ、部屋にこもってるよりいいか。\",\"normal\",false]": {
-    "file": "assets/voices/c82af84735d32adc1af2ccfb14901b5a7fbc4cf351cc28dce621699fb3702bf2.mp3",
-    "hash": "c82af84735d32adc1af2ccfb14901b5a7fbc4cf351cc28dce621699fb3702bf2",
+    "file": "assets/voices/e81cc05849d1c513b0b56e1cc7951691ca3285ebf5e69818caf002f9c5c0a306.mp3",
+    "hash": "e81cc05849d1c513b0b56e1cc7951691ca3285ebf5e69818caf002f9c5c0a306",
     "source": "act1/observation/hall:4",
     "speaker": "manager",
     "text": "……まあ、部屋にこもってるよりいいか。",
     "performance": "normal",
-    "model": "eleven_v3",
-    "deliveryProfile": "duel-manager"
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 2.690612
+    }
   },
   "[\"cat\",\"今日はもう料理しないニャ。片づけもしないニャ。\",\"moku\",false]": {
     "file": "assets/voices/c129fa235910aacc8eef66fb5d0a407842f5bc7b4112b46bf7f42a5abca282a7.mp3",
@@ -7105,14 +8237,18 @@ export const VOICE_MANIFEST = {
     "deliveryProfile": "duel-moku"
   },
   "[\"cat\",\"……片づけはしてもよかったニャ。\",\"moku\",false]": {
-    "file": "assets/voices/8709d3ae9fbaba1c1b490084070a44c5faa8769a3f07aaccf978777fd8edb7d5.mp3",
-    "hash": "8709d3ae9fbaba1c1b490084070a44c5faa8769a3f07aaccf978777fd8edb7d5",
+    "file": "assets/voices/e0118f058fe5f6f78798efe7a8c8d57c3e409396161999c70ed726d8d468553b.mp3",
+    "hash": "e0118f058fe5f6f78798efe7a8c8d57c3e409396161999c70ed726d8d468553b",
     "source": "act1/observation/quiet-evening:1",
     "speaker": "cat",
     "text": "……片づけはしてもよかったニャ。",
     "performance": "moku",
-    "model": "eleven_v3",
-    "deliveryProfile": "duel-moku"
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 2.638367
+    }
   },
   "[\"cat\",\"でも、今から動くとこの番組を見逃すニャ。\",\"moku\",false]": {
     "file": "assets/voices/1926b67fe9f1363d363e24f70e81efb6a26026fb2c00688b771200e3fa4b14a3.mp3",
@@ -7173,22 +8309,24 @@ export const VOICE_MANIFEST = {
     }
   },
   "[\"manager\",\"……嫌な予感しかしねぇ。\",\"act2-manager\",false]": {
-    "file": "assets/voices/8901c6e8d7a303f365586152468ddafe8511ab5676716940bed193ca98758c26.repair.mp3",
-    "hash": "8901c6e8d7a303f365586152468ddafe8511ab5676716940bed193ca98758c26",
+    "file": "assets/voices/05640f823341cadae4e43b3f825e229a496baaa0b0b798070a78075ba26c0a72.mp3",
+    "hash": "05640f823341cadae4e43b3f825e229a496baaa0b0b798070a78075ba26c0a72",
     "source": "act2/duel:1",
     "speaker": "manager",
     "text": "……嫌な予感しかしねぇ。",
     "performance": "act2-manager",
-    "model": "eleven_v3",
-    "deliveryProfile": "duel-manager",
-    "repairReview": true,
-    "repairComment": "再生成済み。異音補正",
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
     "audioMastering": {
       "integratedLUFS": -18,
       "truePeakDBTP": -6,
       "tailPaddingSeconds": 0.25,
       "fadeInSeconds": 0.004,
       "fadeOutSeconds": 0.016
+    },
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 1.880816
     }
   },
   "[\"hostess\",\"今日だけ、あたしの彼氏になってくれない？\",\"luna-flirt\",false]": {
@@ -7250,14 +8388,18 @@ export const VOICE_MANIFEST = {
     "deliveryProfile": "duel-luna"
   },
   "[\"manager\",\"結婚にお試し期間をつけるな！！\",\"act2-manager\",false]": {
-    "file": "assets/voices/75f6880fa2474a2ecfe89e01312878c26177c54b4de9be1b9689d61b2e4838f3.mp3",
-    "hash": "75f6880fa2474a2ecfe89e01312878c26177c54b4de9be1b9689d61b2e4838f3",
+    "file": "assets/voices/d91b95f788fdf26027448aaa1ff68c880ddcbfe03bde8624045b25d564e77d69.mp3",
+    "hash": "d91b95f788fdf26027448aaa1ff68c880ddcbfe03bde8624045b25d564e77d69",
     "source": "act2/duel:7",
     "speaker": "manager",
     "text": "結婚にお試し期間をつけるな！！",
     "performance": "act2-manager",
-    "model": "eleven_v3",
-    "deliveryProfile": "duel-manager"
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 2.429388
+    }
   },
   "[\"hostess\",\"前に、いろんな人にちょっと期待させちゃって……今日ここに来るって。\",\"luna-serious\",false]": {
     "file": "assets/voices/ed7212de9dbae6e53074992efe39fd02029d938f7d3266a64eb2e680a2d355d2.mp3",
@@ -7270,14 +8412,18 @@ export const VOICE_MANIFEST = {
     "deliveryProfile": "duel-luna"
   },
   "[\"manager\",\"ちょっと、で何人来るんだ。\",\"act2-manager\",false]": {
-    "file": "assets/voices/6265a2c3a4ac6e4a4bc34ece8924d5f8c7bc7ffb4b72280ac970a460c4546ad5.mp3",
-    "hash": "6265a2c3a4ac6e4a4bc34ece8924d5f8c7bc7ffb4b72280ac970a460c4546ad5",
+    "file": "assets/voices/b9b643e3bf1b4dbbc256f1d2874b68f5052b044175669d2db54ccc36332dbc45.mp3",
+    "hash": "b9b643e3bf1b4dbbc256f1d2874b68f5052b044175669d2db54ccc36332dbc45",
     "source": "act2/duel:9",
     "speaker": "manager",
     "text": "ちょっと、で何人来るんだ。",
     "performance": "act2-manager",
-    "model": "eleven_v3",
-    "deliveryProfile": "duel-manager"
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 2.011429
+    }
   },
   "[\"cat\",\"大家、玄関に整理券がいるニャ。\",\"act2-moku\",false]": {
     "file": "assets/voices/cb2ea4ae940d09bf08c0bd0ffc33b181f5361661f80839451eb69c7392923616.mp3",
@@ -7451,14 +8597,18 @@ export const VOICE_MANIFEST = {
     }
   },
   "[\"manager\",\"褒めても説教はなくならねぇぞ。\",\"act2-manager\",false]": {
-    "file": "assets/voices/fb14dc47cc8f67fe54e6def3c73d6bd43acc89a4052d0d3cc174f5b54a231529.mp3",
-    "hash": "fb14dc47cc8f67fe54e6def3c73d6bd43acc89a4052d0d3cc174f5b54a231529",
+    "file": "assets/voices/fd976ba3c14fcdb6959842b6b55114077db7382d3c22883a44a520ed9ad76433.mp3",
+    "hash": "fd976ba3c14fcdb6959842b6b55114077db7382d3c22883a44a520ed9ad76433",
     "source": "act2/runtime/attempt-1/bag/loan/duel/duel:11",
     "speaker": "manager",
     "text": "褒めても説教はなくならねぇぞ。",
     "performance": "act2-manager",
-    "model": "eleven_v3",
-    "deliveryProfile": "duel-manager"
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 2.324898
+    }
   },
   "[\"cat\",\"大家、顔がちょっと赤いニャ。\",\"act2-moku\",false]": {
     "file": "assets/voices/8693133ec8252d697fd1ccc84f470cf4b7fbfa5c6ecf747cb25b976fe8a5df8e.mp3",
@@ -7551,14 +8701,18 @@ export const VOICE_MANIFEST = {
     "deliveryProfile": "duel-moku"
   },
   "[\"manager\",\"お前が請求するな。\",\"act2-manager\",false]": {
-    "file": "assets/voices/849b028f5b1d1c28ff8b08006eb3731e86a26ce78c0a66159740ee3bdbf70f90.mp3",
-    "hash": "849b028f5b1d1c28ff8b08006eb3731e86a26ce78c0a66159740ee3bdbf70f90",
+    "file": "assets/voices/2f22c1a11264d14028d8d4b3be6cbeb82cd4465ce094fa33fb57e25d1aa90c78.mp3",
+    "hash": "2f22c1a11264d14028d8d4b3be6cbeb82cd4465ce094fa33fb57e25d1aa90c78",
     "source": "act2/runtime/attempt-1/bag/loan/duel/duel:20",
     "speaker": "manager",
     "text": "お前が請求するな。",
     "performance": "act2-manager",
-    "model": "eleven_v3",
-    "deliveryProfile": "duel-manager"
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 1.593469
+    }
   },
   "[\"hostess\",\"……分かった。曖昧にして逃げるの、やめる。忘れ物も自分で取りに行く。\",\"luna-normal\",false]": {
     "file": "assets/voices/c1a4d0c9eaed4b4103cfd76acec3cfaa45230dc3bbf38f4e6f8fb2f63c90735c.mp3",
@@ -7591,39 +8745,49 @@ export const VOICE_MANIFEST = {
     "deliveryProfile": "duel-luna"
   },
   "[\"cat\",\"モクにはツナ缶ニャ。\",\"act2-moku\",false]": {
-    "file": "assets/voices/54498f850082f2902dc25f8bcea91c9b6663a7bccd4c539991408a27b5d1561e.mp3",
-    "hash": "54498f850082f2902dc25f8bcea91c9b6663a7bccd4c539991408a27b5d1561e",
+    "file": "assets/voices/63b63b7ed97769ba60d58942b20d4e8845fd0193b3bfc27dc45f29f79e26f150.mp3",
+    "hash": "63b63b7ed97769ba60d58942b20d4e8845fd0193b3bfc27dc45f29f79e26f150",
     "source": "act2/runtime/attempt-1/bag/loan/duel/duel:24",
     "speaker": "cat",
     "text": "モクにはツナ缶ニャ。",
     "performance": "act2-moku",
-    "model": "eleven_v3",
-    "deliveryProfile": "duel-moku"
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 2.115918
+    }
   },
   "[\"manager\",\"お前、結局それか！\",\"act2-manager\",false]": {
-    "file": "assets/voices/7b6e5a628aa7447e92d425fd91b75813963c39ccb062d3d88388826f9cbc73f2.mp3",
-    "hash": "7b6e5a628aa7447e92d425fd91b75813963c39ccb062d3d88388826f9cbc73f2",
+    "file": "assets/voices/48c5e85e4df0390f46bdadc2ef8d54878c473f66d2585754bc9409d3123182db.mp3",
+    "hash": "48c5e85e4df0390f46bdadc2ef8d54878c473f66d2585754bc9409d3123182db",
     "source": "act2/runtime/attempt-1/bag/loan/duel/duel:25",
     "speaker": "manager",
     "text": "お前、結局それか！",
     "performance": "act2-manager",
-    "model": "eleven_v3",
-    "deliveryProfile": "duel-manager"
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 2.011429
+    }
   },
   "[\"hostess\",\"……ありがと。大家さん。\",\"luna-normal\",false]": {
-    "file": "assets/voices/9ddd6bcc7ae9c52f1c30f7ba7b1141debf3e200dd0207da7af7ffd816835599a.qa.mp3",
-    "hash": "9ddd6bcc7ae9c52f1c30f7ba7b1141debf3e200dd0207da7af7ffd816835599a",
+    "file": "assets/voices/aa81c74baccb2f2b48ae1fddf93af12793bac20cd2adf20b6c33e028465a22ea.mp3",
+    "hash": "aa81c74baccb2f2b48ae1fddf93af12793bac20cd2adf20b6c33e028465a22ea",
     "source": "act2/runtime/attempt-1/bag/loan/duel/duel:27",
     "speaker": "hostess",
     "text": "……ありがと。大家さん。",
     "performance": "luna-normal",
-    "model": "eleven_v3",
-    "deliveryProfile": "duel-luna",
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
     "audioQuality": {
-      "edgeSilenceTrimmed": true,
-      "peakReductionDB": 0,
-      "durationSeconds": 1.803878
-    }
+      "masteredForTrial": true,
+      "durationSeconds": 2.638367
+    },
+    "reviewRevision": "stage5-acoustics",
+    "repairComment": "「ありがと」と「大家さん」の両方が初回の聞き取りで崩れた。再収録では2系統とも感謝と呼びかけを認識。",
+    "repairReview": true
   },
   "[\"manager\",\"ああ。次は呼び鈴、一人ずつで頼む。\",\"act2-manager\",false]": {
     "file": "assets/voices/a9eb784479789e1dd4f1df23ee5bbc395b12d7e086ec46d354c9db91ae365ab9.mp3",
@@ -7636,24 +8800,32 @@ export const VOICE_MANIFEST = {
     "deliveryProfile": "duel-manager"
   },
   "[\"cat\",\"予約制の迷惑男ニャ。\",\"act2-moku\",false]": {
-    "file": "assets/voices/f54677cd9f27a3e74d34ce3290f3fc4673674c0d473648fa7433d1e5c3619a6e.mp3",
-    "hash": "f54677cd9f27a3e74d34ce3290f3fc4673674c0d473648fa7433d1e5c3619a6e",
+    "file": "assets/voices/a8a0d4aad44a061b12e25030d2b8476e773b8c13e125b14f069b6d6b15fa4861.mp3",
+    "hash": "a8a0d4aad44a061b12e25030d2b8476e773b8c13e125b14f069b6d6b15fa4861",
     "source": "act2/runtime/attempt-1/bag/loan/duel/duel:29",
     "speaker": "cat",
     "text": "予約制の迷惑男ニャ。",
     "performance": "act2-moku",
-    "model": "eleven_v3",
-    "deliveryProfile": "duel-moku"
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 2.56
+    }
   },
   "[\"manager\",\"予約も受け付けねぇよ！！\",\"act2-manager\",false]": {
-    "file": "assets/voices/a7d52d1096ff81211f1e8eadf35d8328ea32cc2f67f476c0c8cfb89948985173.mp3",
-    "hash": "a7d52d1096ff81211f1e8eadf35d8328ea32cc2f67f476c0c8cfb89948985173",
+    "file": "assets/voices/97727e40f8839bacae25b5390867d6693b2065141320d7f16ff9b800fe8a8401.mp3",
+    "hash": "97727e40f8839bacae25b5390867d6693b2065141320d7f16ff9b800fe8a8401",
     "source": "act2/runtime/attempt-1/bag/loan/duel/duel:30",
     "speaker": "manager",
     "text": "予約も受け付けねぇよ！！",
     "performance": "act2-manager",
-    "model": "eleven_v3",
-    "deliveryProfile": "duel-manager"
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 1.828571
+    }
   },
   "[\"hostess\",\"……大家さん、すごい。あたしのために、あんなに必死になってくれるなんて……♡\",\"luna-flirt\",false]": {
     "file": "assets/voices/8c348ce7e57f49e488bba9f1ac45bef8d3f97431457b063377862d1a6c8c9e12.qa.mp3",
@@ -7716,14 +8888,18 @@ export const VOICE_MANIFEST = {
     }
   },
   "[\"manager\",\"……おい、なんでそうなる。\",\"act2-manager\",false]": {
-    "file": "assets/voices/bbac7bcc61d5d3fbb6755807bed0d4f6827fc3c67fe3863287ac2d75d7fb2743.mp3",
-    "hash": "bbac7bcc61d5d3fbb6755807bed0d4f6827fc3c67fe3863287ac2d75d7fb2743",
+    "file": "assets/voices/b01564d83537f2ef07f87d1adddd584f528b2e8c7477f58c82acdba4fb498346.mp3",
+    "hash": "b01564d83537f2ef07f87d1adddd584f528b2e8c7477f58c82acdba4fb498346",
     "source": "act2/duel/yandere:8",
     "speaker": "manager",
     "text": "……おい、なんでそうなる。",
     "performance": "act2-manager",
-    "model": "eleven_v3",
-    "deliveryProfile": "duel-manager"
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 1.880816
+    }
   },
   "[\"hostess\",\"大家さ〜ん♡ 昨日のこと思い出したら、また好きになっちゃった♡\",\"luna-happy\",false]": {
     "file": "assets/voices/92729b52a38c3f4cbc2c61743dcf7f4a8e3ed5bac0013805e8c4d5c7a6605ab3.repair.mp3",
@@ -7892,14 +9068,18 @@ export const VOICE_MANIFEST = {
     "deliveryProfile": "duel-luna"
   },
   "[\"manager\",\"いや、それは……。\",\"act2-manager\",false]": {
-    "file": "assets/voices/c92a88be8288ae8068a46bc4156bbd123731006dbe8b648de257cde0c1ec617f.mp3",
-    "hash": "c92a88be8288ae8068a46bc4156bbd123731006dbe8b648de257cde0c1ec617f",
+    "file": "assets/voices/c2a56604d4702f6ea566031a4044e9e984eec4ae555f057d19448cd282e188d2.mp3",
+    "hash": "c2a56604d4702f6ea566031a4044e9e984eec4ae555f057d19448cd282e188d2",
     "source": "act2/duel/domination:6",
     "speaker": "manager",
     "text": "いや、それは……。",
     "performance": "act2-manager",
-    "model": "eleven_v3",
-    "deliveryProfile": "duel-manager"
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 1.306122
+    }
   },
   "[\"hostess\",\"ふーん。言い訳はできるんだ？\",\"luna-quiet\",false]": {
     "file": "assets/voices/a1e4df631797e1cbb4d98204cf3e7ccc18d9d7104c1393722cf91dc7a4e70a43.qa.mp3",
@@ -8017,14 +9197,18 @@ export const VOICE_MANIFEST = {
     "deliveryProfile": "duel-moku"
   },
   "[\"manager\",\"……まずルナに、お伺いを……。\",\"act2-manager\",false]": {
-    "file": "assets/voices/06b0ff5ebf38ab48a0a931b90d5478a9ade32fa326d9e011e4de8e0215edb0b6.mp3",
-    "hash": "06b0ff5ebf38ab48a0a931b90d5478a9ade32fa326d9e011e4de8e0215edb0b6",
+    "file": "assets/voices/bdca31d2f934e98b4a08a6e896edfb4c0487c8dceeca135e1fe80d27d78a42df.mp3",
+    "hash": "bdca31d2f934e98b4a08a6e896edfb4c0487c8dceeca135e1fe80d27d78a42df",
     "source": "act2/duel/domination:20",
     "speaker": "manager",
     "text": "……まずルナに、お伺いを……。",
     "performance": "act2-manager",
-    "model": "eleven_v3",
-    "deliveryProfile": "duel-manager"
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 2.246531
+    }
   },
   "[\"manager\",\"……やっと、いつもの大家の仕事に戻れるな。\",\"act2-manager\",false]": {
     "file": "assets/voices/8259daa2a27f4eac6977ec8bd3077f170a278b339ff05e824f23a10b7cb1d62a.mp3",
@@ -8037,14 +9221,18 @@ export const VOICE_MANIFEST = {
     "deliveryProfile": "duel-manager"
   },
   "[\"hostess\",\"大家さ〜ん♡\",\"luna-happy\",false]": {
-    "file": "assets/voices/c0486d3c952981a5496334ea4038939f061f8b2853afb321ecb1cca0f9f9ad90.mp3",
-    "hash": "c0486d3c952981a5496334ea4038939f061f8b2853afb321ecb1cca0f9f9ad90",
+    "file": "assets/voices/12c7cfe0b68f92c9fc81e01b7a8508728f1368048c998ec1981656d34e075cc9.mp3",
+    "hash": "12c7cfe0b68f92c9fc81e01b7a8508728f1368048c998ec1981656d34e075cc9",
     "source": "act2/runtime/attempt-1/bag/loan/duel/act2-epilogue:4",
     "speaker": "hostess",
     "text": "大家さ〜ん♡",
     "performance": "luna-happy",
-    "model": "eleven_v3",
-    "deliveryProfile": "duel-luna"
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 1.802449
+    }
   },
   "[\"manager\",\"……その呼び方で近づいてくると、嫌な予感しかしねぇ。\",\"act2-manager\",false]": {
     "file": "assets/voices/397ba5a21f5a09af9b00f8d3c0e09bf3b88d8b91770981eaf59374ca1875cbad.mp3",
@@ -8096,14 +9284,18 @@ export const VOICE_MANIFEST = {
     }
   },
   "[\"manager\",\"……まあ、分かってくれたならいい。\",\"act2-manager\",false]": {
-    "file": "assets/voices/6f9295589ab2224e57764041711e764e6a8ae34dc7811d289f3b01f2088a3f18.mp3",
-    "hash": "6f9295589ab2224e57764041711e764e6a8ae34dc7811d289f3b01f2088a3f18",
+    "file": "assets/voices/a4c0250e5e424263bbe02367fb02c469173a50eacbe2f9c54a4c360f2ee2ddcc.mp3",
+    "hash": "a4c0250e5e424263bbe02367fb02c469173a50eacbe2f9c54a4c360f2ee2ddcc",
     "source": "act2/runtime/attempt-1/bag/loan/duel/act2-epilogue:9",
     "speaker": "manager",
     "text": "……まあ、分かってくれたならいい。",
     "performance": "act2-manager",
-    "model": "eleven_v3",
-    "deliveryProfile": "duel-manager"
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 2.429388
+    }
   },
   "[\"hostess\",\"えへへ♡ やっぱり大家さんって、頼りになるね。\",\"luna-happy\",false]": {
     "file": "assets/voices/8077d631cbdc082e47ac6d1e93d53d57f7e12f67ba00ceedbdeb8050bca8ce76.mp3",
@@ -8136,14 +9328,18 @@ export const VOICE_MANIFEST = {
     "deliveryProfile": "duel-luna"
   },
   "[\"manager\",\"昨日ので懲りろ！！\",\"act2-manager\",false]": {
-    "file": "assets/voices/b58f9ccce65f83a117019c4ae4cb286c137703e5d2f00a0f5d6a3ac3d8d0771e.mp3",
-    "hash": "b58f9ccce65f83a117019c4ae4cb286c137703e5d2f00a0f5d6a3ac3d8d0771e",
+    "file": "assets/voices/1ce3db9e2deed205552dfa3f9bdd7eca29f8db7a6a7d2a0dff0b2b7f37fb5b18.mp3",
+    "hash": "1ce3db9e2deed205552dfa3f9bdd7eca29f8db7a6a7d2a0dff0b2b7f37fb5b18",
     "source": "act2/runtime/attempt-1/bag/loan/duel/act2-epilogue:13",
     "speaker": "manager",
     "text": "昨日ので懲りろ！！",
     "performance": "act2-manager",
-    "model": "eleven_v3",
-    "deliveryProfile": "duel-manager"
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 1.593469
+    }
   },
   "[\"cat\",\"大家、モクの彼氏役もお願いするニャ。\",\"act2-moku\",false]": {
     "file": "assets/voices/acbe14be2260863ce2d6b1b8f5fab12db85330fb03c97bf1963c8f676adcf14a.mp3",
@@ -8176,64 +9372,88 @@ export const VOICE_MANIFEST = {
     "deliveryProfile": "duel-luna"
   },
   "[\"cat\",\"大家は不合格ニャ。\",\"act2-moku\",false]": {
-    "file": "assets/voices/50f7879f6510315efb75e1f7a8d16cb98926e4c0db6926eae1fd4682038bd449.mp3",
-    "hash": "50f7879f6510315efb75e1f7a8d16cb98926e4c0db6926eae1fd4682038bd449",
+    "file": "assets/voices/0247d2cc90f7b89e251f61cc8ad274dc460773d3c49a80c7e3ad93484226cd92.mp3",
+    "hash": "0247d2cc90f7b89e251f61cc8ad274dc460773d3c49a80c7e3ad93484226cd92",
     "source": "act2/runtime/attempt-1/bag/loan/duel/act2-epilogue:19",
     "speaker": "cat",
     "text": "大家は不合格ニャ。",
     "performance": "act2-moku",
-    "model": "eleven_v3",
-    "deliveryProfile": "duel-moku"
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 2.037551
+    }
   },
   "[\"manager\",\"こっちから願い下げだ！！\",\"act2-manager\",false]": {
-    "file": "assets/voices/d775e687224b1bf026513ebbbbe7a113dca8d14f734dff2e94303a498fb28d35.mp3",
-    "hash": "d775e687224b1bf026513ebbbbe7a113dca8d14f734dff2e94303a498fb28d35",
+    "file": "assets/voices/509834f4783fed003c61676ce0a624023fe94afbcf91abad11e78c637c8c626c.mp3",
+    "hash": "509834f4783fed003c61676ce0a624023fe94afbcf91abad11e78c637c8c626c",
     "source": "act2/runtime/attempt-1/bag/loan/duel/act2-epilogue:20",
     "speaker": "manager",
     "text": "こっちから願い下げだ！！",
     "performance": "act2-manager",
-    "model": "eleven_v3",
-    "deliveryProfile": "duel-manager"
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 1.750204
+    }
   },
   "[\"manager\",\"……まあ、こんなもんか。\",\"inner\",false]": {
-    "file": "assets/voices/68fe618c14f0cee2489adaa1b8abf3e1ff9e42249da5a9b2ece3cf09d0dd8c50.mp3",
-    "hash": "68fe618c14f0cee2489adaa1b8abf3e1ff9e42249da5a9b2ece3cf09d0dd8c50",
+    "file": "assets/voices/512604fb1a73a1dc00d0c973ef101ee4092a52b1d57d65ad6fe7783f536605f8.mp3",
+    "hash": "512604fb1a73a1dc00d0c973ef101ee4092a52b1d57d65ad6fe7783f536605f8",
     "source": "act2/runtime/attempt-1/bag/loan/duel/act2-epilogue:24",
     "speaker": "manager",
     "text": "……まあ、こんなもんか。",
     "performance": "inner",
-    "model": "eleven_v3",
-    "deliveryProfile": "duel-manager"
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 1.645714
+    }
   },
   "[\"cat\",\"大家、なんか笑ってるニャ。\",\"act2-moku-happy\",false]": {
-    "file": "assets/voices/37727bd2903b75089eab7d72f171bd95850ed2ea3dd36a1f71d526ca5b3d76c6.mp3",
-    "hash": "37727bd2903b75089eab7d72f171bd95850ed2ea3dd36a1f71d526ca5b3d76c6",
+    "file": "assets/voices/dab21fedc01ff58b60b40e593014a3a51245d30428af29571b24f69a9304806e.mp3",
+    "hash": "dab21fedc01ff58b60b40e593014a3a51245d30428af29571b24f69a9304806e",
     "source": "act2/runtime/attempt-1/bag/loan/duel/act2-epilogue:25",
     "speaker": "cat",
     "text": "大家、なんか笑ってるニャ。",
     "performance": "act2-moku-happy",
-    "model": "eleven_v3",
-    "deliveryProfile": "duel-moku"
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 2.586122
+    }
   },
   "[\"hostess\",\"あ、照れてる♡\",\"luna-flirt\",false]": {
-    "file": "assets/voices/df433626c759d21695340995025d5b4deab37fe31593602d32cb07d6ba23c78a.mp3",
-    "hash": "df433626c759d21695340995025d5b4deab37fe31593602d32cb07d6ba23c78a",
+    "file": "assets/voices/9440a0f7fdeb0e03d3cf849bb3390ad1ced996a8a4419e7e4a4afcca4a77079c.mp3",
+    "hash": "9440a0f7fdeb0e03d3cf849bb3390ad1ced996a8a4419e7e4a4afcca4a77079c",
     "source": "act2/runtime/attempt-1/bag/loan/duel/act2-epilogue:26",
     "speaker": "hostess",
     "text": "あ、照れてる♡",
     "performance": "luna-flirt",
-    "model": "eleven_v3",
-    "deliveryProfile": "duel-luna"
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 1.959184
+    }
   },
   "[\"manager\",\"お前ら、いい加減にしろ！！\",\"act2-manager\",false]": {
-    "file": "assets/voices/c666dcc5c0dbb0bb28ee86086c67f0157751bae38def6a61b6e50044fee9efc7.mp3",
-    "hash": "c666dcc5c0dbb0bb28ee86086c67f0157751bae38def6a61b6e50044fee9efc7",
+    "file": "assets/voices/8daad7de3a75cb6be6d17111212ca4b9b304bcf3eac05ed3fb46b08ec06da794.mp3",
+    "hash": "8daad7de3a75cb6be6d17111212ca4b9b304bcf3eac05ed3fb46b08ec06da794",
     "source": "act2/runtime/attempt-1/bag/loan/duel/act2-epilogue:27",
     "speaker": "manager",
     "text": "お前ら、いい加減にしろ！！",
     "performance": "act2-manager",
-    "model": "eleven_v3",
-    "deliveryProfile": "duel-manager"
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 2.089796
+    }
   },
   "[\"manager\",\"……ったく。朝から疲れる連中だぜ。\",\"act2-manager\",false]": {
     "file": "assets/voices/7109159593a5e5c19184377c52ad58df00cb7dd8ce7d7da933218daa3906116f.mp3",
@@ -8246,54 +9466,74 @@ export const VOICE_MANIFEST = {
     "deliveryProfile": "duel-manager"
   },
   "[\"manager\",\"……終わった、んだよな。\",\"inner\",false]": {
-    "file": "assets/voices/97ace4ee05d4eae02a91292dff78adc4ac9c584ad05b64ae468d198aace70aa1.mp3",
-    "hash": "97ace4ee05d4eae02a91292dff78adc4ac9c584ad05b64ae468d198aace70aa1",
+    "file": "assets/voices/d3cfe21d86a2f1e17cc350b0c8000aa384c94c1768ab95839852bcaea602c852.mp3",
+    "hash": "d3cfe21d86a2f1e17cc350b0c8000aa384c94c1768ab95839852bcaea602c852",
     "source": "act2/runtime/attempt-1/bag/loan/duel/act2-epilogue:32",
     "speaker": "manager",
     "text": "……終わった、んだよな。",
     "performance": "inner",
-    "model": "eleven_v3",
-    "deliveryProfile": "duel-manager"
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 1.724082
+    }
   },
   "[\"manager\",\"……モクの火事に、ルナの騒動……。\",\"inner\",false]": {
-    "file": "assets/voices/f7a1c1a1fa600d37c9148bf463a35371976a279fc2121b75294ed0fe2a5e0455.mp3",
-    "hash": "f7a1c1a1fa600d37c9148bf463a35371976a279fc2121b75294ed0fe2a5e0455",
+    "file": "assets/voices/f60fca61f096ccf958e3e2043f087da815fc46f26ec26309a2ddc44fe009b758.mp3",
+    "hash": "f60fca61f096ccf958e3e2043f087da815fc46f26ec26309a2ddc44fe009b758",
     "source": "act2/runtime/attempt-1/bag/loan/duel/act2-epilogue:34",
     "speaker": "manager",
     "text": "……モクの火事に、ルナの騒動……。",
     "performance": "inner",
-    "model": "eleven_v3",
-    "deliveryProfile": "duel-manager"
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 2.690612
+    }
   },
   "[\"manager\",\"何回やり直したんだ、俺は……。\",\"inner\",false]": {
-    "file": "assets/voices/f71bcbcd21aee06e60c3c73c053c46be521ba7953315fe8a38ceb4d56ede6a6a.mp3",
-    "hash": "f71bcbcd21aee06e60c3c73c053c46be521ba7953315fe8a38ceb4d56ede6a6a",
+    "file": "assets/voices/6f6a55ede2181de8496b482433ac1604a243fb6ef495fb28abc2757db10d97b9.mp3",
+    "hash": "6f6a55ede2181de8496b482433ac1604a243fb6ef495fb28abc2757db10d97b9",
     "source": "act2/runtime/attempt-1/bag/loan/duel/act2-epilogue:35",
     "speaker": "manager",
     "text": "何回やり直したんだ、俺は……。",
     "performance": "inner",
-    "model": "eleven_v3",
-    "deliveryProfile": "duel-manager"
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 2.35102
+    }
   },
   "[\"manager\",\"……まあ、いいか。\",\"act2-manager\",false]": {
-    "file": "assets/voices/2bee5d2f0f8b9a5d1133a87d5ea168a1883b3f75120199e9b1811eaa09edbb20.mp3",
-    "hash": "2bee5d2f0f8b9a5d1133a87d5ea168a1883b3f75120199e9b1811eaa09edbb20",
+    "file": "assets/voices/1e17e7687e3bff410569b0f709ede75983d0b3302359940948916793ff1b6969.mp3",
+    "hash": "1e17e7687e3bff410569b0f709ede75983d0b3302359940948916793ff1b6969",
     "source": "act2/runtime/attempt-1/bag/loan/duel/act2-epilogue:38",
     "speaker": "manager",
     "text": "……まあ、いいか。",
     "performance": "act2-manager",
-    "model": "eleven_v3",
-    "deliveryProfile": "duel-manager"
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 1.28
+    }
   },
   "[\"manager\",\"今度こそ、普通に暮らせりゃ……。\",\"act2-manager\",false]": {
-    "file": "assets/voices/2202bde3aa8749b62cfe746908a23c977f5e3e7ba4a962d2588c2879a19d4aa1.mp3",
-    "hash": "2202bde3aa8749b62cfe746908a23c977f5e3e7ba4a962d2588c2879a19d4aa1",
+    "file": "assets/voices/b237a852648ad034734d4ff4cfa75537e36bcea2b2e3ae3d632bb4f90a8501c9.mp3",
+    "hash": "b237a852648ad034734d4ff4cfa75537e36bcea2b2e3ae3d632bb4f90a8501c9",
     "source": "act2/runtime/attempt-1/bag/loan/duel/act2-epilogue:39",
     "speaker": "manager",
     "text": "今度こそ、普通に暮らせりゃ……。",
     "performance": "act2-manager",
-    "model": "eleven_v3",
-    "deliveryProfile": "duel-manager"
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 2.429388
+    }
   },
   "[\"manager\",\"……ん？\",\"act2-manager\",false]": {
     "file": "assets/voices/277b5d11344bb002f4d914d9ae74f474e99e5590a600146be285286f28419748.mp3",
@@ -8316,44 +9556,60 @@ export const VOICE_MANIFEST = {
     "deliveryProfile": "duel-manager"
   },
   "[\"manager\",\"……っ、はぁ……！\",\"act2-manager\",false]": {
-    "file": "assets/voices/c7d799984e6a2a09ccde7ee22510007d89a1ed6e3758e420114107947d57ec69.mp3",
-    "hash": "c7d799984e6a2a09ccde7ee22510007d89a1ed6e3758e420114107947d57ec69",
+    "file": "assets/voices/d0fcd77c84c621471c86f064bf6070b6db78d2830d3bb96c98b440375b916782.mp3",
+    "hash": "d0fcd77c84c621471c86f064bf6070b6db78d2830d3bb96c98b440375b916782",
     "source": "act2/runtime/attempt-1/bag/loan/duel/act2-epilogue:49",
     "speaker": "manager",
     "text": "……っ、はぁ……！",
     "performance": "act2-manager",
-    "model": "eleven_v3",
-    "deliveryProfile": "duel-manager"
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 1.227755
+    }
   },
   "[\"manager\",\"……また、あの声か……。\",\"inner\",false]": {
-    "file": "assets/voices/44a1b5b65ece51adfd18348afd9ca5ed02f36d650aa0b969ddb48cbbd2711186.mp3",
-    "hash": "44a1b5b65ece51adfd18348afd9ca5ed02f36d650aa0b969ddb48cbbd2711186",
+    "file": "assets/voices/c846ab759867d69ab8c1bc4760e4d2541d945a3938080ebcd1d7c752d2c68dd5.mp3",
+    "hash": "c846ab759867d69ab8c1bc4760e4d2541d945a3938080ebcd1d7c752d2c68dd5",
     "source": "act2/runtime/attempt-1/bag/loan/duel/act2-epilogue:51",
     "speaker": "manager",
     "text": "……また、あの声か……。",
     "performance": "inner",
-    "model": "eleven_v3",
-    "deliveryProfile": "duel-manager"
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 1.671837
+    }
   },
   "[\"manager\",\"……証拠って、何のことだよ……。\",\"inner\",false]": {
-    "file": "assets/voices/3d3586d95b0a0f14dbf6845c4dbee1eff1381e995d60dd61f62957fccadf6059.mp3",
-    "hash": "3d3586d95b0a0f14dbf6845c4dbee1eff1381e995d60dd61f62957fccadf6059",
+    "file": "assets/voices/5718ccdff216ea95993380cbca8004c283736cd1ab3dc5078e5e3d3e4ee7b68a.mp3",
+    "hash": "5718ccdff216ea95993380cbca8004c283736cd1ab3dc5078e5e3d3e4ee7b68a",
     "source": "act2/runtime/attempt-1/bag/loan/duel/act2-epilogue:53",
     "speaker": "manager",
     "text": "……証拠って、何のことだよ……。",
     "performance": "inner",
-    "model": "eleven_v3",
-    "deliveryProfile": "duel-manager"
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 2.403265
+    }
   },
   "[\"manager\",\"……気味悪ぃな……。\",\"act2-manager\",false]": {
-    "file": "assets/voices/3ad22365c32b2ccb568719ccf29be3bd1ba6749d423149bda0da3f6a68487458.mp3",
-    "hash": "3ad22365c32b2ccb568719ccf29be3bd1ba6749d423149bda0da3f6a68487458",
+    "file": "assets/voices/b3d18dc791063e493388be7f9db48b47875ed044e973bac0511f945ce309e770.mp3",
+    "hash": "b3d18dc791063e493388be7f9db48b47875ed044e973bac0511f945ce309e770",
     "source": "act2/runtime/attempt-1/bag/loan/duel/act2-epilogue:55",
     "speaker": "manager",
     "text": "……気味悪ぃな……。",
     "performance": "act2-manager",
-    "model": "eleven_v3",
-    "deliveryProfile": "duel-manager"
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 1.436735
+    }
   },
   "[\"hostess\",\"……ふふっ♡\",\"luna-flirt\",false]": {
     "file": "assets/voices/a953ab5c06dd54108677a42e2cded9c211de001d3d8722d09f9471602f1288c2.mp3",
@@ -8376,22 +9632,24 @@ export const VOICE_MANIFEST = {
     "deliveryProfile": "duel-luna"
   },
   "[\"hostess\",\"あんなに必死になって……。\",\"luna-flirt\",false]": {
-    "file": "assets/voices/099439cbffb639f9bebbd42938f7890977c2ada36385a182851fad0c4d55806a.repair.mp3",
-    "hash": "099439cbffb639f9bebbd42938f7890977c2ada36385a182851fad0c4d55806a",
+    "file": "assets/voices/f6cbdee2feb9069aacd9709de217fc346aab6d0dc48e9f12ca3bcb552cda2e68.mp3",
+    "hash": "f6cbdee2feb9069aacd9709de217fc346aab6d0dc48e9f12ca3bcb552cda2e68",
     "source": "act2/runtime/attempt-1/bag/loan/duel/act2-epilogue:66",
     "speaker": "hostess",
     "text": "あんなに必死になって……。",
     "performance": "luna-flirt",
-    "model": "eleven_v3",
-    "deliveryProfile": "duel-luna",
-    "repairReview": true,
-    "repairComment": "再生成済み。異音補正",
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
     "audioMastering": {
       "integratedLUFS": -18,
       "truePeakDBTP": -6,
       "tailPaddingSeconds": 0.25,
       "fadeInSeconds": 0.004,
       "fadeOutSeconds": 0.016
+    },
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 2.115918
     }
   },
   "[\"hostess\",\"……あたしのこと、守ってくれたんだもんね。\",\"luna-flirt\",false]": {
@@ -8405,14 +9663,18 @@ export const VOICE_MANIFEST = {
     "deliveryProfile": "duel-luna"
   },
   "[\"hostess\",\"……でも、大家さん。\",\"luna-normal\",false]": {
-    "file": "assets/voices/c975ae9df334949f1ef7b5c8dc61a6447ebb8314e8a7a25447173e807bd9e4d1.mp3",
-    "hash": "c975ae9df334949f1ef7b5c8dc61a6447ebb8314e8a7a25447173e807bd9e4d1",
+    "file": "assets/voices/0b191acc4860653670c5b8ea3eaab16a2040feb9840b4de0fdee16de69f56cc1.mp3",
+    "hash": "0b191acc4860653670c5b8ea3eaab16a2040feb9840b4de0fdee16de69f56cc1",
     "source": "act2/runtime/attempt-1/bag/loan/duel/act2-epilogue:69",
     "speaker": "hostess",
     "text": "……でも、大家さん。",
     "performance": "luna-normal",
-    "model": "eleven_v3",
-    "deliveryProfile": "duel-luna"
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 2.037551
+    }
   },
   "[\"hostess\",\"……あたし、嘘はついてないよ？\",\"luna-normal\",false]": {
     "file": "assets/voices/c4ad0ae0ed8beca947561e92a497d79c9d23cde972709049eb4f84da547c79d0.mp3",
@@ -8425,22 +9687,24 @@ export const VOICE_MANIFEST = {
     "deliveryProfile": "duel-luna"
   },
   "[\"hostess\",\"全部は、ね♡\",\"luna-flirt\",false]": {
-    "file": "assets/voices/c1d246f19f2599e9987b29158c650c9910459e553271fa7268f5eb0d9499c891.repair.mp3",
-    "hash": "c1d246f19f2599e9987b29158c650c9910459e553271fa7268f5eb0d9499c891",
+    "file": "assets/voices/6f37a57a47bf912122c134950fb572dc8d3fe377f855e05d38165b6b81f9065e.mp3",
+    "hash": "6f37a57a47bf912122c134950fb572dc8d3fe377f855e05d38165b6b81f9065e",
     "source": "act2/runtime/attempt-1/bag/loan/duel/act2-epilogue:72",
     "speaker": "hostess",
     "text": "全部は、ね♡",
     "performance": "luna-flirt",
-    "model": "eleven_v3",
-    "deliveryProfile": "duel-luna",
-    "repairReview": true,
-    "repairComment": "再生成済み。演技補正",
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
     "audioMastering": {
       "integratedLUFS": -18,
       "truePeakDBTP": -6,
       "tailPaddingSeconds": 0.25,
       "fadeInSeconds": 0.004,
       "fadeOutSeconds": 0.016
+    },
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 2.037551
     }
   },
   "[\"hostess\",\"あの人、もう来ないといいな。\",\"luna-normal\",false]": {
@@ -8479,14 +9743,18 @@ export const VOICE_MANIFEST = {
     "model": "eleven_v3"
   },
   "[\"hostess\",\"そろそろ帰る時間かな。\",\"luna-normal\",false]": {
-    "file": "assets/voices/99ea564b20bb0269cef77863a6ed546a233dea0babba6cd0c7df7211712c4415.mp3",
-    "hash": "99ea564b20bb0269cef77863a6ed546a233dea0babba6cd0c7df7211712c4415",
+    "file": "assets/voices/15e087c0c25759fd837879d6da475d83300d804764b946a70338094c7015b26e.mp3",
+    "hash": "15e087c0c25759fd837879d6da475d83300d804764b946a70338094c7015b26e",
     "source": "act2/ambient/complete",
     "speaker": "hostess",
     "text": "そろそろ帰る時間かな。",
     "performance": "luna-normal",
-    "deliveryProfile": "duel-luna",
-    "model": "eleven_v3"
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "model": "irodori-tts-v5",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 2.194286
+    }
   },
   "[\"hostess\",\"大家さんにも、ちゃんと相談しよう。\",\"luna-normal\",false]": {
     "file": "assets/voices/ff0836e79edc07b48321badf7818241ddaff1b8888ad340daf59274d8b219ed5.qa.mp3",
@@ -8554,14 +9822,18 @@ export const VOICE_MANIFEST = {
     "model": "eleven_v3"
   },
   "[\"hostess\",\"……あと少しだけ……。\",\"luna-normal\",false]": {
-    "file": "assets/voices/05a78328122d368061e48084b8dfc361cb3bacd0c1ca0f60f14f6429d55ef1ef.mp3",
-    "hash": "05a78328122d368061e48084b8dfc361cb3bacd0c1ca0f60f14f6429d55ef1ef",
+    "file": "assets/voices/d7822edd47cd8b2c011f3d62b6f7c2db4723ebdef1545945e930b041b7331a75.mp3",
+    "hash": "d7822edd47cd8b2c011f3d62b6f7c2db4723ebdef1545945e930b041b7331a75",
     "source": "act2/ambient/complete",
     "speaker": "hostess",
     "text": "……あと少しだけ……。",
     "performance": "luna-normal",
-    "deliveryProfile": "duel-luna",
-    "model": "eleven_v3"
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "model": "irodori-tts-v5",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 1.802449
+    }
   },
   "[\"hostess\",\"ちゃんと食べてから、片づけの続きをしよう。\",\"luna-normal\",false]": {
     "file": "assets/voices/dbcaf86ca925602e755c6ac6794b2f31329b62908fa6264be66800a0c208c8e8.mp3",
@@ -8708,17 +9980,14 @@ export const VOICE_MANIFEST = {
     "fastFile": "assets/voices/4918470afd60b948f0a7a1d9e3c14fb246f5fe22e6ea1a4096f30365209b65eb.duel-v4.pace.mp3"
   },
   "[\"cat\",\"抱き枕だけ連れて帰るニャ！！\",\"duel-moku-attack\",false]": {
-    "file": "assets/voices/876626fc79016b102ad6d71dbf8ead8f6dc5262d325ad068fe2ed5af2477d734.duel-v4.mp3",
-    "fastFile": "assets/voices/876626fc79016b102ad6d71dbf8ead8f6dc5262d325ad068fe2ed5af2477d734.duel-v4.attack.mp3",
-    "hash": "876626fc79016b102ad6d71dbf8ead8f6dc5262d325ad068fe2ed5af2477d734",
+    "file": "assets/voices/4c6152df40ebee64b87f5c532ad01376d00cbbf2b8cd6417d506812e2dd17463.mp3",
+    "hash": "4c6152df40ebee64b87f5c532ad01376d00cbbf2b8cd6417d506812e2dd17463",
     "source": "act2/duel/1/discount:2",
     "speaker": "cat",
     "text": "抱き枕だけ連れて帰るニャ！！",
     "performance": "duel-moku-attack",
-    "deliveryProfile": "v3-inspired-v4:tense",
-    "model": "eleven_v4",
-    "repairReview": true,
-    "repairComment": "台本の文字だけを入力して自然な会話テンションで再収録。勝手な笑い声・掛け声・ニャの付け足し指示なし。",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "model": "irodori-tts-v5",
     "audioMastering": {
       "integratedLUFS": -18,
       "truePeakDBTP": -5,
@@ -8727,8 +9996,9 @@ export const VOICE_MANIFEST = {
     },
     "audioQuality": {
       "masteredForTrial": true,
-      "durationSeconds": 2.507755
-    }
+      "durationSeconds": 2.586122
+    },
+    "fastFile": "assets/voices/4c6152df40ebee64b87f5c532ad01376d00cbbf2b8cd6417d506812e2dd17463.attack.mp3"
   },
   "[\"hostess\",\"ちょっと。あたしを助ける話だったよね？\",\"duel-luna\",false]": {
     "file": "assets/voices/247004f4531c62ee3815b7dba2b77c0d0d50998443a28b3f96f6a5773210a7aa.duel-v4.mp3",
@@ -8776,16 +10046,14 @@ export const VOICE_MANIFEST = {
     }
   },
   "[\"manager\",\"誰が買うんだよ！！\",\"duel-manager\",false]": {
-    "file": "assets/voices/450baa4b9a8a4af404268f8ab3c066e7c00f80d631b89cfcc6d9948c71b770a8.duel-v4.mp3",
-    "hash": "450baa4b9a8a4af404268f8ab3c066e7c00f80d631b89cfcc6d9948c71b770a8",
+    "file": "assets/voices/c822b64c91f4be5b023b15f2d932197b84abf5105bc805baa5f16cc8bb112801.mp3",
+    "hash": "c822b64c91f4be5b023b15f2d932197b84abf5105bc805baa5f16cc8bb112801",
     "source": "act2/duel/1/discount:6",
     "speaker": "manager",
     "text": "誰が買うんだよ！！",
     "performance": "duel-manager",
-    "deliveryProfile": "v3-inspired-v4:casual",
-    "model": "eleven_v4",
-    "repairReview": true,
-    "repairComment": "四天王ミニゲームの掛け合い・攻撃・援護・勝利を採用済みV3寄せV4で再収録。語尾の保護と音量調整。",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "model": "irodori-tts-v5",
     "audioMastering": {
       "integratedLUFS": -18,
       "truePeakDBTP": -5,
@@ -8793,9 +10061,9 @@ export const VOICE_MANIFEST = {
     },
     "audioQuality": {
       "masteredForTrial": true,
-      "durationSeconds": 2.246531
+      "durationSeconds": 1.515102
     },
-    "fastFile": "assets/voices/450baa4b9a8a4af404268f8ab3c066e7c00f80d631b89cfcc6d9948c71b770a8.duel-v4.pace.mp3"
+    "fastFile": "assets/voices/c822b64c91f4be5b023b15f2d932197b84abf5105bc805baa5f16cc8bb112801.pace.mp3"
   },
   "[\"hostess\",\"夢の話はしたけど、会員にはならないってば。\",\"duel-luna\",false]": {
     "file": "assets/voices/9cecf974fac3569bd02f385928fd344c3f90d88e3835c694a5e75dd73dc42633.duel-v4.mp3",
@@ -8979,19 +10247,17 @@ export const VOICE_MANIFEST = {
     }
   },
   "[\"cat\",\"モクですニャ。よろしくニャ。\",\"moku\",false]": {
-    "file": "assets/voices/73d94a5ef9ee8bc1a42834db49c4519d04329a25f7ebefe5fece38e5cefb7789.opening-v4.mp3",
-    "hash": "73d94a5ef9ee8bc1a42834db49c4519d04329a25f7ebefe5fece38e5cefb7789",
+    "file": "assets/voices/db2e614c1035b7d4da132be0e5a2c8a5f1f4fd0c072d9bdab4604a679cb5f9b5.mp3",
+    "hash": "db2e614c1035b7d4da132be0e5a2c8a5f1f4fd0c072d9bdab4604a679cb5f9b5",
     "source": "act1/opening:1",
     "speaker": "cat",
     "text": "モクですニャ。よろしくニャ。",
     "performance": "moku",
-    "deliveryProfile": "v3-inspired-v4:casual",
-    "model": "eleven_v4",
-    "repairReview": true,
-    "repairComment": "第一幕の観察開始前の会話を、採用済みV3寄せV4で再生成し、音量を調整。",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "model": "irodori-tts-v5",
     "audioQuality": {
       "masteredForTrial": true,
-      "durationSeconds": 3.84
+      "durationSeconds": 2.638367
     }
   },
   "[\"cat\",\"大家、やっぱり頼りになるニャ。\",\"moku\",false]": {
@@ -9065,13 +10331,18 @@ export const VOICE_MANIFEST = {
     "model": "eleven_v3"
   },
   "[\"cat\",\"大家も寝ればよかったニャ。\",\"moku-surprised\",false]": {
-    "file": "assets/voices/ff48b495ea968d9df8ddcca1c11b26cd844b7f472d0a54d6411b04734f14d31e.mp3",
-    "hash": "ff48b495ea968d9df8ddcca1c11b26cd844b7f472d0a54d6411b04734f14d31e",
+    "file": "assets/voices/df36ceaeb4bde97d02a253aad84687eeca9b52464d77cdf29e15259b7c8b153f.mp3",
+    "hash": "df36ceaeb4bde97d02a253aad84687eeca9b52464d77cdf29e15259b7c8b153f",
     "source": "act1/observation/hall:2",
     "speaker": "cat",
     "text": "大家も寝ればよかったニャ。",
     "performance": "moku-surprised",
-    "model": "eleven_v3"
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 2.586122
+    }
   },
   "[\"cat\",\"じゃあ安心して寝るニャ。今日は料理しないニャ。\",\"moku-happy\",false]": {
     "file": "assets/voices/83ff7dc16e9c8a08c40c1d6ea0406aa7c18d47c7766df529226ef0ee2a50d147.mp3",
@@ -9101,13 +10372,18 @@ export const VOICE_MANIFEST = {
     "model": "eleven_v3"
   },
   "[\"manager\",\"こっちはお前のせいで寝不足だよ。\",\"normal\",false]": {
-    "file": "assets/voices/4b0934b02bc107be1e590e6d75a91e1468e611d5b68ad21795ed52a4d9465e17.mp3",
-    "hash": "4b0934b02bc107be1e590e6d75a91e1468e611d5b68ad21795ed52a4d9465e17",
+    "file": "assets/voices/91ada6171937f3ddacea7e10c19b2e12b8e8eebb97466f05971d705bcf233b15.mp3",
+    "hash": "91ada6171937f3ddacea7e10c19b2e12b8e8eebb97466f05971d705bcf233b15",
     "source": "act1/observation/hall:1",
     "speaker": "manager",
     "text": "こっちはお前のせいで寝不足だよ。",
     "performance": "normal",
-    "model": "eleven_v3"
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 2.403265
+    }
   },
   "[\"manager\",\"火の元が心配で寝られなかったんだよ！\",\"normal\",false]": {
     "file": "assets/voices/78b82fbc96892489adbe26d1b61a8c4f58cc4576f084a5950b820572f6f56691.mp3",
@@ -9119,13 +10395,18 @@ export const VOICE_MANIFEST = {
     "model": "eleven_v3"
   },
   "[\"manager\",\"安心のさせ方がおかしいだろ……。\",\"normal\",false]": {
-    "file": "assets/voices/a01f977203e8bcb9b2a9c01846f18145e8737be366446c14f8a8e21dac26fde5.mp3",
-    "hash": "a01f977203e8bcb9b2a9c01846f18145e8737be366446c14f8a8e21dac26fde5",
+    "file": "assets/voices/3cefc49893eb2f0d43cfb16b9db7c0a22496c4d30a45b9adb03d5ab832ef1868.mp3",
+    "hash": "3cefc49893eb2f0d43cfb16b9db7c0a22496c4d30a45b9adb03d5ab832ef1868",
     "source": "act1/observation/hall:5",
     "speaker": "manager",
     "text": "安心のさせ方がおかしいだろ……。",
     "performance": "normal",
-    "model": "eleven_v3"
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 2.429388
+    }
   },
   "[\"cat\",\"ちゃんと寝たから、今日はもう働いた気分ニャ。\",\"moku-happy\",false]": {
     "file": "assets/voices/1888417656bc8a98d4260dd0d0d10065d93af2119b1d7fb23909f63574d295e8.mp3",
@@ -9155,14 +10436,18 @@ export const VOICE_MANIFEST = {
     "model": "eleven_v3"
   },
   "[\"hostess\",\"やっと、ひと息つけるね。\",\"luna-normal\",false]": {
-    "file": "assets/voices/0463333a92b5b5caace9edd1b823c845acbd2e75ca063a5ebba2034c08216b63.mp3",
-    "hash": "0463333a92b5b5caace9edd1b823c845acbd2e75ca063a5ebba2034c08216b63",
+    "file": "assets/voices/89eee47d0397a9cdd40bb31b7f150b740d68bb542b082f36debd48d7ab878625.mp3",
+    "hash": "89eee47d0397a9cdd40bb31b7f150b740d68bb542b082f36debd48d7ab878625",
     "source": "act2/ambient/complete",
     "speaker": "hostess",
     "text": "やっと、ひと息つけるね。",
     "performance": "luna-normal",
-    "deliveryProfile": "duel-luna",
-    "model": "eleven_v3"
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "model": "irodori-tts-v5",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 2.638367
+    }
   },
   "[\"cat\",\"休憩なら、いつでもつきあうニャ。\",\"act2-moku\",false]": {
     "file": "assets/voices/9edede2bc373166b5315e7db9b4f570666d1660a73b9d2a7d76fbabaff8aeb2d.mp3",
@@ -9175,37 +10460,50 @@ export const VOICE_MANIFEST = {
     "model": "eleven_v3"
   },
   "[\"hostess\",\"そこは頼りになるね。\",\"luna-normal\",false]": {
-    "file": "assets/voices/36f0673f0ce5c62f89ccfce86d4f63e049b317a1887c40e587109f52ff3ff3e9.mp3",
-    "hash": "36f0673f0ce5c62f89ccfce86d4f63e049b317a1887c40e587109f52ff3ff3e9",
+    "file": "assets/voices/0443faab055f5e65d66991912cc4e1653c5a41b06c81fb43c51a5bab50691e67.mp3",
+    "hash": "0443faab055f5e65d66991912cc4e1653c5a41b06c81fb43c51a5bab50691e67",
     "source": "act2/ambient/complete",
     "speaker": "hostess",
     "text": "そこは頼りになるね。",
     "performance": "luna-normal",
-    "deliveryProfile": "duel-luna",
-    "model": "eleven_v3"
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "model": "irodori-tts-v5",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 1.959184
+    }
   },
   "[\"hostess\",\"買い忘れたもの、あったかな。\",\"luna-normal\",false]": {
-    "file": "assets/voices/622d55ef504e27aa17ff00711f5346a62825c890fe8f05e5aa3a31e156255037.mp3",
-    "hash": "622d55ef504e27aa17ff00711f5346a62825c890fe8f05e5aa3a31e156255037",
+    "file": "assets/voices/d6166d7898ab9e8549548b0139e060075e5d163ef301538500d2e90247da6143.mp3",
+    "hash": "d6166d7898ab9e8549548b0139e060075e5d163ef301538500d2e90247da6143",
     "source": "act2/ambient/complete",
     "speaker": "hostess",
     "text": "買い忘れたもの、あったかな。",
     "performance": "luna-normal",
-    "deliveryProfile": "duel-luna",
-    "model": "eleven_v3"
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "model": "irodori-tts-v5",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 2.690612
+    }
   },
   "[\"manager\",\"だからダメだって言ってんだろ！\",\"new-ally-retort\",false]": {
-    "file": "assets/voices/4f4e654e49687959b5ade4993a4a2c080195968a4883c28ec5fda10e314525b2.four-kings.mp3",
-    "hash": "4f4e654e49687959b5ade4993a4a2c080195968a4883c28ec5fda10e314525b2",
+    "file": "assets/voices/018e0f4a50ad1ef652cd799a531e60a2892de3637466a0ec731f2084d971fcf9.mp3",
+    "hash": "018e0f4a50ad1ef652cd799a531e60a2892de3637466a0ec731f2084d971fcf9",
     "source": "act2/observation/luna-new-ally:0",
     "speaker": "manager",
     "text": "だからダメだって言ってんだろ！",
     "performance": "new-ally-retort",
-    "model": "eleven_v3",
+    "model": "irodori-tts-v5",
     "audioMastering": {
       "integratedLUFS": -17,
       "truePeakDBTP": -5,
       "edgeSilenceTrimmed": true
+    },
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 2.089796
     }
   },
   "[\"cat\",\"大家のケチ！ 鬼！ 悪徳大家ニャ！\",\"new-ally-protest\",false]": {
@@ -9223,21 +10521,24 @@ export const VOICE_MANIFEST = {
     }
   },
   "[\"manager\",\"誰が悪徳大家だ！\",\"new-ally-retort\",false]": {
-    "file": "assets/voices/4fe154d7021d3e6d084a348c011f8917eb54a8673509df062f2b0366ba5dcc12.repair.mp3",
-    "hash": "4fe154d7021d3e6d084a348c011f8917eb54a8673509df062f2b0366ba5dcc12",
+    "file": "assets/voices/885c4827e44f2010c28d3c964f4605d4a4bdd3fafae5912dcc5ae1dd8647d8f8.mp3",
+    "hash": "885c4827e44f2010c28d3c964f4605d4a4bdd3fafae5912dcc5ae1dd8647d8f8",
     "source": "act2/observation/luna-new-ally:2",
     "speaker": "manager",
     "text": "誰が悪徳大家だ！",
     "performance": "new-ally-retort",
-    "model": "eleven_v3",
-    "repairReview": true,
-    "repairComment": "再生成。音量のばらつきを抑え、勢いのあるツッコミを維持。",
+    "model": "irodori-tts-v5",
     "audioMastering": {
       "integratedLUFS": -18,
       "truePeakDBTP": -6,
       "tailPaddingSeconds": 0.25,
       "fadeInSeconds": 0.004,
       "fadeOutSeconds": 0.016
+    },
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 1.959184
     }
   },
   "[\"cat\",\"ルナ！ 助けてくれニャー！\",\"new-ally-call\",false]": {
@@ -9255,45 +10556,60 @@ export const VOICE_MANIFEST = {
     }
   },
   "[\"hostess\",\"えっ！？ どうしたの？\",\"new-ally-surprise\",false]": {
-    "file": "assets/voices/ab3700ec43fd4a778826d070a06f062c599cd6b8d24c462326528645518615cb.new-ally.mp3",
-    "hash": "ab3700ec43fd4a778826d070a06f062c599cd6b8d24c462326528645518615cb",
+    "file": "assets/voices/6f1a7866fe1e216cf71a3b8075a9ed748153364fbd407cad9cb72081c3b43809.mp3",
+    "hash": "6f1a7866fe1e216cf71a3b8075a9ed748153364fbd407cad9cb72081c3b43809",
     "source": "act2/observation/luna-new-ally:4",
     "speaker": "hostess",
     "text": "えっ！？ どうしたの？",
     "performance": "new-ally-surprise",
-    "model": "eleven_v3",
+    "model": "irodori-tts-v5",
     "audioMastering": {
       "integratedLUFS": -18,
       "truePeakDBTP": -5,
       "edgeSilenceTrimmed": true
+    },
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 2.168163
     }
   },
   "[\"cat\",\"大家がモクをいじめるニャ！\",\"new-ally-protest\",false]": {
-    "file": "assets/voices/d8c6801dc42a602983a708fc88a3640e56dad0f387fcd5068e2850ae916d542c.new-ally.mp3",
-    "hash": "d8c6801dc42a602983a708fc88a3640e56dad0f387fcd5068e2850ae916d542c",
+    "file": "assets/voices/3a418f0d130bf86dafcfb1a490450edf6da4a0d5ab06f68a1d955e51f745228d.mp3",
+    "hash": "3a418f0d130bf86dafcfb1a490450edf6da4a0d5ab06f68a1d955e51f745228d",
     "source": "act2/observation/luna-new-ally:5",
     "speaker": "cat",
     "text": "大家がモクをいじめるニャ！",
     "performance": "new-ally-protest",
-    "model": "eleven_v3",
+    "model": "irodori-tts-v5",
     "audioMastering": {
       "integratedLUFS": -18,
       "truePeakDBTP": -5,
       "edgeSilenceTrimmed": true
+    },
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 2.429388
     }
   },
   "[\"manager\",\"人聞きの悪いこと言うな！\",\"new-ally-retort\",false]": {
-    "file": "assets/voices/98ab4e11ee47c8bcc0ffd7761a9cc3de5d6d06d61110735c8724d66e6ac371bb.four-kings.mp3",
-    "hash": "98ab4e11ee47c8bcc0ffd7761a9cc3de5d6d06d61110735c8724d66e6ac371bb",
+    "file": "assets/voices/af52139e54615fd276cdb5dccbe0d452091149f0085678f2cac634aee6c96ab0.mp3",
+    "hash": "af52139e54615fd276cdb5dccbe0d452091149f0085678f2cac634aee6c96ab0",
     "source": "act2/observation/luna-new-ally:6",
     "speaker": "manager",
     "text": "人聞きの悪いこと言うな！",
     "performance": "new-ally-retort",
-    "model": "eleven_v3",
+    "model": "irodori-tts-v5",
     "audioMastering": {
       "integratedLUFS": -17,
       "truePeakDBTP": -5,
       "edgeSilenceTrimmed": true
+    },
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 1.880816
     }
   },
   "[\"hostess\",\"まあまあ、二人とも落ち着いて。何があったの？\",\"new-ally-bright\",false]": {
@@ -9339,21 +10655,24 @@ export const VOICE_MANIFEST = {
     }
   },
   "[\"hostess\",\"冷蔵庫？\",\"new-ally-surprise\",false]": {
-    "file": "assets/voices/9f0d1ea261888d09a966b89a15f4a19047d8cd1344b26d4fe09b10b19f70870f.repair.mp3",
-    "hash": "9f0d1ea261888d09a966b89a15f4a19047d8cd1344b26d4fe09b10b19f70870f",
+    "file": "assets/voices/08209dd7e918e716fa7a6cb7f78a637e6832ee87cec5a109533914a8eff9901b.mp3",
+    "hash": "08209dd7e918e716fa7a6cb7f78a637e6832ee87cec5a109533914a8eff9901b",
     "source": "act2/observation/luna-new-ally:10",
     "speaker": "hostess",
     "text": "冷蔵庫？",
     "performance": "new-ally-surprise",
-    "model": "eleven_v3",
-    "repairReview": true,
-    "repairComment": "再生成。冷蔵庫を「れいぞうこ」と明示。",
+    "model": "irodori-tts-v5",
     "audioMastering": {
       "integratedLUFS": -18,
       "truePeakDBTP": -6,
       "tailPaddingSeconds": 0.25,
       "fadeInSeconds": 0.004,
       "fadeOutSeconds": 0.016
+    },
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 1.48898
     }
   },
   "[\"cat\",\"モクの冷蔵庫、ビールでいっぱいになったニャ。\",\"new-ally-proud\",false]": {
@@ -9375,17 +10694,22 @@ export const VOICE_MANIFEST = {
     }
   },
   "[\"manager\",\"だからって俺の冷蔵庫にまで入れるな！\",\"new-ally-retort\",false]": {
-    "file": "assets/voices/512d349608db05dcd564684de82bbfd088172423a6d920f57ca8ff3a1a6da345.four-kings.mp3",
-    "hash": "512d349608db05dcd564684de82bbfd088172423a6d920f57ca8ff3a1a6da345",
+    "file": "assets/voices/dfd9552c3597462230f515fb59923a286fd74f851df41768f32f89cbd5b31567.mp3",
+    "hash": "dfd9552c3597462230f515fb59923a286fd74f851df41768f32f89cbd5b31567",
     "source": "act2/observation/luna-new-ally:12",
     "speaker": "manager",
     "text": "だからって俺の冷蔵庫にまで入れるな！",
     "performance": "new-ally-retort",
-    "model": "eleven_v3",
+    "model": "irodori-tts-v5",
     "audioMastering": {
       "integratedLUFS": -17,
       "truePeakDBTP": -5,
       "edgeSilenceTrimmed": true
+    },
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 2.638367
     }
   },
   "[\"hostess\",\"ふふっ。モクちゃん、お酒好きなんだね♡\",\"new-ally-tease\",false]": {
@@ -9403,17 +10727,22 @@ export const VOICE_MANIFEST = {
     }
   },
   "[\"cat\",\"ルナは分かってくれるニャ！\",\"new-ally-proud\",false]": {
-    "file": "assets/voices/69f3dfe05f6f1bed217add122b67f9602898bde8e4c8d319b6c3c44b61fe78e5.new-ally.mp3",
-    "hash": "69f3dfe05f6f1bed217add122b67f9602898bde8e4c8d319b6c3c44b61fe78e5",
+    "file": "assets/voices/e42327aea8118aeb4d6c6277b26280a4e740788076c8db54bb909bb87ac159be.mp3",
+    "hash": "e42327aea8118aeb4d6c6277b26280a4e740788076c8db54bb909bb87ac159be",
     "source": "act2/observation/luna-new-ally:14",
     "speaker": "cat",
     "text": "ルナは分かってくれるニャ！",
     "performance": "new-ally-proud",
-    "model": "eleven_v3",
+    "model": "irodori-tts-v5",
     "audioMastering": {
       "integratedLUFS": -18,
       "truePeakDBTP": -5,
       "edgeSilenceTrimmed": true
+    },
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 2.194286
     }
   },
   "[\"hostess\",\"でも、そんなに飲んだら体に悪いよ？\",\"new-ally-bright\",false]": {
@@ -9459,18 +10788,26 @@ export const VOICE_MANIFEST = {
     }
   },
   "[\"cat\",\"……大家。\",\"new-ally-shock\",false]": {
-    "file": "assets/voices/2f7c71fcc8c2c2c86db7cee41d975089b2aa66d1b08b8b6eaeb13be0dba231df.new-ally.mp3",
-    "hash": "2f7c71fcc8c2c2c86db7cee41d975089b2aa66d1b08b8b6eaeb13be0dba231df",
+    "file": "assets/voices/3f523299b46e1f791b70ec07869b68a367ad2ceac3c8dfb7e43fd09f50d04af1.mp3",
+    "hash": "3f523299b46e1f791b70ec07869b68a367ad2ceac3c8dfb7e43fd09f50d04af1",
     "source": "act2/observation/luna-new-ally:18",
     "speaker": "cat",
     "text": "……大家。",
     "performance": "new-ally-shock",
-    "model": "eleven_v3",
+    "model": "irodori-tts-v5",
     "audioMastering": {
       "integratedLUFS": -18,
       "truePeakDBTP": -5,
       "edgeSilenceTrimmed": true
-    }
+    },
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 1.28
+    },
+    "reviewRevision": "stage5-acoustics",
+    "repairComment": "「大家」の語尾に無音の余裕がなかった。再収録で末尾に余裕ができ、別系統の聞き取りで「おうや」を確認。",
+    "repairReview": true
   },
   "[\"manager\",\"なんだよ。\",\"new-ally-plain\",false]": {
     "file": "assets/voices/11521cf1775652abe8c35cca9afaf87a323cfc8cd0054571518880af5597225d.four-kings.mp3",
@@ -9501,21 +10838,24 @@ export const VOICE_MANIFEST = {
     }
   },
   "[\"manager\",\"お前が味方に呼んだんだろ！\",\"new-ally-retort\",false]": {
-    "file": "assets/voices/a2838b114919557bdcc77204c1988bfcd98ac414e99f41ef92f61533277623d2.repair.mp3",
-    "hash": "a2838b114919557bdcc77204c1988bfcd98ac414e99f41ef92f61533277623d2",
+    "file": "assets/voices/65b428f74d55fce8ba1299dee744d1f36ac3990fef74404cb4eec60ecbead52a.mp3",
+    "hash": "65b428f74d55fce8ba1299dee744d1f36ac3990fef74404cb4eec60ecbead52a",
     "source": "act2/observation/luna-new-ally:21",
     "speaker": "manager",
     "text": "お前が味方に呼んだんだろ！",
     "performance": "new-ally-retort",
-    "model": "eleven_v3",
-    "repairReview": true,
-    "repairComment": "再生成。語尾まで明瞭な声量でツッコミを入れる。",
+    "model": "irodori-tts-v5",
     "audioMastering": {
       "integratedLUFS": -18,
       "truePeakDBTP": -6,
       "tailPaddingSeconds": 0.25,
       "fadeInSeconds": 0.004,
       "fadeOutSeconds": 0.016
+    },
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 2.011429
     }
   },
   "[\"cat\",\"ふんっ！ 二人ともグルだったのかニャ！ もう信用しないニャ！\",\"new-ally-protest\",false]": {
@@ -9538,17 +10878,22 @@ export const VOICE_MANIFEST = {
     }
   },
   "[\"manager\",\"今日初めて会ったばっかりだろ！\",\"new-ally-retort\",false]": {
-    "file": "assets/voices/d51d43ec0b2ffe333b88dc136b64db19fa7150112d69a85b25741849ab2b4992.four-kings.mp3",
-    "hash": "d51d43ec0b2ffe333b88dc136b64db19fa7150112d69a85b25741849ab2b4992",
+    "file": "assets/voices/cb9e83b324ce67aa1da51c29572d75152114dc9a7ec1381301bf7ec22ba554fa.mp3",
+    "hash": "cb9e83b324ce67aa1da51c29572d75152114dc9a7ec1381301bf7ec22ba554fa",
     "source": "act2/observation/luna-new-ally:23",
     "speaker": "manager",
     "text": "今日初めて会ったばっかりだろ！",
     "performance": "new-ally-retort",
-    "model": "eleven_v3",
+    "model": "irodori-tts-v5",
     "audioMastering": {
       "integratedLUFS": -17,
       "truePeakDBTP": -5,
       "edgeSilenceTrimmed": true
+    },
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 2.168163
     }
   },
   "[\"hostess\",\"あははっ。モクちゃん、面白いね。\",\"new-ally-laugh\",false]": {
@@ -9571,17 +10916,22 @@ export const VOICE_MANIFEST = {
     }
   },
   "[\"manager\",\"面白がってられるのは今のうちだぞ……。\",\"new-ally-plain\",false]": {
-    "file": "assets/voices/b87d792e21b55a4f45a36bf9b5316f16753bd9aca222ddbba1416e748ce3b72a.four-kings.mp3",
-    "hash": "b87d792e21b55a4f45a36bf9b5316f16753bd9aca222ddbba1416e748ce3b72a",
+    "file": "assets/voices/0560f1d07e36f7e0fcf9d61d1d626dab6378b7497697510ff57b8660b563dc16.mp3",
+    "hash": "0560f1d07e36f7e0fcf9d61d1d626dab6378b7497697510ff57b8660b563dc16",
     "source": "act2/observation/luna-new-ally:25",
     "speaker": "manager",
     "text": "面白がってられるのは今のうちだぞ……。",
     "performance": "new-ally-plain",
-    "model": "eleven_v3",
+    "model": "irodori-tts-v5",
     "audioMastering": {
       "integratedLUFS": -17,
       "truePeakDBTP": -5,
       "edgeSilenceTrimmed": true
+    },
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 2.638367
     }
   },
   "[\"hostess\",\"ふふっ。でも、なんだか楽しそうなアパートだね♡\",\"new-ally-bright\",false]": {
@@ -9613,17 +10963,22 @@ export const VOICE_MANIFEST = {
     }
   },
   "[\"manager\",\"さて、外でも掃除するか。\",\"new-ally-plain\",false]": {
-    "file": "assets/voices/c149163cb60c070a0e3cfc2d2cb34a5fabd7451484bc63214a8c8d0348fe20ce.four-kings.mp3",
-    "hash": "c149163cb60c070a0e3cfc2d2cb34a5fabd7451484bc63214a8c8d0348fe20ce",
+    "file": "assets/voices/82c4e99312ab3a77dddecb1bff92050df592263a9da8e038df13dbf4b6e96cb2.mp3",
+    "hash": "82c4e99312ab3a77dddecb1bff92050df592263a9da8e038df13dbf4b6e96cb2",
     "source": "act2/observation/luna-new-ally:28",
     "speaker": "manager",
     "text": "さて、外でも掃除するか。",
     "performance": "new-ally-plain",
-    "model": "eleven_v3",
+    "model": "irodori-tts-v5",
     "audioMastering": {
       "integratedLUFS": -17,
       "truePeakDBTP": -5,
       "edgeSilenceTrimmed": true
+    },
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 2.403265
     }
   },
   "[\"hostess\",\"あ、大家さん。ちょっと外の空気吸ってきてもいい？\",\"new-ally-bright\",false]": {
@@ -9641,47 +10996,62 @@ export const VOICE_MANIFEST = {
     }
   },
   "[\"manager\",\"別に許可なんかいらねぇよ。\",\"new-ally-plain\",false]": {
-    "file": "assets/voices/25ae016c546f7e3eef889fa6c38638bc2978157615e2ba3a38e38e67ec565dfb.four-kings.mp3",
-    "hash": "25ae016c546f7e3eef889fa6c38638bc2978157615e2ba3a38e38e67ec565dfb",
+    "file": "assets/voices/d7c533b941654dc589604790b84ec11040f72b05394ef0cbcade0a5c87dd159e.mp3",
+    "hash": "d7c533b941654dc589604790b84ec11040f72b05394ef0cbcade0a5c87dd159e",
     "source": "act2/observation/luna-new-ally:30",
     "speaker": "manager",
     "text": "別に許可なんかいらねぇよ。",
     "performance": "new-ally-plain",
-    "model": "eleven_v3",
+    "model": "irodori-tts-v5",
     "audioMastering": {
       "integratedLUFS": -17,
       "truePeakDBTP": -5,
       "edgeSilenceTrimmed": true
+    },
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 2.037551
     }
   },
   "[\"hostess\",\"えへへ。そっか♡\",\"new-ally-bright\",false]": {
-    "file": "assets/voices/876f84a9aa7035dd2876d59228b4d0f8277093bdbc69ba3aa58c70709410f392.new-ally.mp3",
-    "hash": "876f84a9aa7035dd2876d59228b4d0f8277093bdbc69ba3aa58c70709410f392",
+    "file": "assets/voices/94cc58c875e1a14ed72898d39a02ff9d33ae94570022096b50f984ce90154c3c.mp3",
+    "hash": "94cc58c875e1a14ed72898d39a02ff9d33ae94570022096b50f984ce90154c3c",
     "source": "act2/observation/luna-new-ally:31",
     "speaker": "hostess",
     "text": "えへへ。そっか♡",
     "performance": "new-ally-bright",
-    "model": "eleven_v3",
-    "audioMastering": {
-      "integratedLUFS": -18,
-      "truePeakDBTP": -5,
-      "edgeSilenceTrimmed": true
-    }
-  },
-  "[\"hostess\",\"あ、ちょっとごめんね。\",\"four-kings-bright\",false]": {
-    "file": "assets/voices/93bd004349646ec76741d3d2a845cfc42a2480813883e3e092922309b3e8d417.four-kings-brisk.mp3",
-    "hash": "93bd004349646ec76741d3d2a845cfc42a2480813883e3e092922309b3e8d417",
-    "source": "act2/observation/luna-four-kings-notice:0",
-    "speaker": "hostess",
-    "text": "あ、ちょっとごめんね。",
-    "performance": "four-kings-bright",
-    "model": "eleven_v3",
+    "model": "irodori-tts-v5",
     "audioMastering": {
       "integratedLUFS": -18,
       "truePeakDBTP": -5,
       "edgeSilenceTrimmed": true
     },
-    "observationTempo": 1.18
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 2.194286
+    }
+  },
+  "[\"hostess\",\"あ、ちょっとごめんね。\",\"four-kings-bright\",false]": {
+    "file": "assets/voices/556f1c1b51db158128bafcbf5cacf7a376c83317f715d3b27b4825de9c3aed13.mp3",
+    "hash": "556f1c1b51db158128bafcbf5cacf7a376c83317f715d3b27b4825de9c3aed13",
+    "source": "act2/observation/luna-four-kings-notice:0",
+    "speaker": "hostess",
+    "text": "あ、ちょっとごめんね。",
+    "performance": "four-kings-bright",
+    "model": "irodori-tts-v5",
+    "audioMastering": {
+      "integratedLUFS": -18,
+      "truePeakDBTP": -5,
+      "edgeSilenceTrimmed": true
+    },
+    "observationTempo": 1.18,
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 1.671837
+    }
   },
   "[\"hostess\",\"……げっ。\",\"four-kings-surprise\",false]": {
     "file": "assets/voices/e4169b592a8dc47d973c3c0ed5be73afec31136998462b868cba064de1cdfcdc.four-kings-brisk.mp3",
@@ -9714,64 +11084,84 @@ export const VOICE_MANIFEST = {
     "observationTempo": 1.18
   },
   "[\"hostess\",\"ううん、何でもない♡\",\"four-kings-tease\",false]": {
-    "file": "assets/voices/3fa656bab5b4cd0187cef54016617b5c9b0530ef2c8ca661ec29c11a06788005.four-kings-brisk.mp3",
-    "hash": "3fa656bab5b4cd0187cef54016617b5c9b0530ef2c8ca661ec29c11a06788005",
+    "file": "assets/voices/3c965e74b6c6ee38399d578a070e99819d4cdd7de1a801d68de0d8c7f4c0498c.mp3",
+    "hash": "3c965e74b6c6ee38399d578a070e99819d4cdd7de1a801d68de0d8c7f4c0498c",
     "source": "act2/observation/luna-four-kings-notice:3",
     "speaker": "hostess",
     "text": "ううん、何でもない♡",
     "performance": "four-kings-tease",
-    "model": "eleven_v3",
+    "model": "irodori-tts-v5",
     "audioMastering": {
       "integratedLUFS": -18,
       "truePeakDBTP": -5,
       "edgeSilenceTrimmed": true
     },
-    "observationTempo": 1.18
+    "observationTempo": 1.18,
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 2.35102
+    }
   },
   "[\"cat\",\"何でもない顔じゃないニャ。\",\"four-kings-moku\",false]": {
-    "file": "assets/voices/86ad52c32cbaae63d387b4e5bc7aba4042279439881dceac5d70126955fce18b.four-kings-brisk.mp3",
-    "hash": "86ad52c32cbaae63d387b4e5bc7aba4042279439881dceac5d70126955fce18b",
+    "file": "assets/voices/26b930870e02ab10ce8afc6bb601b68f7725cfcf1e7b17872fc53f2de74844d9.mp3",
+    "hash": "26b930870e02ab10ce8afc6bb601b68f7725cfcf1e7b17872fc53f2de74844d9",
     "source": "act2/observation/luna-four-kings-notice:4",
     "speaker": "cat",
     "text": "何でもない顔じゃないニャ。",
     "performance": "four-kings-moku",
-    "model": "eleven_v3",
+    "model": "irodori-tts-v5",
     "audioMastering": {
       "integratedLUFS": -18,
       "truePeakDBTP": -5,
       "edgeSilenceTrimmed": true
     },
-    "observationTempo": 1.18
+    "observationTempo": 1.18,
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 2.324898
+    }
   },
   "[\"manager\",\"また昨日の男か？\",\"four-kings-manager-alert\",false]": {
-    "file": "assets/voices/954a6ea99bddccfcee09b112ced6bb0367198f97bf2fceb63b144b384f51d0f6.four-kings-brisk.mp3",
-    "hash": "954a6ea99bddccfcee09b112ced6bb0367198f97bf2fceb63b144b384f51d0f6",
+    "file": "assets/voices/42855c081717fe0b7e47f2b8d0526aa74ab888762b41f436ccb646c0c2bf7682.mp3",
+    "hash": "42855c081717fe0b7e47f2b8d0526aa74ab888762b41f436ccb646c0c2bf7682",
     "source": "act2/observation/luna-four-kings-notice:5",
     "speaker": "manager",
     "text": "また昨日の男か？",
     "performance": "four-kings-manager-alert",
-    "model": "eleven_v3",
+    "model": "irodori-tts-v5",
     "audioMastering": {
       "integratedLUFS": -17,
       "truePeakDBTP": -5,
       "edgeSilenceTrimmed": true
     },
-    "observationTempo": 1.18
+    "observationTempo": 1.18,
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 1.750204
+    }
   },
   "[\"hostess\",\"ううん。別の人。\",\"four-kings-bright\",false]": {
-    "file": "assets/voices/04683403e5d3bf8c57c4b0738aea3e2aab5bc6ed173092d5c345d36caafd74cc.four-kings-brisk.mp3",
-    "hash": "04683403e5d3bf8c57c4b0738aea3e2aab5bc6ed173092d5c345d36caafd74cc",
+    "file": "assets/voices/171981401a6ba4a7d22c0b2ad67db710d30e2d928ccb28b31b6a6f1cd4a84e8e.mp3",
+    "hash": "171981401a6ba4a7d22c0b2ad67db710d30e2d928ccb28b31b6a6f1cd4a84e8e",
     "source": "act2/observation/luna-four-kings-notice:6",
     "speaker": "hostess",
     "text": "ううん。別の人。",
     "performance": "four-kings-bright",
-    "model": "eleven_v3",
+    "model": "irodori-tts-v5",
     "audioMastering": {
       "integratedLUFS": -18,
       "truePeakDBTP": -5,
       "edgeSilenceTrimmed": true
     },
-    "observationTempo": 1.18
+    "observationTempo": 1.18,
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 2.272653
+    }
   },
   "[\"manager\",\"……別の？\",\"four-kings-manager-surprise\",false]": {
     "file": "assets/voices/83426719e11ce042c649642ca1f7eb5903c0c4fdeed460e5ec841178129dc1aa.four-kings-brisk.mp3",
@@ -9819,21 +11209,24 @@ export const VOICE_MANIFEST = {
     "observationTempo": 1.18
   },
   "[\"hostess\",\"えへへ……ちょっとだけ♡\",\"four-kings-tease\",false]": {
-    "file": "assets/voices/2c9b9639389ec4990c1ca2eef342876527a14bfd2a0cdccad9c5b90513f3b91a.repair.mp3",
-    "hash": "2c9b9639389ec4990c1ca2eef342876527a14bfd2a0cdccad9c5b90513f3b91a",
+    "file": "assets/voices/d5c8d408e8f9131fec5e8c78a21659872b1c11503a24697078f98c6ca44c98d9.mp3",
+    "hash": "d5c8d408e8f9131fec5e8c78a21659872b1c11503a24697078f98c6ca44c98d9",
     "source": "act2/observation/luna-four-kings-notice:10",
     "speaker": "hostess",
     "text": "えへへ……ちょっとだけ♡",
     "performance": "four-kings-tease",
-    "model": "eleven_v3",
-    "repairReview": true,
-    "repairComment": "再生成。自然な照れ笑いにし、語尾の異音を修正。",
+    "model": "irodori-tts-v5",
     "audioMastering": {
       "integratedLUFS": -18,
       "truePeakDBTP": -6,
       "tailPaddingSeconds": 0.25,
       "fadeInSeconds": 0.004,
       "fadeOutSeconds": 0.016
+    },
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 2.638367
     }
   },
   "[\"cat\",\"昨日の男は、ただの前座だったニャ。\",\"four-kings-moku\",false]": {
@@ -9852,96 +11245,124 @@ export const VOICE_MANIFEST = {
     "observationTempo": 1.18
   },
   "[\"manager\",\"前座ってなんだよ！\",\"four-kings-manager-retort\",false]": {
-    "file": "assets/voices/c3f27aa1a40e042b130a750a907f59c5610c51518599010c60c9ae70b7b668e0.four-kings-brisk.mp3",
-    "hash": "c3f27aa1a40e042b130a750a907f59c5610c51518599010c60c9ae70b7b668e0",
+    "file": "assets/voices/6706a071e526b378a425ddc77f882d5643a55e7d9c700e98e0b3c468e73a071f.mp3",
+    "hash": "6706a071e526b378a425ddc77f882d5643a55e7d9c700e98e0b3c468e73a071f",
     "source": "act2/observation/luna-four-kings-notice:12",
     "speaker": "manager",
     "text": "前座ってなんだよ！",
     "performance": "four-kings-manager-retort",
-    "model": "eleven_v3",
+    "model": "irodori-tts-v5",
     "audioMastering": {
       "integratedLUFS": -17,
       "truePeakDBTP": -5,
       "edgeSilenceTrimmed": true
     },
-    "observationTempo": 1.18
+    "observationTempo": 1.18,
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 1.593469
+    }
   },
   "[\"cat\",\"このあと四天王が出てくるニャ！\",\"four-kings-moku-proud\",false]": {
-    "file": "assets/voices/1ebf3587d4453d21f9258eae908a7078a7fa287fcc36077c34812d5445e95bac.four-kings-brisk.mp3",
-    "hash": "1ebf3587d4453d21f9258eae908a7078a7fa287fcc36077c34812d5445e95bac",
+    "file": "assets/voices/1174e00f6cd30c44651be3b756a809a7d05ed9d08b07d5e0f511d5c2ed79047e.mp3",
+    "hash": "1174e00f6cd30c44651be3b756a809a7d05ed9d08b07d5e0f511d5c2ed79047e",
     "source": "act2/observation/luna-four-kings-notice:13",
     "speaker": "cat",
     "text": "このあと四天王が出てくるニャ！",
     "performance": "four-kings-moku-proud",
-    "model": "eleven_v3",
+    "model": "irodori-tts-v5",
     "audioMastering": {
       "integratedLUFS": -18,
       "truePeakDBTP": -5,
       "edgeSilenceTrimmed": true
     },
-    "observationTempo": 1.18
+    "observationTempo": 1.18,
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 2.507755
+    }
   },
   "[\"manager\",\"なんで急に戦いが始まるんだよ！！\",\"four-kings-manager-retort\",false]": {
-    "file": "assets/voices/bc664d0b63f32b8ed2eea2babca4f376d180b95986c8553ab585b9858c0a93ab.four-kings-brisk.mp3",
-    "hash": "bc664d0b63f32b8ed2eea2babca4f376d180b95986c8553ab585b9858c0a93ab",
+    "file": "assets/voices/d960cdeda060f3ad343a1a7b89d2263596c00ddd052ca097ccf5eb2a6552999b.mp3",
+    "hash": "d960cdeda060f3ad343a1a7b89d2263596c00ddd052ca097ccf5eb2a6552999b",
     "source": "act2/observation/luna-four-kings-notice:14",
     "speaker": "manager",
     "text": "なんで急に戦いが始まるんだよ！！",
     "performance": "four-kings-manager-retort",
-    "model": "eleven_v3",
+    "model": "irodori-tts-v5",
     "audioMastering": {
       "integratedLUFS": -17,
       "truePeakDBTP": -5,
       "edgeSilenceTrimmed": true
     },
-    "observationTempo": 1.18
+    "observationTempo": 1.18,
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 2.481633
+    }
   },
   "[\"manager\",\"……おい。なんで黙ってんだ？\",\"four-kings-manager-alert\",false]": {
-    "file": "assets/voices/5f18f8c1bec84936396aea78189fdb27610314d4256138628061eb516ef937c4.four-kings-brisk.mp3",
-    "hash": "5f18f8c1bec84936396aea78189fdb27610314d4256138628061eb516ef937c4",
+    "file": "assets/voices/607b74581af6a8f0efa78f9b4622a3b976c8ec8a312ade1c110e2514caf953eb.mp3",
+    "hash": "607b74581af6a8f0efa78f9b4622a3b976c8ec8a312ade1c110e2514caf953eb",
     "source": "act2/observation/luna-four-kings-notice:16",
     "speaker": "manager",
     "text": "……おい。なんで黙ってんだ？",
     "performance": "four-kings-manager-alert",
-    "model": "eleven_v3",
+    "model": "irodori-tts-v5",
     "audioMastering": {
       "integratedLUFS": -17,
       "truePeakDBTP": -5,
       "edgeSilenceTrimmed": true
     },
-    "observationTempo": 1.18
+    "observationTempo": 1.18,
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 2.272653
+    }
   },
   "[\"hostess\",\"……あはは♡\",\"four-kings-tease\",false]": {
-    "file": "assets/voices/24a8f9b0446422cebd1336fffdbd6ee6c7836febf1422e4086b3c5a26fe47c29.four-kings-brisk.mp3",
-    "hash": "24a8f9b0446422cebd1336fffdbd6ee6c7836febf1422e4086b3c5a26fe47c29",
+    "file": "assets/voices/f3f0b4574add74d25872051daad42730e61e32d9281b9b77bd4807dda68305c4.mp3",
+    "hash": "f3f0b4574add74d25872051daad42730e61e32d9281b9b77bd4807dda68305c4",
     "source": "act2/observation/luna-four-kings-notice:17",
     "speaker": "hostess",
     "text": "……あはは♡",
     "performance": "four-kings-tease",
-    "model": "eleven_v3",
+    "model": "irodori-tts-v5",
     "audioMastering": {
       "integratedLUFS": -18,
       "truePeakDBTP": -5,
       "edgeSilenceTrimmed": true
     },
-    "observationTempo": 1.18
+    "observationTempo": 1.18,
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 1.227755
+    }
   },
   "[\"manager\",\"笑ってごまかすな！！\",\"four-kings-manager-retort\",false]": {
-    "file": "assets/voices/2e173e02cd67171ddcc91e45387ffa0b07f79061691e10cf68ed7596a3d40cb5.repair.mp3",
-    "hash": "2e173e02cd67171ddcc91e45387ffa0b07f79061691e10cf68ed7596a3d40cb5",
+    "file": "assets/voices/2944d4ca947df55cbb18a39771ce9bff18a98d2642cc748c4355c5f909b7ae6a.mp3",
+    "hash": "2944d4ca947df55cbb18a39771ce9bff18a98d2642cc748c4355c5f909b7ae6a",
     "source": "act2/observation/luna-four-kings-notice:18",
     "speaker": "manager",
     "text": "笑ってごまかすな！！",
     "performance": "four-kings-manager-retort",
-    "model": "eleven_v3",
-    "repairReview": true,
-    "repairComment": "怒りのツッコミとして「笑って」をはっきり立て、イントネーションを修正。",
+    "model": "irodori-tts-v5",
     "audioMastering": {
       "integratedLUFS": -18,
       "truePeakDBTP": -6,
       "tailPaddingSeconds": 0.25,
       "fadeInSeconds": 0.004,
       "fadeOutSeconds": 0.016
+    },
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 1.593469
     }
   },
   "[\"manager\",\"ったく……。昨日みたいな騒ぎはもう勘弁してくれよ。\",\"four-kings-manager-alert\",false]": {
@@ -9996,19 +11417,24 @@ export const VOICE_MANIFEST = {
     }
   },
   "[\"hostess\",\"……ありがと♡\",\"four-kings-bright\",false]": {
-    "file": "assets/voices/39e195b669d1095f6a44cd57f9434ee1cf18c6c73e4776744c2fa3db5732513a.four-kings-brisk.mp3",
-    "hash": "39e195b669d1095f6a44cd57f9434ee1cf18c6c73e4776744c2fa3db5732513a",
+    "file": "assets/voices/8ea2ba85e28040cb3c632287ac7a3b5a2c05b6dbdf7f3f82e1ea1c04d3e77838.mp3",
+    "hash": "8ea2ba85e28040cb3c632287ac7a3b5a2c05b6dbdf7f3f82e1ea1c04d3e77838",
     "source": "act2/observation/luna-four-kings-support:3",
     "speaker": "hostess",
     "text": "……ありがと♡",
     "performance": "four-kings-bright",
-    "model": "eleven_v3",
+    "model": "irodori-tts-v5",
     "audioMastering": {
       "integratedLUFS": -18,
       "truePeakDBTP": -5,
       "edgeSilenceTrimmed": true
     },
-    "observationTempo": 1.18
+    "observationTempo": 1.18,
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 1.306122
+    }
   },
   "[\"cat\",\"ルナ。\",\"four-kings-moku\",false]": {
     "file": "assets/voices/97a3544443d659656f0285f4f8eb1fa2160a225b1d4f93e5daffea31c9b266bf.four-kings-brisk.mp3",
@@ -10026,19 +11452,24 @@ export const VOICE_MANIFEST = {
     "observationTempo": 1.18
   },
   "[\"hostess\",\"ん？ なあに？\",\"four-kings-bright\",false]": {
-    "file": "assets/voices/86f9be56f3919fb0bfc950c2c440a35f7daafa68fb0dd19e5519361f6ae36562.four-kings-brisk.mp3",
-    "hash": "86f9be56f3919fb0bfc950c2c440a35f7daafa68fb0dd19e5519361f6ae36562",
+    "file": "assets/voices/361ae498dd68f0c17367e2782438e15d717694db3bd45a3e7df752e589a2ae58.mp3",
+    "hash": "361ae498dd68f0c17367e2782438e15d717694db3bd45a3e7df752e589a2ae58",
     "source": "act2/observation/luna-four-kings-support:5",
     "speaker": "hostess",
     "text": "ん？ なあに？",
     "performance": "four-kings-bright",
-    "model": "eleven_v3",
+    "model": "irodori-tts-v5",
     "audioMastering": {
       "integratedLUFS": -18,
       "truePeakDBTP": -5,
       "edgeSilenceTrimmed": true
     },
-    "observationTempo": 1.18
+    "observationTempo": 1.18,
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 1.959184
+    }
   },
   "[\"cat\",\"本当に四天王が来たら、モクを呼ぶニャ。\",\"four-kings-moku-proud\",false]": {
     "file": "assets/voices/2845e2b895983ef0c5a049332ded0645d9b3974def94d93150119fa92533ee9c.four-kings-brisk.mp3",
@@ -10104,19 +11535,24 @@ export const VOICE_MANIFEST = {
     "observationTempo": 1.18
   },
   "[\"cat\",\"モクは後方支援ニャ。\",\"four-kings-moku-proud\",false]": {
-    "file": "assets/voices/cabdf971cdcc563b536e131d28df4db2df487988f4d06df68ebb115569da6c85.four-kings-brisk.mp3",
-    "hash": "cabdf971cdcc563b536e131d28df4db2df487988f4d06df68ebb115569da6c85",
+    "file": "assets/voices/6f17d4ae4d86eaf40a5e3d0715a18d2a16986fe63e4c191d6902de16ff92cef5.mp3",
+    "hash": "6f17d4ae4d86eaf40a5e3d0715a18d2a16986fe63e4c191d6902de16ff92cef5",
     "source": "act2/observation/luna-four-kings-support:10",
     "speaker": "cat",
     "text": "モクは後方支援ニャ。",
     "performance": "four-kings-moku-proud",
-    "model": "eleven_v3",
+    "model": "irodori-tts-v5",
     "audioMastering": {
       "integratedLUFS": -18,
       "truePeakDBTP": -5,
       "edgeSilenceTrimmed": true
     },
-    "observationTempo": 1.18
+    "observationTempo": 1.18,
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 2.168163
+    }
   },
   "[\"hostess\",\"……はぁ。どうしよっかなぁ。\",\"four-kings-thinking\",false]": {
     "file": "assets/voices/44f98fa51d30b73ce2992edf1ef4cdd56ee05c24670f5e1b9134102e06e160f9.four-kings-brisk.mp3",
@@ -10179,19 +11615,24 @@ export const VOICE_MANIFEST = {
     "observationTempo": 1.18
   },
   "[\"hostess\",\"……今日来るの！？\",\"four-kings-surprise\",false]": {
-    "file": "assets/voices/898af83e2e60a1da586ed39d5e37af6e0818b9abf96602a238b8daaed1ff0e89.four-kings-brisk.mp3",
-    "hash": "898af83e2e60a1da586ed39d5e37af6e0818b9abf96602a238b8daaed1ff0e89",
+    "file": "assets/voices/088ddeb40b5f3a69f624d1892682d7c53e86488b965a3700f3f499c7b2e70b33.mp3",
+    "hash": "088ddeb40b5f3a69f624d1892682d7c53e86488b965a3700f3f499c7b2e70b33",
     "source": "act2/observation/luna-four-kings-reply:1",
     "speaker": "hostess",
     "text": "……今日来るの！？",
     "performance": "four-kings-surprise",
-    "model": "eleven_v3",
+    "model": "irodori-tts-v5",
     "audioMastering": {
       "integratedLUFS": -18,
       "truePeakDBTP": -5,
       "edgeSilenceTrimmed": true
     },
-    "observationTempo": 1.18
+    "observationTempo": 1.18,
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 1.645714
+    }
   },
   "[\"hostess\",\"……ちょっと待って。これ、あたし一人じゃ無理かも……。\",\"four-kings-surprise\",false]": {
     "file": "assets/voices/462a839c63ab2c3e85118f017d965ded718ca4c9e6dfcd5dff6ff4ef632c4754.four-kings-brisk.mp3",
@@ -10209,21 +11650,24 @@ export const VOICE_MANIFEST = {
     "observationTempo": 1.18
   },
   "[\"hostess\",\"……あっ。そうだ♡\",\"four-kings-bright\",false]": {
-    "file": "assets/voices/af8d97424394f7fd8c86649268496387d2253bf95e667e05e7627c4f0eb24774.repair.mp3",
-    "hash": "af8d97424394f7fd8c86649268496387d2253bf95e667e05e7627c4f0eb24774",
+    "file": "assets/voices/a68a17ff53ae9a89715220d262a780490843875ae1d472391e366900db33a52e.mp3",
+    "hash": "a68a17ff53ae9a89715220d262a780490843875ae1d472391e366900db33a52e",
     "source": "act2/observation/luna-four-kings-reply:3",
     "speaker": "hostess",
     "text": "……あっ。そうだ♡",
     "performance": "four-kings-bright",
-    "model": "eleven_v3",
-    "repairReview": true,
-    "repairComment": "再生成。ひらめきの自然な声にし、末尾の異音を修正。",
+    "model": "irodori-tts-v5",
     "audioMastering": {
       "integratedLUFS": -18,
       "truePeakDBTP": -6,
       "tailPaddingSeconds": 0.25,
       "fadeInSeconds": 0.004,
       "fadeOutSeconds": 0.016
+    },
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 2.011429
     }
   },
   "[\"announcer\",\"緊急速報です！ 各地で原因不明の暴動が発生！\",\"act3-urgent\",false]": {
@@ -10267,15 +11711,14 @@ export const VOICE_MANIFEST = {
     }
   },
   "[\"cat\",\"まだ来るニャ！！\",\"act3-urgent\",false]": {
-    "file": "assets/voices/479e03a973f07b676b93ccf25fdc77cdf1b5b365183e447b57b075460905bb63.film-v4.mp3",
-    "hash": "479e03a973f07b676b93ccf25fdc77cdf1b5b365183e447b57b075460905bb63",
+    "file": "assets/voices/3b4b5c6e8b3f2900fb6c20088267d7a264cb9c0df41d67ba283a884f4c3b815a.mp3",
+    "hash": "3b4b5c6e8b3f2900fb6c20088267d7a264cb9c0df41d67ba283a884f4c3b815a",
     "source": "act3/film/defend:0",
     "speaker": "cat",
     "text": "まだ来るニャ！！",
     "performance": "act3-urgent",
-    "deliveryProfile": "v3-inspired-v4:tense",
-    "model": "eleven_v4",
-    "repairComment": "第3幕のゾンビ襲撃プロローグを、恐怖・焦り・必死さを込めた演技で再収録。台本・台詞はそのまま。",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "model": "irodori-tts-v5",
     "audioMastering": {
       "integratedLUFS": -18,
       "truePeakDBTP": -5,
@@ -10283,19 +11726,18 @@ export const VOICE_MANIFEST = {
     },
     "audioQuality": {
       "masteredForTrial": true,
-      "durationSeconds": 1.985306
+      "durationSeconds": 1.48898
     }
   },
   "[\"hostess\",\"多すぎるって！！\",\"act3-urgent\",false]": {
-    "file": "assets/voices/fcdce2f93c50188ffd1d409c2fdff5f687023e141b25089778d23ecce9aba560.film-v4.mp3",
-    "hash": "fcdce2f93c50188ffd1d409c2fdff5f687023e141b25089778d23ecce9aba560",
+    "file": "assets/voices/c8477d5b8fd296a51e2f548841970f98df11350320868ebd7ba317bb2d38cef0.mp3",
+    "hash": "c8477d5b8fd296a51e2f548841970f98df11350320868ebd7ba317bb2d38cef0",
     "source": "act3/film/defend:1",
     "speaker": "hostess",
     "text": "多すぎるって！！",
     "performance": "act3-urgent",
-    "deliveryProfile": "v3-inspired-v4:tense",
-    "model": "eleven_v4",
-    "repairComment": "第3幕のゾンビ襲撃プロローグを、恐怖・焦り・必死さを込めた演技で再収録。台本・台詞はそのまま。",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "model": "irodori-tts-v5",
     "audioMastering": {
       "integratedLUFS": -18,
       "truePeakDBTP": -5,
@@ -10303,7 +11745,7 @@ export const VOICE_MANIFEST = {
     },
     "audioQuality": {
       "masteredForTrial": true,
-      "durationSeconds": 2.142041
+      "durationSeconds": 1.802449
     }
   },
   "[\"manager\",\"下がってろ！！\",\"act3-urgent\",false]": {
@@ -10347,15 +11789,14 @@ export const VOICE_MANIFEST = {
     }
   },
   "[\"cat\",\"減ってないニャ！！\",\"act3-urgent\",false]": {
-    "file": "assets/voices/d13374fddc04e9ca47e5100cf2cdbaa69a30fbeb98b889964c045d58c407761b.film-v4.mp3",
-    "hash": "d13374fddc04e9ca47e5100cf2cdbaa69a30fbeb98b889964c045d58c407761b",
+    "file": "assets/voices/c33f05f8f12bba9ccd3361a142fa3a9c963cb48d890ddddf906ce5942192280d.mp3",
+    "hash": "c33f05f8f12bba9ccd3361a142fa3a9c963cb48d890ddddf906ce5942192280d",
     "source": "act3/film/horde:0",
     "speaker": "cat",
     "text": "減ってないニャ！！",
     "performance": "act3-urgent",
-    "deliveryProfile": "v3-inspired-v4:tense",
-    "model": "eleven_v4",
-    "repairComment": "第3幕のゾンビ襲撃プロローグを、恐怖・焦り・必死さを込めた演技で再収録。台本・台詞はそのまま。",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "model": "irodori-tts-v5",
     "audioMastering": {
       "integratedLUFS": -18,
       "truePeakDBTP": -5,
@@ -10363,19 +11804,18 @@ export const VOICE_MANIFEST = {
     },
     "audioQuality": {
       "masteredForTrial": true,
-      "durationSeconds": 2.142041
+      "durationSeconds": 1.593469
     }
   },
   "[\"hostess\",\"もう無理！！\",\"act3-urgent\",false]": {
-    "file": "assets/voices/2638286e05efde6d9d4d97f94eacf081e3faf7de15fad34ce209d2414ffb44d8.film-v4.mp3",
-    "hash": "2638286e05efde6d9d4d97f94eacf081e3faf7de15fad34ce209d2414ffb44d8",
+    "file": "assets/voices/f0407a2fdf3d19e6e2a8f735aae097638e2f55352d8a5b103e0cda2e1ac8dc50.mp3",
+    "hash": "f0407a2fdf3d19e6e2a8f735aae097638e2f55352d8a5b103e0cda2e1ac8dc50",
     "source": "act3/film/horde:1",
     "speaker": "hostess",
     "text": "もう無理！！",
     "performance": "act3-urgent",
-    "deliveryProfile": "v3-inspired-v4:tense",
-    "model": "eleven_v4",
-    "repairComment": "第3幕のゾンビ襲撃プロローグを、恐怖・焦り・必死さを込めた演技で再収録。台本・台詞はそのまま。",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "model": "irodori-tts-v5",
     "audioMastering": {
       "integratedLUFS": -18,
       "truePeakDBTP": -5,
@@ -10383,19 +11823,18 @@ export const VOICE_MANIFEST = {
     },
     "audioQuality": {
       "masteredForTrial": true,
-      "durationSeconds": 2.220408
+      "durationSeconds": 1.410612
     }
   },
   "[\"manager\",\"モク、ルナ。裏から行け\",\"act3-urgent\",false]": {
-    "file": "assets/voices/6c5832d3911c16a191db2ca6c74f9168b7eaeab900ac38cead6a38fb4e953fab.film-v4.mp3",
-    "hash": "6c5832d3911c16a191db2ca6c74f9168b7eaeab900ac38cead6a38fb4e953fab",
+    "file": "assets/voices/8bbcdfdb985c62097d6c85a3711a5176f0fcdb819c29113f4f0339efb4ac41c3.mp3",
+    "hash": "8bbcdfdb985c62097d6c85a3711a5176f0fcdb819c29113f4f0339efb4ac41c3",
     "source": "act3/film/escape:0",
     "speaker": "manager",
     "text": "モク、ルナ。裏から行け",
     "performance": "act3-urgent",
-    "deliveryProfile": "v3-inspired-v4:tense",
-    "model": "eleven_v4",
-    "repairComment": "第3幕のゾンビ襲撃プロローグを、恐怖・焦り・必死さを込めた演技で再収録。台本・台詞はそのまま。",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "model": "irodori-tts-v5",
     "audioMastering": {
       "integratedLUFS": -18,
       "truePeakDBTP": -5,
@@ -10403,19 +11842,18 @@ export const VOICE_MANIFEST = {
     },
     "audioQuality": {
       "masteredForTrial": true,
-      "durationSeconds": 2.873469
+      "durationSeconds": 2.586122
     }
   },
   "[\"hostess\",\"大家さんは！？\",\"act3-urgent\",false]": {
-    "file": "assets/voices/56e5cb19180b039f1dd9de2705e354a5ee7cfd2abd180ed20272fd26b4fc5b2d.film-v4.mp3",
-    "hash": "56e5cb19180b039f1dd9de2705e354a5ee7cfd2abd180ed20272fd26b4fc5b2d",
+    "file": "assets/voices/f9036c9ecfc3ec468e01727addcf828887299f45d0bf924cd79be5eead10748b.mp3",
+    "hash": "f9036c9ecfc3ec468e01727addcf828887299f45d0bf924cd79be5eead10748b",
     "source": "act3/film/escape:1",
     "speaker": "hostess",
     "text": "大家さんは！？",
     "performance": "act3-urgent",
-    "deliveryProfile": "v3-inspired-v4:tense",
-    "model": "eleven_v4",
-    "repairComment": "第3幕のゾンビ襲撃プロローグを、恐怖・焦り・必死さを込めた演技で再収録。台本・台詞はそのまま。",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "model": "irodori-tts-v5",
     "audioMastering": {
       "integratedLUFS": -18,
       "truePeakDBTP": -5,
@@ -10423,7 +11861,7 @@ export const VOICE_MANIFEST = {
     },
     "audioQuality": {
       "masteredForTrial": true,
-      "durationSeconds": 1.906939
+      "durationSeconds": 1.567347
     }
   },
   "[\"manager\",\"俺が止める\",\"act3-urgent\",false]": {
@@ -10447,15 +11885,14 @@ export const VOICE_MANIFEST = {
     }
   },
   "[\"cat\",\"無茶だニャ！！\",\"act3-urgent\",false]": {
-    "file": "assets/voices/7042616ad958eeed785591534b5adfbe50775ee1fb92e061d5e1c6f1c3199aed.film-v4.mp3",
-    "hash": "7042616ad958eeed785591534b5adfbe50775ee1fb92e061d5e1c6f1c3199aed",
+    "file": "assets/voices/8a5c965c538a5f669b171c5123bf04014d4e158a2ca256a26888ac35cac9ccaa.mp3",
+    "hash": "8a5c965c538a5f669b171c5123bf04014d4e158a2ca256a26888ac35cac9ccaa",
     "source": "act3/film/escape:3",
     "speaker": "cat",
     "text": "無茶だニャ！！",
     "performance": "act3-urgent",
-    "deliveryProfile": "v3-inspired-v4:tense",
-    "model": "eleven_v4",
-    "repairComment": "第3幕のゾンビ襲撃プロローグを、恐怖・焦り・必死さを込めた演技で再収録。台本・台詞はそのまま。",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "model": "irodori-tts-v5",
     "audioMastering": {
       "integratedLUFS": -18,
       "truePeakDBTP": -5,
@@ -10463,7 +11900,7 @@ export const VOICE_MANIFEST = {
     },
     "audioQuality": {
       "masteredForTrial": true,
-      "durationSeconds": 2.56
+      "durationSeconds": 1.410612
     }
   },
   "[\"manager\",\"いいから行け！！\",\"act3-urgent\",false]": {
@@ -10487,15 +11924,14 @@ export const VOICE_MANIFEST = {
     }
   },
   "[\"hostess\",\"大家さん！！\",\"act3-urgent\",false]": {
-    "file": "assets/voices/2bf1cc58759b412af797d803bd3325aebf7c95b85c131f0aaa87e4b887f6fbff.film-v4.mp3",
-    "hash": "2bf1cc58759b412af797d803bd3325aebf7c95b85c131f0aaa87e4b887f6fbff",
+    "file": "assets/voices/e557faacd663e0a881f0e361ec13a4d1cab6db18eb8a1f3dd62367f03ebe4a2c.mp3",
+    "hash": "e557faacd663e0a881f0e361ec13a4d1cab6db18eb8a1f3dd62367f03ebe4a2c",
     "source": "act3/film/knife:0",
     "speaker": "hostess",
     "text": "大家さん！！",
     "performance": "act3-urgent",
-    "deliveryProfile": "v3-inspired-v4:tense",
-    "model": "eleven_v4",
-    "repairComment": "第3幕のゾンビ襲撃プロローグを、恐怖・焦り・必死さを込めた演技で再収録。台本・台詞はそのまま。",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "model": "irodori-tts-v5",
     "audioMastering": {
       "integratedLUFS": -18,
       "truePeakDBTP": -5,
@@ -10503,7 +11939,7 @@ export const VOICE_MANIFEST = {
     },
     "audioQuality": {
       "masteredForTrial": true,
-      "durationSeconds": 1.906939
+      "durationSeconds": 1.48898
     }
   },
   "[\"cat\",\"外、えらいことになってるニャ……\",\"act3-alert\",false]": {
@@ -10587,14 +12023,14 @@ export const VOICE_MANIFEST = {
     }
   },
   "[\"manager\",\"大丈夫だ。何度も確認してる\",\"act3-manager\",false]": {
-    "file": "assets/voices/aa82ccbfa567dbf10a0ace72aa0196816f63b8448ac8ca3a1c93c32414dfeafc.act3.mp3",
-    "hash": "aa82ccbfa567dbf10a0ace72aa0196816f63b8448ac8ca3a1c93c32414dfeafc",
+    "file": "assets/voices/03ba82894e5d90760806f709dacf2ae99dbbebc3779a8afd1a11255ed5d9fa75.mp3",
+    "hash": "03ba82894e5d90760806f709dacf2ae99dbbebc3779a8afd1a11255ed5d9fa75",
     "source": "act3/map/departure:4",
     "speaker": "manager",
     "text": "大丈夫だ。何度も確認してる",
     "performance": "act3-manager",
-    "deliveryProfile": "v3-inspired-v4:casual",
-    "model": "eleven_v4",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "model": "irodori-tts-v5",
     "audioMastering": {
       "integratedLUFS": -18,
       "truePeakDBTP": -5,
@@ -10603,18 +12039,18 @@ export const VOICE_MANIFEST = {
     },
     "audioQuality": {
       "masteredForTrial": true,
-      "durationSeconds": 3.186939
+      "durationSeconds": 2.690612
     }
   },
   "[\"hostess\",\"……何度も？\",\"act3-alert\",false]": {
-    "file": "assets/voices/345b318dea096e6e6164f49b525931fea053c74e3523de2558fde37364b1b275.act3.mp3",
-    "hash": "345b318dea096e6e6164f49b525931fea053c74e3523de2558fde37364b1b275",
+    "file": "assets/voices/0b7866ccfec7a14216c309404dfef26bcf957e200b1678cd0b0da0436f49cc89.mp3",
+    "hash": "0b7866ccfec7a14216c309404dfef26bcf957e200b1678cd0b0da0436f49cc89",
     "source": "act3/map/departure:5",
     "speaker": "hostess",
     "text": "……何度も？",
     "performance": "act3-alert",
-    "deliveryProfile": "v3-inspired-v4:casual",
-    "model": "eleven_v4",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "model": "irodori-tts-v5",
     "audioMastering": {
       "integratedLUFS": -18,
       "truePeakDBTP": -5,
@@ -10623,18 +12059,18 @@ export const VOICE_MANIFEST = {
     },
     "audioQuality": {
       "masteredForTrial": true,
-      "durationSeconds": 2.403265
+      "durationSeconds": 1.358367
     }
   },
   "[\"manager\",\"いや、こっちの話だ\",\"act3-manager\",false]": {
-    "file": "assets/voices/1973366b0f9b7035e6d0c13b81c13ea3d0dbc71d2e024da865345da014530f7d.act3.mp3",
-    "hash": "1973366b0f9b7035e6d0c13b81c13ea3d0dbc71d2e024da865345da014530f7d",
+    "file": "assets/voices/f368278e134440d194769112567ae30670b9a5f45e25489b3f152debd2394d28.mp3",
+    "hash": "f368278e134440d194769112567ae30670b9a5f45e25489b3f152debd2394d28",
     "source": "act3/map/departure:6",
     "speaker": "manager",
     "text": "いや、こっちの話だ",
     "performance": "act3-manager",
-    "deliveryProfile": "v3-inspired-v4:casual",
-    "model": "eleven_v4",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "model": "irodori-tts-v5",
     "audioMastering": {
       "integratedLUFS": -18,
       "truePeakDBTP": -5,
@@ -10643,7 +12079,7 @@ export const VOICE_MANIFEST = {
     },
     "audioQuality": {
       "masteredForTrial": true,
-      "durationSeconds": 2.272653
+      "durationSeconds": 1.880816
     }
   },
   "[\"manager\",\"いいか。何があっても俺から離れるな\",\"act3-resolute\",false]": {
@@ -10667,14 +12103,14 @@ export const VOICE_MANIFEST = {
     }
   },
   "[\"cat\",\"分かったニャ！\",\"act3-alert\",false]": {
-    "file": "assets/voices/f02e6ac906525c0cddb8aec1e3987fb7fd95117f19e290f22dc014d36565b68b.act3.mp3",
-    "hash": "f02e6ac906525c0cddb8aec1e3987fb7fd95117f19e290f22dc014d36565b68b",
+    "file": "assets/voices/bb82784334f891e878ee895d20110c585b5d7c978a02448f2aa47fde9694a3bf.mp3",
+    "hash": "bb82784334f891e878ee895d20110c585b5d7c978a02448f2aa47fde9694a3bf",
     "source": "act3/map/departure:8",
     "speaker": "cat",
     "text": "分かったニャ！",
     "performance": "act3-alert",
-    "deliveryProfile": "v3-inspired-v4:casual",
-    "model": "eleven_v4",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "model": "irodori-tts-v5",
     "audioMastering": {
       "integratedLUFS": -18,
       "truePeakDBTP": -5,
@@ -10683,7 +12119,7 @@ export const VOICE_MANIFEST = {
     },
     "audioQuality": {
       "masteredForTrial": true,
-      "durationSeconds": 1.828571
+      "durationSeconds": 1.306122
     }
   },
   "[\"hostess\",\"うん。大家さんを信じる\",\"act3-relieved\",false]": {
@@ -10747,14 +12183,14 @@ export const VOICE_MANIFEST = {
     }
   },
   "[\"cat\",\"ど、どうしたニャ？\",\"act3-startled\",false]": {
-    "file": "assets/voices/2da2adc051f47bffe31c6278b91ffb4cdd1881ab57f2bb0599f2213344b9cc9b.act3.mp3",
-    "hash": "2da2adc051f47bffe31c6278b91ffb4cdd1881ab57f2bb0599f2213344b9cc9b",
+    "file": "assets/voices/2ee3c8fd34a73b3194832d1054228fdc4c7fa32801df99fa5026c241de785cdf.mp3",
+    "hash": "2ee3c8fd34a73b3194832d1054228fdc4c7fa32801df99fa5026c241de785cdf",
     "source": "act3/map/crossing:1",
     "speaker": "cat",
     "text": "ど、どうしたニャ？",
     "performance": "act3-startled",
-    "deliveryProfile": "v3-inspired-v4:tense",
-    "model": "eleven_v4",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "model": "irodori-tts-v5",
     "audioMastering": {
       "integratedLUFS": -18,
       "truePeakDBTP": -5,
@@ -10763,18 +12199,18 @@ export const VOICE_MANIFEST = {
     },
     "audioQuality": {
       "masteredForTrial": true,
-      "durationSeconds": 2.45551
+      "durationSeconds": 1.959184
     }
   },
   "[\"manager\",\"この先は通らない\",\"act3-manager\",false]": {
-    "file": "assets/voices/e86a0c19d7cfc4de30a58fc2b7194deafcf559fdbfed7fb02aaf502f9ed604f7.act3.mp3",
-    "hash": "e86a0c19d7cfc4de30a58fc2b7194deafcf559fdbfed7fb02aaf502f9ed604f7",
+    "file": "assets/voices/7797879ed386d813dc17e1422f93de4b4147e1f0ded334be268f47e3f779e7e7.mp3",
+    "hash": "7797879ed386d813dc17e1422f93de4b4147e1f0ded334be268f47e3f779e7e7",
     "source": "act3/map/crossing:2",
     "speaker": "manager",
     "text": "この先は通らない",
     "performance": "act3-manager",
-    "deliveryProfile": "v3-inspired-v4:casual",
-    "model": "eleven_v4",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "model": "irodori-tts-v5",
     "audioMastering": {
       "integratedLUFS": -18,
       "truePeakDBTP": -5,
@@ -10783,18 +12219,18 @@ export const VOICE_MANIFEST = {
     },
     "audioQuality": {
       "masteredForTrial": true,
-      "durationSeconds": 1.645714
+      "durationSeconds": 1.515102
     }
   },
   "[\"hostess\",\"でも、誰もいないよ？\",\"act3-alert\",false]": {
-    "file": "assets/voices/b94edade79450eb0446e4b86277e2e29139b3eac1e80759b898470c0d7f1cb8d.act3.mp3",
-    "hash": "b94edade79450eb0446e4b86277e2e29139b3eac1e80759b898470c0d7f1cb8d",
+    "file": "assets/voices/868ac68fd46f663dd5a4f637361c0fc184a1975e0351e2103415261c7e7927a7.mp3",
+    "hash": "868ac68fd46f663dd5a4f637361c0fc184a1975e0351e2103415261c7e7927a7",
     "source": "act3/map/crossing:3",
     "speaker": "hostess",
     "text": "でも、誰もいないよ？",
     "performance": "act3-alert",
-    "deliveryProfile": "v3-inspired-v4:casual",
-    "model": "eleven_v4",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "model": "irodori-tts-v5",
     "audioMastering": {
       "integratedLUFS": -18,
       "truePeakDBTP": -5,
@@ -10803,18 +12239,18 @@ export const VOICE_MANIFEST = {
     },
     "audioQuality": {
       "masteredForTrial": true,
-      "durationSeconds": 2.324898
+      "durationSeconds": 2.481633
     }
   },
   "[\"manager\",\"……3、2、1\",\"act3-manager\",false]": {
-    "file": "assets/voices/cacf38eef4203f53fb2a3b96e9104a27794ca3c944baf31b0b8296b663ca9471.act3.mp3",
-    "hash": "cacf38eef4203f53fb2a3b96e9104a27794ca3c944baf31b0b8296b663ca9471",
+    "file": "assets/voices/10a280bf128d203e8613c1e4c8e4e9f4f9ce046b96b4f431445569b3521f1915.mp3",
+    "hash": "10a280bf128d203e8613c1e4c8e4e9f4f9ce046b96b4f431445569b3521f1915",
     "source": "act3/map/crossing:4",
     "speaker": "manager",
     "text": "……3、2、1",
     "performance": "act3-manager",
-    "deliveryProfile": "v3-inspired-v4:casual",
-    "model": "eleven_v4",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "model": "irodori-tts-v5",
     "audioMastering": {
       "integratedLUFS": -18,
       "truePeakDBTP": -5,
@@ -10823,18 +12259,18 @@ export const VOICE_MANIFEST = {
     },
     "audioQuality": {
       "masteredForTrial": true,
-      "durationSeconds": 2.66449
+      "durationSeconds": 1.906939
     }
   },
   "[\"cat\",\"うおっ！？ 出たニャ！！\",\"act3-panic\",false]": {
-    "file": "assets/voices/7d05cfc814d7712241fac38581d371eb9dd5419cf3901dd21a080a96f11e4edd.act3.mp3",
-    "hash": "7d05cfc814d7712241fac38581d371eb9dd5419cf3901dd21a080a96f11e4edd",
+    "file": "assets/voices/243a2d1bcf0ce6973a375b52195c0a726ae95425e7d26055e361fd673b032dec.mp3",
+    "hash": "243a2d1bcf0ce6973a375b52195c0a726ae95425e7d26055e361fd673b032dec",
     "source": "act3/map/crossing:6",
     "speaker": "cat",
     "text": "うおっ！？ 出たニャ！！",
     "performance": "act3-panic",
-    "deliveryProfile": "v3-inspired-v4:tense",
-    "model": "eleven_v4",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "model": "irodori-tts-v5",
     "audioMastering": {
       "integratedLUFS": -18,
       "truePeakDBTP": -5,
@@ -10843,18 +12279,18 @@ export const VOICE_MANIFEST = {
     },
     "audioQuality": {
       "masteredForTrial": true,
-      "durationSeconds": 3.369796
+      "durationSeconds": 2.246531
     }
   },
   "[\"hostess\",\"えっ……なんで分かったの！？\",\"act3-panic\",false]": {
-    "file": "assets/voices/be7d41010c963c11317a0917b1b1846038413dcbb7c93d11b48a5edc54dfb9c7.act3.mp3",
-    "hash": "be7d41010c963c11317a0917b1b1846038413dcbb7c93d11b48a5edc54dfb9c7",
+    "file": "assets/voices/25de84bdc789fbe9f6493364b2c25e435ba44cd917d3f42d650a8594db50070f.mp3",
+    "hash": "25de84bdc789fbe9f6493364b2c25e435ba44cd917d3f42d650a8594db50070f",
     "source": "act3/map/crossing:7",
     "speaker": "hostess",
     "text": "えっ……なんで分かったの！？",
     "performance": "act3-panic",
-    "deliveryProfile": "v3-inspired-v4:tense",
-    "model": "eleven_v4",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "model": "irodori-tts-v5",
     "audioMastering": {
       "integratedLUFS": -18,
       "truePeakDBTP": -5,
@@ -10863,7 +12299,7 @@ export const VOICE_MANIFEST = {
     },
     "audioQuality": {
       "masteredForTrial": true,
-      "durationSeconds": 2.298776
+      "durationSeconds": 2.638367
     }
   },
   "[\"manager\",\"いいから静かに。今のうちに裏道へ回る\",\"act3-manager\",false]": {
@@ -10907,14 +12343,14 @@ export const VOICE_MANIFEST = {
     }
   },
   "[\"manager\",\"ただの大家だよ\",\"act3-manager\",false]": {
-    "file": "assets/voices/1118626f54f2739474bff1f89eb79e7565cf7ac8b04b298bba5245f4daadc893.act3.mp3",
-    "hash": "1118626f54f2739474bff1f89eb79e7565cf7ac8b04b298bba5245f4daadc893",
+    "file": "assets/voices/f2dfb31c8a69700edc66ec5959888b3746eec19e1fa8b34e92c3d604eab3da58.mp3",
+    "hash": "f2dfb31c8a69700edc66ec5959888b3746eec19e1fa8b34e92c3d604eab3da58",
     "source": "act3/map/crossing:10",
     "speaker": "manager",
     "text": "ただの大家だよ",
     "performance": "act3-manager",
-    "deliveryProfile": "v3-inspired-v4:casual",
-    "model": "eleven_v4",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "model": "irodori-tts-v5",
     "audioMastering": {
       "integratedLUFS": -18,
       "truePeakDBTP": -5,
@@ -10923,7 +12359,7 @@ export const VOICE_MANIFEST = {
     },
     "audioQuality": {
       "masteredForTrial": true,
-      "durationSeconds": 1.828571
+      "durationSeconds": 1.671837
     }
   },
   "[\"cat\",\"はぁ……やっとゾンビから離れられたニャ\",\"act3-tense\",false]": {
@@ -10967,14 +12403,14 @@ export const VOICE_MANIFEST = {
     }
   },
   "[\"manager\",\"……二人とも、そこから動くな\",\"act3-resolute\",false]": {
-    "file": "assets/voices/92621a4f29dcf83865d17f6037c0af4179544026d86ac57394d40dccb84c1891.act3.mp3",
-    "hash": "92621a4f29dcf83865d17f6037c0af4179544026d86ac57394d40dccb84c1891",
+    "file": "assets/voices/98a395160e9d79b894c1fba48d23a8db6deaa7b743eae244f9b5461c4ebaac72.mp3",
+    "hash": "98a395160e9d79b894c1fba48d23a8db6deaa7b743eae244f9b5461c4ebaac72",
     "source": "act3/map/detour:3",
     "speaker": "manager",
     "text": "……二人とも、そこから動くな",
     "performance": "act3-resolute",
-    "deliveryProfile": "v3-inspired-v4:tense",
-    "model": "eleven_v4",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "model": "irodori-tts-v5",
     "audioMastering": {
       "integratedLUFS": -18,
       "truePeakDBTP": -5,
@@ -10983,18 +12419,18 @@ export const VOICE_MANIFEST = {
     },
     "audioQuality": {
       "masteredForTrial": true,
-      "durationSeconds": 2.298776
+      "durationSeconds": 2.037551
     }
   },
   "[\"cat\",\"またニャ！？\",\"act3-startled\",false]": {
-    "file": "assets/voices/8b8e6a7fd68738df662919b27c83f603a0b6815653171ff941525354c005fb2e.act3.mp3",
-    "hash": "8b8e6a7fd68738df662919b27c83f603a0b6815653171ff941525354c005fb2e",
+    "file": "assets/voices/c8bf8ac85eeca4b2815fddc417c6e2326ad23c4c5650c9f9c38b0c090236dd3e.mp3",
+    "hash": "c8bf8ac85eeca4b2815fddc417c6e2326ad23c4c5650c9f9c38b0c090236dd3e",
     "source": "act3/map/detour:4",
     "speaker": "cat",
     "text": "またニャ！？",
     "performance": "act3-startled",
-    "deliveryProfile": "v3-inspired-v4:tense",
-    "model": "eleven_v4",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "model": "irodori-tts-v5",
     "audioMastering": {
       "integratedLUFS": -18,
       "truePeakDBTP": -5,
@@ -11003,7 +12439,7 @@ export const VOICE_MANIFEST = {
     },
     "audioQuality": {
       "masteredForTrial": true,
-      "durationSeconds": 1.854694
+      "durationSeconds": 1.28
     }
   },
   "[\"manager\",\"……そろそろか\",\"act3-manager\",false]": {
@@ -11027,14 +12463,14 @@ export const VOICE_MANIFEST = {
     }
   },
   "[\"hostess\",\"何が……？\",\"act3-tense\",false]": {
-    "file": "assets/voices/1165ffff7a5a7c3c365daf241887cc6943f3be8249265aca2d04a7969f01c99c.act3.mp3",
-    "hash": "1165ffff7a5a7c3c365daf241887cc6943f3be8249265aca2d04a7969f01c99c",
+    "file": "assets/voices/25a3328dc16d9a2891c4e5581708cd0aad5f68f5024aafefac73bcfe3440b2ef.mp3",
+    "hash": "25a3328dc16d9a2891c4e5581708cd0aad5f68f5024aafefac73bcfe3440b2ef",
     "source": "act3/map/detour:7",
     "speaker": "hostess",
     "text": "何が……？",
     "performance": "act3-tense",
-    "deliveryProfile": "v3-inspired-v4:tense",
-    "model": "eleven_v4",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "model": "irodori-tts-v5",
     "audioMastering": {
       "integratedLUFS": -18,
       "truePeakDBTP": -5,
@@ -11043,18 +12479,18 @@ export const VOICE_MANIFEST = {
     },
     "audioQuality": {
       "masteredForTrial": true,
-      "durationSeconds": 1.17551
+      "durationSeconds": 1.227755
     }
   },
   "[\"cat\",\"うぎゃああっ！？！？\",\"act3-panic\",false]": {
-    "file": "assets/voices/7b91cc9d0536ca1eb8aefe7b55759d1377168faebd1bb6265f9fd12c0502aec6.act3.mp3",
-    "hash": "7b91cc9d0536ca1eb8aefe7b55759d1377168faebd1bb6265f9fd12c0502aec6",
+    "file": "assets/voices/9644cf6ed52133034aa497985f1e8d280ef289421b9dbf9f6e5139d623e6fa96.mp3",
+    "hash": "9644cf6ed52133034aa497985f1e8d280ef289421b9dbf9f6e5139d623e6fa96",
     "source": "act3/map/detour:9",
     "speaker": "cat",
     "text": "うぎゃああっ！？！？",
     "performance": "act3-panic",
-    "deliveryProfile": "v3-inspired-v4:tense",
-    "model": "eleven_v4",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "model": "irodori-tts-v5",
     "audioMastering": {
       "integratedLUFS": -18,
       "truePeakDBTP": -5,
@@ -11063,7 +12499,7 @@ export const VOICE_MANIFEST = {
     },
     "audioQuality": {
       "masteredForTrial": true,
-      "durationSeconds": 1.750204
+      "durationSeconds": 1.48898
     }
   },
   "[\"hostess\",\"きゃあっ！！\",\"act3-panic\",false]": {
@@ -11127,14 +12563,14 @@ export const VOICE_MANIFEST = {
     }
   },
   "[\"manager\",\"……前は、ここで失敗したからな\",\"act3-manager\",false]": {
-    "file": "assets/voices/1fd0890af5c9129e8e95a6a3c5bf385207b61bef537c8f9b28b16f225e57d131.act3.mp3",
-    "hash": "1fd0890af5c9129e8e95a6a3c5bf385207b61bef537c8f9b28b16f225e57d131",
+    "file": "assets/voices/b50af680f623f8b1ff27435068849e0823c07957cd180c6af0d7dd537ddcd2b7.mp3",
+    "hash": "b50af680f623f8b1ff27435068849e0823c07957cd180c6af0d7dd537ddcd2b7",
     "source": "act3/map/detour:14",
     "speaker": "manager",
     "text": "……前は、ここで失敗したからな",
     "performance": "act3-manager",
-    "deliveryProfile": "v3-inspired-v4:casual",
-    "model": "eleven_v4",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "model": "irodori-tts-v5",
     "audioMastering": {
       "integratedLUFS": -18,
       "truePeakDBTP": -5,
@@ -11143,18 +12579,18 @@ export const VOICE_MANIFEST = {
     },
     "audioQuality": {
       "masteredForTrial": true,
-      "durationSeconds": 3.422041
+      "durationSeconds": 2.481633
     }
   },
   "[\"cat\",\"前って何の話ニャ！？\",\"act3-panic\",false]": {
-    "file": "assets/voices/4ed258a389084b2c711d1b03cd0df230eff65a97ea4455315af0731c1c55c626.act3.mp3",
-    "hash": "4ed258a389084b2c711d1b03cd0df230eff65a97ea4455315af0731c1c55c626",
+    "file": "assets/voices/2e4b5c1bfa9b8c8c2c198ce1cd149c1755577327c84a3d843fe6645850e7106e.mp3",
+    "hash": "2e4b5c1bfa9b8c8c2c198ce1cd149c1755577327c84a3d843fe6645850e7106e",
     "source": "act3/map/detour:15",
     "speaker": "cat",
     "text": "前って何の話ニャ！？",
     "performance": "act3-panic",
-    "deliveryProfile": "v3-inspired-v4:tense",
-    "model": "eleven_v4",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "model": "irodori-tts-v5",
     "audioMastering": {
       "integratedLUFS": -18,
       "truePeakDBTP": -5,
@@ -11163,18 +12599,18 @@ export const VOICE_MANIFEST = {
     },
     "audioQuality": {
       "masteredForTrial": true,
-      "durationSeconds": 2.56
+      "durationSeconds": 2.35102
     }
   },
   "[\"manager\",\"……何でもない。行くぞ\",\"act3-manager\",false]": {
-    "file": "assets/voices/466ce28acb7c1aacf656a4984ed0fa2f4b013571c974c9a97c19bfdb5daf1fc9.act3.mp3",
-    "hash": "466ce28acb7c1aacf656a4984ed0fa2f4b013571c974c9a97c19bfdb5daf1fc9",
+    "file": "assets/voices/df7e35e54f3734d1b4a094cdb0fa4ea8c53582ad89ad74376eb117b6d506cca8.mp3",
+    "hash": "df7e35e54f3734d1b4a094cdb0fa4ea8c53582ad89ad74376eb117b6d506cca8",
     "source": "act3/map/detour:16",
     "speaker": "manager",
     "text": "……何でもない。行くぞ",
     "performance": "act3-manager",
-    "deliveryProfile": "v3-inspired-v4:casual",
-    "model": "eleven_v4",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "model": "irodori-tts-v5",
     "audioMastering": {
       "integratedLUFS": -18,
       "truePeakDBTP": -5,
@@ -11183,7 +12619,7 @@ export const VOICE_MANIFEST = {
     },
     "audioQuality": {
       "masteredForTrial": true,
-      "durationSeconds": 3.134694
+      "durationSeconds": 2.037551
     }
   },
   "[\"cat\",\"はぁ……はぁ……生きた心地がしなかったニャ……\",\"act3-tense\",false]": {
@@ -11227,14 +12663,14 @@ export const VOICE_MANIFEST = {
     }
   },
   "[\"manager\",\"ここまでは予定どおりだ\",\"act3-manager\",false]": {
-    "file": "assets/voices/303bf15e36104255419311682dec81794090680cb0c27e65fb5f14ece86a61e1.act3.mp3",
-    "hash": "303bf15e36104255419311682dec81794090680cb0c27e65fb5f14ece86a61e1",
+    "file": "assets/voices/34f1f31cd16dcbd2602594ab5cd9912bb3c4d0ece4e99a5d3cc496dec41b40d9.mp3",
+    "hash": "34f1f31cd16dcbd2602594ab5cd9912bb3c4d0ece4e99a5d3cc496dec41b40d9",
     "source": "act3/map/store:2",
     "speaker": "manager",
     "text": "ここまでは予定どおりだ",
     "performance": "act3-manager",
-    "deliveryProfile": "v3-inspired-v4:casual",
-    "model": "eleven_v4",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "model": "irodori-tts-v5",
     "audioMastering": {
       "integratedLUFS": -18,
       "truePeakDBTP": -5,
@@ -11243,7 +12679,7 @@ export const VOICE_MANIFEST = {
     },
     "audioQuality": {
       "masteredForTrial": true,
-      "durationSeconds": 2.089796
+      "durationSeconds": 1.802449
     }
   },
   "[\"cat\",\"予定どおりって……全部知ってたみたいな言い方ニャ\",\"act3-alert\",false]": {
@@ -11327,14 +12763,14 @@ export const VOICE_MANIFEST = {
     }
   },
   "[\"hostess\",\"……誰かいるの？\",\"act3-alert\",false]": {
-    "file": "assets/voices/82159c1d32a08e8c1086bc63ff2d373fd83a5211f2f3f9626e9b61f1ca395907.act3.mp3",
-    "hash": "82159c1d32a08e8c1086bc63ff2d373fd83a5211f2f3f9626e9b61f1ca395907",
+    "file": "assets/voices/bbdae47077de94a771a41a40bc5ffef5c05c2e6670723822ee1e30c42f1f3745.mp3",
+    "hash": "bbdae47077de94a771a41a40bc5ffef5c05c2e6670723822ee1e30c42f1f3745",
     "source": "act3/map/store:9",
     "speaker": "hostess",
     "text": "……誰かいるの？",
     "performance": "act3-alert",
-    "deliveryProfile": "v3-inspired-v4:casual",
-    "model": "eleven_v4",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "model": "irodori-tts-v5",
     "audioMastering": {
       "integratedLUFS": -18,
       "truePeakDBTP": -5,
@@ -11343,7 +12779,7 @@ export const VOICE_MANIFEST = {
     },
     "audioQuality": {
       "masteredForTrial": true,
-      "durationSeconds": 2.115918
+      "durationSeconds": 1.645714
     }
   },
   "[\"rabbit\",\"ひっ……！？\",\"act3-mimi-afraid\",false]": {
@@ -11367,14 +12803,14 @@ export const VOICE_MANIFEST = {
     }
   },
   "[\"rabbit\",\"ぞ、ゾンビじゃない……？\",\"act3-mimi-afraid\",false]": {
-    "file": "assets/voices/9bef9f97a9c7bfad2743fa00f8613139fc25984ce1879513ffc760688dc6520e.act3.mp3",
-    "hash": "9bef9f97a9c7bfad2743fa00f8613139fc25984ce1879513ffc760688dc6520e",
+    "file": "assets/voices/89fe5ef1e45e8d1d5c696ac61d0828bff361678fa098d5477fc0796c7b8ecd90.mp3",
+    "hash": "89fe5ef1e45e8d1d5c696ac61d0828bff361678fa098d5477fc0796c7b8ecd90",
     "source": "act3/map/store:12",
     "speaker": "rabbit",
     "text": "ぞ、ゾンビじゃない……？",
     "performance": "act3-mimi-afraid",
-    "deliveryProfile": "v3-inspired-v4:tense",
-    "model": "eleven_v4",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "model": "irodori-tts-v5",
     "audioMastering": {
       "integratedLUFS": -18,
       "truePeakDBTP": -5,
@@ -11383,7 +12819,7 @@ export const VOICE_MANIFEST = {
     },
     "audioQuality": {
       "masteredForTrial": true,
-      "durationSeconds": 2.142041
+      "durationSeconds": 1.750204
     }
   },
   "[\"cat\",\"どこをどう見たらゾンビに見えるニャ！\",\"act3-alert\",false]": {
@@ -11507,14 +12943,14 @@ export const VOICE_MANIFEST = {
     }
   },
   "[\"manager\",\"……怪我してるのか？\",\"act3-manager\",false]": {
-    "file": "assets/voices/ea33c36c3a109325dff45278dc0ca0d354c46e5768fc102708d92ce177e693d1.act3.mp3",
-    "hash": "ea33c36c3a109325dff45278dc0ca0d354c46e5768fc102708d92ce177e693d1",
+    "file": "assets/voices/a87a54c778d67919cfb29829954fdc274e896d201aaf01fa8fec90d1c4639019.mp3",
+    "hash": "a87a54c778d67919cfb29829954fdc274e896d201aaf01fa8fec90d1c4639019",
     "source": "act3/map/store:19",
     "speaker": "manager",
     "text": "……怪我してるのか？",
     "performance": "act3-manager",
-    "deliveryProfile": "v3-inspired-v4:casual",
-    "model": "eleven_v4",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "model": "irodori-tts-v5",
     "audioMastering": {
       "integratedLUFS": -18,
       "truePeakDBTP": -5,
@@ -11523,7 +12959,7 @@ export const VOICE_MANIFEST = {
     },
     "audioQuality": {
       "masteredForTrial": true,
-      "durationSeconds": 1.567347
+      "durationSeconds": 1.358367
     }
   },
   "[\"rabbit\",\"うん……逃げるときに転んじゃって……\",\"act3-mimi-afraid\",false]": {
@@ -11567,14 +13003,14 @@ export const VOICE_MANIFEST = {
     }
   },
   "[\"rabbit\",\"えっ！ 本当に！？\",\"act3-mimi-bright\",false]": {
-    "file": "assets/voices/39a69bfd0fc38e2d6d0436fe94dbb3c0a454d4631a02f6e5be2750b3e6906c22.act3.mp3",
-    "hash": "39a69bfd0fc38e2d6d0436fe94dbb3c0a454d4631a02f6e5be2750b3e6906c22",
+    "file": "assets/voices/e83874cd311a241e5d5921c71c5141960fa7cb1847e15512eefba0d185fdceb8.mp3",
+    "hash": "e83874cd311a241e5d5921c71c5141960fa7cb1847e15512eefba0d185fdceb8",
     "source": "act3/map/store:23",
     "speaker": "rabbit",
     "text": "えっ！ 本当に！？",
     "performance": "act3-mimi-bright",
-    "deliveryProfile": "v3-inspired-v4:casual",
-    "model": "eleven_v4",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "model": "irodori-tts-v5",
     "audioMastering": {
       "integratedLUFS": -18,
       "truePeakDBTP": -5,
@@ -11583,7 +13019,7 @@ export const VOICE_MANIFEST = {
     },
     "audioQuality": {
       "masteredForTrial": true,
-      "durationSeconds": 1.541224
+      "durationSeconds": 1.358367
     }
   },
   "[\"rabbit\",\"いたっ……！\",\"act3-mimi-afraid\",false]": {
@@ -11607,14 +13043,14 @@ export const VOICE_MANIFEST = {
     }
   },
   "[\"hostess\",\"無理しないで！\",\"act3-tense\",false]": {
-    "file": "assets/voices/909c38380859310900ed662016ed9ef3993ba0612628785b913853329be39ab9.act3.mp3",
-    "hash": "909c38380859310900ed662016ed9ef3993ba0612628785b913853329be39ab9",
+    "file": "assets/voices/27f196cdc3d60197ff986b9c7f6436fac0bca3f99aa0973aad36005258028f9f.mp3",
+    "hash": "27f196cdc3d60197ff986b9c7f6436fac0bca3f99aa0973aad36005258028f9f",
     "source": "act3/map/store:26",
     "speaker": "hostess",
     "text": "無理しないで！",
     "performance": "act3-tense",
-    "deliveryProfile": "v3-inspired-v4:tense",
-    "model": "eleven_v4",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "model": "irodori-tts-v5",
     "audioMastering": {
       "integratedLUFS": -18,
       "truePeakDBTP": -5,
@@ -11623,18 +13059,18 @@ export const VOICE_MANIFEST = {
     },
     "audioQuality": {
       "masteredForTrial": true,
-      "durationSeconds": 1.28
+      "durationSeconds": 1.645714
     }
   },
   "[\"rabbit\",\"……ごめんなさい。走れそうにない……\",\"act3-mimi-afraid\",false]": {
-    "file": "assets/voices/827ccfe0529cc1c240b6fe5b648ddc92ac22fc67d2a53a150181eeb6b9e69a35.act3.mp3",
-    "hash": "827ccfe0529cc1c240b6fe5b648ddc92ac22fc67d2a53a150181eeb6b9e69a35",
+    "file": "assets/voices/60d9ed96cf32007cc03c809c59e9e2d15ab319a6e6fc555879451cdc1f2eb03a.mp3",
+    "hash": "60d9ed96cf32007cc03c809c59e9e2d15ab319a6e6fc555879451cdc1f2eb03a",
     "source": "act3/map/store:27",
     "speaker": "rabbit",
     "text": "……ごめんなさい。走れそうにない……",
     "performance": "act3-mimi-afraid",
-    "deliveryProfile": "v3-inspired-v4:tense",
-    "model": "eleven_v4",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "model": "irodori-tts-v5",
     "audioMastering": {
       "integratedLUFS": -18,
       "truePeakDBTP": -5,
@@ -11643,18 +13079,18 @@ export const VOICE_MANIFEST = {
     },
     "audioQuality": {
       "masteredForTrial": true,
-      "durationSeconds": 2.873469
+      "durationSeconds": 2.507755
     }
   },
   "[\"cat\",\"この外、ゾンビだらけニャ……\",\"act3-alert\",false]": {
-    "file": "assets/voices/8e5d3b4fde5ad43b26cfb4d4e962054cefdf8b58608b8a4a872c22eab41b855a.act3.mp3",
-    "hash": "8e5d3b4fde5ad43b26cfb4d4e962054cefdf8b58608b8a4a872c22eab41b855a",
+    "file": "assets/voices/0bd4150e3dad0ed49efd5a7eb4b710e6f47108ef5af630f479c3c4378f73060b.mp3",
+    "hash": "0bd4150e3dad0ed49efd5a7eb4b710e6f47108ef5af630f479c3c4378f73060b",
     "source": "act3/map/store:28",
     "speaker": "cat",
     "text": "この外、ゾンビだらけニャ……",
     "performance": "act3-alert",
-    "deliveryProfile": "v3-inspired-v4:casual",
-    "model": "eleven_v4",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "model": "irodori-tts-v5",
     "audioMastering": {
       "integratedLUFS": -18,
       "truePeakDBTP": -5,
@@ -11663,18 +13099,18 @@ export const VOICE_MANIFEST = {
     },
     "audioQuality": {
       "masteredForTrial": true,
-      "durationSeconds": 4.702041
+      "durationSeconds": 2.638367
     }
   },
   "[\"manager\",\"……ここに残るのも危険だな\",\"act3-resolute\",false]": {
-    "file": "assets/voices/e7e77cd39a6c1f271a265923d18ff271e4c35785594c239f5de801900a92ef36.act3.mp3",
-    "hash": "e7e77cd39a6c1f271a265923d18ff271e4c35785594c239f5de801900a92ef36",
+    "file": "assets/voices/49b41fadc66090bc523f5b8e53d7f5f785f0924a5e80eb3eac987b81ed77b642.mp3",
+    "hash": "49b41fadc66090bc523f5b8e53d7f5f785f0924a5e80eb3eac987b81ed77b642",
     "source": "act3/map/store:30",
     "speaker": "manager",
     "text": "……ここに残るのも危険だな",
     "performance": "act3-resolute",
-    "deliveryProfile": "v3-inspired-v4:tense",
-    "model": "eleven_v4",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "model": "irodori-tts-v5",
     "audioMastering": {
       "integratedLUFS": -18,
       "truePeakDBTP": -5,
@@ -11683,7 +13119,7 @@ export const VOICE_MANIFEST = {
     },
     "audioQuality": {
       "masteredForTrial": true,
-      "durationSeconds": 1.933061
+      "durationSeconds": 2.011429
     }
   },
   "[\"manager\",\"少し戻ったところに、俺のアパートがある\",\"act3-manager\",false]": {
@@ -11827,14 +13263,14 @@ export const VOICE_MANIFEST = {
     }
   },
   "[\"manager\",\"お前も少しは見習え\",\"act3-manager\",false]": {
-    "file": "assets/voices/74dfc2a139a474c0360b7e49fcb37521486c29b885216df76d38b1c767bc365e.act3.mp3",
-    "hash": "74dfc2a139a474c0360b7e49fcb37521486c29b885216df76d38b1c767bc365e",
+    "file": "assets/voices/b0a9f3566470dd5400c25e6bf7601ab2d9c6b4c20546fe3dd83a4803f904a251.mp3",
+    "hash": "b0a9f3566470dd5400c25e6bf7601ab2d9c6b4c20546fe3dd83a4803f904a251",
     "source": "act3/map/store:39",
     "speaker": "manager",
     "text": "お前も少しは見習え",
     "performance": "act3-manager",
-    "deliveryProfile": "v3-inspired-v4:casual",
-    "model": "eleven_v4",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "model": "irodori-tts-v5",
     "audioMastering": {
       "integratedLUFS": -18,
       "truePeakDBTP": -5,
@@ -11843,18 +13279,18 @@ export const VOICE_MANIFEST = {
     },
     "audioQuality": {
       "masteredForTrial": true,
-      "durationSeconds": 2.481633
+      "durationSeconds": 1.880816
     }
   },
   "[\"cat\",\"なんでモクが怒られるニャ！？\",\"act3-startled\",false]": {
-    "file": "assets/voices/a4b27324279a498a6056d6769016db5e4115037874a2b0e4fc26898809c6ba66.act3.mp3",
-    "hash": "a4b27324279a498a6056d6769016db5e4115037874a2b0e4fc26898809c6ba66",
+    "file": "assets/voices/e8d869db350ddf0e89d19fe559503eda15a4bf087f99a936fb74fdcb637c7b8d.mp3",
+    "hash": "e8d869db350ddf0e89d19fe559503eda15a4bf087f99a936fb74fdcb637c7b8d",
     "source": "act3/map/store:40",
     "speaker": "cat",
     "text": "なんでモクが怒られるニャ！？",
     "performance": "act3-startled",
-    "deliveryProfile": "v3-inspired-v4:tense",
-    "model": "eleven_v4",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "model": "irodori-tts-v5",
     "audioMastering": {
       "integratedLUFS": -18,
       "truePeakDBTP": -5,
@@ -11863,7 +13299,7 @@ export const VOICE_MANIFEST = {
     },
     "audioQuality": {
       "masteredForTrial": true,
-      "durationSeconds": 2.716735
+      "durationSeconds": 2.429388
     }
   },
   "[\"hostess\",\"ミミちゃん、だったよね？ 無理しないでね\",\"act3-alert\",false]": {
@@ -11887,14 +13323,14 @@ export const VOICE_MANIFEST = {
     }
   },
   "[\"rabbit\",\"うん！ みんなも気をつけて！\",\"act3-mimi-bright\",false]": {
-    "file": "assets/voices/135fa42e9e2174d8af4185c0a27e6a5d6328b1c3ee68817d6a37a806a8f58fe0.act3.mp3",
-    "hash": "135fa42e9e2174d8af4185c0a27e6a5d6328b1c3ee68817d6a37a806a8f58fe0",
+    "file": "assets/voices/1bbade9f7aa00c09a7defe7f84335a02545281203b7ffce0a574b5212fc793d8.mp3",
+    "hash": "1bbade9f7aa00c09a7defe7f84335a02545281203b7ffce0a574b5212fc793d8",
     "source": "act3/map/store:43",
     "speaker": "rabbit",
     "text": "うん！ みんなも気をつけて！",
     "performance": "act3-mimi-bright",
-    "deliveryProfile": "v3-inspired-v4:casual",
-    "model": "eleven_v4",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "model": "irodori-tts-v5",
     "audioMastering": {
       "integratedLUFS": -18,
       "truePeakDBTP": -5,
@@ -11903,7 +13339,7 @@ export const VOICE_MANIFEST = {
     },
     "audioQuality": {
       "masteredForTrial": true,
-      "durationSeconds": 2.35102
+      "durationSeconds": 2.115918
     }
   },
   "[\"manager\",\"表通りは危険だ。裏道を使えばアパートまで行ける\",\"act3-resolute\",false]": {
@@ -11927,14 +13363,14 @@ export const VOICE_MANIFEST = {
     }
   },
   "[\"rabbit\",\"分かった。……あの！\",\"act3-mimi\",false]": {
-    "file": "assets/voices/100d0cf219b9e4c17479399d76e6c440c631220c4dfd39f1dc200c8af15c2544.act3.mp3",
-    "hash": "100d0cf219b9e4c17479399d76e6c440c631220c4dfd39f1dc200c8af15c2544",
+    "file": "assets/voices/9114139c677aed1bb5d4a3e89def320420a5964cdfb30e8b62bad612e106128d.mp3",
+    "hash": "9114139c677aed1bb5d4a3e89def320420a5964cdfb30e8b62bad612e106128d",
     "source": "act3/map/store:45",
     "speaker": "rabbit",
     "text": "分かった。……あの！",
     "performance": "act3-mimi",
-    "deliveryProfile": "v3-inspired-v4:casual",
-    "model": "eleven_v4",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "model": "irodori-tts-v5",
     "audioMastering": {
       "integratedLUFS": -18,
       "truePeakDBTP": -5,
@@ -11943,7 +13379,7 @@ export const VOICE_MANIFEST = {
     },
     "audioQuality": {
       "masteredForTrial": true,
-      "durationSeconds": 2.168163
+      "durationSeconds": 1.906939
     }
   },
   "[\"manager\",\"ん？\",\"act3-manager\",false]": {
@@ -11967,14 +13403,14 @@ export const VOICE_MANIFEST = {
     }
   },
   "[\"rabbit\",\"また……会える？\",\"act3-mimi-afraid\",false]": {
-    "file": "assets/voices/1a179764fdaa30490c26e5aadeecb99c3bb47a27d634cdef39f536ec23d328ba.act3.mp3",
-    "hash": "1a179764fdaa30490c26e5aadeecb99c3bb47a27d634cdef39f536ec23d328ba",
+    "file": "assets/voices/cfadb3c377fe25fa34a36e5c36ce922c93fea5e594aba008e2456ddbc4890702.mp3",
+    "hash": "cfadb3c377fe25fa34a36e5c36ce922c93fea5e594aba008e2456ddbc4890702",
     "source": "act3/map/store:47",
     "speaker": "rabbit",
     "text": "また……会える？",
     "performance": "act3-mimi-afraid",
-    "deliveryProfile": "v3-inspired-v4:tense",
-    "model": "eleven_v4",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "model": "irodori-tts-v5",
     "audioMastering": {
       "integratedLUFS": -18,
       "truePeakDBTP": -5,
@@ -11983,18 +13419,18 @@ export const VOICE_MANIFEST = {
     },
     "audioQuality": {
       "masteredForTrial": true,
-      "durationSeconds": 1.985306
+      "durationSeconds": 1.436735
     }
   },
   "[\"manager\",\"……ああ。きっとな\",\"act3-manager\",false]": {
-    "file": "assets/voices/f20d3a0148744ec070f5bfa4a274078ef8f612ea7ce0498f9b1fa98213f39ae3.act3.mp3",
-    "hash": "f20d3a0148744ec070f5bfa4a274078ef8f612ea7ce0498f9b1fa98213f39ae3",
+    "file": "assets/voices/3b21edc9a3b2bb872b24cb95ae5c7b006b29b3fde0cb4a214850060d3da05aae.mp3",
+    "hash": "3b21edc9a3b2bb872b24cb95ae5c7b006b29b3fde0cb4a214850060d3da05aae",
     "source": "act3/map/store:49",
     "speaker": "manager",
     "text": "……ああ。きっとな",
     "performance": "act3-manager",
-    "deliveryProfile": "v3-inspired-v4:casual",
-    "model": "eleven_v4",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "model": "irodori-tts-v5",
     "audioMastering": {
       "integratedLUFS": -18,
       "truePeakDBTP": -5,
@@ -12003,7 +13439,7 @@ export const VOICE_MANIFEST = {
     },
     "audioQuality": {
       "masteredForTrial": true,
-      "durationSeconds": 1.933061
+      "durationSeconds": 1.828571
     }
   },
   "[\"rabbit\",\"……うん！\",\"act3-mimi-bright\",false]": {
@@ -12107,14 +13543,14 @@ export const VOICE_MANIFEST = {
     }
   },
   "[\"hostess\",\"こんな時までお酒なの？\",\"act3-alert\",false]": {
-    "file": "assets/voices/779fe037886b85618ac69438cd2d4aa239441175d9ac45ef6f7253c6c88860ba.act3.mp3",
-    "hash": "779fe037886b85618ac69438cd2d4aa239441175d9ac45ef6f7253c6c88860ba",
+    "file": "assets/voices/422f61c46043a763d8775b81d1a4702473a1406bc6203388226fc187c5d35d76.mp3",
+    "hash": "422f61c46043a763d8775b81d1a4702473a1406bc6203388226fc187c5d35d76",
     "source": "act3/map/bridge:3",
     "speaker": "hostess",
     "text": "こんな時までお酒なの？",
     "performance": "act3-alert",
-    "deliveryProfile": "v3-inspired-v4:casual",
-    "model": "eleven_v4",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "model": "irodori-tts-v5",
     "audioMastering": {
       "integratedLUFS": -18,
       "truePeakDBTP": -5,
@@ -12123,18 +13559,18 @@ export const VOICE_MANIFEST = {
     },
     "audioQuality": {
       "masteredForTrial": true,
-      "durationSeconds": 2.377143
+      "durationSeconds": 2.403265
     }
   },
   "[\"cat\",\"生きて帰ったら祝杯ニャ！\",\"act3-relieved\",false]": {
-    "file": "assets/voices/fdfc887a6b6a687f66bdf3606f866dc552b376c21275f62ac22f0c2b77d26d26.act3.mp3",
-    "hash": "fdfc887a6b6a687f66bdf3606f866dc552b376c21275f62ac22f0c2b77d26d26",
+    "file": "assets/voices/ec0f1a0a4f8749abb3a1f072d183c6b1148175e3989a8d1c28bbfe792a67f6a4.mp3",
+    "hash": "ec0f1a0a4f8749abb3a1f072d183c6b1148175e3989a8d1c28bbfe792a67f6a4",
     "source": "act3/map/bridge:4",
     "speaker": "cat",
     "text": "生きて帰ったら祝杯ニャ！",
     "performance": "act3-relieved",
-    "deliveryProfile": "v3-inspired-v4:casual",
-    "model": "eleven_v4",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "model": "irodori-tts-v5",
     "audioMastering": {
       "integratedLUFS": -18,
       "truePeakDBTP": -5,
@@ -12143,7 +13579,7 @@ export const VOICE_MANIFEST = {
     },
     "audioQuality": {
       "masteredForTrial": true,
-      "durationSeconds": 3.082449
+      "durationSeconds": 2.35102
     }
   },
   "[\"manager\",\"……そうだな\",\"act3-manager\",false]": {
@@ -12187,14 +13623,14 @@ export const VOICE_MANIFEST = {
     }
   },
   "[\"manager\",\"……また、駄目だったか\",\"act3-manager\",false]": {
-    "file": "assets/voices/97f224333f8c7cb784f6f87731b27e2ccf166d06dc7d25eef0e45287ad63c132.act3.mp3",
-    "hash": "97f224333f8c7cb784f6f87731b27e2ccf166d06dc7d25eef0e45287ad63c132",
+    "file": "assets/voices/442f462288d7cc1c9c805344830efb2f8d0f4d52e0a3e7c49f353cfcea417ac3.mp3",
+    "hash": "442f462288d7cc1c9c805344830efb2f8d0f4d52e0a3e7c49f353cfcea417ac3",
     "source": "act3/after/corridor:1",
     "speaker": "manager",
     "text": "……また、駄目だったか",
     "performance": "act3-manager",
-    "deliveryProfile": "v3-inspired-v4:casual",
-    "model": "eleven_v4",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "model": "irodori-tts-v5",
     "audioMastering": {
       "integratedLUFS": -18,
       "truePeakDBTP": -5,
@@ -12203,7 +13639,7 @@ export const VOICE_MANIFEST = {
     },
     "audioQuality": {
       "masteredForTrial": true,
-      "durationSeconds": 2.899592
+      "durationSeconds": 1.750204
     }
   },
   "[\"manager\",\"戻り先は……今回は変わってないな\",\"act3-manager\",false]": {
@@ -12247,14 +13683,14 @@ export const VOICE_MANIFEST = {
     }
   },
   "[\"manager\",\"……今度こそ、二人とも生き残らせる\",\"act3-resolute\",false]": {
-    "file": "assets/voices/a66a2a3b3cb729f72e4d8781fa907363e74e3470363cc2a36f7d9b2b7551b2ca.act3.mp3",
-    "hash": "a66a2a3b3cb729f72e4d8781fa907363e74e3470363cc2a36f7d9b2b7551b2ca",
+    "file": "assets/voices/8d0bb591dd92f383f8943bd079d127fc332580642fd883a6d5b6d1ada3de5f43.mp3",
+    "hash": "8d0bb591dd92f383f8943bd079d127fc332580642fd883a6d5b6d1ada3de5f43",
     "source": "act3/after/empty-room:3",
     "speaker": "manager",
     "text": "……今度こそ、二人とも生き残らせる",
     "performance": "act3-resolute",
-    "deliveryProfile": "v3-inspired-v4:tense",
-    "model": "eleven_v4",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "model": "irodori-tts-v5",
     "audioMastering": {
       "integratedLUFS": -18,
       "truePeakDBTP": -5,
@@ -12263,7 +13699,7 @@ export const VOICE_MANIFEST = {
     },
     "audioQuality": {
       "masteredForTrial": true,
-      "durationSeconds": 2.795102
+      "durationSeconds": 2.35102
     }
   },
   "[\"manager\",\"……コンビニ？\",\"act3-manager\",false]": {
@@ -12287,14 +13723,14 @@ export const VOICE_MANIFEST = {
     }
   },
   "[\"manager\",\"……待て。何が起きた？\",\"act3-manager\",false]": {
-    "file": "assets/voices/e7fff4476ecef051b7b43ddbf3762f479fee49ca7d3c2c6c5bce4bcd8dc72275.act3.mp3",
-    "hash": "e7fff4476ecef051b7b43ddbf3762f479fee49ca7d3c2c6c5bce4bcd8dc72275",
+    "file": "assets/voices/1e5f98756e9ff6e7ec3ebfc2de92df13ed2e91c521006501da3f82bfbaf758bf.mp3",
+    "hash": "1e5f98756e9ff6e7ec3ebfc2de92df13ed2e91c521006501da3f82bfbaf758bf",
     "source": "act3/map/return:3",
     "speaker": "manager",
     "text": "……待て。何が起きた？",
     "performance": "act3-manager",
-    "deliveryProfile": "v3-inspired-v4:casual",
-    "model": "eleven_v4",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "model": "irodori-tts-v5",
     "audioMastering": {
       "integratedLUFS": -18,
       "truePeakDBTP": -5,
@@ -12303,18 +13739,18 @@ export const VOICE_MANIFEST = {
     },
     "audioQuality": {
       "masteredForTrial": true,
-      "durationSeconds": 2.298776
+      "durationSeconds": 1.959184
     }
   },
   "[\"manager\",\"確かに、あの橋で二人が倒れた……\",\"act3-manager\",false]": {
-    "file": "assets/voices/de4518e102c997997808036e5719a06969082019b92c601342ace5090e0c60c7.act3.mp3",
-    "hash": "de4518e102c997997808036e5719a06969082019b92c601342ace5090e0c60c7",
+    "file": "assets/voices/52a3b9ec1024c1213a027f858105f7c16e2673d73f44c8465834797829eeed1e.mp3",
+    "hash": "52a3b9ec1024c1213a027f858105f7c16e2673d73f44c8465834797829eeed1e",
     "source": "act3/map/return:5",
     "speaker": "manager",
     "text": "確かに、あの橋で二人が倒れた……",
     "performance": "act3-manager",
-    "deliveryProfile": "v3-inspired-v4:casual",
-    "model": "eleven_v4",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "model": "irodori-tts-v5",
     "audioMastering": {
       "integratedLUFS": -18,
       "truePeakDBTP": -5,
@@ -12323,18 +13759,18 @@ export const VOICE_MANIFEST = {
     },
     "audioQuality": {
       "masteredForTrial": true,
-      "durationSeconds": 3.186939
+      "durationSeconds": 2.690612
     }
   },
   "[\"manager\",\"だが、俺は死んでない\",\"act3-manager\",false]": {
-    "file": "assets/voices/5908379c4ab0728b19f21514fbff4d80129fefbf60602dcc999df57bb57752a2.act3.mp3",
-    "hash": "5908379c4ab0728b19f21514fbff4d80129fefbf60602dcc999df57bb57752a2",
+    "file": "assets/voices/33b10aa13c814d8eb5231f0dd5842ca1c2f3625d3cbb5f45d4dff78987b34177.mp3",
+    "hash": "33b10aa13c814d8eb5231f0dd5842ca1c2f3625d3cbb5f45d4dff78987b34177",
     "source": "act3/map/return:6",
     "speaker": "manager",
     "text": "だが、俺は死んでない",
     "performance": "act3-manager",
-    "deliveryProfile": "v3-inspired-v4:casual",
-    "model": "eleven_v4",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "model": "irodori-tts-v5",
     "audioMastering": {
       "integratedLUFS": -18,
       "truePeakDBTP": -5,
@@ -12343,18 +13779,18 @@ export const VOICE_MANIFEST = {
     },
     "audioQuality": {
       "masteredForTrial": true,
-      "durationSeconds": 2.403265
+      "durationSeconds": 1.750204
     }
   },
   "[\"manager\",\"なのに……時間が戻った？\",\"act3-manager\",false]": {
-    "file": "assets/voices/318363f77a40d5b3da11c7cd98be6270acad06404faa0e1910fa76bc4c708ee3.act3.mp3",
-    "hash": "318363f77a40d5b3da11c7cd98be6270acad06404faa0e1910fa76bc4c708ee3",
+    "file": "assets/voices/349d3fd6fa6144683f031f5f204757e93e742d379beacaf24bee97c55e06918b.mp3",
+    "hash": "349d3fd6fa6144683f031f5f204757e93e742d379beacaf24bee97c55e06918b",
     "source": "act3/map/return:7",
     "speaker": "manager",
     "text": "なのに……時間が戻った？",
     "performance": "act3-manager",
-    "deliveryProfile": "v3-inspired-v4:casual",
-    "model": "eleven_v4",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "model": "irodori-tts-v5",
     "audioMastering": {
       "integratedLUFS": -18,
       "truePeakDBTP": -5,
@@ -12363,18 +13799,18 @@ export const VOICE_MANIFEST = {
     },
     "audioQuality": {
       "masteredForTrial": true,
-      "durationSeconds": 2.76898
+      "durationSeconds": 2.507755
     }
   },
   "[\"manager\",\"……戻り先まで変わってる\",\"act3-manager\",false]": {
-    "file": "assets/voices/8e5779dd4b7c7ab5af94c54086afed9f9ea86ad55e22582e48591de501e25a4d.act3.mp3",
-    "hash": "8e5779dd4b7c7ab5af94c54086afed9f9ea86ad55e22582e48591de501e25a4d",
+    "file": "assets/voices/5630366394ad0444ec9693186b9ba191258b0f4b5e9deed73eaf10f3996194b7.mp3",
+    "hash": "5630366394ad0444ec9693186b9ba191258b0f4b5e9deed73eaf10f3996194b7",
     "source": "act3/map/return:9",
     "speaker": "manager",
     "text": "……戻り先まで変わってる",
     "performance": "act3-manager",
-    "deliveryProfile": "v3-inspired-v4:casual",
-    "model": "eleven_v4",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "model": "irodori-tts-v5",
     "audioMastering": {
       "integratedLUFS": -18,
       "truePeakDBTP": -5,
@@ -12383,18 +13819,18 @@ export const VOICE_MANIFEST = {
     },
     "audioQuality": {
       "masteredForTrial": true,
-      "durationSeconds": 2.142041
+      "durationSeconds": 1.828571
     }
   },
   "[\"manager\",\"今度はコンビニが起点なのか……？\",\"act3-manager\",false]": {
-    "file": "assets/voices/e8682635c8afb5e008064c2761ad01c2b35bad560ae5092ac82e62a247394b2a.act3.mp3",
-    "hash": "e8682635c8afb5e008064c2761ad01c2b35bad560ae5092ac82e62a247394b2a",
+    "file": "assets/voices/b54be89495383ea95c86ac320333b3e3f9e58aa9a580c86eb974341728283604.mp3",
+    "hash": "b54be89495383ea95c86ac320333b3e3f9e58aa9a580c86eb974341728283604",
     "source": "act3/map/return:10",
     "speaker": "manager",
     "text": "今度はコンビニが起点なのか……？",
     "performance": "act3-manager",
-    "deliveryProfile": "v3-inspired-v4:casual",
-    "model": "eleven_v4",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "model": "irodori-tts-v5",
     "audioMastering": {
       "integratedLUFS": -18,
       "truePeakDBTP": -5,
@@ -12403,18 +13839,18 @@ export const VOICE_MANIFEST = {
     },
     "audioQuality": {
       "masteredForTrial": true,
-      "durationSeconds": 2.66449
+      "durationSeconds": 2.324898
     }
   },
   "[\"manager\",\"……何なんだ、これは\",\"act3-manager\",false]": {
-    "file": "assets/voices/8d74d48a446ecc5210c6c94c9ae2db75bf600ef9f2306845802d9bd1b2445c28.act3.mp3",
-    "hash": "8d74d48a446ecc5210c6c94c9ae2db75bf600ef9f2306845802d9bd1b2445c28",
+    "file": "assets/voices/8f427f9e8fcb9ea81aa12b5c1b2a4780b4bffd82dd6c9a1014f087bb0e9fa1b5.mp3",
+    "hash": "8f427f9e8fcb9ea81aa12b5c1b2a4780b4bffd82dd6c9a1014f087bb0e9fa1b5",
     "source": "act3/map/return:11",
     "speaker": "manager",
     "text": "……何なんだ、これは",
     "performance": "act3-manager",
-    "deliveryProfile": "v3-inspired-v4:casual",
-    "model": "eleven_v4",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "model": "irodori-tts-v5",
     "audioMastering": {
       "integratedLUFS": -18,
       "truePeakDBTP": -5,
@@ -12423,7 +13859,7 @@ export const VOICE_MANIFEST = {
     },
     "audioQuality": {
       "masteredForTrial": true,
-      "durationSeconds": 3.082449
+      "durationSeconds": 1.515102
     }
   },
   "[\"manager\",\"……予定変更だ。アパートに戻るぞ\",\"act3-manager\",false]": {
@@ -12607,14 +14043,14 @@ export const VOICE_MANIFEST = {
     }
   },
   "[\"manager\",\"よし、行くぞ\",\"act3-manager\",false]": {
-    "file": "assets/voices/abf8976ebece1421742e176ab2d4e412fa51719b9b35d7c18f6c971d0fbc33a3.act3.mp3",
-    "hash": "abf8976ebece1421742e176ab2d4e412fa51719b9b35d7c18f6c971d0fbc33a3",
+    "file": "assets/voices/8b52ef439aa3c038639ee71ae06b28234011622ed772b9c12caf69b640b8b02e.mp3",
+    "hash": "8b52ef439aa3c038639ee71ae06b28234011622ed772b9c12caf69b640b8b02e",
     "source": "act3/map/return:22",
     "speaker": "manager",
     "text": "よし、行くぞ",
     "performance": "act3-manager",
-    "deliveryProfile": "v3-inspired-v4:casual",
-    "model": "eleven_v4",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "model": "irodori-tts-v5",
     "audioMastering": {
       "integratedLUFS": -18,
       "truePeakDBTP": -5,
@@ -12623,7 +14059,7 @@ export const VOICE_MANIFEST = {
     },
     "audioQuality": {
       "masteredForTrial": true,
-      "durationSeconds": 1.567347
+      "durationSeconds": 1.306122
     }
   },
   "[\"announcer\",\"四人の足音が遠ざかり、けもの荘の前に静けさが戻った。\",\"act2-victory-narration\",false]": {
@@ -13085,6 +14521,20 @@ export const VOICE_MANIFEST = {
     "deliveryProfile": "irodori-reference",
     "audioQuality": {
       "durationSeconds": 6.321633
+    }
+  },
+  "[\"hostess\",\"えっ？ な、なに？\",\"luna-surprised\",false]": {
+    "file": "assets/voices/8a4709e5ba7bb68d0588160c558682ad4ed0ee396707506c865e4f00ba050e5a.mp3",
+    "hash": "8a4709e5ba7bb68d0588160c558682ad4ed0ee396707506c865e4f00ba050e5a",
+    "source": "act2/act2-rewind/runtime:5",
+    "speaker": "hostess",
+    "text": "えっ？ な、なに？",
+    "performance": "luna-surprised",
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "audioQuality": {
+      "masteredForTrial": true,
+      "durationSeconds": 2.168163
     }
   }
 };
