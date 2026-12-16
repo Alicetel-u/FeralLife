@@ -85,7 +85,10 @@ function allyCast(index,elapsed,reduced){
   const cue=NEW_ALLY_ROUTES[type].findLast(c=>c.line<=index),p=sampleNewAllyRoute(cue,index,elapsed,reduced);
   const pulse=reduced?0:Math.sin(Math.min(1,elapsed/.45)*Math.PI);
   let pose='chat',action='chat',dy=0,rotate=0,props=[],lockPose=false;
-  if(type==='manager')pose=index>=28?'clean':index===25||index===27?'think':RETORT_LINES.has(index)?'retort':'talk';
+  if(type==='manager'){
+   const caller=ACT_TWO_OBSERVATION_BEATS[0].lines[index]?.speaker;
+   pose=index>=31&&p.zone==='street'&&!p.moving?'clean':index===25||index===27?'tired':index===28?'think':caller!=='manager'?'idle':RETORT_LINES.has(index)?'retort':'talk';
+  }
   if(type==='manager'&&RETORT_LINES.has(index)){dy=-3*pulse;rotate=-.035*pulse;}
   if(type==='cat'){
    if(index>=24){pose='sit';action='idle';}
@@ -132,3 +135,4 @@ export function migrateNewAllyObservation(state){
 
 export function actTwoObservationFrame(state){return newAllyFrame(state)||fourKingsFrame(state);}
 export function actTwoObservationPosition(state,type,options){return newAllyPosition(state,type,options)||fourKingsPosition(state,type,options);}
+

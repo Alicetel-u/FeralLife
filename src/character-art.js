@@ -1,7 +1,7 @@
 import {OBSERVATION_ACTION_ART} from './observation-art.js';
 import { MINI_EMOTION_ART } from './mini-emotions.js';
-// Add future approved character art here; unregistered residents retain their draft sprites.
-export const SCENE_ART = { src: 'assets/apartments.png', image: null };
+
+export const SCENE_ART = { src: 'assets/apartments.compact.webp', image: null };
 // イベント専用の立ち絵。観察画面のドット絵とは独立して管理する。
 export const EVENT_ART = {
   cat: 'assets/events/moku-cel/cigarette-v3/cat-full.compact.webp', hostess: 'assets/events/luna-cel/hostess-full.png',
@@ -9,7 +9,7 @@ export const EVENT_ART = {
   peko: 'assets/events/peko.png', sister: 'assets/events/sister.png'
 };
 
-export const LUNA_DIALOGUE_NEUTRAL_ART = 'assets/events/luna-cel/hostess-neutral.png';
+export const LUNA_DIALOGUE_NEUTRAL_ART = 'assets/events/luna-cel/hostess-neutral.compact.webp';
 
 // Dedicated bust portraits: each emotion has its own silhouette and gesture.
 export const EVENT_EXPRESSIONS = {
@@ -31,10 +31,10 @@ export const EVENT_EXPRESSIONS = {
   // Keep Luna's full-body default separate from the neutral bust used in dialogue.
   hostess: {
     neutral: EVENT_ART.hostess,
-    happy: 'assets/events/luna-cel/hostess-happy.png',
+    happy: 'assets/events/luna-cel/hostess-happy.compact.webp',
     angry: 'assets/events/luna-cel/hostess-angry.png',
     sad: 'assets/events/luna-cel/hostess-sad.png',
-    surprised: 'assets/events/luna-cel/hostess-surprised.png',
+    surprised: 'assets/events/luna-cel/hostess-surprised.compact.webp',
     shy: 'assets/events/luna-cel/hostess-shy.png',
     tired: 'assets/events/luna-cel/hostess-tired.png'
   },
@@ -67,7 +67,7 @@ export const EVENT_EXPRESSIONS = {
   },
   sister: {
     neutral: 'assets/events/busts/sister-neutral.png',
-    happy: 'assets/events/busts/sister-happy.png',
+    happy: 'assets/events/busts/sister-happy.compact.webp',
     angry: 'assets/events/busts/sister-angry.png',
     sad: 'assets/events/busts/sister-sad.png',
     surprised: 'assets/events/busts/sister-surprised.png',
@@ -104,7 +104,7 @@ export const CHARACTER_ART = {
   // One matched observation set: fixed 512px frames, 455px standing body.
   // Runtime uses ONE scale and pivot for idle, sweeping, walking and reactions.
   manager: {
-    src:'assets/characters/manager/matched-v3/idle.png',portraitSrc:'assets/characters/manager/matched-v3/idle.png',displayHeight:49.51208791208791,origin:[256,492],image:null,portrait:null,
+    src:'assets/characters/manager/matched-v4/idle.webp',portraitSrc:'assets/characters/manager/matched-v4/idle.webp',displayHeight:49.51208791208791,origin:[256,492],image:null,portrait:null,
     poses:{
       battle_badend:catPose('assets/characters/manager/new-poses/act2-battle/badend.png',[212.0,497]),
       battle_fail:catPose('assets/characters/manager/new-poses/act2-battle/fail.png',[294.0,477]),
@@ -115,32 +115,32 @@ export const CHARACTER_ART = {
       battle_protect:catPose('assets/characters/manager/new-poses/act2-battle/protect.png',[229.5,494]),
       battle_stand_proud:catPose('assets/characters/manager/new-poses/act2-battle/stand_proud.png',[235.0,504]),
       battle_victory:catPose('assets/characters/manager/new-poses/act2-battle/victory.png',[219.5,494]),
-      clean:catPose('assets/characters/manager/matched-v3/clean_a.png',[256,492]),
-      idle:catPose('assets/characters/manager/matched-v3/idle.png',[256,492]),
-      sit:catPose('assets/characters/manager/matched-v3/sit.png',[256,492]),
-      sleep:catPose('assets/characters/manager/matched-v3/sleep.png',[256,492]),
-      smartphone:catPose('assets/characters/manager/matched-v3/smartphone.png',[256,492]),
-      talk:catPose('assets/characters/manager/matched-v3/talk.png',[256,492]),
-      think:catPose('assets/characters/manager/matched-v3/think.png',[256,492]),
-      walk_a:catPose('assets/characters/manager/matched-v3/walk_a.png',[256,492]),
-      walk_pass_a:catPose('assets/characters/manager/matched-v3/walk_pass_a.png',[256,492]),
-      walk_pass_b:catPose('assets/characters/manager/matched-v3/walk_pass_b.png',[256,492]),
-      walk_b:catPose('assets/characters/manager/matched-v3/walk_b.png',[256,492]),
-      angry:catPose('assets/characters/manager/matched-v3/angry.png',[256,492]),
-      happy:catPose('assets/characters/manager/matched-v3/happy.png',[256,492]),
-      neutral:catPose('assets/characters/manager/matched-v3/neutral.png',[256,492]),
-      sad:catPose('assets/characters/manager/matched-v3/sad.png',[256,492]),
-      serious:catPose('assets/characters/manager/matched-v3/serious.png',[256,492]),
-      shy:catPose('assets/characters/manager/matched-v3/shy.png',[256,492]),
-      surprised:catPose('assets/characters/manager/matched-v3/surprised.png',[256,492]),
-      tired:catPose('assets/characters/manager/matched-v3/tired.png',[256,492]),
-      troubled:catPose('assets/characters/manager/matched-v3/troubled.png',[256,492]),
-      clean_a:catPose('assets/characters/manager/matched-v3/clean_a.png',[256,492]),
-      clean_b:catPose('assets/characters/manager/matched-v3/clean_b.png',[256,492]),
-      retort:catPose('assets/characters/manager/matched-v3/troubled.png',[256,492]),
-      confused:catPose('assets/characters/manager/matched-v3/troubled.png',[256,492]),
-      scared:catPose('assets/characters/manager/matched-v3/surprised.png',[256,492]),
-      relieved:catPose('assets/characters/manager/matched-v3/happy.png',[256,492])
+      clean:catPose('assets/characters/manager/matched-v4/clean_a.webp',[256,492]),
+      idle:catPose('assets/characters/manager/matched-v4/idle.webp',[256,492]),
+      sit:catPose('assets/characters/manager/matched-v4/sit.webp',[256,492]),
+      sleep:catPose('assets/characters/manager/matched-v4/sleep.webp',[256,492]),
+      smartphone:catPose('assets/characters/manager/matched-v4/smartphone.webp',[256,492]),
+      talk:catPose('assets/characters/manager/matched-v4/talk.webp',[256,492]),
+      think:catPose('assets/characters/manager/matched-v4/think.webp',[256,492]),
+      walk_a:catPose('assets/characters/manager/matched-v4/walk_a.webp',[256,492]),
+      walk_pass_a:catPose('assets/characters/manager/matched-v4/walk_pass_a.webp',[256,492]),
+      walk_pass_b:catPose('assets/characters/manager/matched-v4/walk_pass_b.webp',[256,492]),
+      walk_b:catPose('assets/characters/manager/matched-v4/walk_b.webp',[256,492]),
+      angry:catPose('assets/characters/manager/matched-v4/angry.webp',[256,492]),
+      happy:catPose('assets/characters/manager/matched-v4/happy.webp',[256,492]),
+      neutral:catPose('assets/characters/manager/matched-v4/neutral.webp',[256,492]),
+      sad:catPose('assets/characters/manager/matched-v4/sad.webp',[256,492]),
+      serious:catPose('assets/characters/manager/matched-v4/serious.webp',[256,492]),
+      shy:catPose('assets/characters/manager/matched-v4/shy.webp',[256,492]),
+      surprised:catPose('assets/characters/manager/matched-v4/surprised.webp',[256,492]),
+      tired:catPose('assets/characters/manager/matched-v4/tired.webp',[256,492]),
+      troubled:catPose('assets/characters/manager/matched-v4/troubled.webp',[256,492]),
+      clean_a:catPose('assets/characters/manager/matched-v4/clean_a.webp',[256,492]),
+      clean_b:catPose('assets/characters/manager/matched-v4/clean_b.webp',[256,492]),
+      retort:catPose('assets/characters/manager/matched-v4/troubled.webp',[256,492]),
+      confused:catPose('assets/characters/manager/matched-v4/troubled.webp',[256,492]),
+      scared:catPose('assets/characters/manager/matched-v4/surprised.webp',[256,492]),
+      relieved:catPose('assets/characters/manager/matched-v4/happy.webp',[256,492])
     },actionPoses:{idle:'idle',chat:'talk',clean:'clean'}
   },
   ann: {
@@ -225,7 +225,7 @@ export const CHARACTER_ART = {
 const imageCache = new Map();
 function loadImage(src) {
   if (!imageCache.has(src)) imageCache.set(src,new Promise(resolve=>{
-    const image=new Image();
+    const image=Object.assign(new Image(),{crossOrigin:"anonymous"});
     image.onload=()=>resolve(image);
     image.onerror=()=>{console.warn('Image could not load:',src);resolve(null);};
     image.src=src;
@@ -278,3 +278,4 @@ export function loadCharacterArt(onReady,onSettled,mayPrefetch=()=>true) {
   });
   return Promise.all(initial);
 }
+

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { wrapSpeechText, WorldRenderer, WORLD_WIDTH } from '../src/renderer.js';
+import { wrapSpeechText, WorldRenderer, WORLD_WIDTH, ObservationBubbles } from '../src/renderer.js';
 import { createOuting, homeSpot, sampleJourney } from '../src/movement.js';
 import {exteriorFeet} from '../src/exterior-occlusion.js';
 import { speakerColors } from '../src/speaker-colors.js';
@@ -28,21 +28,32 @@ function findHour(person, pred) {
 
 const pen = { measureText: text => ({ width: Array.from(text).length * 10 }) };
 
-test('observation paints each speaker text and name with their color, including inner voices',()=>{
- const renderer=view('exterior');
- renderer.canvas={};
- for(const tail of [false,true]){
- renderer.speechAnchor=()=>({x:800,y:500,tail,source:''});
- for(const line of [{speaker:'cat'},{speaker:'hostess'},{speaker:'manager'},{speaker:'manager',innerVoice:true},{speaker:'manager',memoryVoice:true}]){
-  const painted=[];
-  const ctx=new Proxy({measureText:pen.measureText,fillText(text){painted.push({text,color:this.fillStyle});}},{get:(target,key)=>key in target?target[key]:()=>{}});
-  renderer.ctx=ctx;renderer.bubbles=[{...line,name:'名前',text:'セリフ'}];
-  renderer.drawSpeech({residents:[]});
-  assert.ok(painted.some(item=>item.text==='セリフ'));
-  assert.ok(painted.some(item=>item.text.includes('名前')));
-  for(const item of painted)assert.equal(item.color,speakerColors(line)[1]);
- }
- }
+test('observation preserves text and live, inner and memory palettes when a card is reused',()=>{
+ const old=globalThis.document;
+ const node=()=>({children:[],dataset:{},attrs:new Map(),style:{setProperty(k,v){this[k]=v;}},hidden:false,offsetWidth:148,offsetHeight:62,
+  append(...items){for(const item of items){item.parentElement=this;this.children.push(item);}},
+  remove(){this.parentElement.children=this.parentElement.children.filter(n=>n!==this);},
+  setAttribute(k,v){this.attrs.set(k,v);},removeAttribute(k){this.attrs.delete(k);}});
+ const box={left:0,top:0,width:390,height:700};
+ const root={...node(),hidden:true,parentElement:{getBoundingClientRect:()=>box}};
+ const canvas={getBoundingClientRect:()=>({...box,top:240,height:219.375})};
+ try{
+  globalThis.document={createElement:node,createElementNS:node,querySelectorAll:()=>[]};
+  const ui=new ObservationBubbles(root,canvas),r=view('interior'),state={residents:[]},name='大家',text='ひと息。\nここだけの話。';
+  r.speechAnchor=()=>({x:980,y:620,tail:true,source:''});
+  for(const line of [{speaker:'cat'},{speaker:'hostess'},{speaker:'manager'},{speaker:'manager',innerVoice:true},{speaker:'manager',memoryVoice:true}]){
+   r.bubbles=[{...line,name,text}];ui.render(state,r,true);
+   const {card}=ui.nodes[0],[light,dark]=speakerColors(line);
+   assert.equal(root.hidden,false);assert.equal(card.dataset.anchor,'speaker');
+   assert.equal(card.children[0].children[0].textContent,name);assert.equal(card.children[1].textContent,text);
+   assert.equal(card.style['--ob-light'],light);assert.equal(card.style['--ob-ink'],dark);
+  }
+  r.speechAnchor=()=>({x:980,y:620,tail:false,source:'廊下から'});ui.render(state,r,true);
+  const {card,tail}=ui.nodes[0];
+  assert.equal(card.dataset.anchor,'offstage');assert.equal(card.dataset.voice,'offstage');
+  assert.equal(card.children[0].children[1].textContent,'廊下から');assert.equal(tail.attrs.get('display'),'none');
+  assert.equal(card.dataset.anchorX,undefined);ui.render(state,r,false);assert.equal(root.hidden,true);
+ }finally{if(old===undefined)delete globalThis.document;else globalThis.document=old;}
 });
 test('speech preserves explicit line breaks and long dialogue without losing characters', () => {
   const text = '今日は準備の日。\n明日からちゃんと片づけるつもりだけど、まずはごはんを食べて、そのあと少し寝る。';
@@ -123,14 +134,14 @@ test('speech outside the screen stays at the exit and does not claim to come fro
   assert.equal(view('interior', true, 201).speechAnchor(onStairs.state, 'cat').source, '階段の声');
 });
 
-test('an exterior view points an indoor voice at that room door', () => {
+test('an exterior view locates an indoor voice at the door without a speaker tail', () => {
   const home = { hour: 17, selected: 101, residents: [{ type: 'cat', room: 101, action: 'idle' }] };
   const renderer = view('exterior');
   const place = renderer.speechAnchor(home, 'cat');
   const pos = sampleJourney(home.residents[0], 17, 'table');
   const door = renderer.projectExterior(218 + 113, 440 - 28, pos);
-  assert.equal(place.tail, true);
-  assert.equal(place.source, '');
+  assert.equal(place.tail, false);
+  assert.equal(place.source, '101号室の声');
   assert.ok(Math.abs(place.x - door.x) < 1);
   assert.ok(Math.abs(place.y - door.y) < 1);
 });

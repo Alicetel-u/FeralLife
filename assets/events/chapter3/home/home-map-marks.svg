@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="238 84 818 490">
+<defs>
+ <linearGradient id="desk" x2="0" y2="1"><stop stop-color="#312831"/><stop offset="1" stop-color="#17191f"/></linearGradient>
+ <linearGradient id="paper" x2="0" y2="1"><stop stop-color="#dfceac"/><stop offset="1" stop-color="#b99c7d"/></linearGradient>
+ <pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse"><path d="M36 0H0V36" fill="none" stroke="#463944" stroke-width="1" opacity=".12"/></pattern>
+</defs>
+<path fill="url(#desk)" d="M0 0H1280V720H0z"/>
+<path fill="#050709" opacity=".52" d="M239 124l813-40 34 534-821 32z"/>
+<g transform="rotate(-3 640 355)">
+ <rect x="231" y="96" width="816" height="530" rx="7" fill="url(#paper)" stroke="#6f5950" stroke-width="4"/>
+ <rect x="251" y="116" width="776" height="490" fill="url(#grid)"/>
+ <path fill="none" stroke="#d8e0d1" stroke-width="47" d="M849 115q-43 77-21 146t-2 180q-25 89-3 160"/>
+ <path fill="none" stroke="#706e72" stroke-width="7" opacity=".58" d="M298 263H882M298 471h686M506 170l-6 365M936 148v402M372 393h405M679 145v419M779 194h179M389 180v371"/>
+ <path fill="none" stroke="#9c8274" stroke-width="4" opacity=".65" d="M297 205h189m-193 97h193m-184 215h180m45-194h133m-137 176h133m34-270h106m-105 226h107m61-150h84m-84 114h75"/>
+ <path fill="#a48a6d" opacity=".72" d="M536 298h77v58h-77zm87 0h44v57h-44zm-85 114h92v25h-92zm-207-65h45v28h-45zm62 67h80v28h-80zm318-98h66v49h-66zm-9 193h43v39h-43zm181-158h48v57h-48z"/>
+ <path fill="none" stroke="#978166" stroke-width="2" opacity=".52" d="M484 98q-4 246 2 525m336-526q5 270 0 530M232 355q407 5 813 0"/>
+ <path fill="#5c4c47" stroke="#382f36" stroke-width="4" d="M606 382v-25l35-24 36 24v25z"/>
+ <path fill="none" stroke="#e5c796" stroke-width="3" d="M633 381v-16h15v16"/>
+ <g fill="none" stroke="#9f4c43" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M628 177l22 20m-1-22-21 24M452 360l21 22m-1-21-21 19M810 360l20 22m-1-21-22 20"/>
+ </g>
+
+ <g font-family="sans-serif" font-size="42" font-weight="700" fill="#31231e" text-anchor="middle">
+  <g><path d="M640 173V148" fill="none" stroke="#8b4d40" stroke-width="4"/><rect x="574" y="110" width="132" height="52" rx="9" fill="#f6e7c7" stroke="#9e7258" stroke-width="3"/><text x="640" y="149">裏道</text></g>
+  <g><path d="M450 370H420" fill="none" stroke="#8b4d40" stroke-width="4"/><rect x="264" y="344" width="164" height="52" rx="9" fill="#f6e7c7" stroke="#9e7258" stroke-width="3"/><text x="346" y="383">交差点</text></g>
+  <g><path d="M831 370H864" fill="none" stroke="#8b4d40" stroke-width="4"/><rect x="858" y="344" width="153" height="52" rx="9" fill="#f6e7c7" stroke="#9e7258" stroke-width="3"/><text x="934" y="383" font-size="33">橋の手前</text></g>
+  <g><rect x="547" y="422" width="190" height="53" rx="9" fill="#f6e7c7" stroke="#9e7258" stroke-width="3"/><text x="642" y="461">けもの荘</text></g>
+ </g>
+</g></svg>

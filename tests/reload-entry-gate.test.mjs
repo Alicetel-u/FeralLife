@@ -35,6 +35,7 @@ test('START is available without poster downloads and unlocks sound only on the 
  const app=readFileSync(new URL('../src/app.js',import.meta.url),'utf8');
  const boot=app.slice(app.indexOf('async function finishBoot(){'),app.indexOf('\nfinishBoot();'));
  let start,shown=0,unlocks=0,world=0;
+ const warmed=[];
  const gate={hidden:true,remove(){this.removed=true;},querySelector:()=>({addEventListener:(type,handler)=>{start=handler;}})};
  const screen={classList:{add(){}},remove(){this.removed=true;}};
  const elements={'entry-gate':gate,'boot-screen':screen};
@@ -42,10 +43,10 @@ test('START is available without poster downloads and unlocks sound only on the 
     requestAnimationFrame:fn=>fn(),setTimeout:fn=>fn(),matchMedia:()=>({matches:true}),
     document:{documentElement:{classList:{remove(){}}},getElementById:id=>elements[id]},
     window:{kemonoBoot:{destroy(){}}},location:{search:''},URLSearchParams,
-    state:{actOne:{}},startWorldArt(){world++;},showGameTitle:()=>shown++,normalBgm:{unlock:()=>{unlocks++;return Promise.resolve();}}};
+    state:{actOne:{}},startWorldArt(){world++;},warmHD2DRoom(room){warmed.push(room);},showGameTitle:()=>shown++,normalBgm:{unlock:()=>{unlocks++;return Promise.resolve();}}};
  vm.createContext(context);vm.runInContext(boot,context);await context.finishBoot();
- assert.equal(screen.removed,true);assert.equal(gate.hidden,false);assert.equal(shown,0);assert.equal(unlocks,0);
- start();assert.equal(shown,1);assert.equal(unlocks,1);assert.equal(world,0);
+ assert.equal(screen.removed,true);assert.equal(gate.hidden,false);assert.equal(shown,0);assert.equal(unlocks,0);assert.deepEqual(warmed,[]);
+ start();assert.equal(shown,1);assert.equal(unlocks,1);assert.equal(world,0);assert.deepEqual(warmed,[101]);
 });
 
 function artHarness(){
@@ -60,7 +61,7 @@ function artHarness(){
 test('title city and Moku load before side portraits; one bad image never prevents the others',async()=>{
  const {ctx,poster,stores}=artHarness();
  ctx.mountTitleArt(poster);
- assert.deepEqual(stores.map(x=>x.src),['assets/apartments.png',undefined,undefined,'moku.png']);
+ assert.deepEqual(stores.map(x=>x.src),['assets/apartments.compact.webp',undefined,undefined,'moku.png']);
  assert.equal(stores[0].fetchPriority,'high');
  stores[0].handlers.error();stores[3].handlers.load();
  await new Promise(resolve=>setImmediate(resolve));

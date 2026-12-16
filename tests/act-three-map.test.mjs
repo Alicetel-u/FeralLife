@@ -114,7 +114,7 @@ test('crossing and explosion action beats hide portraits without altering their 
 test('only the Act III map uses the rifle landlord; ordinary observation keeps the matched idle',()=>{
  const source=ACT_THREE_MAP_CAST.find(c=>c.id==='manager').image;
  assert.equal(source,'assets/characters/manager/matched-v3/map-rifle.png');
- assert.equal(CHARACTER_ART.manager.src,'assets/characters/manager/matched-v3/idle.png');
+ assert.equal(CHARACTER_ART.manager.src,'assets/characters/manager/matched-v4/idle.webp');
  const png=readFileSync(source);assert.equal(png.readUInt32BE(16),512);assert.equal(png.readUInt32BE(20),512);assert.equal(png[25],6);
  const registration=JSON.parse(readFileSync('assets/characters/manager/matched-v3/map-rifle.json','utf8'));assert.deepEqual(registration.origin,[256,492]);assert.equal(registration.standingBodyHeight,455);
  const mapSource=readFileSync(new URL('../src/act-three-map.js',import.meta.url),'utf8');

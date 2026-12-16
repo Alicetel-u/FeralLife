@@ -1,15 +1,16 @@
 import {actTwoObservationPosition} from './act-two-observation.js';
 import {ACTIONS} from './simulation.js';
 import {sampleJourney} from './movement.js';
-// Presentation-only caretaker. Never a tenant, a needs simulation or a save mutation.
+
 export function managerReaction(line){
  if(!line)return 'idle';
  const emotion=line.emotion,text=line.text||'';
- if(emotion==='surprised'||/燃えて|燃える|危ね|危ない|なんだって|えっ|は！？/.test(text))return 'surprised';
- if(emotion==='happy'||/ありがとう|ありがとな|よかった|助かった|生き残|守れた/.test(text))return 'happy';
- if(emotion==='sad'||/俺のせい|俺が悪|やっちま|申し訳|すまな/.test(text))return 'sad';
- if(emotion==='tired'||/はぁ|ため息|ったく|やれやれ|結局、俺/.test(text))return 'retort';
- if(emotion==='angry')return 'angry';
+ if(['surprised','happy','sad','angry','serious','tired','shy','troubled','scared','relieved'].includes(emotion))return emotion;
+ if(/先に行け|下がってろ|火を消|今すぐ|危な|危ね|逃げろ/.test(text))return 'serious';
+ if(/なんだって|^えっ|は！？|燃えて(?:いる|ん|る)/.test(text))return 'surprised';
+ if(/俺のせい|俺が悪|やっちま|申し訳|すまな/.test(text))return 'sad';
+ if(/はぁ|ため息|ったく|やれやれ|結局、俺/.test(text))return 'tired';
+ if(/^(?:……)?(?:ありがとう|ありがとな|よかった|助かった)[。！!]*$/.test(text))return 'happy';
  if(/消せよ|なんだよ|誰のせい|なんで俺|じゃねぇか|するな|すんな|だろ、それ|問題にするな|寝てん/.test(text))return 'retort';
  return 'idle';
 }

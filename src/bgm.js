@@ -1,3 +1,5 @@
+import {ACT_ONE_EVENTS} from "./act-one.js";
+
 export const ACT_THREE_BGM_SRC = 'assets/audio/survival-tombs.mp3';
 // Third-act exploration and the upcoming convenience-store encounter.
 export const ACT_THREE_MAP_BGM_SRC = 'assets/audio/act3-map.mp3';
@@ -81,8 +83,18 @@ function jazzLoopTrack(fallback,clipUrl){
     }).catch(enterNative).finally(()=>{if(token===ticket)pending=null;});
     return pending;
   }
+  function preload(){
+    if(nativeMode){
+      fallback.preload='auto';
+      if(fallback.paused&&!fallback.currentTime)try{fallback.load();}catch{}
+      return;
+    }
+    // Pre-decode during the preceding scene once the audio context exists.
+    // Fetch alone would leave decoding on the first audible transition.
+    return context?decoded():load();
+  }
   return {
-    prime,load,play,pause,
+    prime,load:preload,play,pause,
     get paused(){return nativeMode?fallback.paused:!node&&!pending;},
     get ended(){return nativeMode?fallback.ended:false;},
     get currentTime(){return nativeMode?fallback.currentTime:now();},
@@ -101,7 +113,7 @@ function prepare(audio) {
 
 function bgmTrack(provided,src){
   if(provided)return prepare(provided);
-  const audio=prepare(new Audio());
+  const audio=prepare(Object.assign(new Audio(),{crossOrigin:"anonymous"}));
   audio.src=src;
   return audio;
 }
@@ -123,14 +135,14 @@ export function firstActMokuDialogueTheme(event,actOne) {
 }
 
 // The first ashtray retry is one musical sequence. No save or branch rules change.
-export function protectMokuMusicCue(state,event,{title=false,choices=false,decisionLine=false,ashAvoidance=false}={}){
+export function protectMokuMusicCue(state,event,{title=false,ashAvoidance=false}={}){
   if(title)return 'protectMoku';
   const a=state?.actOne;
   if(!a||(a.chapter||1)!==1||a.attempt<2)return null;
-  if((choices||decisionLine)&&a.status==='playing'&&event?.actScene==='ash'&&a.pending?.scene==='ash'&&a.pending.eventId===event.id)return 'protectMoku';
+  if(a.status==='playing'&&event?.actScene==='ash'&&a.pending?.scene==='ash'&&a.pending.eventId===event.id)return 'protectMoku';
   if(event?.actScene!=='reply')return null;
-  // A committed wrong answer has its own cue, not a continuation of the jazz.
-  if(a.status==='bad'&&a.failure?.startsWith('ash-'))return 'bad';
+  // Keep the retry cue through the reply; the BAD END scene owns its own cue.
+  if(a.status==='bad'&&ACT_ONE_EVENTS.ash.choices.some(choice=>choice.bad===a.failure&&event.title==='返事：'+choice.label))return 'protectMoku';
   return a.status==='playing'&&ashAvoidance?'protectMoku':null;
 }
 
@@ -179,7 +191,14 @@ export function createNormalBgm(normalAudio, troubleAudio, badAudio, titleAudio,
     // Keep the user's BGM slider unchanged; reduce only the actual playback level on phones.
     const mobile = globalThis.matchMedia?.('(pointer: coarse) and (max-width: 950px)')?.matches === true;
     const level = volume * (mobile ? 0.3 : 1);
-    for(const audio of Object.values(tracks)) audio.volume = level;
+    for(const [name,audio] of Object.entries(tracks))if(name!=='protectMoku')audio.volume=level;
+    // On phones, give this cue the slider level without the general mobile cut.
+    // Preserve louder native-reference levels and leave other cues as they are.
+    const screen=globalThis.screen;
+    const phone=mobile||(globalThis.navigator?.maxTouchPoints>0&&screen&&Math.min(screen.width,screen.height)<=600);
+    const referenceLevel=tracks.normal.volume;
+    const reference=Number.isFinite(referenceLevel)?referenceLevel:level;
+    tracks.protectMoku.volume=volume===0?0:Math.max(reference,phone?volume:0);
   };
   syncLevel();
   let suppressed = false;
@@ -228,15 +247,21 @@ export function createNormalBgm(normalAudio, troubleAudio, badAudio, titleAudio,
       return false;
     }
     // If the opening file cannot play, keep the title theme instead of silence.
-    const active = cue === 'opening' && openingUnavailable ? tracks.title : tracks[cue];
+    const requestedCue=cue;
+    const active = requestedCue === 'opening' && openingUnavailable ? tracks.title : tracks[requestedCue];
     for (const audio of Object.values(tracks)) if (audio !== active) audio.pause();
     if (!unlocked || !enabled || volume === 0 || suppressed) { active.pause(); return false; }
     warm(cue==='opening'&&openingUnavailable?'title':cue);
     if (active.ended && cue === 'clock') return true;
     if (!active.paused) return true;
     try { await active.play(); return true; }
-    catch {
-      if(cue === 'opening' && !openingUnavailable){openingUnavailable = true;return sync();}
+    catch(error) {
+      // A tap may pause a still-loading cue to show the next scene. Its
+      // rejection does not mean the new opening cue is unavailable.
+      if(requestedCue==='opening'&&cue===requestedCue&&active===tracks.opening&&!openingUnavailable&&
+        error?.name!=='AbortError'&&error?.name!=='NotAllowedError'){
+        openingUnavailable=true;return sync();
+      }
       return false;
     }
   };
@@ -262,3 +287,4 @@ export function createNormalBgm(normalAudio, troubleAudio, badAudio, titleAudio,
     },
   };
 }
+

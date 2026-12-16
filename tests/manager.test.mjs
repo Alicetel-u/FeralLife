@@ -20,12 +20,20 @@ test('outdoor encounters stop the broom and put the caretaker beside the visitor
  assert.equal(managerFrame(target,1),'retort');
 });
 test('reactions distinguish joy, annoyance, regret, surprise and comic exasperation',()=>{
- for(const [line,pose] of [[{emotion:'happy'},'happy'],[{emotion:'angry'},'angry'],[{text:'俺のせいだ……。'},'sad'],[{text:'燃えてんじゃねぇか！！'},'surprised'],[{text:'なんで俺が決めるんだよ……。'},'retort'],[{text:'おはよう！'},'idle']])assert.equal(managerReaction(line),pose);
+ for(const [line,pose] of [[{emotion:'happy'},'happy'],[{emotion:'angry'},'angry'],[{text:'俺のせいだ……。'},'sad'],[{text:'……って、おい！！ 燃えてんじゃねぇか！！'},'surprised'],[{text:'今すぐ火を消せ。'},'serious'],[{emotion:'tired',text:'燃えてんじゃねぇか！！'},'tired'],[{text:'なんで俺が決めるんだよ……。'},'retort'],[{text:'おはよう！'},'idle']])assert.equal(managerReaction(line),pose);
 });
 test('every approved caretaker pose ships at one foot origin, with distinct walk frames',async()=>{
  const art=CHARACTER_ART.manager;assert.ok(art.origin[0]>0&&art.origin[1]<=512);assert.ok(art.displayHeight>0);
  const frames=await Promise.all([art.src,...Object.values(art.poses).map(p=>p.src)].map(path=>readFile(path)));
- for(const frame of frames){assert.equal(frame.readUInt32BE(16),512);assert.equal(frame.readUInt32BE(20),512);assert.equal(frame[25],6);}
+ for(const frame of frames){
+  if(frame.toString('ascii',0,4)==='RIFF'){
+   assert.equal(frame.toString('ascii',8,16),'WEBPVP8X');assert.ok(frame[20]&0x10);
+   assert.equal(frame.readUIntLE(24,3)+1,512);assert.equal(frame.readUIntLE(27,3)+1,512);
+  }else{
+   assert.equal(frame.subarray(1,4).toString(),'PNG');
+   assert.equal(frame.readUInt32BE(16),512);assert.equal(frame.readUInt32BE(20),512);assert.equal(frame[25],6);
+  }
+ }
  for(const [a,b] of [['walk_a','walk_b']])assert.notDeepEqual(await readFile(art.poses[a].src),await readFile(art.poses[b].src));
 });
 test('landlord speech keeps all listener portraits without showing a landlord portrait',()=>{
@@ -90,17 +98,18 @@ test('landlord sprite is covered by clipped foreground with matching night tint'
 
 test('all observation poses use the matched master and a fixed pivot without legacy daily art',async()=>{
  const art=CHARACTER_ART.manager;
- assert.ok(art.src.includes('/matched-v3/'));assert.equal(art.portraitSrc,art.src);
- const metadata=JSON.parse(await readFile('assets/characters/manager/matched-v3/asset.json','utf8'));
+ assert.ok(art.src.includes('/matched-v4/'));assert.equal(art.portraitSrc,art.src);
+ assert.deepEqual(art.origin,[256,492]);
  for(const [name,pose] of Object.entries(art.poses)){
   if(name.startsWith('battle_'))continue;
-  assert.ok(pose.src.includes('/matched-v3/'),name);
+  assert.ok(pose.src.includes('/matched-v4/'),name);
   assert.deepEqual(pose.origin,[256,492],name);
  }
- assert.ok(Math.abs(art.displayHeight*metadata.standingBodyHeight/512-44)<1e-6);
+ assert.ok(Math.abs(art.displayHeight*455/512-44)<1e-6);
  assert.notDeepEqual(await readFile(art.poses.clean_a.src),await readFile(art.poses.clean_b.src));
  const walk=['walk_a','walk_pass_a','walk_b','walk_pass_b'];
- assert.equal(new Set(walk.map(name=>metadata.poses[name].packagingScale)).size,1,'entire gait has one source scale');
+ const gait=await Promise.all(walk.map(name=>readFile(art.poses[name].src)));
+ assert.equal(new Set(gait.map(frame=>frame.toString('base64'))).size,4,'all four gait phases draw different frames');
  assert.equal(new Set(walk.map(name=>art.poses[name].src)).size,4);
 });
 

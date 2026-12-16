@@ -1,4 +1,4 @@
-// Dialogue recordings keyed by the existing conversation player.
+
 export const VOICE_MANIFEST = {
   "[\"mob-stalker\",\"男「……あ？」\",\"mob-dialogue\",false]": {
     "file": "assets/voices/28a37c289fbd6dba7dace4eedc8b3cac6e85acd2b2e803233db42ef24b21e429.mob-v1.mp3",
@@ -534,7 +534,7 @@ export const VOICE_MANIFEST = {
     }
   },
   "[\"manager\",\"うわっくっせぇ！！煙だらけじゃねーか！\",\"retort\",false]": {
-    "file": "assets/voices/d97ea5ae8cadfbd4046ae2f3d67e874627fd8d269b59120fec28255f91be8ced.manager-e.mp3",
+    "file": "assets/voices/d97ea5ae8cadfbd4046ae2f3d67e874627fd8d269b59120fec28255f91be8ced.manager-e-notch.mp3",
     "hash": "e5913629e34f6c5378d07ab24877baf0fe049d1fe1f67850bd1fede2a78f034d",
     "source": "act1/opening:2",
     "speaker": "manager",
@@ -14230,13 +14230,13 @@ export const VOICE_MANIFEST = {
     }
   },
   "[\"manager\",\"モク、ルナ。裏から行け\",\"act3-urgent\",false]": {
-    "file": "assets/voices/8bbcdfdb985c62097d6c85a3711a5176f0fcdb819c29113f4f0339efb4ac41c3.mp3",
+    "file": "assets/voices/8bbcdfdb985c62097d6c85a3711a5176f0fcdb819c29113f4f0339efb4ac41c3.acting-v1.mp3",
     "hash": "8bbcdfdb985c62097d6c85a3711a5176f0fcdb819c29113f4f0339efb4ac41c3",
     "source": "act3/film/escape:0",
     "speaker": "manager",
     "text": "モク、ルナ。裏から行け",
     "performance": "act3-urgent",
-    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "deliveryProfile": "irodori-cpu-v0.1.1:f32-40:approved-reference:act3-acting-v1",
     "model": "irodori-tts-v5",
     "audioMastering": {
       "integratedLUFS": -18,
@@ -14268,13 +14268,13 @@ export const VOICE_MANIFEST = {
     }
   },
   "[\"manager\",\"俺が止める\",\"act3-urgent\",false]": {
-    "file": "assets/voices/d45c04160fbbccbe375c678c2a7f21856b94298bfefa8e2c9be906d1967a2f70.mp3",
+    "file": "assets/voices/d45c04160fbbccbe375c678c2a7f21856b94298bfefa8e2c9be906d1967a2f70.acting-v1.mp3",
     "hash": "d45c04160fbbccbe375c678c2a7f21856b94298bfefa8e2c9be906d1967a2f70",
     "source": "act3/film/escape:2",
     "speaker": "manager",
     "text": "俺が止める",
     "performance": "act3-urgent",
-    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "deliveryProfile": "irodori-cpu-v0.1.1:f32-40:approved-reference:act3-acting-v1",
     "model": "irodori-tts-v5",
     "audioMastering": {
       "integratedLUFS": -18,
@@ -14306,13 +14306,13 @@ export const VOICE_MANIFEST = {
     }
   },
   "[\"manager\",\"いいから行け！！\",\"act3-urgent\",false]": {
-    "file": "assets/voices/a8966d085773734e666c02b52302f32bf9b64be5a9b34a28e41300780a55edad.mp3",
+    "file": "assets/voices/a8966d085773734e666c02b52302f32bf9b64be5a9b34a28e41300780a55edad.acting-v1.mp3",
     "hash": "a8966d085773734e666c02b52302f32bf9b64be5a9b34a28e41300780a55edad",
     "source": "act3/film/escape:4",
     "speaker": "manager",
     "text": "いいから行け！！",
     "performance": "act3-urgent",
-    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "deliveryProfile": "irodori-cpu-v0.1.1:f32-40:approved-reference:act3-acting-v1",
     "model": "irodori-tts-v5",
     "audioMastering": {
       "integratedLUFS": -18,
@@ -15204,13 +15204,13 @@ export const VOICE_MANIFEST = {
     }
   },
   "[\"rabbit\",\"ぞ、ゾンビじゃない……？\",\"act3-mimi-afraid\",false]": {
-    "file": "assets/voices/89fe5ef1e45e8d1d5c696ac61d0828bff361678fa098d5477fc0796c7b8ecd90.mp3",
+    "file": "assets/voices/89fe5ef1e45e8d1d5c696ac61d0828bff361678fa098d5477fc0796c7b8ecd90.acting-v1.mp3",
     "hash": "89fe5ef1e45e8d1d5c696ac61d0828bff361678fa098d5477fc0796c7b8ecd90",
     "source": "act3/map/store:12",
     "speaker": "rabbit",
     "text": "ぞ、ゾンビじゃない……？",
     "performance": "act3-mimi-afraid",
-    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "deliveryProfile": "irodori-cpu-v0.1.1:f32-40:approved-reference:act3-acting-v1",
     "model": "irodori-tts-v5",
     "audioMastering": {
       "integratedLUFS": -18,
@@ -15544,13 +15544,13 @@ export const VOICE_MANIFEST = {
     }
   },
   "[\"rabbit\",\"アパート……？\",\"act3-mimi\",false]": {
-    "file": "assets/voices/3c02c2a3d1a9d995268fba7e071f2834c6dfb5ed0e3736554bf572ed49607636.mp3",
+    "file": "assets/voices/3c02c2a3d1a9d995268fba7e071f2834c6dfb5ed0e3736554bf572ed49607636.acting-v1.mp3",
     "hash": "3c02c2a3d1a9d995268fba7e071f2834c6dfb5ed0e3736554bf572ed49607636",
     "source": "act3/map/store:32",
     "speaker": "rabbit",
     "text": "アパート……？",
     "performance": "act3-mimi",
-    "deliveryProfile": "irodori-cpu-v0.1.1:q8_0-int8-32",
+    "deliveryProfile": "irodori-cpu-v0.1.1:f32-40:approved-reference:act3-acting-v1",
     "model": "irodori-tts-v5",
     "audioMastering": {
       "integratedLUFS": -18,
@@ -17105,5 +17105,205 @@ export const VOICE_MANIFEST = {
       "masteredForTrial": true,
       "durationSeconds": 5.746939
     }
+  },
+  "[\"hostess\",\"ミミちゃん、何かあったら呼んで。無理に階段を下りないでね。\",\"act3-home-reframe\",false]": {
+    "file": "assets/voices/f0b4147e8740383480edaa4e09f8678d2d8b758bd245d319c7a4b584195e483c.mp3",
+    "hash": "f0b4147e8740383480edaa4e09f8678d2d8b758bd245d319c7a4b584195e483c",
+    "source": "act3/home/mimi-room:1",
+    "speaker": "hostess",
+    "text": "ミミちゃん、何かあったら呼んで。無理に階段を下りないでね。",
+    "performance": "act3-home-reframe",
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:f32-40:existing-reference:act3-home-reframe"
+  },
+  "[\"rabbit\",\"うん。……大家さん、まだ外にいるのかな。\",\"act3-home-reframe\",false]": {
+    "file": "assets/voices/da070e39a826bc572db5b3752aa6ab10f4ef96d4e1f3597413f25dde80e3e712.mp3",
+    "hash": "da070e39a826bc572db5b3752aa6ab10f4ef96d4e1f3597413f25dde80e3e712",
+    "source": "act3/home/mimi-room:2",
+    "speaker": "rabbit",
+    "text": "うん。……大家さん、まだ外にいるのかな。",
+    "performance": "act3-home-reframe",
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:f32-40:existing-reference:act3-home-reframe"
+  },
+  "[\"rabbit\",\"……今、普通に立った。\",\"act3-home-reframe\",false]": {
+    "file": "assets/voices/1962bbef5da24f495dd43d9bf5f7647a366054f8a59eaf55a5d5f3303fc310fe.mp3",
+    "hash": "1962bbef5da24f495dd43d9bf5f7647a366054f8a59eaf55a5d5f3303fc310fe",
+    "source": "act3/home/crossing-in:1",
+    "speaker": "rabbit",
+    "text": "……今、普通に立った。",
+    "performance": "act3-home-reframe",
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:f32-40:existing-reference:act3-home-reframe"
+  },
+  "[\"rabbit\",\"大家さん、上に来て！ ゾンビみたいだった人が、こっちに一歩来たら普通に立ったの。裏道でも、別の人が！\",\"act3-home-reframe\",false]": {
+    "file": "assets/voices/4eeec5930761c2aa663f602e4ca8c77488da47163aaced4a31b1936a5999018d.mp3",
+    "hash": "4eeec5930761c2aa663f602e4ca8c77488da47163aaced4a31b1936a5999018d",
+    "source": "act3/home/mimi-call:0",
+    "speaker": "rabbit",
+    "text": "大家さん、上に来て！ ゾンビみたいだった人が、こっちに一歩来たら普通に立ったの。裏道でも、別の人が！",
+    "performance": "act3-home-reframe",
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:f32-40:existing-reference:act3-home-reframe"
+  },
+  "[\"rabbit\",\"道はばらばらなのに……けもの荘が真ん中だ。\",\"act3-home-reframe\",false]": {
+    "file": "assets/voices/ea846cd4fb1bbad010d03f1b01416ea6f25aac19a5d8db5558220f968b1f2bd0.mp3",
+    "hash": "ea846cd4fb1bbad010d03f1b01416ea6f25aac19a5d8db5558220f968b1f2bd0",
+    "source": "act3/home/map-center:1",
+    "speaker": "rabbit",
+    "text": "道はばらばらなのに……けもの荘が真ん中だ。",
+    "performance": "act3-home-reframe",
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:f32-40:existing-reference:act3-home-reframe"
+  },
+  "[\"hostess\",\"じゃあ、この建物に何かあるのかな？\",\"act3-home-reframe\",false]": {
+    "file": "assets/voices/85ed16f27a6088d1fc25bd1718049fc48d3a7e47ed0a613ffde4f354b2c7fdf0.mp3",
+    "hash": "85ed16f27a6088d1fc25bd1718049fc48d3a7e47ed0a613ffde4f354b2c7fdf0",
+    "source": "act3/home/map-center:2",
+    "speaker": "hostess",
+    "text": "じゃあ、この建物に何かあるのかな？",
+    "performance": "act3-home-reframe",
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:f32-40:existing-reference:act3-home-reframe"
+  },
+  "[\"manager\",\"そこはまだわからない。モク、前の大家はここで何かしてなかったか？\",\"act3-home-reframe\",false]": {
+    "file": "assets/voices/a6006d303d6578fec31f10fcc85acac8e0c4b1063663f4fdf79a02e8c1123023.mp3",
+    "hash": "a6006d303d6578fec31f10fcc85acac8e0c4b1063663f4fdf79a02e8c1123023",
+    "source": "act3/home/map-center:3",
+    "speaker": "manager",
+    "text": "そこはまだわからない。モク、前の大家はここで何かしてなかったか？",
+    "performance": "act3-home-reframe",
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:f32-40:existing-reference:act3-home-reframe"
+  },
+  "[\"cat\",\"よく夜中に裏の物置へ入って、朝まで出てこなかったニャ。狭いとこが好きな変態かと思ってたニャ。\",\"act3-home-reframe\",false]": {
+    "file": "assets/voices/2f8d53bf1a6039b5ba3c0e9c564233aa32e376f2f12aa00e1c91035af3ae440f.mp3",
+    "hash": "2f8d53bf1a6039b5ba3c0e9c564233aa32e376f2f12aa00e1c91035af3ae440f",
+    "source": "act3/home/map-center:4",
+    "speaker": "cat",
+    "text": "よく夜中に裏の物置へ入って、朝まで出てこなかったニャ。狭いとこが好きな変態かと思ってたニャ。",
+    "performance": "act3-home-reframe",
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:f32-40:existing-reference:act3-home-reframe"
+  },
+  "[\"manager\",\"いや、絶対なかったぞ！ ここの荷物を全部どかしたときは、ただの床だった。\",\"act3-home-reframe\",false]": {
+    "file": "assets/voices/23be2c5258cfa7104c23b5ee9568b5b85f1fb82af62a39be77e3b7ddca4056f1.mp3",
+    "hash": "23be2c5258cfa7104c23b5ee9568b5b85f1fb82af62a39be77e3b7ddca4056f1",
+    "source": "act3/home/basement-hatch:1",
+    "speaker": "manager",
+    "text": "いや、絶対なかったぞ！ ここの荷物を全部どかしたときは、ただの床だった。",
+    "performance": "act3-home-reframe",
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:f32-40:existing-reference:act3-home-reframe"
+  },
+  "[\"manager\",\"俺が先に降りる。足元を照らすから、一段ずつな。\",\"act3-home-reframe\",false]": {
+    "file": "assets/voices/04540a4721f89016e0dab1dd54bf4066a38a642a829474a28de2b12fce90efe1.mp3",
+    "hash": "04540a4721f89016e0dab1dd54bf4066a38a642a829474a28de2b12fce90efe1",
+    "source": "act3/home/basement-stairs:0",
+    "speaker": "manager",
+    "text": "俺が先に降りる。足元を照らすから、一段ずつな。",
+    "performance": "act3-home-reframe",
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:f32-40:existing-reference:act3-home-reframe"
+  },
+  "[\"manager\",\"……元大家も、時間を巻き戻してたのか。\",\"act3-home-reframe\",false]": {
+    "file": "assets/voices/586508b54ed8b4386b66ea6d147270a3af557d54864aa35842f911b2ec866f5f.mp3",
+    "hash": "586508b54ed8b4386b66ea6d147270a3af557d54864aa35842f911b2ec866f5f",
+    "source": "act3/home/basement-journal:3",
+    "speaker": "manager",
+    "text": "……元大家も、時間を巻き戻してたのか。",
+    "performance": "act3-home-reframe",
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:f32-40:existing-reference:act3-home-reframe"
+  },
+  "[\"rabbit\",\"私が見たのと同じ。向こうにいると変になるけど、こっちに戻ると違った。\",\"act3-home-reframe\",false]": {
+    "file": "assets/voices/46aac4e7ee17000c25c66b153a99154078c765cfe7da0a74560325c42ff42dcc.mp3",
+    "hash": "46aac4e7ee17000c25c66b153a99154078c765cfe7da0a74560325c42ff42dcc",
+    "source": "act3/home/finale-journal:1",
+    "speaker": "rabbit",
+    "text": "私が見たのと同じ。向こうにいると変になるけど、こっちに戻ると違った。",
+    "performance": "act3-home-reframe",
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:f32-40:existing-reference:act3-home-reframe"
+  },
+  "[\"manager\",\"死体が起き上がったんじゃない。消えた未来で起きた死が、今を生きてる人に入り込んだんだ。\",\"act3-home-reframe\",false]": {
+    "file": "assets/voices/39156c9463a34c548757e4f4e51f7b3d158b6243608d00ab70f3448d4b8608b5.mp3",
+    "hash": "39156c9463a34c548757e4f4e51f7b3d158b6243608d00ab70f3448d4b8608b5",
+    "source": "act3/home/finale-realization:1",
+    "speaker": "manager",
+    "text": "死体が起き上がったんじゃない。消えた未来で起きた死が、今を生きてる人に入り込んだんだ。",
+    "performance": "act3-home-reframe",
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:f32-40:existing-reference:act3-home-reframe"
+  },
+  "[\"manager\",\"境目の外では、その影響が強く出る。境目そのものが、誰でも殺すわけじゃない。\",\"act3-home-reframe\",false]": {
+    "file": "assets/voices/3c728b4d8c19c00f7e0f44984bb78136825a9bfb41517086fe37b4525ece329a.mp3",
+    "hash": "3c728b4d8c19c00f7e0f44984bb78136825a9bfb41517086fe37b4525ece329a",
+    "source": "act3/home/finale-realization:2",
+    "speaker": "manager",
+    "text": "境目の外では、その影響が強く出る。境目そのものが、誰でも殺すわけじゃない。",
+    "performance": "act3-home-reframe",
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:f32-40:existing-reference:act3-home-reframe"
+  },
+  "[\"manager\",\"上に戻ろう。二人を待たせてる。\",\"act3-home-reframe\",false]": {
+    "file": "assets/voices/b5fb5fd533b08a8db00a2c0b9935a4eefe204c758cfe215e6a767c92de5133e3.mp3",
+    "hash": "b5fb5fd533b08a8db00a2c0b9935a4eefe204c758cfe215e6a767c92de5133e3",
+    "source": "act3/home/basement-question:1",
+    "speaker": "manager",
+    "text": "上に戻ろう。二人を待たせてる。",
+    "performance": "act3-home-reframe",
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:f32-40:existing-reference:act3-home-reframe"
+  },
+  "[\"hostess\",\"他の道から、街の外に出られそう？\",\"act3-home-reframe\",false]": {
+    "file": "assets/voices/79a9089d1137dd88e1badd180f47e0c933468e057062d8b4e4bfd3bb6fc4bfdb.mp3",
+    "hash": "79a9089d1137dd88e1badd180f47e0c933468e057062d8b4e4bfd3bb6fc4bfdb",
+    "source": "act3/home/finale-window-hall:0",
+    "speaker": "hostess",
+    "text": "他の道から、街の外に出られそう？",
+    "performance": "act3-home-reframe",
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:f32-40:existing-reference:act3-home-reframe"
+  },
+  "[\"manager\",\"橋だけ避けてもダメだ。今夜は境目を越えない。何が起きるか、ここから四人で確かめよう。\",\"act3-home-reframe\",false]": {
+    "file": "assets/voices/48f807653e195937a126df0ea89d40355ca262275c427924f543a3751f01b7fa.mp3",
+    "hash": "48f807653e195937a126df0ea89d40355ca262275c427924f543a3751f01b7fa",
+    "source": "act3/home/finale-window-hall:1",
+    "speaker": "manager",
+    "text": "橋だけ避けてもダメだ。今夜は境目を越えない。何が起きるか、ここから四人で確かめよう。",
+    "performance": "act3-home-reframe",
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:f32-40:existing-reference:act3-home-reframe"
+  },
+  "[\"cat\",\"反対の窓はモクが見るニャ。……大家、今度は一人で行くなよ。\",\"act3-home-reframe\",false]": {
+    "file": "assets/voices/878002fa36eaf284f7df1d06f6d4dad0c8c32e4142da91c40ac5e5b4f09ca36f.mp3",
+    "hash": "878002fa36eaf284f7df1d06f6d4dad0c8c32e4142da91c40ac5e5b4f09ca36f",
+    "source": "act3/home/finale-window-hall:2",
+    "speaker": "cat",
+    "text": "反対の窓はモクが見るニャ。……大家、今度は一人で行くなよ。",
+    "performance": "act3-home-reframe",
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:f32-40:existing-reference:act3-home-reframe"
+  },
+  "[\"hostess\",\"何か見えたらすぐ呼ぼう。私も見るから。\",\"act3-home-reframe\",false]": {
+    "file": "assets/voices/7ab51124d7ec15eb1ad01be4be9568205ea49b088208de6c15d539d02ee11960.mp3",
+    "hash": "7ab51124d7ec15eb1ad01be4be9568205ea49b088208de6c15d539d02ee11960",
+    "source": "act3/home/finale-window-hall:3",
+    "speaker": "hostess",
+    "text": "何か見えたらすぐ呼ぼう。私も見るから。",
+    "performance": "act3-home-reframe",
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:f32-40:existing-reference:act3-home-reframe"
+  },
+  "[\"rabbit\",\"……戻った。みんな、見て。\",\"act3-home-reframe\",false]": {
+    "file": "assets/voices/060d1ae4ff4add25aace9bb24dfe446b530595bc4f3ac9461f5e2143fe69ad7d.mp3",
+    "hash": "060d1ae4ff4add25aace9bb24dfe446b530595bc4f3ac9461f5e2143fe69ad7d",
+    "source": "act3/home/finale-street:1",
+    "speaker": "rabbit",
+    "text": "……戻った。みんな、見て。",
+    "performance": "act3-home-reframe",
+    "model": "irodori-tts-v5",
+    "deliveryProfile": "irodori-cpu-v0.1.1:f32-40:existing-reference:act3-home-reframe"
   }
 };

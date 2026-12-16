@@ -1,5 +1,6 @@
 import {OBSERVATION_CHARACTER_SIZE} from './room-layouts.js';
 import {homeSpot} from './movement.js';
+
 export const FOUR_KINGS_START=80;
 export const FOUR_KINGS_IDS=['luna-four-kings-notice','luna-four-kings-support','luna-four-kings-message','luna-four-kings-reply'];
 const kingsLine=(speaker,text,delivery='bright',emotion='happy',extra={})=>({speaker,name:{manager:'大家',cat:'モク',hostess:'ルナ'}[speaker],text,emotion,voicePerformance:'four-kings-'+delivery,...(speaker==='hostess'?{miniEmotion:{tease:'charm',confess:'shy',surprise:'confused',bright:'relieved',laugh:'laughing'}[delivery]}:speaker==='cat'?{miniEmotion:delivery==='moku-proud'?'laughing':'exasperated'}:{}),...extra});
@@ -92,13 +93,13 @@ export function fourKingsPosition(state,type,{reduced=false}={}){
  let p={...KINGS_ROOM[type],moving:false,walkDistance:0},height=OBSERVATION_CHARACTER_SIZE.interior,pose='chat',action='chat',props=[],visible=true,lockPose=false;
  if(stage===0){
   if(type==='hostess')props=[{kind:'phone',x:22,y:-53}];
-  if(type==='manager')pose=[9,12,14,18].includes(index)?'retort':'talk';
+  if(type==='manager')pose=f.active?({2:'serious',5:'serious',7:'surprised',9:'retort',12:'retort',14:'retort',16:'serious',18:'angry'}[index]||'idle'):'idle';
  }
  if(stage===1){
   if(type==='manager'){
    if(index<4)p={...KINGS_ROOM.manager,moving:false,walkDistance:0};
    else {p=kingsMove([KINGS_ROOM.manager,KINGS_HALL.manager,kingsPoint(777,440,'hall',103),kingsPoint(815,513,'street',null),kingsPoint(1040,513,'street',null)],index===4?elapsed:4,2.8,{reduced});visible=p.x<1030;}
-   pose='talk';
+   pose=f.active?(index===0?'tired':index===2?'serious':'idle'):'idle';
   }else if(index>=4){
    p=type==='cat'?kingsMove([KINGS_ROOM.cat,kingsPoint(513,440,'hall'),KINGS_HALL.cat],index===4?elapsed:2,.45,{reduced}):kingsMove([KINGS_ROOM.hostess,kingsPoint(513),KINGS_HALL.hostess],index===4?elapsed:2,.5,{delay:.45,reduced});
    if(index===10){
@@ -139,3 +140,5 @@ export function playFourKingsNotice(line,key,context,volume){
  for(const [offset,hz] of [[0,880],[.13,1174]]){const o=context.createOscillator(),g=context.createGain();o.type='sine';o.frequency.value=hz;g.gain.setValueAtTime(0,now+offset);g.gain.linearRampToValueAtTime(Math.min(.12,volume*.12),now+offset+.012);g.gain.exponentialRampToValueAtTime(.001,now+offset+.11);o.connect(g);g.connect(context.destination);o.start(now+offset);o.stop(now+offset+.12);o.onended=()=>{o.disconnect();g.disconnect();};}
  return true;
 }
+
+

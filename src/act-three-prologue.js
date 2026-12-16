@@ -1,5 +1,6 @@
 import {chapterDialogueControlsHTML,createChapterDialogueControls} from './dialogue-controls.js';
 import {eventStageHTML} from './event-stage.js';
+
 export const ACT_THREE_REVISION='2026.10.28.1';
 const act3Cue=(speaker,text,at,end)=>({speaker,text,at,end,voicePerformance:'act3-urgent'});
 export const ACT_THREE_SHOTS=[
@@ -61,7 +62,7 @@ export function startActThree(root,onDone,{settings,shared,voice,silent=false,on
  function key(e){if(e.repeat||e.target.closest('button')||controls.blocked)return;if(['Space','Enter','ArrowRight'].includes(e.code)){e.preventDefault();e.stopPropagation();advanceLine();}}
  function visibility(){last=null;voice?.setSuspended(paused||document.hidden);if(document.hidden)sfx.stop();}
  function load(){const token=++version;ready=false;loading.hidden=false;loading.querySelector('span').textContent='画像を読み込んでいます…';loading.querySelector('button').hidden=true;
-  Promise.all(ACT_THREE_SHOTS.filter(s=>s.image).map(s=>new Promise((resolve,reject)=>{const asset=new Image();asset.onload=async()=>{try{await asset.decode?.();decoded.set(s.image,asset);resolve();}catch(e){reject(e);}};asset.onerror=reject;asset.src=s.image;}))).then(()=>{if(dead||version!==token)return;ready=true;last=null;loading.hidden=true;show();}).catch(()=>{if(dead||version!==token)return;loading.querySelector('span').textContent='画像を読み込めませんでした';loading.querySelector('button').hidden=false;});
+  Promise.all(ACT_THREE_SHOTS.filter(s=>s.image).map(s=>new Promise((resolve,reject)=>{const asset=Object.assign(new Image(),{crossOrigin:"anonymous"});asset.onload=async()=>{try{await asset.decode?.();decoded.set(s.image,asset);resolve();}catch(e){reject(e);}};asset.onerror=reject;asset.src=s.image;}))).then(()=>{if(dead||version!==token)return;ready=true;last=null;loading.hidden=true;show();}).catch(()=>{if(dead||version!==token)return;loading.querySelector('span').textContent='画像を読み込めませんでした';loading.querySelector('button').hidden=false;});
  }
  function tick(now){if(dead)return;const dt=last===null?0:Math.min(.1,(now-last)/1000);last=now;if(ready&&!paused&&!uiBlocked&&!document.hidden){const cue=actThreeFrame(index,elapsed,reduced).cue;const step=cue&&voice?.busy?Math.min(dt,Math.max(0,cue.end-elapsed-.001)):dt;elapsed+=step;for(const [n,e]of ACT_THREE_SHOTS[index].events.entries())if(elapsed>=e.at&&!played.has(n)){played.add(n);sfx.play(e.type);}paint();if(elapsed>=ACT_THREE_SHOTS[index].duration)next();}if(!dead)raf=requestAnimationFrame(tick);}
  const controls=createChapterDialogueControls(section,{getState:()=>({active:ready&&ACT_THREE_SHOTS[index].id!=='white',line:actThreeFrame(index,elapsed,reduced).cue,lines:ACT_THREE_SHOTS.flatMap(s=>s.cues),canBack:index>0||elapsed>1}),onNext:advanceLine,onBack:()=>{sfx.stop();voice?.stop();const cue=ACT_THREE_SHOTS[index].cues.filter(c=>c.at<elapsed-.1).at(-1);if(cue){elapsed=cue.at;shown=undefined;paint();}else if(index>0){index--;elapsed=0;show();}last=null;},onSkip:finish,voice,bgm:settings,silent,getAuto:()=>!paused,onAuto:toggle,onBlock:blocked=>{uiBlocked=blocked;last=null;voice?.setSuspended(paused||document.hidden||blocked);section.dataset.paused=String(paused||blocked);section.dispatchEvent(new Event('act3-film-phase',{bubbles:true}));}});
@@ -72,7 +73,7 @@ export function actThreeTitleHTML(){return `<section class="act-screen act3-titl
 // Cinematic Boom by DRAGON-STUDIO / Pixabay (Pixabay Content License).
 // https://pixabay.com/sound-effects/film-special-effects-cinematic-boom-335489/
 export const ACT_THREE_TITLE_SOUND='assets/audio/chapter3-cinematic-boom.mp3';
-export function createActThreeTitleSound(settings,shared,makeAudio=()=>new Audio()){
+export function createActThreeTitleSound(settings,shared,makeAudio=()=>Object.assign(new Audio(),{crossOrigin:"anonymous"})){
  const audio=makeAudio();audio.src=ACT_THREE_TITLE_SOUND;audio.preload='auto';let source=null,gain=null,started=false,closed=false;
  const play=()=>{if(closed||started||!settings?.enabled||settings.volume<=0)return;started=true;
   try{const context=shared?.();if(context){source=context.createMediaElementSource(audio);gain=context.createGain();gain.gain.value=Math.min(1,settings.volume);source.connect(gain);gain.connect(context.destination);audio.volume=1;}else audio.volume=Math.min(1,settings.volume);Promise.resolve(audio.play()).catch(()=>{});}catch{}
@@ -87,7 +88,7 @@ export function startActThreeTitle(root,onDone,settings,shared){
  const stop=()=>{if(dead)return;dead=true;cancelAnimationFrame(raf);document.removeEventListener('visibilitychange',visibility);sound.stop();};
  const tick=now=>{if(dead)return;const dt=last===null?0:Math.min(.1,(now-last)/1000);last=now;if(!document.hidden)t+=dt;const f=actThreeTitleFrame(t);section.querySelector('p').style.opacity=f.number;section.querySelector('h2').style.opacity=f.title;section.querySelector('.act3-title-black').style.opacity=f.black;if(t>=1.7&&!hit){hit=true;sound.play();}if(f.finished){stop();onDone();return;}raf=requestAnimationFrame(tick);};raf=requestAnimationFrame(tick);return stop;
 }
-export function actThreeCompleteHTML(){return `<section class="act-screen act3-complete" data-chapter="3"><h2 id="modal-title" class="visually-hidden">第3幕 再生メニュー</h2><nav aria-label="再生終了メニュー"><button type="button" data-act3-map>街マップへ</button><button type="button" data-act3-replay>もう一度見る</button><button type="button" data-act3-after-replay>タイムリープ後から見る</button><button type="button" data-act-title>タイトルに戻る</button></nav></section>`;}
+export function actThreeCompleteHTML(){return `<section class="act-screen act3-complete" data-chapter="3"><div class="act3-finale-result"><h2 id="modal-title">第三幕　完</h2><nav aria-label="再生終了メニュー"><button type="button" data-act3-map>街マップへ</button><button type="button" data-act3-replay>もう一度見る</button><button type="button" data-act3-after-replay>タイムリープ後から見る</button><button type="button" data-act-title>タイトルに戻る</button></nav></div></section>`;}
 
 export const ACT_THREE_AFTER_SCENES=[
  {id:'corridor',image:'assets/events/chapter3-cel/chapter3-after-awake-v2.webp',watchImage:'assets/events/chapter3-cel/chapter3-after-watch-v2.webp',lines:[
@@ -131,8 +132,12 @@ export function startActThreeAfter(root,onDone,{initialCursor=0,onCursor=()=>{},
  function click(e){if(controls.click(e))return;const button=e.target.closest('button');if(!button)return;e.preventDefault();e.stopPropagation();if(button.hasAttribute('data-act3-after-retry'))load();else if(button.hasAttribute('data-act3-after-back'))back();else if(button.hasAttribute('data-act3-after-next'))advance();}
  function key(e){if(e.repeat||e.target.closest('button')||controls.blocked)return;if(['Enter','ArrowRight','Space'].includes(e.code)){e.preventDefault();e.stopPropagation();advance();}else if(e.code==='ArrowLeft'){e.preventDefault();e.stopPropagation();back();}}
  function load(){const token=++version;ready=false;loading.hidden=false;loading.querySelector('button').hidden=true;
-  Promise.all(ACT_THREE_AFTER_SCENES.flatMap(scene=>[scene.image,scene.watchImage].filter(Boolean)).map(src=>new Promise((resolve,reject)=>{const asset=new Image();asset.onload=async()=>{try{await asset.decode?.();resolve();}catch(e){reject(e);}};asset.onerror=reject;asset.src=src;}))).then(()=>{if(dead||version!==token)return;ready=true;loading.hidden=true;paint();}).catch(()=>{if(dead||version!==token)return;loading.querySelector('span').textContent='画像を読み込めませんでした';loading.querySelector('button').hidden=false;});
+  Promise.all(ACT_THREE_AFTER_SCENES.flatMap(scene=>[scene.image,scene.watchImage].filter(Boolean)).map(src=>new Promise((resolve,reject)=>{const asset=Object.assign(new Image(),{crossOrigin:"anonymous"});asset.onload=async()=>{try{await asset.decode?.();resolve();}catch(e){reject(e);}};asset.onerror=reject;asset.src=src;}))).then(()=>{if(dead||version!==token)return;ready=true;loading.hidden=true;paint();}).catch(()=>{if(dead||version!==token)return;loading.querySelector('span').textContent='画像を読み込めませんでした';loading.querySelector('button').hidden=false;});
  }
  const controls=createChapterDialogueControls(section,{getState:()=>({active:ready,line:actThreeAfterEntry(cursor).line,lines:ACT_THREE_AFTER_SCENES.flatMap(s=>s.lines),canBack:cursor>0,last:cursor===actThreeAfterEntry().count-1}),onNext:advance,onBack:back,onSkip:()=>{cursor=actThreeAfterEntry().count-1;paint();},voice,bgm,silent});
  section.addEventListener('click',click);section.addEventListener('keydown',key);document.addEventListener('visibilitychange',afterVisibility);section.focus({preventScroll:true});load();return stop;
 }
+
+
+// Dialogue supplied by the user in 「けもの荘プロローグ制作」, through Mimi's farewell.
+// Stage directions are represented as effects or in-world observations, never UI narration.

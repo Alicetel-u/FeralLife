@@ -7,7 +7,7 @@ function portrait(character,src){
  const image={alt:character,getAttribute:()=>src};
  const caption={textContent:character};
  return {className:'stage-character left',get attributes(){return [...attrs].map(([name,value])=>({name,value}));},
-  getAttribute:name=>attrs.get(name),setAttribute:(name,value)=>attrs.set(name,value),removeAttribute:name=>attrs.delete(name),
+  hasAttribute:name=>attrs.has(name),getAttribute:name=>attrs.get(name),setAttribute:(name,value)=>attrs.set(name,value),removeAttribute:name=>attrs.delete(name),
   querySelector:selector=>selector==='img'?image:caption};
 }
 

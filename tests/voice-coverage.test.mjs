@@ -17,8 +17,11 @@ test('every authored landlord, Moku and Luna line has a playable recording acros
   if(clip.deliveryProfile){
    assert.equal(clip.performance,voicePerformance(row.line));
    if(clip.model==='irodori-tts-v5'){
-    if(clip.file.endsWith('.manager-e.mp3'))assert.equal(row.speaker,'manager');
-    else assert.match(clip.file,new RegExp('/'+clip.hash+'(?:\\.stage5[a-z0-9-]*)?\\.mp3$'));
+    if(/\.manager-e(?:-notch)?\.mp3$/.test(clip.file)){
+     assert.equal(row.speaker,'manager');
+     if(clip.file.endsWith('.manager-e-notch.mp3'))assert.equal(row.line.text,'うわっくっせぇ！！煙だらけじゃねーか！');
+    }
+    else assert.match(clip.file,new RegExp('/'+clip.hash+'(?:\\.stage5[a-z0-9-]*|\\.acting-v1)?\\.mp3$'));
     assert.equal(clip.speaker,row.speaker);
     if(clip.performance.startsWith('duel-'))assert.match(clip.fastFile,/\.(attack|pace)\.mp3$/);
     else assert.equal(clip.fastFile,undefined);

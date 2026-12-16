@@ -1,4 +1,4 @@
-// A sequence of insert CGs, controlled like dialogue rather than a document page.
+
 export const PROLOGUE_CUTS = [
  {shot:'arrival',image:null,speaker:'けもの荘の記録',text:'訳ありのボロアパートを引き継いだあなたに、\n前の大家から一通の手紙が届いた。'},
  {shot:'keys',image:'assets/prologue/cel/keys.webp',speaker:'大家（心の声）',text:'古びた鍵と、一通の手紙。\n……今日から、ここを俺が預かるのか。'},
@@ -9,10 +9,16 @@ export const PROLOGUE_CUTS = [
 ];
 const prologueEscape = text=>String(text).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 export function openingPrologueHTML(){
- return '<section class="act-screen opening-letter cinematic-prologue ink-prologue" aria-label="プロローグ"><img class="ink-establishing" src="'+ 'assets/apartments.png' +'" alt="夕暮れのけもの荘"><div class="ink-vignette" aria-hidden="true"></div><div class="ink-slash slash-one" aria-hidden="true"></div><div class="ink-slash slash-two" aria-hidden="true"></div><h2 id="modal-title" class="visually-hidden">けもの荘 · プロローグ</h2><span class="ink-location">けもの荘 / 1日目 17:00</span><div class="ink-cut-content"></div><nav class="ink-controls" aria-label="プロローグの操作"><span class="ink-progress" aria-label="場面"></span><button type="button" class="ink-skip" data-prologue-skip>スキップ</button><button type="button" class="ink-next" data-prologue-next aria-label="次へ">次へ <span aria-hidden="true">▶</span></button></nav></section>';
+ return '<section class="act-screen opening-letter cinematic-prologue ink-prologue" aria-label="プロローグ"><img class="ink-establishing" src="'+ 'assets/apartments.compact.webp' +'" alt="夕暮れのけもの荘"><div class="ink-vignette" aria-hidden="true"></div><div class="ink-slash slash-one" aria-hidden="true"></div><div class="ink-slash slash-two" aria-hidden="true"></div><h2 id="modal-title" class="visually-hidden">けもの荘 · プロローグ</h2><span class="ink-location">けもの荘 / 1日目 17:00</span><div class="ink-cut-content"></div><nav class="ink-controls" aria-label="プロローグの操作"><span class="ink-progress" aria-label="場面"></span><button type="button" class="ink-skip" data-prologue-skip>スキップ</button><button type="button" class="ink-next" data-prologue-next aria-label="次へ">次へ <span aria-hidden="true">▶</span></button></nav></section>';
 }
 export function prologueCutHTML(cut){
- return (cut.image?'<figure class="ink-insert"><div class="ink-insert-border"><img src="'+prologueEscape(cut.image)+'" alt="'+({keys:'鍵と封筒を持つ大家の手元',letter:'封筒から取り出した便箋',income:'家賃についての手紙を読む手元',warning:'手紙を読んで止まる、鍵を握る手',door:'薄暗い101号室の入口と大家の手元'}[cut.shot]||'')+'"></div></figure>':'')+'<div class="ink-dialogue"><span class="ink-speaker">'+prologueEscape(cut.speaker)+'</span><p class="ink-line" aria-hidden="true"></p><p class="visually-hidden" aria-live="polite" aria-atomic="true">'+prologueEscape(cut.text)+'</p><span class="ink-prompt" aria-hidden="true">CLICK / ENTER</span></div>';
+ const perspective=['letter','income','warning'].includes(cut.shot)?'letter':['keys','door'].includes(cut.shot)?'player':'record';
+ const header=perspective==='letter'
+  ?'<div class="ink-attribution"><span class="ink-speaker"><span class="ink-role">差出人</span><strong>前大家</strong></span></div>'
+  :perspective==='player'
+   ?'<div class="ink-attribution"><span class="ink-speaker"><strong>大家（心の声）</strong></span></div>'
+   :'<span class="ink-speaker">'+prologueEscape(cut.speaker)+'</span>';
+ return (cut.image?'<figure class="ink-insert"><div class="ink-insert-border"><img src="'+prologueEscape(cut.image)+'" alt="'+({keys:'鍵と封筒を持つ大家の手元',letter:'封筒から取り出した便箋',income:'家賃についての手紙を読む手元',warning:'手紙を読んで止まる、鍵を握る手',door:'薄暗い101号室の入口と大家の手元'}[cut.shot]||'')+'"></div></figure>':'')+'<div class="ink-dialogue" data-perspective="'+perspective+'">'+header+'<p class="ink-line" aria-hidden="true"></p><p class="visually-hidden" aria-live="polite" aria-atomic="true">'+prologueEscape(cut.text)+'</p><span class="ink-prompt" aria-hidden="true">CLICK / ENTER</span></div>';
 }
 export function startOpeningPrologue(root,onContinue,voice=null,cuts=PROLOGUE_CUTS){
  const content=root.querySelector('.ink-cut-content'),next=root.querySelector('.ink-next'),progress=root.querySelector('.ink-progress');
@@ -20,7 +26,7 @@ export function startOpeningPrologue(root,onContinue,voice=null,cuts=PROLOGUE_CU
  let cursor=0,typing=false,leaving=false,destroyed=false,lineTimer,exitTimer;
  // Retain only this scene's small CG set; no polling or permanent animation loop.
  const preload=cuts.filter(c=>c.image).map(c=>c.image);
- for(const src of new Set(preload)){const image=new Image();image.src=src;}
+ for(const src of new Set(preload)){const image=Object.assign(new Image(),{crossOrigin:"anonymous"});image.src=src;}
  const show=()=>{
   clearTimeout(lineTimer);const cut=cuts[cursor];root.dataset.cut=cut.shot;voice?.play(cut,'prologue:'+cursor);voice?.prepare(cuts[cursor+1]||null);
   content.innerHTML=prologueCutHTML(cut);progress.textContent=String(cursor+1).padStart(2,'0')+' / '+String(cuts.length).padStart(2,'0');
@@ -43,3 +49,4 @@ export function startOpeningPrologue(root,onContinue,voice=null,cuts=PROLOGUE_CU
 
 // Existing foyer exchange, also consumed by the voice extractor.
 export const INITIAL_MOKU_LINES = [{speaker:'cat',emotion:'neutral',text:'お、新しい大家かニャ？'},{speaker:'cat',emotion:'neutral',text:'よろしく頼むニャ。家賃は来月から払うニャ。'}];
+

@@ -9,14 +9,16 @@ import { eventStageHTML } from '../src/event-stage.js';
 // art approval and a deliberate update of this test, not a silent replacement.
 const approvedPath = 'assets/events/hostess.png';
 const approvedBlob = 'e078448bba0d59a783659f3eea0b7f6b74c5af24';
+const compact = new Set(['neutral','happy','surprised']);
+const portraitName = emotion => `hostess-${emotion}.${compact.has(emotion)?'compact.webp':'png'}`;
 const expressions = ['neutral', 'happy', 'angry', 'sad', 'surprised', 'shy', 'tired'];
 
 test('Luna keeps approved neutral art and uses explicit expressive portraits for other moods', () => {
   assert.equal(EVENT_ART.hostess, 'assets/events/luna-cel/hostess-full.png');
   assert.equal(EVENT_EXPRESSIONS.hostess.neutral, EVENT_ART.hostess);
-  assert.equal(LUNA_DIALOGUE_NEUTRAL_ART, 'assets/events/luna-cel/hostess-neutral.png');
+  assert.equal(LUNA_DIALOGUE_NEUTRAL_ART, 'assets/events/luna-cel/'+portraitName('neutral'));
   for (const emotion of expressions.filter(e => e !== 'neutral')) {
-    assert.equal(EVENT_EXPRESSIONS.hostess[emotion], `assets/events/luna-cel/hostess-${emotion}.png`, emotion);
+    assert.equal(EVENT_EXPRESSIONS.hostess[emotion], `assets/events/luna-cel/${portraitName(emotion)}`, emotion);
   }
 });
 
@@ -33,12 +35,12 @@ test('Luna dialogue uses consistent bust framing for neutral and expressive port
   };
   const html = eventStageHTML(event, [], 0);
   assert.match(html, /data-character="hostess"/);
-  assert.match(html, /src="assets\/events\/luna-cel\/hostess-neutral\.png"/);
+  assert.match(html, /src="assets\/events\/luna-cel\/hostess-neutral\.compact\.webp"/);
   assert.match(html, /expression-art/);
   assert.doesNotMatch(html, /fullbody-art/);
   for (const emotion of expressions.filter(e => e !== 'neutral')) {
     const scene = eventStageHTML({...event, lines:[{speaker:'hostess',emotion,text:'こんにちは！'}]},[],1);
-    assert.match(scene, new RegExp(`luna-cel/hostess-${emotion}\\.png`));
+    assert.match(scene, new RegExp(`luna-cel/${portraitName(emotion).replaceAll(".", "\\.")}`));
     assert.match(scene, /expression-art/);
   }
 });

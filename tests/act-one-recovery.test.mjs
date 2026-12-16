@@ -111,3 +111,25 @@ test('finishing the first-act epilogue clears its saved conversation before the 
  assert.equal(complete,1);assert.equal(state.actOne.epilogueSeen,true);assert.equal(state.actOne.conversation,undefined);
  rememberConversation(state,event,0,0);assert.equal(resumeConversation(state),null,'a completed epilogue cannot replace the completion screen');
 });
+
+test('title offers Continue for an unfinished foyer before first-act started flips',()=>{
+ const title=app.slice(app.indexOf('function canContinueGame(){'),app.indexOf('function showActTwoOpening(){'));
+ const s=createActOne(42,[],1,false);
+ assert.equal(s.actOne.started,false);
+ function menu(){
+  let html=''; const context={state:s,resumeConversation,modal:{querySelector:()=>null},normalBgm:{enabled:false},mountTitleArt(){},openModal(x){html=x;}};
+  vm.runInNewContext(title+'\nshowGameTitle();',context);
+  return html;
+ }
+ assert.doesNotMatch(menu(),/data-game-continue/);
+ const prologue={...s.events[0],actScene:'prologue',lines:[{text:'一行目'},{text:'二行目'}]};
+ s.events[0]=prologue;
+ rememberConversation(s,prologue,1,0);
+ assert.match(menu(),/data-game-continue/);
+ let clicked=0;
+ const branch=app.split('\n').find(row=>row.includes("if(button.hasAttribute('data-game-continue')"));
+ vm.runInNewContext(title+'\n'+branch,{state:s,resumeConversation,
+  button:{hasAttribute:name=>name==='data-game-continue'},continueGame(){clicked++;}});
+ assert.equal(clicked,1,'the same guard enables the actual click on an unfinished foyer');
+ assert.deepEqual(continueDestination(JSON.parse(JSON.stringify(s))),{type:'event',id:prologue.id,cursor:1,page:0});
+});

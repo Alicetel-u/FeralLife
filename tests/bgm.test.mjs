@@ -129,7 +129,7 @@ test('First-act Moku portrait and music persist throughout the landlord narratio
       const entry=VOICE_MANIFEST[voiceLineKey(line)];
       assert.ok(entry,'Manager line missing from current manifest: '+line.text);
       if(entry.model==='irodori-tts-v5'){
-        if(entry.deliveryProfile?.startsWith('manager-E-'))assert.match(entry.file,/^assets\/voices\/[a-f0-9]{64}\.manager-e\.mp3$/);
+        if(entry.deliveryProfile?.startsWith('manager-E-'))assert.match(entry.file,/^assets\/voices\/[a-f0-9]{64}\.manager-e(?:-notch)?\.mp3$/);
         else assert.match(entry.file,/\/[a-f0-9]{64}\.mp3$/);
       }else {assert.equal(entry.model,'eleven_v4');assert.match(entry.file,/\.opening-v4\.mp3$/);}
       assert.ok((await readFile(new URL('../'+entry.file,import.meta.url))).length>0,'Selected recording must be packaged');
@@ -158,7 +158,8 @@ test('ashtray retry keeps the protect cue, yields to BAD and rewind, and switche
   ['retry choices',retry,ash,{'.graphic-choice':{}},'protectMoku'],
   ['safe answer',{...retry,pending:null},authoredReply('water'),{},'protectMoku'],
   ['trouble avoided result',{...retry,pending:null},null,{'.trouble-victory':{}},'victory'],
-  ['wrong answer',{...retry,pending:null,status:'bad',failure:'ash-balcony'},authoredReply('balcony'),{},'bad'],
+  ['wrong-answer reply continues jazz',{...retry,pending:null,status:'bad',failure:'ash-balcony'},authoredReply('balcony'),{},'protectMoku'],
+  ['BAD screen starts its own cue',{...retry,pending:null,status:'bad',failure:'ash-balcony'},null,{'.fire-cinematic':{}},'bad'],
   ['clock after BAD',retry,null,{'.rewind-screen':{dataset:{rewindPhase:'clock'}}},'fade'],
   ['next retry choices',{...retry,attempt:3},ash,{'.graphic-choice':{}},'protectMoku'],
  ]){
