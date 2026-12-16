@@ -31,6 +31,78 @@ export function roomBounds(room, focusRoom = null) {
 const rect = (ctx, x, y, w, h, color) => { ctx.fillStyle = color; ctx.fillRect(Math.round(x), Math.round(y), w, h); };
 const noise = (x, y, seed) => { const v = Math.sin(x * 12.9898 + y * 78.233 + seed * 3.11) * 43758.5453; return v - Math.floor(v); };
 
+// Match the inner edge of the CRT painted into 101 (not the bezel).
+const MOKU_CRT = [[.646,.376],[.762,.374],[.766,.512],[.639,.505]];
+const MOKU_TV_COLORS=[
+  ['#20364d','#3e6681','#a7ccde','132,186,227'],
+  ['#342d48','#6c5470','#d2adc3','208,139,188'],
+  ['#253b3d','#4b6c64','#c3d8b3','155,195,165'],
+];
+const mokuEase = q=>{q=Math.max(0,Math.min(1,q));return q*q*(3-2*q);};
+function mokuImpulse(age,pre,hit,release){
+  if(age<-pre||age>hit+release)return 0;
+  if(age<0)return -.42*mokuEase((age+pre)/pre);
+  if(age<hit)return -.42+1.42*mokuEase(age/hit);
+  return 1-mokuEase((age-hit)/release);
+}
+function mokuTVBeat(age,reduced=false){
+  const clock=Math.max(0,age);
+  const cut=clock<3.55?.48:3.55+Math.floor((clock-3.55)/4.85)*4.85;
+  const imminent=clock<3.55&&clock>3.37?3.55:clock>=3.55&&clock-cut>4.67?cut+4.85:cut;
+  const chapter=clock<3.55?0:1+Math.floor((clock-3.55)/4.85);
+  const dt=clock-imminent;
+  const tap=reduced?0:mokuImpulse(dt,.19,.072,.38);
+  const glow=reduced?0:Math.max(0,1-Math.max(0,clock-cut)/.225);
+  const palette=MOKU_TV_COLORS[(reduced?0:chapter)%MOKU_TV_COLORS.length];
+  return {on:reduced||clock>=.48,tap,glow,palette,time:reduced?0:clock,cut:reduced?-1:clock-cut,
+    tint:palette[3]+','+(glow>.5?.20:.13),reduced};
+}
+function drawMokuTV(ctx,x,y,w,h,beat){
+  if(!beat?.on)return;
+  const [dark,mid,bright,rgb]=beat.palette;
+  const sx=x+.638*w,sy=y+.373*h,sw=.129*w,sh=.145*h;
+  ctx.save();
+  // Light spill comes before the screen and can't animate or move the furniture.
+  const g=ctx.createRadialGradient(sx+sw*.49,sy+sh*.58,0,sx+sw*.49,sy+sh*.58,w*.186);
+  g.addColorStop(0,'rgba('+rgb+','+(.13+beat.glow*.037)+')');g.addColorStop(1,'rgba('+rgb+',0)');
+  ctx.fillStyle=g;ctx.fillRect(sx-w*.15,sy-h*.11,sw+w*.3,sh+h*.28);
+  ctx.beginPath();
+  MOKU_CRT.forEach(([px,py],i)=>i?ctx.lineTo(x+px*w,y+py*h):ctx.moveTo(x+px*w,y+py*h));
+  ctx.closePath();ctx.clip();
+  const pre=ctx.createLinearGradient(sx,sy,sx+sw,sy+sh);
+  pre.addColorStop(0,mid);pre.addColorStop(1,dark);ctx.fillStyle=pre;
+  ctx.fillRect(sx-sw*.06,sy-sh*.05,sw*1.12,sh*1.15);
+  // A tiny illustrated programme frame; all shapes are clipped to the glass.
+  const slide=(beat.reduced?0:Math.sin(beat.time*.62))*.14;
+  ctx.fillStyle=bright;ctx.globalAlpha=.68;
+  ctx.beginPath();ctx.ellipse(sx+sw*(.69+slide),sy+sh*.27,sw*.085,sh*.10,0,0,2*Math.PI);ctx.fill();
+  ctx.globalAlpha=.78;ctx.fillStyle=mid;ctx.beginPath();ctx.moveTo(sx-sw*.1,sy+sh*.79);
+  ctx.lineTo(sx+sw*(.30-slide),sy+sh*.32);ctx.lineTo(sx+sw*.57,sy+sh*.67);ctx.lineTo(sx+sw*.78,sy+sh*.52);
+  ctx.lineTo(sx+sw*1.12,sy+sh*.96);ctx.lineTo(sx+sw*1.1,sy+sh*1.12);ctx.lineTo(sx-sw*.1,sy+sh*1.12);ctx.fill();
+  ctx.globalAlpha=.62;ctx.fillStyle=dark;ctx.beginPath();ctx.moveTo(sx-sw*.1,sy+sh*.91);
+  ctx.bezierCurveTo(sx+sw*.35,sy+sh*.51,sx+sw*.53,sy+sh*1.01,sx+sw*1.16,sy+sh*.64);
+  ctx.lineTo(sx+sw*1.16,sy+sh*1.14);ctx.lineTo(sx-sw*.1,sy+sh*1.14);ctx.fill();
+  ctx.globalAlpha=.27;ctx.fillStyle=bright;
+  ctx.fillRect(sx+sw*.11,sy+sh*.76,sw*.26,sh*.041);ctx.fillRect(sx+sw*.11,sy+sh*.84,sw*.17,sh*.034);
+  if(beat.cut>=0&&beat.cut<.20){
+    ctx.globalAlpha=(1-beat.cut/.20)*.23;
+    const scan=sy+sh*(beat.cut/.20);
+    ctx.fillRect(sx,scan,sw,sh*.104);
+  }
+  // CRT glass reflection and faint dark rim preserve the original silhouette.
+  ctx.globalAlpha=.12;ctx.fillStyle='#d7efe9';ctx.beginPath();
+  ctx.moveTo(sx,sy+sh*.72);ctx.lineTo(sx+sw*.48,sy);ctx.lineTo(sx+sw*.64,sy);
+  ctx.lineTo(sx,sy+sh*.95);ctx.closePath();ctx.fill();
+  ctx.restore();
+}
+function mokuSweep(t,reduced){
+  if(reduced)return {push:0,angle:0};
+  const j=(t%1.24+1.24)%1.24;
+  const hit=j<.96?j-.38:j-1.62;
+  const swing=mokuImpulse(hit,.23,.12,.43);
+  return {push:4.4*swing,angle:.068*swing};
+}
+
 // 行動・移動状態から表示するポーズ名を決める。hour（ゲーム内時刻）で30分ごとにパターンを切り替える。
 export function resolvePose(type, action, moving = false, tick = 0, hour = 0) {
   const art = CHARACTER_ART[type];
@@ -53,7 +125,15 @@ function tintedImage(image, tint) {
   pen.imageSmoothingEnabled = false;
   pen.globalCompositeOperation = 'source-over'; pen.clearRect(0, 0, canvas.width, canvas.height);
   pen.drawImage(image, 0, 0);
-  pen.globalCompositeOperation = 'source-atop'; pen.fillStyle = tint; pen.fillRect(0, 0, canvas.width, canvas.height);
+  pen.globalCompositeOperation = 'source-atop';
+  if(tint.startsWith('@tv:')){
+    const [side,rgb]=tint.slice(4).split(':');
+    const glow=pen.createRadialGradient(image.width*(side==='left'?.21:.74),image.height*.34,0,image.width*(side==='left'?.21:.74),image.height*.34,image.width*.82);
+    glow.addColorStop(0,'rgba('+rgb+')');
+    glow.addColorStop(1,'transparent');
+    pen.fillStyle=glow;
+  }else pen.fillStyle=tint;
+  pen.fillRect(0,0,canvas.width,canvas.height);
   pen.globalCompositeOperation = 'source-over';
   spriteTintCache.set(image, {tint, canvas});
   return canvas;
@@ -76,7 +156,7 @@ function firstEveningCleanup(state,r,position,t){
     if(phase<stop.until){
       const walking=stop.x!==from;
       const ratio=walking?(phase-prev)/(stop.until-prev):1;
-      const x=from+(stop.x-from)*ratio;
+      const x=from+(stop.x-from)*mokuEase(ratio);
       return {...position,x:position.x+x,y:position.y+(walking?Math.sin(ratio*Math.PI)*1.2:0),moving:walking,direction:walking?(stop.x>from?1:-1):position.direction};
     }
     from=stop.x;prev=stop.until;
@@ -116,7 +196,7 @@ export function drawSprite(ctx, type, x, y, tick = 0, action = 'idle', scale = 1
     const width = image.width * px, height = image.height * px;
     const ox = origin[0] * px, oy = origin[1] * px;
     const walking = opts.pose?.startsWith('walk');
-    const bob = type==='manager' || action === 'sleep' || walking ? 0 : Math.sin(tick * 2) > .75 ? -1 : 0;
+    const bob = opts.stillPose || opts.reduced || type==='manager' || action === 'sleep' || walking ? 0 : Math.sin(tick * 2) > .75 ? -1 : 0;
     ctx.save();
     ctx.translate(Math.round(x), Math.round(y + bob));
     if (opts.rotate) ctx.rotate(opts.rotate);
@@ -190,7 +270,7 @@ export class WorldRenderer {
     if(this.canvas.width===width&&this.canvas.height===height)return false;
     this.canvas.width=width;this.canvas.height=height;return true;
   }
-  reset() { this.last = 0; this.managerPosition=null; this.miniReactions?.reset(); }
+  reset() { this.last = 0; this.managerPosition=null; this.mokuTvStarted=null;this.mokuTV=null;this.miniReactions?.reset(); }
   draw(state, timestamp, paused, bubbles = []) {
     const ctx = this.ctx;
     this.bubbles = bubbles;
@@ -220,8 +300,14 @@ export class WorldRenderer {
     this.focusRoom = this.focus ? (selectedPos?.zone === 'room' ? selectedPos.room : state.selected) : null;
     if (this.view === 'exterior') { this.drawExterior(state,selectedPos,t,darkness); this.drawSpeech(state); return; }
     rect(ctx,0,0,1200,675,'#100d15');
-    rect(ctx,4,28,4,610,'#db2946');
-    rect(ctx,1192,36,4,594,'#eee0c7');
+    const moku=state.residents.find(r=>r.type==='cat'&&r.room===101);
+    const observed=moku?observationComedy(state,moku,{reduced:this.reducedMotion}):null;
+    const mokuPos=moku?this.interiorResidentPosition(state,moku,t):null;
+    const watching=mokuPos?.zone==='room'&&mokuPos.room===101&&!mokuPos.moving
+      &&!!CHARACTER_ART.cat.poses.sit?.image&&!!ROOM_ART.cat.image
+      &&(observed?.id==='tv-late'||(!observed&&((mokuPos.action||moku.action)==='tv')));
+    if(watching){this.mokuTvStarted??=t;this.mokuTV=mokuTVBeat(t-this.mokuTvStarted,this.reducedMotion);}
+    else {this.mokuTvStarted=null;this.mokuTV=null;}
     for (const room of ROOMS) {
       const b = roomBounds(room, this.focusRoom); if (!b) continue;
       const base = exteriorRoomBounds(room), r = state.residents.find(r => r.room === room);
@@ -288,7 +374,7 @@ export class WorldRenderer {
       const fy=p.y+(p.dy||0)+(p.moving?Math.sin(t*11)*1.1:0);
       ctx.save();ctx.translate(p.x+motion.dx,fy);if(motion.rotate)ctx.rotate(motion.rotate);ctx.scale(1,motion.sy);
       drawSprite(ctx,r.type,0,0,t,action,scale,p.direction,{pose,tint:motion.tint,...this.miniReaction(r.type,t,r)});ctx.restore();
-      drawCharacterEffects(ctx,{type:r.type,x:p.x,y:fy,u:80/128,dir:p.direction,t,action,pose,moving:p.moving,needs:r.needs,trash:0,seed:r.room%7,speaking:this.speaking?.has(r.type),tip:CHARACTER_ART[r.type]?.smokeTip?.[pose]});
+      drawCharacterEffects(ctx,{type:r.type,x:p.x,y:fy,u:80/128,dir:p.direction,t,action,pose,moving:p.moving,needs:r.needs,trash:0,seed:r.room%7,speaking:this.speaking?.has(r.type),tip:CHARACTER_ART[r.type]?.smokeTip?.[pose],bakedSmoke:r.type==='cat'&&!!CHARACTER_ART.cat.image,reduced:this.reducedMotion});
       // Repaint foreground through its actual silhouette after the sprite and effects.
       // Limit restoration to this person's footprint so it cannot erase another resident.
       ctx.save();ctx.beginPath();ctx.rect(p.x-70,fy-115,140,120);ctx.clip();
@@ -323,17 +409,37 @@ export class WorldRenderer {
     if(actTwoObservationFrame(state)&&p.zone!=='room')return;
     const base=exteriorRoomBounds(p.room||r.room), b=roomBounds(p.room||r.room,this.focusRoom);if(!b)return;
     const ctx=this.ctx,x=b.x+(p.x-base.x)/base.w*b.w,y=p.zone==='hall'?b.y+b.h+16:b.y+(p.y-base.y)/base.h*b.h;
-    if(this.focus && p.zone==='room' && r.room===state.selected)this.followCharacterX=x;
+    const tv=r.type==='cat'&&p.zone==='room'&&p.room===101&&!p.moving?this.mokuTV:null;
+    const tvX=b.x+b.w*.705;
+    if(this.focus && p.zone==='room' && r.room===state.selected)this.followCharacterX=tv?(x+tvX)*.5:x;
     const height=this.focus?(p.height||OBSERVATION_CHARACTER_SIZE.interior):OBSERVATION_CHARACTER_SIZE.overview,baseHeight=CHARACTER_ART[r.type]?.image?44:26,scale=height/baseHeight;
     const comedy=p.zone==='room'?observationComedy(state,r,{reduced:this.reducedMotion}):null;
     const u=height/128, action=p.moving?'outing':p.action||comedy?.action||r.action;
     const sleeping=action==='sleep'&&!p.moving&&p.zone==='room';
     const preferred=!p.moving&&(p.pose||comedy?.pose);
     const pose=preferred&&CHARACTER_ART[r.type]?.poses?.[preferred]?.image?preferred:resolvePose(r.type,action,p.moving,t,state.hour);
-    const motion=spriteMotion(action,p.moving,r.needs,t,pose);
+    const motion=spriteMotion(action,p.moving,r.needs,this.reducedMotion?0:t,pose);
+    const grounded=r.type==='cat'&&p.zone==='room';
+    let pivot=0,direction=p.direction;
+    if(grounded){
+      // Keep the pose's proportions intact. Weight shifts are rigid moves, not squash.
+      motion.sy=1;
+      if(tv){
+        direction=x<=tvX?1:-1;
+        pivot=-height*.26;
+        motion.dx=tv.tap*2.25*direction;
+        motion.rotate=tv.tap*.051*direction;
+        motion.tint=tv.on?'@tv:right:'+tv.tint:null;
+      }else if(action==='clean'&&!p.moving){
+        const sweep=mokuSweep(t,this.reducedMotion);
+        pivot=-height*.20;
+        motion.dx=sweep.push*(direction||1);
+        motion.rotate=sweep.angle*(direction||1);
+      }
+    }
     if(comedy&&!p.moving)motion.rotate=(motion.rotate||0)+comedy.rotate;
     motion.rotate=(motion.rotate||0)+(p.rotate||0);
-    const fy=y+(p.dy||0)*u+(p.moving?Math.sin(t*11)*2:0);
+    const fy=y+(p.dy||0)*u+(p.moving&&!grounded&&!this.reducedMotion?Math.sin(t*11)*2:0);
     ctx.save();ctx.beginPath();ctx.rect(b.x,b.y,b.w,b.h+27);ctx.clip();
     rect(ctx,x-height*(pose==='sleep'?.26:.18),y+3,height*(pose==='sleep'?.52:.36),5,'#23302255');
     if(p.seat){
@@ -346,12 +452,12 @@ export class WorldRenderer {
       // 寝姿の差分がないキャラは、従来どおり立ち絵を倒して表現
       ctx.save();ctx.translate(x-12,y-2);ctx.rotate(-Math.PI/2);ctx.scale(motion.sy,1);drawSprite(ctx,r.type,0,0,t,'sleep',scale*.72);ctx.restore();
     } else {
-      ctx.save();ctx.translate(x+motion.dx*u,fy);if(motion.rotate)ctx.rotate(motion.rotate);ctx.scale(1,motion.sy);
-      drawSprite(ctx,r.type,0,0,t,action,scale,p.direction,{pose,tint:motion.tint,...this.miniReaction(r.type,t,r),poseLocked:p.lockPose||!!comedy&&!comedy.conversation});ctx.restore();
+      ctx.save();ctx.translate(x+motion.dx*u,fy+pivot);if(motion.rotate)ctx.rotate(motion.rotate);ctx.translate(0,-pivot);ctx.scale(1,motion.sy);
+      drawSprite(ctx,r.type,0,0,t,action,scale,direction,{pose,tint:motion.tint,...this.miniReaction(r.type,t,r),stillPose:grounded,poseLocked:p.lockPose||!!tv||!!comedy&&!comedy.conversation});ctx.restore();
     }
     const tip=CHARACTER_ART[r.type]?.image?CHARACTER_ART[r.type].smokeTip?.[pose]:[72,-50];
-    drawCharacterEffects(ctx,{type:r.type,x,y:fy,u,dir:p.direction,t,action,pose,moving:p.moving,needs:r.needs,trash:p.zone==='room'?r.trash:0,seed:r.room%7,speaking:this.speaking?.has(r.type),tip});
-    drawObservationComedy(ctx,comedy||(p.props?.length?{props:p.props}:null),x,fy,u,{reduced:this.reducedMotion});
+    drawCharacterEffects(ctx,{type:r.type,x:x+motion.dx*u,y:fy,u,dir:p.direction,t,action,pose,moving:p.moving,needs:r.needs,trash:p.zone==='room'?r.trash:0,seed:r.room%7,speaking:this.speaking?.has(r.type)||!!comedy?.reaction,tip,bakedSmoke:r.type==='cat'&&!!CHARACTER_ART.cat.image,reduced:this.reducedMotion});
+    drawObservationComedy(ctx,comedy,x,fy,u,{reduced:this.reducedMotion});
     if(['stream','sell','gamble','shop','collect'].includes(r.action)&&!p.moving&&!this.speaking?.has(r.type)){ctx.fillStyle='#efe3c3';ctx.font=`${this.focus?32:20}px monospace`;ctx.fillText(ACTIONS[r.action].icon,x+height*.15,y-height);}
     ctx.restore();
   }
@@ -369,22 +475,17 @@ export class WorldRenderer {
   drawRoom(room,r,t,darkness) {
     const ctx = this.ctx, b = exteriorRoomBounds(room), {x,y,w,h} = b;
     const type = r?.type;
-    const awake = r && r.action !== 'sleep';
+    const awake = r && (r.action !== 'sleep'||(type==='cat'&&!!this.mokuTV));
     if (ROOM_ART[type]?.image) {
       ctx.save();ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';
       ctx.drawImage(ROOM_ART[type].image, x, y, w, h);ctx.restore();
       // The painted screen stays dark until this resident is actually watching.
-      if (awake && ['tv', 'stream'].includes(r.action)) {
+      const paintedMokuTV=type==='cat'&&room===101;
+      if (!paintedMokuTV&&awake&&['tv','stream'].includes(r.action)) {
         const [sx,sy,sw,sh]=ROOM_LAYOUTS[type]?.screen||[114,54,22,18];
         rect(ctx,x+sx,y+sy,sw,sh,Math.sin(t*3)>0?'#a5b9b8':'#596a79');
       }
-      const count = Math.floor(Math.max(0,r.trash-(type==='hostess'?30:0))/6);
-      for (let i = 0; i < count; i++) {
-        const gx = x+12+Math.floor(noise(i, room, 7)*(w-30));
-        const gy = y+105+Math.floor(noise(i, room, 8)*3);
-        ctx.fillStyle=['#c5b9a3','#c0b5a4','#d2c4b1','#bbaa94'][i%4];
-        ctx.beginPath();ctx.moveTo(gx,gy+1);ctx.quadraticCurveTo(gx+1,gy-1,gx+3,gy);ctx.lineTo(gx+5,gy-1);ctx.quadraticCurveTo(gx+7,gy+2,gx+5,gy+3);ctx.lineTo(gx+2,gy+4);ctx.closePath();ctx.fill();
-      }
+      // The illustrated floor already includes the scene's litter.
       if (!awake) rect(ctx, x, y, w, h, 'rgba(22,35,45,.45)');
       else if (darkness > 0) rect(ctx, x, y, w, h, `rgba(16,27,49,${darkness})`);
       else {
@@ -392,6 +493,8 @@ export class WorldRenderer {
         gradient.addColorStop(0, '#ffe8a320'); gradient.addColorStop(1, '#ffb45000');
         ctx.fillStyle = gradient; ctx.fillRect(x, y, w, h);
       }
+      // A lit CRT emits light; do not darken it twice with the room overlay.
+      if(paintedMokuTV&&this.mokuTV)drawMokuTV(ctx,x,y,w,h,this.mokuTV);
       rect(ctx, x, y, w, 2, '#e6d6bd'); rect(ctx, x, y, 2, h, '#19111e'); rect(ctx, x+w-2, y, 2, h, '#19111e');
       return;
     }
@@ -498,6 +601,8 @@ export class WorldRenderer {
         bounds:speechBounds, large: this.focus, accent: speakerColors(bubble)[1], ink: speakerColors(bubble)[1],
         source: place.source, tail: place.tail, opacity: this.speechOpacity,
         pixelScale:canvasBox?.width/WORLD_WIDTH,
+        lift:bubble.speaker==='cat'&&this.mokuTV?132:0,
+        driftX:bubble.speaker==='cat'&&this.mokuTV?-61:0,
         animate:!globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches
       });
     }
@@ -543,9 +648,9 @@ function drawSpeechBubble(ctx, screenX, screenY, name, text, opts) {
   const w=Math.min(maxWidth,Math.ceil(Math.max(140,headerWidth,...lines.map(line=>ctx.measureText(line).width))+pad*2));
   const textTop=headers.length?24+headers.length*nameFont*1.3+12:24;
   const h=Math.ceil(textTop+lines.length*lineH+18);
-  const left=Math.max(bounds.left+margin,Math.min(bounds.right-w-margin,screenX-w/2));
+  const left=Math.max(bounds.left+margin,Math.min(bounds.right-w-margin,screenX-w/2+(opts.driftX||0)));
   const minTop=(bounds.top||0)+margin,maxBottom=(bounds.bottom||WORLD_HEIGHT)-margin;
-  const top=Math.max(minTop,Math.min(maxBottom-h,screenY-h-36));
+  const top=Math.max(minTop,Math.min(maxBottom-h,screenY-h-36-(opts.lift||0)));
   const below=opts.tail&&screenY<top+h/2;
   const tailX=Math.max(left+42,Math.min(left+w-42,screenX));
   const tipX=Math.max(bounds.left+margin,Math.min(bounds.right-margin,screenX));

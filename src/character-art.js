@@ -4,7 +4,7 @@ import { MINI_EMOTION_ART } from './mini-emotions.js';
 export const SCENE_ART = { src: 'assets/apartments.png', image: null };
 // イベント専用の立ち絵。観察画面のドット絵とは独立して管理する。
 export const EVENT_ART = {
-  cat: 'assets/events/moku-cel/cat-full.png', hostess: 'assets/events/luna-cel/hostess-full.png',
+  cat: 'assets/events/moku-cel/cigarette-v3/cat-full.compact.webp', hostess: 'assets/events/luna-cel/hostess-full.png',
   fox: 'assets/events/fox.png', ann: 'assets/events/ann.png',
   peko: 'assets/events/peko.png', sister: 'assets/events/sister.png'
 };
@@ -20,13 +20,13 @@ export const EVENT_EXPRESSIONS = {
     surprised:'assets/events/mimi-cel/mimi-scared.png'
   },
   cat: {
-    neutral: 'assets/events/moku-cel/cat-neutral.png',
-    happy: 'assets/events/moku-cel/cat-happy.png',
-    angry: 'assets/events/moku-cel/cat-angry.png',
-    sad: 'assets/events/moku-cel/cat-sad.png',
-    surprised: 'assets/events/moku-cel/cat-surprised.png',
-    shy: 'assets/events/moku-cel/cat-shy.png',
-    tired: 'assets/events/moku-cel/cat-tired.png'
+    neutral: 'assets/events/moku-cel/cigarette-v3/cat-neutral.compact.webp',
+    happy: 'assets/events/moku-cel/cigarette-v3/cat-happy.compact.webp',
+    angry: 'assets/events/moku-cel/cigarette-v3/cat-angry.compact.webp',
+    sad: 'assets/events/moku-cel/cigarette-v3/cat-sad.compact.webp',
+    surprised: 'assets/events/moku-cel/cigarette-v3/cat-surprised.compact.webp',
+    shy: 'assets/events/moku-cel/cigarette-v3/cat-shy.compact.webp',
+    tired: 'assets/events/moku-cel/cigarette-v3/cat-tired.compact.webp'
   },
   // Keep Luna's full-body default separate from the neutral bust used in dialogue.
   hostess: {
@@ -98,7 +98,7 @@ function observationCharacterArt(type){
  return {src:stand.src,portraitSrc:stand.src,displayHeight:type==='rabbit'?44*512/455:type==='cat'?44:45,origin:stand.origin,image:null,portrait:null,
   poses:Object.fromEntries(Object.entries(actions).map(([name,pose])=>[name,catPose(pose.src,pose.origin)])),
   actionPoses:{idle:['base','sit','base','chat'],tv:'sit',sleep:'sleep',eat:'eat',drink:'drink',clean:'clean',fight:'base',chat:'chat',counsel:'chat',shop:'base',outing:'base',smoke:'base'},
-  ...(type==='cat'?{smokeTip:{base:[18,-56]}}:{})};
+  ...(type==='cat'?{smokeTip:{base:[43,-89]}}:{})};
 }
 export const CHARACTER_ART = {
   // One matched observation set: fixed 512px frames, 455px standing body.
@@ -251,7 +251,7 @@ export function loadCharacterArt(onReady,onSettled,mayPrefetch=()=>true) {
       if(type==='manager')return [...tasks,...Object.entries(art.poses)
         .filter(([name])=>!name.startsWith('battle_'))
         .map(([,pose])=>assignImage(pose,'image',pose.src,onReady))];
-      return [...tasks,assignImage(MINI_EMOTION_ART[type],'image',MINI_EMOTION_ART[type].src,onReady)];
+      return [...tasks,...['sit','clean'].map(name=>{const pose=art.poses[name];return assignImage(pose,'image',pose.src,onReady);}),assignImage(MINI_EMOTION_ART[type],'image',MINI_EMOTION_ART[type].src,onReady)];
     })
   ];
   const remaining=[];
@@ -261,7 +261,7 @@ export function loadCharacterArt(onReady,onSettled,mayPrefetch=()=>true) {
       remaining.push(()=>assignImage(art,'image',art.src,onReady));
       remaining.push(()=>assignImage(art,'portrait',art.portraitSrc,onReady));
     }
-    for (const [name,pose] of Object.entries(art.poses||{})) if(type!=='manager'||name.startsWith('battle_'))remaining.push(()=>assignImage(pose,'image',pose.src,onReady));
+    for (const [name,pose] of Object.entries(art.poses||{})) if((type!=='manager'||name.startsWith('battle_'))&&!(type==='cat'&&['sit','clean'].includes(name)))remaining.push(()=>assignImage(pose,'image',pose.src,onReady));
   }
   const initial=first.map(task=>task.finally(()=>onSettled?.()));
   Promise.all(initial).then(()=>{

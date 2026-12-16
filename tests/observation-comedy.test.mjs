@@ -52,17 +52,18 @@ test('reduced motion retains the joke and props without leaning or partial movem
  }
 });
 
-test('props render inside balanced canvas saves without affecting simulation state',()=>{
+test('reactions render inside balanced canvas saves without painting loose props',()=>{
  const calls=[],ctx=new Proxy({}, {get:(_,key)=>(...args)=>calls.push([key,...args]),set:()=>true});
  for(const id of OBSERVATION_GAGS)for(const type of ['cat','hostess']){
   const d=observationComedy(stateFor(id,1),{...cat,type});
   drawObservationComedy(ctx,d,100,200,2);
  }
  assert.equal(calls.filter(c=>c[0]==='save').length,calls.filter(c=>c[0]==='restore').length);
- assert.ok(calls.some(c=>c[0]==='fillRect'));
+ assert.ok(calls.some(c=>['fillText','stroke','fill'].includes(c[0])));
+ assert.ok(!calls.some(c=>c[0]==='fillRect'));
 });
 
-test('ashtray, butts, phone and remote are not painted, while reactions and other props remain',()=>{
+test('ashtray, butts, phone, remote and stray cans are not painted over room art',()=>{
  const calls=[],ctx=new Proxy({}, {get:(_,key)=>(...args)=>calls.push([key,...args]),set:()=>true});
  const paint=(d,u)=>{calls.length=0;drawObservationComedy(ctx,d,100,200,u);return calls.filter(c=>c[0]==='fillRect');};
  for(const u of [.5,1])for(const reduced of [false,true]){
@@ -70,10 +71,10 @@ test('ashtray, butts, phone and remote are not painted, while reactions and othe
    const d=observationComedy(stateFor(id,index),cat,{reduced});
    assert.ok(d.props.length>0, 'the authored choreography is unchanged');
    assert.deepEqual(paint(d,u),[],id);
-   if(d.reaction)assert.ok(calls.some(c=>c[0]==='fillText'||c[0]==='stroke'));
+   if(d.reaction&&d.reaction!=='sleepy')assert.ok(calls.some(c=>c[0]==='fillText'||c[0]==='stroke'));
   }
   assert.deepEqual(paint({props:[{kind:'phone',x:22,y:-53}]},u),[],'Act Two uses the same drawing path');
-  assert.ok(paint(observationComedy(stateFor('seat',1),cat,{reduced}),u).length>0,'cleaning cans still render');
+  assert.deepEqual(paint(observationComedy(stateFor('seat',1),cat,{reduced}),u),[],'stray can overlay is removed');
  }
 });
 

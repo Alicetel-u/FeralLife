@@ -127,8 +127,12 @@ export function startActThreeMap(root,{initialStep=0,onArrival=()=>{},onBack=()=
   section.dataset.rewindReturn=String(progress.scene==='return'||progress.scene==='homecoming'||progress.seen.includes('return'));
   if(inside){backdrop.src=ACT_THREE_STORE_INTERIOR;backdrop.hidden=false;}
   const revealed=progress.scene==='return'||progress.scene==='store'&&scene.lines.slice(0,progress.cursor+1).some(l=>l.revealMimi);
-  const cast=scene.cast.filter(id=>id!=='rabbit'||revealed);
+  const participants=scene.cast.filter(id=>id!=='rabbit'||revealed);
+  // Match the shared Luna/Moku conversation staging from Act II.
+  const cast=participants.includes('hostess')&&participants.includes('cat')
+    ?['hostess','cat',...participants.filter(id=>id!=='hostess'&&id!=='cat')]:participants;
   const event={actScene:'act3-'+progress.scene,detail:scene.lines[0].text,lines:scene.lines,cast};
+  // The landlord speaks from off camera. Keep the residents in frame unless explicitly cut away.
   dialogue.innerHTML=eventStageHTML(event,[],progress.cursor,progress.page,{hideCharacters:visual.hideCharacters});
   if(line.speaker==='mystery')dialogue.querySelector('.speaker-name').textContent='？？？';
   if(line.speaker==='rabbit')dialogue.querySelector('.speaker-name').textContent='ミミ';

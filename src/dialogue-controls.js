@@ -1,3 +1,4 @@
+import {comicReadingDelay} from './comic-insert.js';
 import {eventIcon,eventEscape} from './event-stage.js';
 import {speakerColorStyle} from './speaker-colors.js';
 
@@ -11,7 +12,7 @@ export function createChapterDialogueControls(section,{getState,onNext,onBack,on
  let auto=false,hidden=false,blocked=false,timer=0,dead=false;
  const q=s=>section.querySelector(s),setBlock=()=>{blocked=!!q('.conversation-log')?.open||q('.event-menu')?.hidden===false||hidden;voice?.setSuspended(blocked||document.hidden);onBlock(blocked);};
  const schedule=()=>{clearTimeout(timer);if(dead||!auto||getAuto)return;const state=getState();if(!state?.active)return;
-  timer=setTimeout(()=>{if(dead)return;if(document.hidden||blocked||voice?.busy||getState()?.canAdvance===false){schedule();return;}onNext();},Math.max(1200,Math.min(4200,(state.line?.text?.length||0)*65)));timer.unref?.();
+  timer=setTimeout(()=>{if(dead)return;if(document.hidden||blocked||voice?.busy||getState()?.canAdvance===false||comicReadingDelay(section)>0){schedule();return;}onNext();},Math.max(1200,Math.min(4200,(state.line?.text?.length||0)*65)));timer.unref?.();
  };
  const refresh=()=>{if(dead)return;const s=getState()||{},active=!!s.active;
   const footer=q('.chapter-dialogue-controls .modal-footer');if(footer)footer.hidden=!active;

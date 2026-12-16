@@ -15,6 +15,83 @@ export const CLOCK_BGM_SRC = 'assets/audio/clock-rewind.mp3';
 export const UNEASY_BGM_SRC = 'assets/audio/uneasy-air.mp3';
 export const VICTORY_BGM_SRC = 'assets/audio/victory-fanfare.mp3';
 
+export const PROTECT_MOKU_BGM_SRC = 'assets/audio/protect-moku-jazz-rock.mp3';
+
+const PROTECT_MOKU_LOOP_SRC = 'assets/audio/protect-moku-jazz-rock-loop.mp3';
+
+// Keep the intro, then loop from bar to matching bar on the audio clock,
+// not a UI timer. Native audio remains a fallback on unsupported browsers.
+function jazzLoopTrack(fallback,clipUrl){
+  const WebAudio=globalThis.AudioContext||globalThis.webkitAudioContext;
+  if(!WebAudio||typeof fetch!=='function')return fallback;
+  const loopStart=6.16750567,loopEnd=39.75950113;
+  let context,gain,buffer,download,decode,node,pending;
+  let position=0,base=0,started=0,ticket=0,nativeMode=false,level=.35;
+  const wrap=time=>time<loopEnd?time:loopStart+(time-loopStart)%(loopEnd-loopStart);
+  const now=()=>node?wrap(base+context.currentTime-started):position;
+  function prime(){
+    if(nativeMode)return;
+    try{
+      context??=new WebAudio();
+      if(context.state!=='running')return context.resume().catch(()=>{});
+    }catch{}
+  }
+  function load(){
+    download??=fetch(clipUrl).then(r=>r.ok?r.arrayBuffer():null).catch(()=>null);
+    return download;
+  }
+  function decoded(){
+    if(buffer)return Promise.resolve(buffer);
+    decode??=load().then(bytes=>bytes&&context.decodeAudioData(bytes)).then(data=>buffer=data||null).catch(()=>null);
+    return decode;
+  }
+  function pause(){
+    ticket++;
+    pending=null;
+    position=now();
+    if(node){try{node.stop();node.disconnect();}catch{}node=null;}
+    fallback.pause();
+  }
+  function play(){
+    if(nativeMode)return fallback.play();
+    if(node)return Promise.resolve();
+    if(pending)return pending;
+    const token=++ticket;
+    const ready=prime();
+    const loadBuffer=context?decoded():Promise.resolve(null);
+    const awake=Promise.race([Promise.resolve(ready),new Promise(resolve=>setTimeout(resolve,650))]);
+    const enterNative=()=>{
+      if(token!==ticket)return;
+      nativeMode=true;
+      fallback.currentTime=position;
+      return fallback.play();
+    };
+    pending=Promise.all([awake,loadBuffer]).then(([,data])=>{
+      if(token!==ticket)return;
+      if(!data||context.state!=='running'||data.duration<loopEnd-.05)return enterNative();
+      const fresh=context.createBufferSource();fresh.buffer=data;
+      fresh.loop=true;fresh.loopStart=loopStart;fresh.loopEnd=Math.min(loopEnd,data.duration);
+      if(!gain){gain=context.createGain();gain.connect(context.destination);}
+      gain.gain.value=level;
+      fresh.connect(gain);
+      base=wrap(position);
+      started=context.currentTime;
+      fresh.start(0,base);
+      node=fresh;
+    }).catch(enterNative).finally(()=>{if(token===ticket)pending=null;});
+    return pending;
+  }
+  return {
+    prime,load,play,pause,
+    get paused(){return nativeMode?fallback.paused:!node&&!pending;},
+    get ended(){return nativeMode?fallback.ended:false;},
+    get currentTime(){return nativeMode?fallback.currentTime:now();},
+    set currentTime(value){if(nativeMode)fallback.currentTime=value;else position=wrap(Math.max(0,Number(value)||0));},
+    get volume(){return level;},
+    set volume(value){level=value;fallback.volume=value;if(gain)gain.gain.value=value;},
+  };
+}
+
 function prepare(audio) {
   audio.loop = true;
   audio.preload = 'none';
@@ -29,7 +106,7 @@ function bgmTrack(provided,src){
   return audio;
 }
 
-const STINGS = new Set(['trouble', 'bad', 'title', 'clock', 'victory', 'duel', 'opening', 'act3']);
+const STINGS = new Set(['trouble', 'bad', 'title', 'clock', 'victory', 'duel', 'opening', 'act3', 'protectMoku']);
 
 // Observation uses the normal bed; dialogue selects character themes explicitly.
 // The first-rewind dialogue selects uneasy explicitly.
@@ -45,10 +122,23 @@ export function firstActMokuDialogueTheme(event,actOne) {
     event.cast.includes('cat') && !event.cast.includes('hostess');
 }
 
+// The first ashtray retry is one musical sequence. No save or branch rules change.
+export function protectMokuMusicCue(state,event,{title=false,choices=false,decisionLine=false,ashAvoidance=false}={}){
+  if(title)return 'protectMoku';
+  const a=state?.actOne;
+  if(!a||(a.chapter||1)!==1||a.attempt<2)return null;
+  if((choices||decisionLine)&&a.status==='playing'&&event?.actScene==='ash'&&a.pending?.scene==='ash'&&a.pending.eventId===event.id)return 'protectMoku';
+  if(event?.actScene!=='reply')return null;
+  // A committed wrong answer has its own cue, not a continuation of the jazz.
+  if(a.status==='bad'&&a.failure?.startsWith('ash-'))return 'bad';
+  return a.status==='playing'&&ashAvoidance?'protectMoku':null;
+}
+
 // Moku's theme during ordinary play, uneasy air after the first time leap, countdown on the game title,
 // a persona sting on a trouble card, the result fanfare on a cleared trouble,
 // the fire track through a bad ending, and the clock piece once the rewind dial appears.
-export function createNormalBgm(normalAudio, troubleAudio, badAudio, titleAudio, clockAudio, uneasyAudio, victoryAudio, mokuAudio, duelAudio, lunaAudio, openingAudio, actThreeAudio) {
+export function createNormalBgm(normalAudio, troubleAudio, badAudio, titleAudio, clockAudio, uneasyAudio, victoryAudio, mokuAudio, duelAudio, lunaAudio, openingAudio, actThreeAudio, protectMokuAudio) {
+  const fallbackProtect=bgmTrack(protectMokuAudio ?? (typeof Audio === 'undefined' ? normalAudio : null), PROTECT_MOKU_BGM_SRC);
   const tracks = {
     normal: bgmTrack(normalAudio, NORMAL_BGM_SRC),
     mimi: bgmTrack(typeof Audio === 'undefined' ? normalAudio : null, MIMI_BGM_SRC),
@@ -62,6 +152,7 @@ export function createNormalBgm(normalAudio, troubleAudio, badAudio, titleAudio,
     bad: bgmTrack(badAudio, BAD_END_BGM_SRC),
     title: bgmTrack(titleAudio, TITLE_BGM_SRC),
     clock: bgmTrack(clockAudio, CLOCK_BGM_SRC),
+    protectMoku: protectMokuAudio||typeof Audio==='undefined'?fallbackProtect:jazzLoopTrack(fallbackProtect,PROTECT_MOKU_LOOP_SRC),
     uneasy: bgmTrack(uneasyAudio, UNEASY_BGM_SRC),
     victory: bgmTrack(victoryAudio, VICTORY_BGM_SRC),
   };
@@ -157,7 +248,7 @@ export function createNormalBgm(normalAudio, troubleAudio, badAudio, titleAudio,
     get cue() { return cue; },
     get clockAudio() { return tracks.clock; },
     label() { return enabled ? '♫ <span>BGM ON</span>' : '♫ <span>BGM OFF</span>'; },
-    unlock() { unlocked = true; return sync(); },
+    unlock() { unlocked = true; if(enabled)tracks.protectMoku.prime?.(); return sync(); },
     setEnabled(value) { enabled = !!value; return sync(); },
     fadeForRewind,
     setSuppressed(value) { suppressed = !!value; if(rewindQuiet&&suppressed)finishRewindSilence();return sync(); },

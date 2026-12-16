@@ -16,10 +16,23 @@ test('residents retain seven emotion mappings and approved distinct character ar
     if(character==='hostess')assert.equal(states.neutral,EVENT_ART.hostess);
     for(const src of Object.values(states)) {
       const data=await readFile(new URL('../'+src,import.meta.url));
-      assert.equal(data.subarray(1,4).toString(),'PNG');
-      // PNG IHDR color type 6 carries an actual alpha channel.
-      assert.equal(data[25],6,src+' must carry RGBA transparency');
-      assert.ok(data.readUInt32BE(16)>=512&&data.readUInt32BE(20)>=512,src+' must have sufficient resolution');
+      if(src.endsWith('.png')){
+        assert.equal(data.subarray(1,4).toString(),'PNG');
+        assert.equal(data[25],6,src+' must carry RGBA transparency');
+        assert.ok(data.readUInt32BE(16)>=512&&data.readUInt32BE(20)>=512,src+' must have sufficient resolution');
+      }else{
+        assert.equal(data.subarray(8,12).toString(),'WEBP');
+        const fmt=data.subarray(12,16).toString();
+        if(fmt==='VP8X'){
+          assert.ok(data[20]&16,src+' must carry alpha');
+          assert.ok(data.readUIntLE(24,3)+1>=512&&data.readUIntLE(27,3)+1>=512,src+' must have sufficient resolution');
+        }else{
+          assert.equal(fmt,'VP8L'); assert.equal(data[20],0x2f);
+          const bits=data.readUInt32LE(21);
+          assert.ok(bits & (1<<28),src+' must carry alpha');
+          assert.ok((bits&0x3fff)+1>=512&&((bits>>14)&0x3fff)+1>=512,src+' must have sufficient resolution');
+        }
+      }
       hashes.push(createHash('sha256').update(data).digest('hex'));
     }
   }
@@ -39,7 +52,7 @@ test('listeners retain their most recent expressions while landlord speaks',()=>
   const html=eventStageHTML(event,[],3);
   assert.match(html,/left[^>]+data-emotion="angry"/);
   assert.match(html,/right[^>]+data-emotion="sad"/);
-  assert.match(html,/cat-angry.png/);
+  assert.match(html,/cat-angry(?:\.png|\.compact\.webp)/);
   assert.match(html,/sister-sad.png/);
   assert.doesNotMatch(html,/data-character="manager"/);
 });

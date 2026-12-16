@@ -184,7 +184,9 @@ test('repair recheck excludes accepted and re-reported current audio, and keeps 
 
 test('regenerated repairs include their concrete correction comments in the catalog',()=>{
  const rows=VOICE_REVIEW_CATALOG.filter(r=>r.repairReview);
- assert.ok(rows.length>=8);
+ const activeRepairs=VOICE_REVIEW_CATALOG.filter(r=>VOICE_MANIFEST[r.id]?.repairReview).map(r=>r.id).sort();
+ assert.ok(activeRepairs.length>0);
+ assert.deepEqual(rows.map(r=>r.id).sort(),activeRepairs);
  for(const r of rows){assert.equal(r.repairComment,VOICE_MANIFEST[r.id].repairComment);assert.ok(r.repaired);assert.ok(r.repairComment.trim());if(VOICE_MANIFEST[r.id].reviewRevision?.startsWith('stage5'))assert.ok(r.repairComment.length>=12);}
 });
 

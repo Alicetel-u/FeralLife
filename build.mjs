@@ -1,3 +1,4 @@
+import './tools/restore-release-assets.mjs';
 import { GAME_MODULES } from './tools/game-modules.mjs';
 import {compactArtFor} from './tools/compact-images.mjs';
 import { readFile, writeFile } from 'node:fs/promises';

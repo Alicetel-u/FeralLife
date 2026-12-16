@@ -1,5 +1,6 @@
 // Story beat, exact existing line and art only. No story or save changes.
 export const COMIC_INSERTS = Object.freeze([
+  {"scene":"duel:gifter","speaker":"manager","text":"待て。その抱き枕、誰が売った。","src":"assets/comic-inserts/luna-body-pillow.webp","alt":"箱から出てきた、ルナのイラスト入りの大きな抱き枕"},
   {"scene":"ash","speaker":"narrator","text":"夜の101号室。モクはテレビを見ながらタバコを吸っている。テーブルにはストロング缶。灰皿には吸い殻が山盛りだ。","src":"assets/comic-inserts/ashtray.webp","alt":"101号室のテーブルに置かれた山盛りの灰皿と缶"},
   {"scene":"epilogue","speaker":"narrator","text":"モクはいつものように寝転がり、ストロング缶を開ける。プシュッ。","src":"assets/comic-inserts/can-tab.webp","alt":"ストロング缶のプルタブを開けるモクの手元"},
   {"scene":"reply","speaker":"narrator","text":"大家はモクの手から残りのタバコを遠ざけ、ソファに毛布を掛けてやった。","src":"assets/comic-inserts/blanket.webp","alt":"ソファにそっと毛布を掛ける大家の手元"},
@@ -9,7 +10,7 @@ export const COMIC_INSERTS = Object.freeze([
   {"scene":"act2-prologue","speaker":"narrator","text":"ルナは二人に背を向け、102号室の鍵を差し込んだ。","src":"assets/comic-inserts/luna-key.webp","alt":"102号室の鍵を差し込むルナの手元"},
   {"scene":"act3-home:mimi-room","speaker":"narrator","text":"ミミはもらった鍵を差し込み、空き部屋の扉を開けた。","src":"assets/comic-inserts/mimi-door.webp","alt":"鍵を使って空き部屋のドアノブを回すミミ"},
   {"scene":"act3-home:binoculars","speaker":"narrator","text":"窓辺に、古い双眼鏡が置いてあった。","src":"assets/comic-inserts/binoculars.webp","alt":"窓辺に置かれた古い双眼鏡"},
-  {"scene":"act3-home:check","speaker":"narrator","text":"大家はミミから双眼鏡を受け取る。交差点、裏道。離れた二か所なのに、どちらも、けもの荘に近づいたときだけ人の姿に戻っていた。","src":"assets/comic-inserts/binoculars-pass.webp","alt":"ミミが大家の手に双眼鏡を渡す"},
+  {"scene":"act3-home:check","speaker":"narrator","text":"大家が二つの窓を見比べる間に、ミミは二人が変わった場所を指さした。電柱のそばと、裏道の塀の切れ目。どちらも、けもの荘に近づいたときに変わったという。","src":"assets/comic-inserts/binoculars-pass.webp","alt":"ミミが大家の手に双眼鏡を渡す"},
   {"scene":"act3-home:basement-hatch","speaker":"narrator","text":"物置を開けると、箱の脇の床に、見覚えのない取っ手があった。引き上げると、底の見えない階段が口を開けた。","src":"assets/comic-inserts/hatch-ring.webp","alt":"倉庫の床の取っ手にかかる大家の指"},
   {"scene":"act2-epilogue","speaker":"cat","text":"毎日ツナ缶を買って、掃除して、家賃も払ってくれる彼氏がいいニャ。","src":"assets/comic-inserts/tuna-chores.webp","alt":"モクの言う理想の条件を表すツナ缶、ほうき、小銭"},
   {"scene":"act2-epilogue","speaker":"narrator","text":"小さな鍵が回る。古い引き出しが、音もなく開いた。","src":"assets/comic-inserts/vanity-lock.webp","alt":"鏡台の古い引き出しの鍵を回すルナ"},
@@ -47,6 +48,44 @@ export function findComicInsertSlot(view,occupied){
   }
   return null;
 }
+// Use the upper stage like a dedicated cutaway. Portraits may sit behind it,
+// but the dialogue, alert, room badge and controls must remain fully visible.
+export function findFeaturedComicSlot({w,h},occupied,aspect=4/3){
+  const pad=w<=700?10:18;
+  const ratio=Math.min(2,Math.max(.65,aspect||4/3));
+  const max=Math.min(490,Math.floor(w*(w<=700?.82:.56)),Math.floor((h-2*pad)*ratio));
+  const min=Math.min(220,Math.floor(w*.59));
+  for(let width=max;width>=min;width-=4){
+    const height=Math.round(width/ratio);
+    const x=Math.round((w-width)/2),middle=Math.round((h-height)/2);
+    const ys=[middle,pad,Math.floor(h-height-pad),
+      ...occupied.flatMap(r=>[Math.floor(r.y-height-pad),Math.ceil(r.y+r.h+pad)])]
+      .sort((a,b)=>Math.abs(a-middle)-Math.abs(b-middle));
+    for(const y of ys){
+      const box={x,y,w:width,h:height};
+      if(y>=pad&&y+height<=h-pad&&!occupied.some(ob=>comicOverlap(box,ob,pad-1)))return box;
+    }
+  }
+  return null;
+}
+const comicReadClocks=new WeakMap();
+const COMIC_READ_BEAT_MS=820;
+const COMIC_WAIT_FOR_PAINT_MS=1400;
+function comicClock(insert,now){
+  let clock=comicReadClocks.get(insert);
+  if(!clock){clock={openedAt:now,shownAt:null,unavailable:false};comicReadClocks.set(insert,clock);}
+  return clock;
+}
+export function comicReadingDelay(root,now=performance.now()){
+  const pane=root?.querySelector('[data-story-comic-insert]');
+  if(!pane)return 0;
+  const clock=comicClock(pane,now);
+  if(clock.shownAt!==null)return Math.max(0,clock.shownAt+COMIC_READ_BEAT_MS-now);
+  const img=pane.querySelector('img');
+  if(clock.unavailable||(img?.complete&&!img.naturalWidth))return 0;
+  return Math.max(0,clock.openedAt+COMIC_WAIT_FOR_PAINT_MS-now);
+}
+
 const comicPortraitCache = new WeakMap();
 const comicSampleCells=40;
 function portraitMask(image){
@@ -107,15 +146,18 @@ export function comicPortraitRects(figure){
 const comicProtected = [
   '.stage-character','.stage-bubble','.stage-speaker','.voice-settings-open','.event-toolbar',
   '.room101-place','.stage-page','.message-continuation','.modal-footer','.decision-panel','.trouble-card',
-  '.act3-location','.act3-controls','.conversation-log[open]','.event-menu:not([hidden])'
+  '.act3-location','.act3-controls','.duel-hud','.duel-mini','.conversation-log[open]','.event-menu:not([hidden])'
 ].join(',');
 
 export function updateComicInsertLayout(stage){
   const insert=stage?.querySelector('[data-story-comic-insert]');
   if(!insert)return;
-  const show=box=>{
-    if(!box){insert.removeAttribute('data-comic-fit');insert.setAttribute('aria-hidden','true');return;}
+  const reading=comicClock(insert,performance.now());
+  const show=(box,featured=false,measured=false)=>{
+    insert.toggleAttribute('data-comic-feature',Boolean(box&&featured));
+    if(!box){if(measured&&reading.shownAt===null)reading.unavailable=true;insert.removeAttribute('data-comic-fit');insert.setAttribute('aria-hidden','true');return;}
     for(const [key,v] of Object.entries({left:box.x,top:box.y,width:box.w,height:box.h}))insert.style[key]=v+'px';
+    if(reading.shownAt===null)reading.shownAt=performance.now();
     insert.dataset.comicFit='true';insert.removeAttribute('aria-hidden');
   };
   const scope=stage.closest('dialog')||stage;
@@ -124,7 +166,7 @@ export function updateComicInsertLayout(stage){
   if(!img?.naturalWidth)return show(null);
   const stageRect=stage.getBoundingClientRect();
   if(!stageRect.width||!stageRect.height)return show(null);
-  const bounds=[];
+  const bounds=[],controls=[];
   let topTo=stageRect.height;
   for(const el of scope.querySelectorAll(comicProtected)){
     if(!el.getClientRects().length||getComputedStyle(el).visibility==='hidden')continue;
@@ -135,11 +177,15 @@ export function updateComicInsertLayout(stage){
       if(right<=left||bottom<=top)continue;
       const ob={x:left-stageRect.left,y:top-stageRect.top,w:right-left,h:bottom-top};
       bounds.push(ob);
+      if(!el.matches('.stage-character'))controls.push(ob);
       if(el.matches('.stage-bubble'))topTo=Math.min(topTo,ob.y);
     }
   }
-  // Keep every panel in the artwork region. The dialogue and tap targets are untouched.
-  show(findComicInsertSlot({w:stageRect.width,h:topTo},bounds));
+  const topStage={w:stageRect.width,h:topTo};
+  const large=findFeaturedComicSlot(topStage,controls,img.naturalWidth/img.naturalHeight);
+  if(large)return show(large,true);
+  // A very short landscape viewport may only have room for a side inset.
+  show(findComicInsertSlot(topStage,bounds),false,true);
 }
 
 export function watchComicInserts(root){

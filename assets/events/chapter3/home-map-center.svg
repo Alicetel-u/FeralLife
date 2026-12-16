@@ -18,7 +18,14 @@
  <path fill="none" stroke="#e5c796" stroke-width="3" d="M633 381v-16h15v16"/>
  <g fill="none" stroke="#9f4c43" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
   <path d="M628 177l22 20m-1-22-21 24M452 360l21 22m-1-21-21 19M810 360l20 22m-1-21-22 20"/>
- </g> <path d="M463 375a179 179 0 0 1 358 0" stroke="#963c42" stroke-width="4" stroke-dasharray="10 8" opacity=".9" fill="none"/>
+ </g> <path d="M463 375a179 179 0 0 1 358 0" stroke="#963c42" stroke-width="4" stroke-dasharray="8 10" opacity=".55" fill="none"/>
  <path d="M642 369L642 190M642 369L463 369M642 369L821 369" stroke="#923d42" stroke-width="2" stroke-dasharray="5 7" opacity=".65" fill="none"/>
  <circle cx="642" cy="369" r="35" fill="none" stroke="#8f4044" stroke-width="6"/><circle cx="642" cy="369" r="4" fill="#8f4044"/>
+
+ <g font-family="sans-serif" font-size="42" font-weight="700" fill="#31231e" text-anchor="middle">
+  <g><path d="M640 173V148" fill="none" stroke="#8b4d40" stroke-width="4"/><rect x="574" y="110" width="132" height="52" rx="9" fill="#f6e7c7" stroke="#9e7258" stroke-width="3"/><text x="640" y="149">裏道</text></g>
+  <g><path d="M450 370H420" fill="none" stroke="#8b4d40" stroke-width="4"/><rect x="264" y="344" width="164" height="52" rx="9" fill="#f6e7c7" stroke="#9e7258" stroke-width="3"/><text x="346" y="383">交差点</text></g>
+  <g><path d="M831 370H864" fill="none" stroke="#8b4d40" stroke-width="4"/><rect x="860" y="344" width="94" height="52" rx="9" fill="#f6e7c7" stroke="#9e7258" stroke-width="3"/><text x="907" y="383">橋</text></g>
+  <g><rect x="547" y="422" width="190" height="53" rx="9" fill="#f6e7c7" stroke="#9e7258" stroke-width="3"/><text x="642" y="461">けもの荘</text></g>
+ </g>
 </g></svg>

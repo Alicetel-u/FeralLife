@@ -104,7 +104,7 @@ test('last Moku answer calls the approved smoke-paw ultimate while preserving it
  const event={id:1,duel:true,cast:['hostess','cat'],detail:lines[0].text,lines};
  const at=eventConversation(event).findIndex(line=>line.duelCatUltimate);
  const stage=duelStageHTML(event,[],at);
- assert.match(stage,/duel-striking rank-1 duel-cat-ultimate/);assert.match(stage,/duel-paw-burst/);
+ assert.match(stage,/duel-attack-ready duel-attack-moku rank-1 duel-cat-ultimate/);assert.match(stage,/duel-paw-burst/);assert.match(stage,/duel-portrait-phase/);assert.doesNotMatch(stage,/duel-striking/);
  assert.equal((stage.match(/--paw-index:/g)||[]).length,5);
  assert.equal(duelStageHTML(JSON.parse(JSON.stringify(event)),[],at),stage,'reload retains the same ultimate');
  for(let round=0;round<3;round++){
@@ -453,7 +453,7 @@ test('real dialogue advance rejects rapid taps for 650ms on every duel page and 
  const source=app.slice(app.indexOf('function advanceConversation(){'),app.indexOf("modal.addEventListener('click',e=>{"));
  let time=0,shown=0;
  const event={id:1,duel:true,detail:'一行目',lines:[{text:'一行目'},{text:'二行目'},{text:'三行目'}]};
- const context={state:{events:[event]},eventView:{id:1,index:0,page:0},eventConversation,messagePages,
+ const context={state:{events:[event]},eventView:{id:1,index:0,page:0},eventConversation,messagePages,comicReadingDelay:()=>0,
   modal:{open:true,classList:{contains:c=>c==='conversation-modal'},querySelector:sel=>sel==='.event-menu'?{hidden:true}:null},
   showEvent(id,index,page=0){shown++;context.eventView={id,index,page};context.cleanupDuelPlayback=mountDuelPlayback(event.lines[index],{advance(){},blocked:()=>false,now:()=>time});}};
  context.cleanupDuelPlayback=mountDuelPlayback(event.lines[0],{advance(){},blocked:()=>false,now:()=>time});
@@ -531,8 +531,9 @@ test('ultimate stays in windup initially and its opponent flies without fading a
  const lines=duelReplyLines(3,duelChoices(3).find(c=>c.id==='ultimate'));
  const event={id:1,duel:true,cast:['hostess','cat'],detail:lines[0].text,lines};
  const index=eventConversation(event).findIndex(l=>l.duelRank===4);
- assert.match(duelStageHTML(event,[],index),/duel-ultimate-waiting/);
- assert.doesNotMatch(duelStageHTML(event,[],index+1),/duel-ultimate-waiting/);
+ assert.match(duelStageHTML(event,[],index),/duel-portrait-phase/);
+ assert.doesNotMatch(duelStageHTML(event,[],index),/duel-striking/);
+ assert.doesNotMatch(duelStageHTML(event,[],index+1),/duel-portrait-phase|duel-striking/);
  const css=readFileSync(new URL('../styles.css',import.meta.url),'utf8');
  assert.match(css,/@keyframes duel-fly\{[^}]*\}100%\{[^}]*translate\(180vw,-35vh\)[^}]*opacity:1/);
  assert.match(lines.find(l=>l.duelDefeated).text,/弾き飛ばされ/);

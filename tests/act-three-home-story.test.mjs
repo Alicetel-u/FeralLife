@@ -9,7 +9,7 @@ test('home continuation preserves the agreed story, dialogue and stopping point'
  const lines=cuts.flatMap(c=>c.lines);
  assert.equal(lines[0].text,'四人は、けもの荘へ戻った。');
  assert.deepEqual(cuts.filter(c=>c.id.startsWith('map-')).map(c=>c.id),['map-marks','map-center']);
- const indices=['窓辺に、古い双眼鏡が置いてあった。','ゾンビだった人が、人に戻ったの。二回も','三つの印は、けもの荘を中心に弧を描いていた。','夜中に裏の物置に入って、朝まで出てこないことがあったニャ','狭いところが好きな変態かと思ってたニャ'].map(text=>lines.findIndex(l=>l.text===text));
+ const indices=['窓辺に、古い双眼鏡が置いてあった。','ゾンビだった人が、人に戻ったの。二回も','三つの印を見比べる。どれも、けもの荘から同じくらい離れているように見えた。','夜中に裏の物置に入って、朝まで出てこないことがあったニャ','狭いところが好きな変態かと思ってたニャ'].map(text=>lines.findIndex(l=>l.text===text));
  assert(indices.every((i,j)=>i>=0&&(j===0||i>indices[j-1])));
  assert.equal(cuts.find(c=>c.id==='shed').lines.at(-1).text,'大家は表の階段を下り、建物の脇を回って裏の物置へ向かった。');
  assert.deepEqual(cuts.slice(-3).map(c=>c.id),['basement-hatch','basement-stairs','basement-journal']);

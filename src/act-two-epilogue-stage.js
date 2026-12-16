@@ -33,7 +33,7 @@ export function actTwoEpilogueStageHTML(event,residents,index=0,page=0,{comicIns
  return stage.replace('class="event-stage ',`data-epilogue-scene="${scene}" data-epilogue-shot="${shot}" data-silent="${silent}" data-cue="${cue}" class="event-stage act-two-epilogue epilogue-${scene} epilogue-shot-${shot} ${direction.line.epilogueFocus?'epilogue-focus':''} `).replace(/^(<div[^>]*>)/,'$1'+background+lamps+flames);
 }
 export function actTwoEpilogueCompleteHTML(){
- return `<section class="act-screen graphic-title epilogue-complete"><img src="${EPILOGUE_ART.night}" alt="夜のけもの荘"><div class="epilogue-complete-copy"><h2 id="modal-title">第二幕<span>完</span></h2><p>第三幕へ続く</p><button class="act-primary" data-act-title>タイトルへ</button></div></section>`;
+ return `<section class="act-screen graphic-title epilogue-complete"><img src="${EPILOGUE_ART.night}" alt="夜のけもの荘"><div class="epilogue-complete-copy"><h2 id="modal-title">第二幕<span>完</span></h2><p>第三幕へ続く</p><nav class="epilogue-complete-actions" aria-label="第二幕の終了メニュー"><button class="act-primary" data-act2-finish>第三幕へ進む</button><button class="epilogue-back-title" data-act-title>タイトルへ</button></nav></div></section>`;
 }
 
 // Each transition has an opaque hold. A hidden tab pauses it; disposal never advances.

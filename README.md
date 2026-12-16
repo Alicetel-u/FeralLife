@@ -51,3 +51,7 @@ Windows / PCブラウザ向けの、2Dリアルタイム獣人生活観察ゲー
 ## 検証
 
 `npm test` で初期状態、募集時刻、2択の検証、満室、欲求の範囲、20シードでの結末までの進行、保存復元、関係、観察のみのプレイ、100シードでの結末の分岐、単体版の内蔵ファイルとスクリプト構文を確認します。追加で階段経路・画面外への外出と帰宅・訪問・移動途中の保存復元・旧セーブ互換を検証します。開発サーバーの `/tests/visual.html` は実セーブを使わないカメラ検証用です。
+
+### Release media packs
+
+`asset-packs/` stores immutable media in bounded parts. Normal development and Pages builds restore the individual assets to their regular paths before serving or packaging. The restore step verifies SHA-256 and doesn't overwrite an existing local asset. If the restored files appear as untracked after a fresh checkout, don't stage another copy of media already represented in a pack manifest. New standalone assets can still be committed normally.

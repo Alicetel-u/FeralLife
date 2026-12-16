@@ -1,3 +1,4 @@
+import './tools/restore-release-assets.mjs';
 import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
 import { dirname, resolve, extname, sep } from 'node:path';

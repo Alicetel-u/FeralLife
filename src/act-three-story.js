@@ -118,7 +118,7 @@ export const ACT_THREE_MAP_SCENES={
   act3Line('manager','……戻り先まで変わってる',{inside:true,innerVoice:true}),
   act3Line('manager','今度はコンビニが起点なのか……？',{inside:true,innerVoice:true}),
   act3Line('manager','……何なんだ、これは',{inside:true,innerVoice:true}),
-  act3Line('narrator','大家は足を怪我しているミミに目を向ける。',{inside:true,hidePortraits:true}),
+  act3Line('narrator','あのまま橋へ向かえば、モクとルナはまた倒れる。それを覚えているのは大家だけだ。言葉を飲み込み、足を怪我しているミミに目を向けた。',{inside:true,hidePortraits:true}),
   act3Line('manager','……予定変更だ。アパートに戻るぞ',{inside:true}),
   act3Line('cat','ニャ！？ 脱出地点はどうするニャ？',{inside:true,emotion:'surprised'}),
   act3Line('manager','ミミを一人で帰らせるわけにはいかないだろ',{inside:true}),

@@ -2,10 +2,16 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import vm from 'node:vm';
-import { NORMAL_BGM_SRC, MOKU_BGM_SRC, LUNA_BGM_SRC, DUEL_BGM_SRC, OPENING_BGM_SRC, CLOCK_BGM_SRC, UNEASY_BGM_SRC, bedCue, createNormalBgm, firstActMokuDialogueTheme } from '../src/bgm.js';
+import { NORMAL_BGM_SRC, MOKU_BGM_SRC, LUNA_BGM_SRC, DUEL_BGM_SRC, OPENING_BGM_SRC, CLOCK_BGM_SRC, UNEASY_BGM_SRC, bedCue, createNormalBgm, firstActMokuDialogueTheme, protectMokuMusicCue } from '../src/bgm.js';
 import {DUEL_INTRO,duelEncounterLines,duelEndingLines} from '../src/act-two-duel.js';
 import {duelStageHTML} from '../src/act-two-duel-stage.js';
 import {eventConversation} from '../src/event-stage.js';
+import {avoidedTrouble} from '../src/trouble-victory.js';
+
+// Evaluate app.js's real scene selector with its module dependencies in scope.
+function runSceneSync(source, context) {
+  return vm.runInNewContext(source+'\nsyncNormalBgm();',{protectMokuMusicCue,avoidedTrouble,...context});
+}
 
 function fakeAudio() {
   return {
@@ -51,7 +57,7 @@ test('Luna conversations keep her theme with Moku present while dedicated scene 
       eventConversation:()=>[line],bedCue:()=> 'normal',firstActMokuDialogueTheme,
       modal:{open:true,classList:{contains:()=>true},querySelector:s=>s.split(',').some(part=>visible.includes(part))?{dataset:{}}:null},
       normalBgm:{setScene:(_,name)=>{cue=name;}}};
-    vm.createContext(context);vm.runInContext(source+'\nsyncNormalBgm();',context);assert.equal(cue,expected);
+    runSceneSync(source,context);assert.equal(cue,expected);
   }
 });
 
@@ -79,8 +85,7 @@ test('second-act Luna BGM and both resident portraits persist across every speak
    eventConversation,bedCue,firstActMokuDialogueTheme,eventPortraitVisible,
    modal:{open:true,classList:{contains:()=>true},querySelector:selector=>selector.split(',').some(part=>part.includes('stage-character[data-character="hostess"]')&&html.includes('data-character="hostess"')||part.includes('stage-character[data-character="cat"]')&&html.includes('data-character="cat"'))?{dataset:{}}:null},
    normalBgm:bgm};
-  vm.createContext(context);
-  await vm.runInContext(source+'\nsyncNormalBgm();',context);
+  await runSceneSync(source,context);
   assert.equal(bgm.cue,'luna','Luna theme remains through '+lines[index].speaker+' line');
   assert.equal(luna.paused,false);
   assert.equal(normal.paused,true);
@@ -114,8 +119,7 @@ test('First-act Moku portrait and music persist throughout the landlord narratio
         return null;
       }},
       normalBgm:{setScene:(_,next)=>{cue=next;}}};
-    vm.createContext(context);
-    vm.runInContext(source+'\nsyncNormalBgm();',context);
+    runSceneSync(source,context);
     assert.equal(cue,'moku','First-act scene should keep Moku track for '+line.speaker+': '+line.text);
     await bgm.setScene(false,cue);
     if(i===1)moku.currentTime=19;
@@ -124,8 +128,11 @@ test('First-act Moku portrait and music persist throughout the landlord narratio
     if(line.speaker==='manager'){
       const entry=VOICE_MANIFEST[voiceLineKey(line)];
       assert.ok(entry,'Manager line missing from current manifest: '+line.text);
-      if(entry.model==='irodori-tts-v5')assert.match(entry.file,/\/[a-f0-9]{64}\.mp3$/);
-      else {assert.equal(entry.model,'eleven_v4');assert.match(entry.file,/\.opening-v4\.mp3$/);}
+      if(entry.model==='irodori-tts-v5'){
+        if(entry.deliveryProfile?.startsWith('manager-E-'))assert.match(entry.file,/^assets\/voices\/[a-f0-9]{64}\.manager-e\.mp3$/);
+        else assert.match(entry.file,/\/[a-f0-9]{64}\.mp3$/);
+      }else {assert.equal(entry.model,'eleven_v4');assert.match(entry.file,/\.opening-v4\.mp3$/);}
+      assert.ok((await readFile(new URL('../'+entry.file,import.meta.url))).length>0,'Selected recording must be packaged');
       voice.play(line,'test:'+i);
       assert.equal(videos.at(-1).src,entry.file,'Player must use the active recording');
     }
@@ -133,6 +140,37 @@ test('First-act Moku portrait and music persist throughout the landlord narratio
   voice.stop();
   assert.equal(firstActMokuDialogueTheme({cast:['cat']},{chapter:2}),false,'Second act is unaffected');
   assert.equal(firstActMokuDialogueTheme({cast:['hostess']},{chapter:1}),false,'Luna scenes are unaffected');
+});
+
+test('ashtray retry keeps the protect cue, yields to BAD and rewind, and switches to victory on success',async()=>{
+ const {ACT_ONE_EVENTS}=await import('../src/act-one.js');
+ const app=await readFile(new URL('../src/app.js',import.meta.url),'utf8');
+ const source=app.slice(app.indexOf('function syncNormalBgm(){'),app.indexOf("modal.addEventListener('luna-film-phase'"));
+ const pending={scene:'ash',eventId:100};
+ const retry={chapter:1,attempt:2,pending,status:'playing'};
+ const ash={id:100,actScene:'ash',lines:[{}]};
+ const decision={...ash,lines:[{protectMokuDecision:true}]};
+ const authoredReply=id=>({id:101,actScene:'reply',title:'返事：'+ACT_ONE_EVENTS.ash.choices.find(choice=>choice.id===id).label});
+ for(const [name,actOne,event,selectors,expected] of [
+  ['ordinary first ash choices',{...retry,attempt:1},ash,{'.graphic-choice':{}},'normal'],
+  ['protect title',retry,null,{'[data-act-one-protect-title]':{},'.act-title[data-chapter="1"]':{}},'protectMoku'],
+  ['landlord decision line',retry,decision,{},'protectMoku'],
+  ['retry choices',retry,ash,{'.graphic-choice':{}},'protectMoku'],
+  ['safe answer',{...retry,pending:null},authoredReply('water'),{},'protectMoku'],
+  ['trouble avoided result',{...retry,pending:null},null,{'.trouble-victory':{}},'victory'],
+  ['wrong answer',{...retry,pending:null,status:'bad',failure:'ash-balcony'},authoredReply('balcony'),{},'bad'],
+  ['clock after BAD',retry,null,{'.rewind-screen':{dataset:{rewindPhase:'clock'}}},'fade'],
+  ['next retry choices',{...retry,attempt:3},ash,{'.graphic-choice':{}},'protectMoku'],
+ ]){
+  const calls=[];
+  const context={document:{hidden:false},state:{actOne,events:event?[event]:[]},eventView:event?{id:event.id,index:0}:null,
+   eventConversation,bedCue,firstActMokuDialogueTheme,modal:{open:true,classList:{contains:klass=>klass==='conversation-modal'&&!!event},
+    querySelector:query=>query.split(',').map(selector=>selectors[selector]).find(Boolean)??null},normalBgm:{
+     setScene:(quiet,cue)=>calls.push([cue,quiet]),fadeForRewind:audible=>calls.push(['fade',!audible])
+    }};
+  runSceneSync(source,context);
+  assert.deepEqual(calls,[[expected,false]],name);
+ }
 });
 
 test('duel music loops continuously across dialogue, obeys controls and stops for results',async()=>{
@@ -165,7 +203,7 @@ test('real scene selection starts duel music on entry and gives results priority
       eventConversation:()=>[line],bedCue:()=> 'normal',firstActMokuDialogueTheme,
       modal:{open:true,classList:{contains:()=>true},querySelector:s=>screen&&s.split(',').includes(screen)?{}:null},
       normalBgm:{setScene:(_,name)=>{cue=name;}}};
-    vm.createContext(context);vm.runInContext(source+'\nsyncNormalBgm();',context);assert.equal(cue,expected);
+    runSceneSync(source,context);assert.equal(cue,expected);
   }
 });
 
@@ -187,7 +225,7 @@ test('rendered opening, battle and ending transcripts stop the battle audio outs
       for(const type of ['hostess','cat'])if(html.includes(`data-character="${type}"`))selectors.add(`.event-stage .stage-character[data-character="${type}"]`);
       const context={document:{hidden:false},state:{actOne:{chapter:2},events:[event]},eventView:{id:1,index},eventConversation,bedCue,firstActMokuDialogueTheme,
         modal:{open:true,classList:{contains:()=>true},querySelector:s=>s.split(',').some(part=>selectors.has(part))?{dataset:{}}:null},normalBgm:bgm};
-      vm.createContext(context);await vm.runInContext(source+'\nsyncNormalBgm();',context);
+      await runSceneSync(source,context);
       const miniGame=selectors.has('.duel-stage .duel-field')&&(!line.duelEnding||line.duelEnding==='clear'||line.duelEnding==='yandere'&&!line.duelEndingPhase);
       assert.equal(battle.paused,!miniGame,`battle audio at ${line.text}`);
       if(miniGame)checkedBattle++;else checkedPortraits++;
@@ -387,7 +425,7 @@ test('prologue, logo and chapter title use distinct cue selectors',async()=>{
    const context={document:{hidden:false},state:{actOne:{chapter:1},events:[{id:1,actScene:scene}]},eventView:{id:1,index:0},eventConversation:()=>[{}],bedCue:()=> 'normal',firstActMokuDialogueTheme,
     modal:{open:true,classList:{contains:()=>!!scene},querySelector:q=>q.split(',').some(x=>x===selector)?{dataset:{}}:null},
     normalBgm:{setScene:(_,name)=>{cue=name;}}};
-   vm.createContext(context);vm.runInContext(source+'\nsyncNormalBgm();',context);
+   runSceneSync(source,context);
    assert.equal(cue,expected,String(selector||scene));
  }
 });
@@ -424,7 +462,7 @@ test('third-act film selects its track and suppresses it on pause, whiteout, or 
   let result;const film={dataset:{cut,paused}};
   const context={document:{hidden},state:{actOne:{chapter:2},events:[]},eventView:null,eventConversation:()=>[],bedCue:()=> 'normal',firstActMokuDialogueTheme,
    modal:{open:true,classList:{contains:()=>false},querySelector:s=>s==='[data-act3-film]'?film:null},normalBgm:{setScene:(quiet,cue)=>result={quiet,cue}}};
-  vm.createContext(context);vm.runInContext(source+'\nsyncNormalBgm();',context);assert.equal(result.cue,'act3');assert.equal(result.quiet,suppressed);
+  runSceneSync(source,context);assert.equal(result.cue,'act3');assert.equal(result.quiet,suppressed);
  }
 });
 
@@ -450,7 +488,7 @@ test('bridge collapse remains silent when scene synchronization runs again',asyn
   let result;
   const context={document:{hidden:false},state:{actOne:{chapter:2},events:[]},eventView:null,eventConversation:()=>[],bedCue:()=> 'normal',firstActMokuDialogueTheme,
    modal:{open:true,classList:{contains:()=>false},querySelector:s=>s==='[data-act3-map]'||collapsed&&s==='[data-act3-map][data-collapse="true"]'?{}:null},normalBgm:{setScene:(quiet,cue)=>result={quiet,cue}}};
-  vm.createContext(context);vm.runInContext(source+'\nsyncNormalBgm();',context);assert.equal(result.cue,'act3map');assert.equal(result.quiet,collapsed);
+  runSceneSync(source,context);assert.equal(result.cue,'act3map');assert.equal(result.quiet,collapsed);
  }
 });
 
@@ -493,7 +531,7 @@ test('post-rewind saves select uneasy before map attributes initialize, with no 
    eventConversation:()=>[],bedCue:()=> 'normal',firstActMokuDialogueTheme,
    modal:{open:true,classList:{contains:()=>false},querySelector:q=>selectors.includes(q)?{dataset:{}}:null},
    normalBgm:{setScene:(quiet,cue)=>result={quiet,cue}}};
-  vm.createContext(context);vm.runInContext(source+'\nsyncNormalBgm();',context);
+  runSceneSync(source,context);
   assert.equal(result.cue,expected,JSON.stringify(progress));assert.equal(result.quiet,false);
  }
  assert.match(app,/state\.actThree=actThreeStoryDebug\('return'\);save\(\);showActThreeMap\(\)/);

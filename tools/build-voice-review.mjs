@@ -1,3 +1,4 @@
+import './restore-release-assets.mjs';
 import {extractCompleteVoiceScript} from './voice-script.mjs';
 import {VOICE_MANIFEST} from '../src/voice-manifest.js';
 import {readFile,writeFile} from 'node:fs/promises';

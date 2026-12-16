@@ -34,6 +34,31 @@ function dot(ctx, x, y, s, color, alpha = 1) {
   ctx.fillRect(Math.round(x - size / 2), Math.round(y - size / 2), size, size);
   ctx.restore();
 }
+function inkCurve(ctx,x,y,u,points,color,alpha,width=2,dir=1){
+  ctx.save();ctx.translate(x,y);ctx.scale(u*dir,u);ctx.globalAlpha=alpha;
+  ctx.strokeStyle=color;ctx.lineWidth=width;ctx.lineCap='round';ctx.lineJoin='round';
+  ctx.beginPath();ctx.moveTo(...points[0]);
+  for(const segment of points.slice(1)) {
+    if(segment.length===4)ctx.quadraticCurveTo(...segment);
+    else if(segment.length===6)ctx.bezierCurveTo(...segment);
+    else ctx.lineTo(...segment);
+  }
+  ctx.stroke();ctx.restore();
+}
+function smokeInk(ctx,P,t,u,tip,native,reduced,dir){
+  // The native standing Moku sprite already has smoke painted up to its tip.
+  // Only feather the end of that trail; never draw a second smoke origin.
+  const drift=reduced?0:Math.sin(t*1.55)*3;
+  for(let i=0;i<(native?1:2);i++){
+    const p=reduced?.28:frac(t*.28+i*.5);
+    const [x,y]=P(tip[0]+(native?0:p*9),tip[1]-(native?0:p*16));
+    const curve=[[0,0],[4,-5,9+drift,-5,6+drift,-11],[2+drift,-18,13+drift,-18,12+drift,-27]];
+    const factor=native?.64:1;
+    const alpha=native?.18+.11*Math.sin(p*Math.PI):.45*Math.sin(p*Math.PI);
+    inkCurve(ctx,x,y,u*factor,curve,'#66788d',alpha*.75,5.3,dir);
+    inkCurve(ctx,x,y,u*factor,curve,'#e0e9f3',alpha,2.45,dir);
+  }
+}
 
 /**
  * 住人の周囲にエフェクトを描く。
@@ -41,13 +66,13 @@ function dot(ctx, x, y, s, color, alpha = 1) {
  *   tip … タバコの火の位置（足元からの相対ドット）。省略時は既定値。
  */
 export function drawCharacterEffects(ctx, o) {
-  const { x, y, u, dir = 1, t, action, pose, moving, needs = {}, trash = 0, seed = 0, speaking } = o;
+  const { x, y, u, dir = 1, t, action, pose, moving, needs = {}, trash = 0, seed = 0, speaking, reduced=false } = o;
   const P = (dx, dy) => [x + dx * u * dir, y + dy * u];   // 向きに合わせた相対座標
   const A = (dx, dy) => [x + dx * u, y + dy * u];         // 向きに関係ない相対座標
   const sleeping = action === 'sleep' && !moving;
   const head = sleeping ? (pose === 'sleep' ? (o.type === 'hostess' ? [-42, -42] : [40, -62]) : [-70, -14]) : pose === 'sit' ? [0, -78] : [0, -84];
   const angry = !sleeping && (action === 'fight' || (needs.stress ?? 0) >= 88);
-  const t0 = t + seed * 1.37;
+  const t0 = (reduced?.63:t) + seed * 1.37;
 
   // アンの連絡待ちと、封筒を手にした買い物の小さな喜び。
   if (o.type === 'ann' && !sleeping && !moving) {
@@ -84,72 +109,51 @@ export function drawCharacterEffects(ctx, o) {
     else if ((needs.hunger ?? 0) > 70) glyph(ctx, 'drop', ...P(26, -82 + p * 12), .8 * u, '#87b8ee', 1 - p);
   }
 
-  // 1. タバコの煙：ゆらぎながら広がって消える粒＋ときどき吐き出す煙の輪
-  if (action === 'smoke' && !moving) {
-    const tip = o.tip || [18, -56];
-    for (let i = 0; i < 9; i++) {
-      const s = frac(t0 * .35 + i / 9);
-      const [sx, sy] = P(tip[0] + Math.sin(s * 7 + i * 1.7) * 3 * s + s * 8, tip[1] - s * 48);
-      dot(ctx, sx, sy, (1.2 + s * 3.4) * u, '#d8d9e2', .6 * Math.pow(1 - s, 1.3));
-    }
-    const p = frac(t0 / 5);
-    if (p < .4) {
-      const k = p / .4, [rx, ry] = P(tip[0] + 6 + k * 18, tip[1] - 8 - k * 20), rad = (3 + k * 9) * u;
-      for (let a = 0; a < 10; a++) dot(ctx, rx + Math.cos(a / 10 * Math.PI * 2) * rad, ry + Math.sin(a / 10 * Math.PI * 2) * rad * .6, 1.6 * u, '#e4e4ea', .5 * (1 - k));
-    }
-  }
+  if(action==='smoke'&&!moving&&!speaking&&o.tip)smokeInk(ctx,P,t0,u,o.tip,o.bakedSmoke,reduced,dir);
 
   // 2. 寝息：ふわふわ昇る Z
   if (sleeping) {
-    for (let i = 0; i < 3; i++) {
-      const s = frac(t0 * .28 + i / 3);
-      const [zx, zy] = A(head[0] + 8 + s * 20 + Math.sin(s * 6) * 2, head[1] - 14 - s * 36);
-      glyph(ctx, 'Z', zx, zy, (.6 + s * .7) * u, '#ece6c6', s < .15 ? s / .15 : 1 - (s - .15) / .85);
+    for (let i = 0; i < 2; i++) {
+      const s = frac(t0 * .29 + i * .5), alpha=.88*Math.sin(s*Math.PI);
+      const [zx, zy] = A(head[0] + 10 + s * 16, head[1] - 14 - s * 27);
+      const z=[[-4,-3],[4,-3],[-3,4],[5,4]], scale=(.63+s*.34)*u;
+      inkCurve(ctx,zx,zy,scale,z,'#281f31',alpha,4.2);
+      inkCurve(ctx,zx,zy,scale,z,'#fff3cf',alpha,2.1);
     }
-    // 鼻ちょうちん（ふくらんだりしぼんだり）
-    const b = .5 + .5 * Math.sin(t0 * 1.4);
-    // 寝姿の鼻先（足元原点からのドット）。額の基準点から足すと髪や頬に埋もれる。
-    if (pose === 'sleep') glyph(ctx, 'bubble', ...A(...(o.type === 'hostess' ? [-42, -28] : [22, -39])), (1.2 + b * .5) * u, '#bfe2ef', .9, false);
   }
 
-  // 3. 怒り：脈打つ怒りマーク＋頭から湯気
+  // Two ink strokes on one side are clearer than a pulse plus drifting debris.
   if (angry) {
-    const pulse = Math.sin(t0 * 10) > 0 ? 1.15 : .95;
-    glyph(ctx, 'vein', ...P(head[0] + 22, head[1] - 22), 1.2 * pulse * u, '#d8473a');
-    for (let i = 0; i < 4; i++) {
-      const s = frac(t0 * 1.1 + i / 4), side = i % 2 ? 1 : -1;
-      const [sx, sy] = A(head[0] + side * (18 + s * 8), head[1] - 24 - s * 22);
-      dot(ctx, sx, sy, (2 + s * 3) * u, '#f3f1ea', .7 * (1 - s));
+    const hit=frac(t0*.57);
+    if(reduced||hit<.55){
+      const [xx,yy] = P(head[0]+33,head[1]-23);
+      for(const mark of [[[-8,-4],[-1,-3,-2,-9]],[[3,-9],[1,-2,8,-2]],[[8,3],[1,2,3,9]],[[-3,9],[-1,3,-8,3]]]){
+        inkCurve(ctx,xx,yy,u,mark,'#221722',.8,5.5);
+        inkCurve(ctx,xx,yy,u,mark,'#fb6679',.92,2.6);
+      }
     }
   }
 
   // 4. 汗：掃除中、不潔、または怒っている時
-  if (!sleeping && (action === 'clean' || (needs.hygiene ?? 100) < 25 || angry)) {
-    for (let i = 0; i < 2; i++) {
-      const s = frac(t0 * .7 + i * .5), side = i ? 1 : -1;
-      const [dx, dy] = A(head[0] + side * 24, head[1] - 6 + s * s * 26);
-      glyph(ctx, 'drop', dx, dy, .8 * u, '#a4d6ec', 1 - s);
-    }
+  if (!sleeping&&!angry&&!speaking&&action!=='clean'&&(needs.hygiene??100)<25) {
+    const s=frac(t0*.48);
+    if(s<.45)glyph(ctx,'drop',...P(31,-76+s*15),.86*u,'#a4d6ec',1-s);
   }
 
   // 5. 酔い：ほろ酔いハート
-  if (!sleeping && ((needs.alcohol ?? 0) >= 70 || action === 'drink')) {
-    for (let i = 0; i < 3; i++) {
-      const s = frac(t0 * .4 + i / 3);
-      const [hx, hy] = P(head[0] - 18 + i * 6 + Math.sin(s * 9 + i) * 4, head[1] + 4 - s * 40);
-      glyph(ctx, 'heart', hx, hy, (.5 + s * .4) * u, '#ea8ea4', (1 - s) * .9);
-    }
+  if (!sleeping&&!speaking&&!angry&&action==='drink') {
+    const s=frac(t0*.42);
+    const [hx,hy]=P(32+s*15,-73-s*23);
+    glyph(ctx,'heart',hx,hy,(.75+s*.35)*u,'#ea8ea4',.9*Math.sin(s*Math.PI));
   }
 
   // 6. もやもや＋ため息：ストレスが高い時
-  if (!sleeping && !angry && (needs.stress ?? 0) >= 70) {
-    for (let i = 0; i < 8; i++) {
-      const a = i / 8 * Math.PI * 2 + t0 * .8;
-      const [cx, cy] = A(head[0] + Math.cos(a) * 14 + Math.sin(t0 * 3 + i) * 1.5, head[1] - 40 + Math.sin(a) * 5);
-      dot(ctx, cx, cy, (4 + (i % 3)) * u, i % 2 ? '#4a4e56' : '#5d616a', .85);
+  if (!sleeping&&!angry&&!speaking&&!moving&&action==='idle'&&(needs.stress??0)>=70) {
+    const p=frac(t0*.28);
+    if(p<.45){
+      const [sx,sy]=P(25+p*19,-61-p*7);
+      inkCurve(ctx,sx,sy,u,[[0,0],[4,-4,9,-1],[16,5,20,-1]],'#e4dff0',.65*Math.sin(p/.45*Math.PI),2.3);
     }
-    const p = frac(t0 / 6);
-    if (p < .3) { const k = p / .3; dot(ctx, ...P(head[0] + 14 + k * 16, head[1] + 22 + k * 6), (2 + k * 4) * u, '#e2e6e8', .7 * (1 - k)); }
   }
 
   // 7. ハエ：部屋が散らかっている時
@@ -173,10 +177,11 @@ export function drawCharacterEffects(ctx, o) {
 
   // 9. 掃除の埃：足元から舞い上がる
   if (action === 'clean' && !moving) {
-    for (let i = 0; i < 5; i++) {
-      const s = frac(t0 * .7 + i / 5), side = i % 2 ? 1 : -1;
-      const [px, py] = A(side * (10 + s * 18), -2 - s * 10);
-      dot(ctx, px, py, (2 + s * 4) * u, '#c3b892', .65 * (1 - s));
+    for (let i = 0; i < 2; i++) {
+      const s=reduced?.22+i*.15:frac(t0*.75+i*.24);
+      if(s>.52)continue;
+      const [px,py]=P(20+s*39,-4-s*12-i*4);
+      inkCurve(ctx,px,py,u,[[0,2],[6,-2,13,-1]],'#e8cfaf',.62*Math.sin(s/.52*Math.PI),2.4-i*.5,dir);
     }
   }
 

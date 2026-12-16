@@ -1,3 +1,4 @@
+import './restore-release-assets.mjs';
 import {readFile,writeFile,stat} from 'node:fs/promises';
 import {spawnSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';

@@ -1,5 +1,41 @@
 import {fireEndingHTML,startFireEnding} from './fire-ending.js';
 
+const REWIND_CLOCK_SFX = 'assets/audio/clock-rewind-once.mp3';
+const REWIND_NEEDLE_START = .46;
+
+function rewindClockSound(sound, settings){
+  if(!sound||typeof Audio==='undefined')return null;
+  const clip=new Audio(REWIND_CLOCK_SFX);
+  clip.preload='auto';clip.loop=false;
+  let stopped=false, played=false, pending=false, wanted=false, failed=false;
+  const onVisibility=()=>{if(document.hidden){wanted=false;clip.pause();}};
+  document.addEventListener('visibilitychange',onVisibility);
+  function update(clockElapsed,phase){
+    if(stopped||failed)return;
+    const speedStarted=phase==='clock'&&clockElapsed>=REWIND_NEEDLE_START;
+    const inWindow=speedStarted&&clockElapsed<5.25;
+    wanted=inWindow&&!document.hidden&&(settings?.enabled??sound);
+    const mobile=globalThis.matchMedia?.('(pointer: coarse) and (max-width: 950px)')?.matches===true;
+    const volume=(settings?.volume??.35)*(mobile?.55:1);
+    clip.volume=Math.min(1,Math.max(0,volume));
+    if(!wanted||volume<=0){
+      wanted=false;
+      if(!clip.paused)clip.pause();
+      return;
+    }
+    if(clip.ended||pending||!clip.paused)return;
+    // Start only near the needle's first movement. Don't begin late after an
+    // unmute, and don't start over if the user briefly switches away.
+    if(!played&&clockElapsed>REWIND_NEEDLE_START+.35)return;
+    pending=true;
+    Promise.resolve(clip.play()).then(()=>{
+      played=true;
+      if(stopped||!wanted)clip.pause();
+    }).catch(()=>{failed=true;}).finally(()=>{pending=false;});
+  }
+  return {update,stop(){stopped=true;wanted=false;clip.pause();document.removeEventListener('visibilitychange',onVisibility);}};
+}
+
 function rewindClockSVG(){
   const gear=(cx,cy,r,teeth)=>{
     const points=Array.from({length:teeth*4},(_,i)=>{const a=i*Math.PI*2/(teeth*4),radius=r*(i%4===0||i%4===3?1:.86);return `${cx+Math.cos(a)*radius},${cy+Math.sin(a)*radius}`;}).join(' ');
@@ -64,6 +100,7 @@ export function startRewindTransition(root,failure,finish,sound,attempt=1,target
   const chapter=Number(root.dataset.chapter)||1;
   const readBeat=seconds=>options.clockOnly?{phase:'clock',text:'',kind:'inner',clockStart:0}:rewindBeat(seconds,attempt,afterFire,chapter,failure);
   const clockStart=readBeat(0).clockStart;
+  const clockSfx=rewindClockSound(sound,options.clockSettings);
   function tick(now){
     if(finished)return;
     if(!root.isConnected){cleanup();return;}
@@ -80,9 +117,10 @@ export function startRewindTransition(root,failure,finish,sound,attempt=1,target
       const status=root.querySelector('.rewind-status');
       if(status&&phase==='clock')status.textContent='時計の針が逆回転し、時が巻き戻る。';
     }
+    clockSfx?.update(clockElapsed,phase);
     if(phase==='clock'){
       // Let the sound fall away before the first movement. The last beat holds on the destination.
-      const progress=Math.min(1,Math.max(0,(clockElapsed-.46)/3.42));
+      const progress=Math.min(1,Math.max(0,(clockElapsed-REWIND_NEEDLE_START)/3.42));
       const eased=progress*progress*(3-2*progress);
       const targetMinute=(targetTime%1)*360;
       const targetHour=(targetTime%12)*30;
@@ -99,6 +137,6 @@ export function startRewindTransition(root,failure,finish,sound,attempt=1,target
   }
   function complete(){if(finished)return;cleanup();finish();}
   function beginFade(){if(fadeStarted||finished)return;fadeStarted=true;fadeStart=t;root.classList.add('rewind-fading');root.dataset.rewindPhase='return';root.dispatchEvent(new CustomEvent('rewind-fade',{bubbles:true}));}
-  function cleanup(){finished=true;cancelAnimationFrame(frameId);stopFire();if(ownsHeartbeat&&heartbeatAudio)heartbeatAudio.close().catch(()=>{});}
+  function cleanup(){finished=true;cancelAnimationFrame(frameId);clockSfx?.stop();stopFire();if(ownsHeartbeat&&heartbeatAudio)heartbeatAudio.close().catch(()=>{});}
   frameId=requestAnimationFrame(tick);return cleanup;
 }

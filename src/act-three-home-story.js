@@ -1,4 +1,4 @@
-import { comicInsertFor } from './comic-insert.js';
+import { comicInsertFor, comicReadingDelay } from './comic-insert.js';
 import {messagePages} from './message-pages.js';
 import {eventStageHTML} from './event-stage.js';
 import {chapterDialogueControlsHTML,createChapterDialogueControls} from './dialogue-controls.js';
@@ -54,14 +54,14 @@ export const ACT_THREE_HOME_CUTS=[
  ]),
  homeShot('street','assets/events/chapter3-cel/home-street.webp','双眼鏡の先、交差点でふらつく人',[
   homeN('そのまま双眼鏡を少し上げると、交差点の手前を、ひとりの男がふらつきながら歩いていた。',{street:'distorted'}),
-  homeN('男が横断歩道の白線をまたいだ。そこで足を止め、通りの向こうへ手を伸ばした。'),
-  homeSay('mystery','……誰か'),
-  homeN('人の声だった。その人が半歩よろめいて元の場所へ戻った途端、声はまたうめきに変わった。',{street:'distorted'}),
+  homeN('横断歩道のあたりで、男がけもの荘の方へ一歩寄った。'),
+  homeN('その一歩で、男の背筋が伸びた。伸ばしていた手を引っ込め、自分の足元を見下ろす。'),
+  homeN('男はよろめいて街の方へ一歩戻った。途端に背中が丸まり、また腕を引きずるように歩きだした。',{street:'distorted'}),
   homeR('……もう一回、こっちに来て',{street:'distorted'}),
-  homeN('男は前へ一歩。今度は自分の足元を見て、小さく「立てる」と言った。けれど、足を滑らせて白線の外へ戻ると、またさっきと同じになった。',{street:'relapse'})
+  homeN('ミミは男が変わった場所を覚えようと、横断歩道の端にある電柱を目印にした。',{street:'relapse'})
  ]),
  homeShot('mimi-call','assets/events/chapter3-cel/home-hall.webp','ミミが大家を呼ぶ二階の廊下',[
-  homeN('ミミは部屋を出て、廊下の反対側の窓ものぞく。裏道にも、似た動きをする人がいる。ただし、そこには白線なんかない。'),
+  homeN('廊下の反対側の窓からは裏道が見えた。白線のない道で、別の人がけもの荘の方へ寄った瞬間、同じように背筋が伸びた。'),
   homeR('大家さん。上、来られる？'),
   homeN('返事がない。ミミは手すりにつかまって、もう一度呼んだ。'),
   homeR('ゾンビだった人が、人に戻ったの。二回も')
@@ -70,15 +70,15 @@ export const ACT_THREE_HOME_CUTS=[
   homeN('下で、大家が顔を上げた。')
  ]),
  homeShot('check','assets/events/chapter3-cel/home-hall.webp','二階でミミから双眼鏡を受け取る大家',[
-  homeN('大家はミミから双眼鏡を受け取る。交差点、裏道。離れた二か所なのに、どちらも、けもの荘に近づいたときだけ人の姿に戻っていた。')
+  homeN('大家が二つの窓を見比べる間に、ミミは二人が変わった場所を指さした。電柱のそばと、裏道の塀の切れ目。どちらも、けもの荘に近づいたときに変わったという。')
  ]),
  homeShot('map-marks','assets/events/chapter3/home-map-marks.svg','交差点、裏道、橋に印をつけた地図',[
-  homeN('階段の踊り場に地図を広げ、ミミが教えた場所に印をつける。大家が三つ目の印を打ったのは、橋の手前だった。'),
+  homeN('大家は地図に交差点と裏道を記した。橋で二人が倒れたのも、このくらい離れたところだった。あの光景を覚えているのは大家だけだ。黙って、橋の手前に三つ目の印をつけた。'),
   homeL('そこにも、何か見えたの？'),
   homeM('……ああ。前にな')
  ]),
- homeShot('map-center','assets/events/chapter3/home-map-center.svg','三つの境目から等距離にあるけもの荘を示す地図',[
-  homeN('三つの印は、けもの荘を中心に弧を描いていた。'),
+ homeShot('map-center','assets/events/chapter3/home-map-center.svg','交差点・裏道・橋から、けもの荘までの距離を見比べる地図',[
+  homeN('三つの印を見比べる。どれも、けもの荘から同じくらい離れているように見えた。'),
   homeR('この建物が、真ん中なの？'),
   homeL('じゃあ……この家に、何かあるの？')
  ]),
@@ -98,13 +98,13 @@ export const ACT_THREE_HOME_CUTS=[
  ]),
  homeShot('basement-hatch','assets/events/chapter3-cel/home-basement-hatch.webp','裏の物置の床に開いた扉と、暗闇に続く階段',[
   homeN('物置を開けると、箱の脇の床に、見覚えのない取っ手があった。引き上げると、底の見えない階段が口を開けた。'),
-  homeN('声をかけると、ルナが見張りを代わり、ミミが物置まで来た。'),
+  homeN('大家が物置から呼ぶと、ルナが見張りを引き受けた。ミミは、自分が見つけた異変と関係があるのか確かめたくて、足をかばいながら物置まで来た。'),
   homeR('……大家さん。この下、階段があります'),
   homeM('いや、絶対なかったぞ！　ここの荷物、俺が全部どかしたことあるんだ。そのときは、ただの床だった'),
   homeM('俺が先に行く。足元、気をつけろよ')
  ]),
  homeShot('basement-stairs','assets/events/chapter3-cel/home-basement-stairs.webp','懐中電灯を足元に向け、暗い地下へ慎重に降りる大家とミミ',[
-  homeN('一段。少し遅れて、ミミの足音。頭上の夕明かりはもう、足元まで届かない。'),
+  homeN('大家が一段ずつ足元を照らす。ミミは壁に手をつき、少し遅れて降りてきた。頭上の夕明かりはもう届かない。'),
   homeN('大家が足を止める。足音の反響だけが、暗い先へ落ちていった。')
  ]),
  homeShot('basement-journal','assets/events/chapter3-cel/home-basement-journal.webp','地下室の机で、懐中電灯に照らされる元大家の古い手記',[
@@ -117,6 +117,8 @@ export const ACT_THREE_HOME_CUTS=[
 
 const homeLines=ACT_THREE_HOME_CUTS.flatMap(cut=>cut.lines);
 const homeEntries=ACT_THREE_HOME_CUTS.flatMap(cut=>cut.lines.map(line=>({cut,line})));
+export const ACT_THREE_MEMORY_CURSOR=homeEntries.findIndex(({cut})=>cut.id==='memory');
+export const ACT_THREE_MIMI_ROOM_CURSOR=homeEntries.findIndex(({cut})=>cut.id==='mimi-room');
 export const ACT_THREE_BASEMENT_CURSOR=homeEntries.findIndex(({cut})=>cut.id==='basement-hatch');
 export function actThreeHasUnreadBasement(progress){return !!progress?.homeStoryDone&&!progress.homeBasementDone;}
 const homeBound=(v,max)=>Math.max(0,Math.min(max,Number.isSafeInteger(v)?v:0));
@@ -131,6 +133,7 @@ const homeStreetAltered='assets/events/chapter3-cel/home-street-altered.webp';
 const homeNames={manager:'大家',cat:'モク',hostess:'ルナ',rabbit:'ミミ',narrator:'けもの荘',mystery:'男'};
 const homePortraits=['cat','hostess','rabbit'];
 const homePictureOnly=['porch-close','porch-return','look-up','memory','mimi-room','binoculars','street','mimi-call','shed'];
+const homeMemoryTape='assets/audio/act3-memory-tape.mp3';
 const homeBasementFootsteps='assets/audio/act3-basement-steps.mp3';
 export function startActThreeHome(root,onDone,{initialCursor=0,initialPage=0,onCursor=()=>{},bgm=null,voice=null,silent=false}={}){
  const section=root.querySelector('[data-act3-home-story]');if(!section)return ()=>{};
@@ -138,15 +141,17 @@ export function startActThreeHome(root,onDone,{initialCursor=0,initialPage=0,onC
  const dialogue=section.querySelector('.act3-dialogue'),loading=section.querySelector('.act3-loading'),optics=section.querySelector('[data-home-optics]');
  const media=globalThis.matchMedia?.('(prefers-reduced-motion: reduce)');
  const decoded=new Map(),assetPaths=[...new Set([...ACT_THREE_HOME_CUTS.map(c=>c.image),homeStreetAltered])];
- let footstep=null;
+ let footstep=null,memoryTape=null;
  let tenseUntil=0,tenseTimer=0;
  const refreshHomeControls=()=>{controls.refresh();section.querySelector('.chapter-dialogue-controls [data-dialogue-next]').disabled=performance.now()<tenseUntil;};
- const stopFootstep=()=>{if(footstep){footstep.pause();try{footstep.currentTime=0;}catch{}}};
+ const stopHomeEffect=audio=>{if(audio){audio.pause();try{audio.currentTime=0;}catch{}}};
+ const stopFootstep=()=>stopHomeEffect(footstep);
+ const stopMemoryTape=()=>stopHomeEffect(memoryTape);
  let at=actThreeHomeEntry(initialCursor,initialPage),ready=false,closed=false,version=0,spoken=null,previousCut='',previousFilter='',effect=null;
  const imageFX=(cut,line,changed)=>{
   effect?.cancel?.();effect=null;
   const filtered=line.street==='distorted'||line.street==='relapse';
-  const filter=filtered?'saturate(.47) contrast(1.12) brightness(.79)':'none';
+  const filter=cut.id==='memory'?'saturate(.42) contrast(1.11) brightness(.89)':filtered?'saturate(.47) contrast(1.12) brightness(.79)':'none';
   const transform=cut.id==='binoculars'?'scale(1.06)':'none';
   img.style.transformOrigin='center';
   const fromFilter=previousFilter||'none';previousFilter=filter;
@@ -180,7 +185,13 @@ export function startActThreeHome(root,onDone,{initialCursor=0,initialPage=0,onC
    const stairs=cut.id==='basement-stairs';
    section.dataset.homeQuiet=String(stairs);
    section.dispatchEvent(new CustomEvent('act3-home-phase',{bubbles:true}));
-   stopFootstep();clearTimeout(tenseTimer);tenseUntil=0;
+   stopFootstep();stopMemoryTape();clearTimeout(tenseTimer);tenseUntil=0;
+   // A brief tape cue accompanies the cut, never the following line or the present.
+   if(cut.id==='memory'&&!silent&&bgm?.enabled&&bgm.volume>0&&!document.hidden&&typeof Audio==='function'){
+    memoryTape||=new Audio(homeMemoryTape);
+    memoryTape.volume=Math.min(.24,bgm.volume*.28);
+    memoryTape.play()?.catch(()=>{});
+   }
    if(stairs){
     // Keep one intentional breath in the descent, including when audio is muted.
     tenseUntil=performance.now()+680;
@@ -206,11 +217,11 @@ export function startActThreeHome(root,onDone,{initialCursor=0,initialPage=0,onC
   optics.style.bottom=portrait?'auto':'0';
   optics.style.transform=portrait?'translateY(-50%)':'none';
  };
- const visibility=()=>{voice?.setSuspended?.(document.hidden||controls.blocked);if(document.hidden)stopFootstep();};
- const stop=()=>{if(closed)return;closed=true;version++;clearTimeout(tenseTimer);stopFootstep();effect?.cancel?.();controls.stop();voice?.stop();voice?.setSuspended?.(false);document.removeEventListener('visibilitychange',visibility);globalThis.removeEventListener?.('resize',homeFitOptics);section.removeEventListener('click',click);section.removeEventListener('keydown',key);};
- const advance=()=>{if(!ready||closed||performance.now()<tenseUntil)return;if(at.last){stop();onDone();return;}at=at.page+1<at.pageCount?actThreeHomeEntry(at.cursor,at.page+1):actThreeHomeEntry(at.cursor+1,0);paint();};
+ const visibility=()=>{voice?.setSuspended?.(document.hidden||controls.blocked);if(document.hidden){stopFootstep();stopMemoryTape();}};
+ const stop=()=>{if(closed)return;closed=true;version++;clearTimeout(tenseTimer);stopFootstep();stopMemoryTape();effect?.cancel?.();controls.stop();voice?.stop();voice?.setSuspended?.(false);document.removeEventListener('visibilitychange',visibility);globalThis.removeEventListener?.('resize',homeFitOptics);section.removeEventListener('click',click);section.removeEventListener('keydown',key);};
+ const advance=()=>{if(!ready||closed||performance.now()<tenseUntil||comicReadingDelay(section)>0)return;if(at.last){stop();onDone();return;}at=at.page+1<at.pageCount?actThreeHomeEntry(at.cursor,at.page+1):actThreeHomeEntry(at.cursor+1,0);paint();};
  const back=()=>{if(!ready||closed)return;if(at.page)at=actThreeHomeEntry(at.cursor,at.page-1);else if(at.cursor)at=actThreeHomeEntry(at.cursor-1,Number.MAX_SAFE_INTEGER);else return;paint();};
- const controls=createChapterDialogueControls(section,{getState:()=>({active:ready,canAdvance:performance.now()>=tenseUntil,line:at.line,lines:homeLines,canBack:at.cursor>0||at.page>0,last:at.last}),onNext:advance,onBack:back,onSkip:()=>{at=actThreeHomeEntry(homeEntries.length-1,Number.MAX_SAFE_INTEGER);paint();},voice,bgm,silent,onBlock:blocked=>{if(blocked)stopFootstep();}});
+ const controls=createChapterDialogueControls(section,{getState:()=>({active:ready,canAdvance:performance.now()>=tenseUntil,line:at.line,lines:homeLines,canBack:at.cursor>0||at.page>0,last:at.last}),onNext:advance,onBack:back,onSkip:()=>{at=actThreeHomeEntry(homeEntries.length-1,Number.MAX_SAFE_INTEGER);paint();},voice,bgm,silent,onBlock:blocked=>{if(blocked){stopFootstep();stopMemoryTape();}}});
  function click(e){if(controls.click(e))return;if(e.target.closest('[data-home-story-retry]')){e.preventDefault();e.stopPropagation();load();}}
  function key(e){if(e.repeat||controls.blocked||e.target.closest('button'))return;if(['Enter','Space','ArrowRight','ArrowLeft'].includes(e.code)){e.preventDefault();e.stopPropagation();if(e.code==='ArrowLeft')back();else advance();}}
  function load(){

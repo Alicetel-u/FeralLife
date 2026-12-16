@@ -29,6 +29,17 @@ export function storyCheckpointTarget(state){
  return {hour:point?.kind==='story'&&validStoryCheckpoint(point,second?2:1)?point.state.hour:second?(late?62:57):(late?23:17),label:second?(late?'あの男が立ち去った夕暮れ':'ルナが越してきた日'):(late?'灰皿の吸い殻を片づけた夜':'初めてモクの部屋を訪ねた夕暮れ')};
 }
 
+// One presentation beat: the first ashtray-fire return, after its dialogue.
+export function showFirstFireProtectTitle(state){
+ const a=state?.actOne;
+ return !!a&&(a.chapter||1)===1&&a.attempt===2&&a.rewindIntroPending===true&&a.pending?.scene==='ash';
+}
+
+export function showFirstStalkerProtectTitle(state){
+ const a=state?.actOne;
+ return !!a&&a.chapter===2&&a.attempt===2&&a.rewindIntroPending===true&&a.pending?.scene==='bag';
+}
+
 // Shared handoff for every chapter: restore the real incident first, then expose
 // its unanswered choices. Chapter-specific setup belongs in openPending.
 // Keep transcripts/checkpoints intact; only presentation state changes here.

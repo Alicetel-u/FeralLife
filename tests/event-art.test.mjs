@@ -8,10 +8,10 @@ test('event portraits follow speakers and room residents without duplicates',()=
  assert.deepEqual(eventParticipants({lines:[{speaker:'patron'}],rooms:[]},[]),[]);
  assert.deepEqual(eventParticipants({rooms:[]},[]),[]);
 });
-test('all six event portraits are PNG assets',async()=>{
+test('all six event portraits are valid PNG or WebP',async()=>{
  assert.equal(Object.keys(EVENT_ART).length,6);
  for(const src of Object.values(EVENT_ART)){
   const data=await readFile(new URL('../'+src,import.meta.url));
-  assert.equal(data.subarray(1,4).toString(),'PNG');
+  assert.ok(data.subarray(1,4).toString()==='PNG'||(data.subarray(0,4).toString()==='RIFF'&&data.subarray(8,12).toString()==='WEBP'),src);
  }
 });

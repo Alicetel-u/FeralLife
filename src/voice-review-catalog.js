@@ -19,9 +19,7 @@ export const VOICE_REVIEW_CATALOG = [
   {
     "id": "[\"manager\",\"うわっくっせぇ！！煙だらけじゃねーか！\",\"retort\",false]",
     "reviewId": "df354aade68c6890",
-    "repaired": true,
-    "repairReview": true,
-    "repairComment": "第一幕の観察開始前の会話を、採用済みV3寄せV4で再生成し、音量を調整。",
+    "repaired": false,
     "chapter": 1,
     "scene": "1:opening",
     "sceneLabel": "プロローグ・オープニング",
@@ -32,14 +30,12 @@ export const VOICE_REVIEW_CATALOG = [
       "emotion": "neutral",
       "text": "うわっくっせぇ！！煙だらけじゃねーか！"
     },
-    "version": "e8ca65b3ba84330975b1"
+    "version": "e5913629e34f6c5378d0"
   },
   {
     "id": "[\"cat\",\"大丈夫ニャ。換気扇は昨日から回してるニャ。\",\"moku-happy\",false]",
     "reviewId": "d769a9dede528ca6",
-    "repaired": true,
-    "repairReview": true,
-    "repairComment": "第一幕の観察開始前の会話を、採用済みV3寄せV4で再生成し、音量を調整。",
+    "repaired": false,
     "chapter": 1,
     "scene": "1:opening",
     "sceneLabel": "プロローグ・オープニング",
@@ -50,7 +46,7 @@ export const VOICE_REVIEW_CATALOG = [
       "emotion": "happy",
       "text": "大丈夫ニャ。換気扇は昨日から回してるニャ。"
     },
-    "version": "367b61f80e653144f3b4"
+    "version": "a67fd453f389d9a55ab8"
   },
   {
     "id": "[\"manager\",\"換気扇より先にタバコ止めろよ！\",\"retort\",false]",
@@ -66,14 +62,12 @@ export const VOICE_REVIEW_CATALOG = [
       "emotion": "neutral",
       "text": "換気扇より先にタバコ止めろよ！"
     },
-    "version": "11e99d6f0a2bc88c2805"
+    "version": "401201642fbe70e02911"
   },
   {
     "id": "[\"manager\",\"まぁよろしく。……ずいぶん自由に暮らしてるな。\",\"normal\",false]",
     "reviewId": "3e9c2e1f4d404a0a",
-    "repaired": true,
-    "repairReview": true,
-    "repairComment": "第一幕の観察開始前の会話を、採用済みV3寄せV4で再生成し、音量を調整。",
+    "repaired": false,
     "chapter": 1,
     "scene": "1:opening",
     "sceneLabel": "プロローグ・オープニング",
@@ -84,14 +78,12 @@ export const VOICE_REVIEW_CATALOG = [
       "emotion": "neutral",
       "text": "まぁよろしく。……ずいぶん自由に暮らしてるな。"
     },
-    "version": "d32cb416c8b903ed9aec"
+    "version": "2a451def29a06fa2b088"
   },
   {
     "id": "[\"cat\",\"他に誰もいないからニャ。静かで最高ニャ。\",\"moku\",false]",
     "reviewId": "1c43f8ee4506af91",
-    "repaired": true,
-    "repairReview": true,
-    "repairComment": "第一幕の観察開始前の会話を、採用済みV3寄せV4で再生成し、音量を調整。",
+    "repaired": false,
     "chapter": 1,
     "scene": "1:opening",
     "sceneLabel": "プロローグ・オープニング",
@@ -102,7 +94,7 @@ export const VOICE_REVIEW_CATALOG = [
       "emotion": "tired",
       "text": "他に誰もいないからニャ。静かで最高ニャ。"
     },
-    "version": "54711c2e402ef7390376"
+    "version": "e9d07cc3078a29a6ff2f"
   },
   {
     "id": "[\"manager\",\"部屋、少しは片づけたらどうだ？\",\"normal\",false]",
@@ -123,9 +115,7 @@ export const VOICE_REVIEW_CATALOG = [
   {
     "id": "[\"cat\",\"明日からやるニャ。今日は準備の日ニャ。\",\"moku\",false]",
     "reviewId": "1d1d1df823cf31d9",
-    "repaired": true,
-    "repairReview": true,
-    "repairComment": "第一幕の観察開始前の会話を、採用済みV3寄せV4で再生成し、音量を調整。",
+    "repaired": false,
     "chapter": 1,
     "scene": "1:opening",
     "sceneLabel": "プロローグ・オープニング",
@@ -136,7 +126,7 @@ export const VOICE_REVIEW_CATALOG = [
       "emotion": "tired",
       "text": "明日からやるニャ。今日は準備の日ニャ。"
     },
-    "version": "b0760800d4ccc5ce3875"
+    "version": "f7bac6a01edcafb70bcc"
   },
   {
     "id": "[\"manager\",\"……何の準備だ？\",\"normal\",false]",
@@ -157,9 +147,7 @@ export const VOICE_REVIEW_CATALOG = [
   {
     "id": "[\"cat\",\"明日から頑張るために、今日は休む準備ニャ。\",\"moku\",false]",
     "reviewId": "d96640a69d1a46f2",
-    "repaired": true,
-    "repairReview": true,
-    "repairComment": "第一幕の観察開始前の会話を、採用済みV3寄せV4で再生成し、音量を調整。",
+    "repaired": false,
     "chapter": 1,
     "scene": "1:opening",
     "sceneLabel": "プロローグ・オープニング",
@@ -170,14 +158,12 @@ export const VOICE_REVIEW_CATALOG = [
       "emotion": "shy",
       "text": "明日から頑張るために、今日は休む準備ニャ。"
     },
-    "version": "cccc869f9358b71835b5"
+    "version": "a0fd5f57cedd5618b2d9"
   },
   {
     "id": "[\"manager\",\"……まぁ、家賃さえ払ってくれりゃいいか。\",\"normal\",false]",
     "reviewId": "32c248fd8febd78a",
-    "repaired": true,
-    "repairReview": true,
-    "repairComment": "第一幕の観察開始前の会話を、採用済みV3寄せV4で再生成し、音量を調整。",
+    "repaired": false,
     "chapter": 1,
     "scene": "1:opening",
     "sceneLabel": "プロローグ・オープニング",
@@ -188,14 +174,12 @@ export const VOICE_REVIEW_CATALOG = [
       "emotion": "neutral",
       "text": "……まぁ、家賃さえ払ってくれりゃいいか。"
     },
-    "version": "25a44ae2495284541a5c"
+    "version": "6df9f261ad225a7b7cda"
   },
   {
     "id": "[\"cat\",\"お、新しい大家かニャ？\",\"moku\",false]",
     "reviewId": "487e18d4751b3cd5",
-    "repaired": true,
-    "repairReview": true,
-    "repairComment": "第一幕の観察開始前の会話を、採用済みV3寄せV4で再生成し、音量を調整。",
+    "repaired": false,
     "chapter": 1,
     "scene": "1:opening",
     "sceneLabel": "プロローグ・オープニング",
@@ -206,14 +190,12 @@ export const VOICE_REVIEW_CATALOG = [
       "emotion": "neutral",
       "text": "お、新しい大家かニャ？"
     },
-    "version": "b675cc562f65197562af"
+    "version": "20530c97f718588e5cdd"
   },
   {
     "id": "[\"cat\",\"よろしく頼むニャ。家賃は来月から払うニャ。\",\"moku\",false]",
     "reviewId": "5fcd0b7e74da0397",
-    "repaired": true,
-    "repairReview": true,
-    "repairComment": "第一幕の観察開始前の会話を、採用済みV3寄せV4で再生成し、音量を調整。",
+    "repaired": false,
     "chapter": 1,
     "scene": "1:opening",
     "sceneLabel": "プロローグ・オープニング",
@@ -224,14 +206,12 @@ export const VOICE_REVIEW_CATALOG = [
       "emotion": "neutral",
       "text": "よろしく頼むニャ。家賃は来月から払うニャ。"
     },
-    "version": "6535a9025e42258c25a3"
+    "version": "58d3f23a3d439da7c0db"
   },
   {
     "id": "[\"manager\",\"古びた鍵と、一通の手紙。\\n……今日から、ここを俺が預かるのか。\",\"inner\",false]",
     "reviewId": "dea92e61fd947f7e",
-    "repaired": true,
-    "repairReview": true,
-    "repairComment": "第一幕プロローグの大家の心の声を採用済みV3寄せV4で再生成し、音量を調整。",
+    "repaired": false,
     "chapter": 1,
     "scene": "1:opening",
     "sceneLabel": "プロローグ・オープニング",
@@ -244,14 +224,12 @@ export const VOICE_REVIEW_CATALOG = [
       "text": "古びた鍵と、一通の手紙。\n……今日から、ここを俺が預かるのか。",
       "innerVoice": true
     },
-    "version": "a470effcb89936145168"
+    "version": "b672ea0fb585ec6917ae"
   },
   {
     "id": "[\"manager\",\"……何があったんだよ、このアパート。\\nまずは、たった一人の住人に会ってみるか。\",\"inner\",false]",
     "reviewId": "96cca414e1e4a62b",
-    "repaired": true,
-    "repairReview": true,
-    "repairComment": "第一幕プロローグの大家の心の声を採用済みV3寄せV4で再生成し、音量を調整。",
+    "repaired": false,
     "chapter": 1,
     "scene": "1:opening",
     "sceneLabel": "プロローグ・オープニング",
@@ -264,7 +242,7 @@ export const VOICE_REVIEW_CATALOG = [
       "text": "……何があったんだよ、このアパート。\nまずは、たった一人の住人に会ってみるか。",
       "innerVoice": true
     },
-    "version": "ad417cdb7f6fd59a96a1"
+    "version": "83b553460ff8963ae831"
   },
   {
     "id": "[\"cat\",\"ふぅ……これで安心ニャ。\",\"moku\",false]",
@@ -281,13 +259,12 @@ export const VOICE_REVIEW_CATALOG = [
       "emotion": "neutral",
       "text": "ふぅ……これで安心ニャ。"
     },
-    "version": "4516c18811f25dfd0197"
+    "version": "f11f3c4bd6c66f7b2979"
   },
   {
     "id": "[\"cat\",\"大家、やっぱり頼りになるニャ。\",\"moku\",false]",
     "reviewId": "2f72602e6a19e564",
-    "repaired": true,
-    "repairComment": "音声を再生成し、音量を調整。",
+    "repaired": false,
     "chapter": 1,
     "scene": "1:observation",
     "sceneLabel": "観察パート",
@@ -299,14 +276,12 @@ export const VOICE_REVIEW_CATALOG = [
       "emotion": "neutral",
       "text": "大家、やっぱり頼りになるニャ。"
     },
-    "version": "9acef50d7ca4b290fa90"
+    "version": "e603ce8259a9368a68f7"
   },
   {
     "id": "[\"cat\",\"もう一本……灰皿が山盛りニャ。\",\"moku-surprised\",false]",
     "reviewId": "4c72ccc3d3893bf3",
-    "repaired": true,
-    "repairReview": true,
-    "repairComment": "こもり・音割れの指摘に合わせ、明瞭な驚きの会話として再生成。ピークと録音の端を調整。",
+    "repaired": false,
     "chapter": 1,
     "scene": "1:observation",
     "sceneLabel": "観察パート",
@@ -318,7 +293,7 @@ export const VOICE_REVIEW_CATALOG = [
       "emotion": "surprised",
       "text": "もう一本……灰皿が山盛りニャ。"
     },
-    "version": "01c1ee68181e7224a4ad"
+    "version": "747e2d9bc1f8c19982c1"
   },
   {
     "id": "[\"cat\",\"押せば入るかニャ。……あ、崩れたニャ。\",\"moku-surprised\",false]",
@@ -335,14 +310,12 @@ export const VOICE_REVIEW_CATALOG = [
       "emotion": "surprised",
       "text": "押せば入るかニャ。……あ、崩れたニャ。"
     },
-    "version": "ec3545de1715cd5ff3d3"
+    "version": "fe78499882cb4e771f05"
   },
   {
     "id": "[\"cat\",\"大家ー！ ちょっと知恵を貸すニャ！\",\"moku-surprised\",false]",
     "reviewId": "3c86c3574612c453",
-    "repaired": true,
-    "repairReview": true,
-    "repairComment": "語尾切れ対策で再生成。呼びかけの間と速度を調整し、末尾に余白を追加。",
+    "repaired": false,
     "chapter": 1,
     "scene": "1:observation",
     "sceneLabel": "観察パート",
@@ -354,7 +327,7 @@ export const VOICE_REVIEW_CATALOG = [
       "emotion": "surprised",
       "text": "大家ー！ ちょっと知恵を貸すニャ！"
     },
-    "version": "225ec887d6b11c5a3a09"
+    "version": "238939d8d8817a07ca77"
   },
   {
     "id": "[\"cat\",\"……腹減ったニャ。\",\"moku\",false]",
@@ -388,7 +361,7 @@ export const VOICE_REVIEW_CATALOG = [
       "emotion": "tired",
       "text": "そういえば、昨日から何も食べてない気がするニャ……。"
     },
-    "version": "4d3fcd4d4982d4218916"
+    "version": "d02ef01c4bd760804d0d"
   },
   {
     "id": "[\"cat\",\"……なんか作るかニャ。\",\"moku\",false]",
@@ -410,9 +383,7 @@ export const VOICE_REVIEW_CATALOG = [
   {
     "id": "[\"cat\",\"火は消えてる。お腹もいっぱい。……今度こそ寝るニャ。\",\"moku\",false]",
     "reviewId": "37788e67ef1205c9",
-    "repaired": true,
-    "repairReview": true,
-    "repairComment": "末尾の異音対策で再生成。音量を整え、語尾の後に余白を追加。",
+    "repaired": false,
     "chapter": 1,
     "scene": "1:observation",
     "sceneLabel": "観察パート",
@@ -424,7 +395,7 @@ export const VOICE_REVIEW_CATALOG = [
       "emotion": "tired",
       "text": "火は消えてる。お腹もいっぱい。……今度こそ寝るニャ。"
     },
-    "version": "1bf416c9efb904fac921"
+    "version": "8ea05d0431d21552739b"
   },
   {
     "id": "[\"cat\",\"テレビもおしまいニャ。おやすみニャ……。\",\"moku\",false]",
@@ -441,7 +412,7 @@ export const VOICE_REVIEW_CATALOG = [
       "emotion": "tired",
       "text": "テレビもおしまいニャ。おやすみニャ……。"
     },
-    "version": "cbb5d0bd73b0d07bf702"
+    "version": "3f07876ff3eeaecb06ea"
   },
   {
     "id": "[\"manager\",\"お、起きたのか。\",\"normal\",false]",
@@ -475,7 +446,7 @@ export const VOICE_REVIEW_CATALOG = [
       "emotion": "neutral",
       "text": "寝すぎて疲れたから、気分転換ニャ。"
     },
-    "version": "003d528870b824ce2169"
+    "version": "dedecab3192a34f4ff6c"
   },
   {
     "id": "[\"manager\",\"休憩のあとに休憩するなよ。\",\"normal\",false]",
@@ -509,7 +480,7 @@ export const VOICE_REVIEW_CATALOG = [
       "emotion": "neutral",
       "text": "歩いてるニャ。今はかなり活動的ニャ。"
     },
-    "version": "394ae27fed74b78092b3"
+    "version": "502cefcf335fe958370a"
   },
   {
     "id": "[\"manager\",\"……まあ、部屋にこもってるよりいいか。\",\"normal\",false]",
@@ -543,7 +514,7 @@ export const VOICE_REVIEW_CATALOG = [
       "emotion": "happy",
       "text": "ふぅ〜……外で吸うのもうまいニャ。缶を二本も動かしたあとの一本は格別ニャ。"
     },
-    "version": "00a52d1651efc221bdce"
+    "version": "859ad0cb46341699ecdb"
   },
   {
     "id": "[\"cat\",\"大家、いい知らせニャ。\",\"moku-happy\",false]",
@@ -645,7 +616,7 @@ export const VOICE_REVIEW_CATALOG = [
       "emotion": "angry",
       "text": "立ってた場所だけじゃねぇか！"
     },
-    "version": "2096ae8f440ec056dc3a"
+    "version": "4eda0f456b3e05c5c249"
   },
   {
     "id": "[\"cat\",\"明日はもう片足ぶん頑張るニャ。\",\"moku-happy\",false]",
@@ -662,7 +633,7 @@ export const VOICE_REVIEW_CATALOG = [
       "emotion": "happy",
       "text": "明日はもう片足ぶん頑張るニャ。"
     },
-    "version": "4181a37cc33c3ea4f62f"
+    "version": "c6b3622e247d94dfbd50"
   },
   {
     "id": "[\"manager\",\"せめて両足ぶんは今日やれ！\",\"normal\",false]",
@@ -679,7 +650,7 @@ export const VOICE_REVIEW_CATALOG = [
       "emotion": "angry",
       "text": "せめて両足ぶんは今日やれ！"
     },
-    "version": "65395901e3dbdf5dcea1"
+    "version": "39eb064f842b466b6e72"
   },
   {
     "id": "[\"cat\",\"……スマホどこやったかニャ？\",\"moku\",false]",
@@ -747,7 +718,7 @@ export const VOICE_REVIEW_CATALOG = [
       "emotion": "neutral",
       "text": "新しい大家も来たし、今日は片づけるニャ。"
     },
-    "version": "8e0d6de1c06c8b97c74f"
+    "version": "5cb075005d59119e2fba"
   },
   {
     "id": "[\"cat\",\"この缶をどかして……お、床ニャ。\",\"moku-surprised\",false]",
@@ -764,7 +735,7 @@ export const VOICE_REVIEW_CATALOG = [
       "emotion": "surprised",
       "text": "この缶をどかして……お、床ニャ。"
     },
-    "version": "acddc452ccaabec307af"
+    "version": "795be60f6fddc348ac80"
   },
   {
     "id": "[\"cat\",\"久しぶりニャ。元気にしてたかニャ。\",\"moku-happy\",false]",
@@ -781,7 +752,7 @@ export const VOICE_REVIEW_CATALOG = [
       "emotion": "happy",
       "text": "久しぶりニャ。元気にしてたかニャ。"
     },
-    "version": "b0d18bfb9fc484df64f3"
+    "version": "c894782d202265c714ea"
   },
   {
     "id": "[\"cat\",\"……もう一本どかせば、座れるニャ。\",\"moku\",false]",
@@ -798,7 +769,7 @@ export const VOICE_REVIEW_CATALOG = [
       "emotion": "neutral",
       "text": "……もう一本どかせば、座れるニャ。"
     },
-    "version": "80991f86edd5cfa30388"
+    "version": "c76bcfb63e5f19cd0876"
   },
   {
     "id": "[\"cat\",\"よし、座れたニャ。片づけ終了ニャ！\",\"moku-happy\",false]",
@@ -815,7 +786,7 @@ export const VOICE_REVIEW_CATALOG = [
       "emotion": "happy",
       "text": "よし、座れたニャ。片づけ終了ニャ！"
     },
-    "version": "43fbee97a4eed8075fbb"
+    "version": "364490c1d8b35dfcbf10"
   },
   {
     "id": "[\"cat\",\"そういえば、昨日の動画の続き見てなかったニャ。\",\"moku\",false]",
@@ -832,7 +803,7 @@ export const VOICE_REVIEW_CATALOG = [
       "emotion": "neutral",
       "text": "そういえば、昨日の動画の続き見てなかったニャ。"
     },
-    "version": "37367ca486504c94512e"
+    "version": "cc64f49e236caa37cb4b"
   },
   {
     "id": "[\"cat\",\"ちょっとだけ見るかニャ。\",\"moku\",false]",
@@ -866,7 +837,7 @@ export const VOICE_REVIEW_CATALOG = [
       "emotion": "happy",
       "text": "……ふぁ。おはようニャ。よく寝たニャ。"
     },
-    "version": "8d71d263a06c0dedcc02"
+    "version": "43ddca323a5991de4dc2"
   },
   {
     "id": "[\"cat\",\"朝の空気を吸ってくるニャ。……ついでにタバコもニャ。\",\"moku\",false]",
@@ -883,7 +854,7 @@ export const VOICE_REVIEW_CATALOG = [
       "emotion": "neutral",
       "text": "朝の空気を吸ってくるニャ。……ついでにタバコもニャ。"
     },
-    "version": "094a091a67c1c8fa02f9"
+    "version": "fa7d492004edb8b9a582"
   },
   {
     "id": "[\"cat\",\"大家さ〜ん。ちょっといいかニャ？\",\"moku\",false]",
@@ -899,7 +870,7 @@ export const VOICE_REVIEW_CATALOG = [
       "emotion": "tired",
       "text": "大家さ〜ん。ちょっといいかニャ？"
     },
-    "version": "73896fd168d3e6ccaa61"
+    "version": "d85854584d719552e0e2"
   },
   {
     "id": "[\"manager\",\"なんだよ、今度は。\",\"normal\",false]",
@@ -947,7 +918,7 @@ export const VOICE_REVIEW_CATALOG = [
       "emotion": "neutral",
       "text": "捨てろよ。"
     },
-    "version": "771cfbcd5cb497d7d577"
+    "version": "9bcfc4c2488a0eae4b86"
   },
   {
     "id": "[\"cat\",\"それが……さっき吸ったやつ、まだ熱いニャ。\",\"moku-surprised\",false]",
@@ -963,7 +934,7 @@ export const VOICE_REVIEW_CATALOG = [
       "emotion": "surprised",
       "text": "それが……さっき吸ったやつ、まだ熱いニャ。"
     },
-    "version": "09906b20b01d9e0178ce"
+    "version": "08f1a58307208626c145"
   },
   {
     "id": "[\"manager\",\"だったらちゃんと火を消せよ！\",\"retort\",false]",
@@ -995,7 +966,7 @@ export const VOICE_REVIEW_CATALOG = [
       "emotion": "tired",
       "text": "めんどくさいから、大家が決めてニャ。"
     },
-    "version": "0147f14baffedfda23ca"
+    "version": "f5ea5109f57f60c2f663"
   },
   {
     "id": "[\"manager\",\"なんで俺が決めるんだよ……。\",\"weary\",false]",
@@ -1075,7 +1046,7 @@ export const VOICE_REVIEW_CATALOG = [
       "emotion": "neutral",
       "text": "……大家。なんか下が明るいニャ。"
     },
-    "version": "fb2363fc63afd63fadb4"
+    "version": "d1bc6afdaf736c11dfa7"
   },
   {
     "id": "[\"manager\",\"……は！？ おいおいおい！ 下、燃えてんじゃねぇか！！\",\"normal\",false]",
@@ -1091,7 +1062,7 @@ export const VOICE_REVIEW_CATALOG = [
       "emotion": "neutral",
       "text": "……は！？ おいおいおい！ 下、燃えてんじゃねぇか！！"
     },
-    "version": "87198c204ca09e76cf70"
+    "version": "56ee15ece6e8df418157"
   },
   {
     "id": "[\"cat\",\"ニャ！？ ゴミ置き場がキャンプファイヤーになってるニャ！\",\"moku-surprised\",false]",
@@ -1107,7 +1078,7 @@ export const VOICE_REVIEW_CATALOG = [
       "emotion": "surprised",
       "text": "ニャ！？ ゴミ置き場がキャンプファイヤーになってるニャ！"
     },
-    "version": "78e24048e20d73546796"
+    "version": "414af6d954e9c6afbdc6"
   },
   {
     "id": "[\"manager\",\"キャンプじゃねぇよ！！ お前、まだ火ついてたのか！？\",\"normal\",false]",
@@ -1123,7 +1094,7 @@ export const VOICE_REVIEW_CATALOG = [
       "emotion": "neutral",
       "text": "キャンプじゃねぇよ！！ お前、まだ火ついてたのか！？"
     },
-    "version": "23acfbe8dd5acbad65c5"
+    "version": "65e66259b1734320711d"
   },
   {
     "id": "[\"cat\",\"……だから、まだ熱いって言ったニャ。\",\"moku\",false]",
@@ -1139,7 +1110,7 @@ export const VOICE_REVIEW_CATALOG = [
       "emotion": "neutral",
       "text": "……だから、まだ熱いって言ったニャ。"
     },
-    "version": "e7247a7cf630462fc019"
+    "version": "c1560839c4bcb0cfde18"
   },
   {
     "id": "[\"manager\",\"……待てよ。外に捨てろって言ったの、俺じゃねぇか。\",\"inner\",false]",
@@ -1156,7 +1127,7 @@ export const VOICE_REVIEW_CATALOG = [
       "text": "……待てよ。外に捨てろって言ったの、俺じゃねぇか。",
       "innerVoice": true
     },
-    "version": "a808dc073de33d8ed5f0"
+    "version": "8e3676b9fff0d8edb209"
   },
   {
     "id": "[\"manager\",\"……くそっ。とにかく逃げるぞ、モク！\",\"normal\",false]",
@@ -1172,7 +1143,7 @@ export const VOICE_REVIEW_CATALOG = [
       "emotion": "neutral",
       "text": "……くそっ。とにかく逃げるぞ、モク！"
     },
-    "version": "cb4bf28a20b2e385bff6"
+    "version": "0e48dfb01b691c2e6599"
   },
   {
     "id": "[\"cat\",\"待つニャ！ 洗濯物、まだ干してあるニャ！\",\"moku-surprised\",false]",
@@ -1188,7 +1159,7 @@ export const VOICE_REVIEW_CATALOG = [
       "emotion": "surprised",
       "text": "待つニャ！ 洗濯物、まだ干してあるニャ！"
     },
-    "version": "f9e6c7475774829379e3"
+    "version": "828e0e7706b076d581da"
   },
   {
     "id": "[\"manager\",\"いいから来い！ 今は命が先だ！！\",\"normal\",false]",
@@ -1204,7 +1175,7 @@ export const VOICE_REVIEW_CATALOG = [
       "emotion": "neutral",
       "text": "いいから来い！ 今は命が先だ！！"
     },
-    "version": "ed8220adf283de68fa8b"
+    "version": "41bdb33765633840cfb4"
   },
   {
     "id": "[\"manager\",\"何やってんだ、俺……。こんなことになるって、少し考えりゃ分かっただろ……。\",\"inner\",false]",
@@ -1221,7 +1192,7 @@ export const VOICE_REVIEW_CATALOG = [
       "text": "何やってんだ、俺……。こんなことになるって、少し考えりゃ分かっただろ……。",
       "innerVoice": true
     },
-    "version": "ff24f86379363397438b"
+    "version": "812d899ee504a63faf7e"
   },
   {
     "id": "[\"cat\",\"……大家。けもの荘、なくなっちゃうニャ……？\",\"moku\",false]",
@@ -1237,12 +1208,13 @@ export const VOICE_REVIEW_CATALOG = [
       "emotion": "sad",
       "text": "……大家。けもの荘、なくなっちゃうニャ……？"
     },
-    "version": "948a848b9e5b9003ce81"
+    "version": "c50e86ee69a1948ec9b0"
   },
   {
     "id": "[\"manager\",\"……。\",\"normal\",false]",
     "reviewId": "070cfaa2394b0692",
     "repaired": false,
+    "repairComment": "無言の台詞を2つの音声認識がともに「なあ」と検出。余計な発話を取り除き、同じ長さの無言の間に戻す。",
     "chapter": 1,
     "scene": "1:ash",
     "sceneLabel": "トラブル1｜灰皿の火事",
@@ -1253,7 +1225,7 @@ export const VOICE_REVIEW_CATALOG = [
       "emotion": "neutral",
       "text": "……。"
     },
-    "version": "8672b42872949db048b6"
+    "version": "73f7b7c74f83094033a5"
   },
   {
     "id": "[\"manager\",\"……あ。\",\"normal\",false]",
@@ -1269,7 +1241,7 @@ export const VOICE_REVIEW_CATALOG = [
       "emotion": "neutral",
       "text": "……あ。"
     },
-    "version": "1fc91d757f8899f88eb3"
+    "version": "3b2758a344a98b58edf2"
   },
   {
     "id": "[\"cat\",\"……大家。\",\"moku\",false]",
@@ -1319,7 +1291,7 @@ export const VOICE_REVIEW_CATALOG = [
       "emotion": "tired",
       "text": "まだ熱いけど……まぁいいかニャ。"
     },
-    "version": "260778c13d464a020cc7"
+    "version": "0132d88e1a6615a5236e"
   },
   {
     "id": "[\"cat\",\"よし！ 部屋が片づいたニャ！\",\"moku-happy\",false]",
@@ -1351,7 +1323,7 @@ export const VOICE_REVIEW_CATALOG = [
       "emotion": "surprised",
       "text": "……あれ？ ゴミって自分で燃えるんだっけニャ？"
     },
-    "version": "d72ade5681e73095eb94"
+    "version": "483c5ff7a2b21342fe35"
   },
   {
     "id": "[\"manager\",\"……は？ 何言ってんだ、お前。\",\"normal\",false]",
@@ -1383,14 +1355,12 @@ export const VOICE_REVIEW_CATALOG = [
       "emotion": "neutral",
       "text": "なんか、ゴミ袋から煙が出てるニャ。"
     },
-    "version": "3d1e4145f5d167078892"
+    "version": "f1467a277f2aff7cc32c"
   },
   {
     "id": "[\"manager\",\"煙……？\",\"normal\",false]",
     "reviewId": "e24540eebc376694",
-    "repaired": true,
-    "repairReview": true,
-    "repairComment": "「煙」を「けむり」と明示し、異変に気付く演技で再生成。",
+    "repaired": false,
     "chapter": 1,
     "scene": "1:ash",
     "sceneLabel": "トラブル1｜灰皿の火事",
@@ -1401,7 +1371,7 @@ export const VOICE_REVIEW_CATALOG = [
       "emotion": "neutral",
       "text": "煙……？"
     },
-    "version": "24f7b3d53ad95d616014"
+    "version": "b0c676c0d731ca6982f9"
   },
   {
     "id": "[\"manager\",\"……って、おい！！ 燃えてんじゃねぇか！！\",\"normal\",false]",
@@ -1449,7 +1419,7 @@ export const VOICE_REVIEW_CATALOG = [
       "emotion": "neutral",
       "text": "くそっ、もう無理だ！ モク、逃げるぞ！！"
     },
-    "version": "ccd7d05bc2d6816a95e1"
+    "version": "f137bc2d8769fce8b723"
   },
   {
     "id": "[\"cat\",\"えっ、でもテレビつけっぱなしニャ！\",\"moku-surprised\",false]",
@@ -1465,7 +1435,7 @@ export const VOICE_REVIEW_CATALOG = [
       "emotion": "surprised",
       "text": "えっ、でもテレビつけっぱなしニャ！"
     },
-    "version": "3a8e3ba1eef9d2b16d39"
+    "version": "7f69247125da98395470"
   },
   {
     "id": "[\"manager\",\"テレビなんかどうでもいい！！ 命が先だろ！！\",\"normal\",false]",
@@ -1481,7 +1451,7 @@ export const VOICE_REVIEW_CATALOG = [
       "emotion": "neutral",
       "text": "テレビなんかどうでもいい！！ 命が先だろ！！"
     },
-    "version": "a520c0939bb236d3aea6"
+    "version": "12050384f8649ab111da"
   },
   {
     "id": "[\"manager\",\"なんだよ！ 今度は！！\",\"normal\",false]",
@@ -1513,7 +1483,7 @@ export const VOICE_REVIEW_CATALOG = [
       "emotion": "tired",
       "text": "……明日から、ちゃんと片づけるニャ。"
     },
-    "version": "35b6520b4137cbfafae0"
+    "version": "d4947bdf3950fcb72208"
   },
   {
     "id": "[\"manager\",\"だから今日やれって言ってんだろぉぉ！！\",\"normal\",false]",
@@ -1529,7 +1499,7 @@ export const VOICE_REVIEW_CATALOG = [
       "emotion": "neutral",
       "text": "だから今日やれって言ってんだろぉぉ！！"
     },
-    "version": "ca9da22ec8f120e35f9c"
+    "version": "c286e8123affa12d369e"
   },
   {
     "id": "[\"manager\",\"灰皿ごと水に沈めろ！\",\"normal\",false]",
@@ -1625,7 +1595,7 @@ export const VOICE_REVIEW_CATALOG = [
       "emotion": "neutral",
       "text": "最初からやれよ！"
     },
-    "version": "23a877b99d1304878164"
+    "version": "805333d4175725853a0c"
   },
   {
     "id": "[\"cat\",\"いやぁ、大家に聞いて正解だったニャ。\",\"moku-happy\",false]",
@@ -1641,7 +1611,7 @@ export const VOICE_REVIEW_CATALOG = [
       "emotion": "happy",
       "text": "いやぁ、大家に聞いて正解だったニャ。"
     },
-    "version": "1feae33541d6474a46b5"
+    "version": "fc165f6516b7c4530eb7"
   },
   {
     "id": "[\"manager\",\"こんなことで毎回呼ぶなよ……。\",\"normal\",false]",
@@ -1673,7 +1643,7 @@ export const VOICE_REVIEW_CATALOG = [
       "emotion": "neutral",
       "text": "でも、勝手にやって失敗したら怒るんだろニャ？"
     },
-    "version": "996eac119cb16c92077f"
+    "version": "e0bd454c15bf6b3c749b"
   },
   {
     "id": "[\"manager\",\"……それはそうだけどよ。\",\"normal\",false]",
@@ -1705,7 +1675,7 @@ export const VOICE_REVIEW_CATALOG = [
       "emotion": "happy",
       "text": "じゃあ、これからも困ったら大家に相談するニャ。"
     },
-    "version": "50012dee0f8428996a74"
+    "version": "d69428608304348edb16"
   },
   {
     "id": "[\"manager\",\"なんかうまいこと使われてる気がする……。\",\"normal\",false]",
@@ -1721,7 +1691,7 @@ export const VOICE_REVIEW_CATALOG = [
       "emotion": "neutral",
       "text": "なんかうまいこと使われてる気がする……。"
     },
-    "version": "8da298758c355d471a0e"
+    "version": "8cef77977d77c23fbb28"
   },
   {
     "id": "[\"cat\",\"明日からちゃんとするニャ。\",\"moku\",false]",
@@ -1753,13 +1723,12 @@ export const VOICE_REVIEW_CATALOG = [
       "emotion": "neutral",
       "text": "今日やれ！！"
     },
-    "version": "3c75abc4aab55d44410e"
+    "version": "fe1bedafdc76e5efe837"
   },
   {
     "id": "[\"manager\",\"とりあえず、ゴミ袋にまとめて捨てとけ。\",\"normal\",false]",
     "reviewId": "7552935246db8947",
-    "repaired": true,
-    "repairComment": "音声を再生成し、音量を調整。",
+    "repaired": false,
     "chapter": 1,
     "scene": "1:ash",
     "sceneLabel": "トラブル1｜灰皿の火事",
@@ -1770,7 +1739,7 @@ export const VOICE_REVIEW_CATALOG = [
       "emotion": "neutral",
       "text": "とりあえず、ゴミ袋にまとめて捨てとけ。"
     },
-    "version": "686b43ead0721a6ed39c"
+    "version": "25fbd3077c4f4c13b417"
   },
   {
     "id": "[\"cat\",\"ゴミ袋でいいのかニャ？\",\"moku\",false]",
@@ -1791,8 +1760,7 @@ export const VOICE_REVIEW_CATALOG = [
   {
     "id": "[\"manager\",\"ああ。いつまでも灰皿いっぱいにしておくわけにもいかねえだろ。\",\"normal\",false]",
     "reviewId": "62d8df819e6d98f0",
-    "repaired": true,
-    "repairComment": "音声を再生成し、音量を調整。",
+    "repaired": false,
     "chapter": 1,
     "scene": "1:ash",
     "sceneLabel": "トラブル1｜灰皿の火事",
@@ -1803,13 +1771,12 @@ export const VOICE_REVIEW_CATALOG = [
       "emotion": "neutral",
       "text": "ああ。いつまでも灰皿いっぱいにしておくわけにもいかねえだろ。"
     },
-    "version": "62d8ddaa182d2a406052"
+    "version": "f2916ed548045b3dd86b"
   },
   {
     "id": "[\"cat\",\"わかったニャ。大家がそう言うならそうするニャ。\",\"moku\",false]",
     "reviewId": "e6dca8988c255ed2",
-    "repaired": true,
-    "repairComment": "音声を再生成し、音量を調整。",
+    "repaired": false,
     "chapter": 1,
     "scene": "1:ash",
     "sceneLabel": "トラブル1｜灰皿の火事",
@@ -1820,7 +1787,7 @@ export const VOICE_REVIEW_CATALOG = [
       "emotion": "neutral",
       "text": "わかったニャ。大家がそう言うならそうするニャ。"
     },
-    "version": "451eee0d3528f7d3e778"
+    "version": "a76be29e7fdfed033494"
   },
   {
     "id": "[\"manager\",\"……なんだよ、妙に素直だな。\",\"normal\",false]",
@@ -1841,8 +1808,7 @@ export const VOICE_REVIEW_CATALOG = [
   {
     "id": "[\"cat\",\"だって大家だろ？ 信用してるニャ。\",\"moku-happy\",false]",
     "reviewId": "eabf5fab4c3a82e6",
-    "repaired": true,
-    "repairComment": "音声を再生成し、音量を調整。",
+    "repaired": false,
     "chapter": 1,
     "scene": "1:ash",
     "sceneLabel": "トラブル1｜灰皿の火事",
@@ -1853,13 +1819,12 @@ export const VOICE_REVIEW_CATALOG = [
       "emotion": "happy",
       "text": "だって大家だろ？ 信用してるニャ。"
     },
-    "version": "8b3a07cdc52a36ff480c"
+    "version": "a66eff331511eb76f613"
   },
   {
     "id": "[\"manager\",\"そういうときだけ都合よく信用するなよ。\",\"normal\",false]",
     "reviewId": "b0fb38d367d35609",
-    "repaired": true,
-    "repairComment": "音声を再生成し、音量を調整。",
+    "repaired": false,
     "chapter": 1,
     "scene": "1:ash",
     "sceneLabel": "トラブル1｜灰皿の火事",
@@ -1870,13 +1835,12 @@ export const VOICE_REVIEW_CATALOG = [
       "emotion": "neutral",
       "text": "そういうときだけ都合よく信用するなよ。"
     },
-    "version": "2c40f43cc117908d5b4b"
+    "version": "6a10bea0f8c79c97208c"
   },
   {
     "id": "[\"cat\",\"にゃはは。じゃ、ありがとニャ！\",\"moku-happy\",false]",
     "reviewId": "f0c5f5cbe4825537",
-    "repaired": true,
-    "repairComment": "音声を再生成し、音量を調整。",
+    "repaired": false,
     "chapter": 1,
     "scene": "1:ash",
     "sceneLabel": "トラブル1｜灰皿の火事",
@@ -1887,7 +1851,7 @@ export const VOICE_REVIEW_CATALOG = [
       "emotion": "happy",
       "text": "にゃはは。じゃ、ありがとニャ！"
     },
-    "version": "e1edb3155d984aeb1fbc"
+    "version": "bb697ce9b846447497e6"
   },
   {
     "id": "[\"manager\",\"……なんだ、あの煙？\",\"tragedy-shock\",false]",
@@ -1977,8 +1941,7 @@ export const VOICE_REVIEW_CATALOG = [
   {
     "id": "[\"cat\",\"煙が……前が見えないニャ……！\",\"tragedy-fear\",false]",
     "reviewId": "f7336c1087bdd1c0",
-    "repaired": true,
-    "repairComment": "音声を再生成し、音量を調整。",
+    "repaired": false,
     "chapter": 1,
     "scene": "1:ash",
     "sceneLabel": "トラブル1｜灰皿の火事",
@@ -1990,7 +1953,7 @@ export const VOICE_REVIEW_CATALOG = [
       "text": "煙が……前が見えないニャ……！",
       "voicePerformance": "tragedy-fear"
     },
-    "version": "75bb18b82486e8bcf81d"
+    "version": "21d246f30e9152aebdbd"
   },
   {
     "id": "[\"manager\",\"待ってろ！！ 今そっちに——！\",\"tragedy-panic\",false]",
@@ -2041,7 +2004,7 @@ export const VOICE_REVIEW_CATALOG = [
       "text": "モク！！",
       "voicePerformance": "tragedy-panic"
     },
-    "version": "dc7514926a756b6db922"
+    "version": "1e7485600f8430666bcc"
   },
   {
     "id": "[\"manager\",\"おい……返事しろよ……！\",\"tragedy-grief\",false]",
@@ -2075,7 +2038,7 @@ export const VOICE_REVIEW_CATALOG = [
       "text": "モク……頼む、返事をしてくれ。",
       "voicePerformance": "tragedy-grief"
     },
-    "version": "0c1cca2e8685df48a44d"
+    "version": "a511b0c0e0acf6f2b27b"
   },
   {
     "id": "[\"cat\",\"大家さ〜ん……腹減ったニャ……。\",\"moku\",false]",
@@ -2091,7 +2054,7 @@ export const VOICE_REVIEW_CATALOG = [
       "emotion": "tired",
       "text": "大家さ〜ん……腹減ったニャ……。"
     },
-    "version": "ac155905186c166a9ae1"
+    "version": "eabbd38828c1ac6c5383"
   },
   {
     "id": "[\"manager\",\"うわっ、なんだその顔！ ゾンビかよ！\",\"normal\",false]",
@@ -2107,7 +2070,7 @@ export const VOICE_REVIEW_CATALOG = [
       "emotion": "neutral",
       "text": "うわっ、なんだその顔！ ゾンビかよ！"
     },
-    "version": "04499c90eab2e177cffb"
+    "version": "f1336bf39815ffd84a55"
   },
   {
     "id": "[\"cat\",\"昨日、ちょっと夜更かししたニャ……。\",\"moku\",false]",
@@ -2123,7 +2086,7 @@ export const VOICE_REVIEW_CATALOG = [
       "emotion": "tired",
       "text": "昨日、ちょっと夜更かししたニャ……。"
     },
-    "version": "01b998c5be41a66d50b1"
+    "version": "875b7a9c2f466d7492a9"
   },
   {
     "id": "[\"manager\",\"ちょっと？ 何時まで起きてたんだよ。\",\"normal\",false]",
@@ -2155,7 +2118,7 @@ export const VOICE_REVIEW_CATALOG = [
       "emotion": "shy",
       "text": "朝の……8時くらいニャ。"
     },
-    "version": "61d3d7c09fa41548c100"
+    "version": "8eb3762307190f7692e3"
   },
   {
     "id": "[\"manager\",\"それもう夜更かしじゃねぇだろ！ 朝まで何やってたんだ！？\",\"normal\",false]",
@@ -2171,7 +2134,7 @@ export const VOICE_REVIEW_CATALOG = [
       "emotion": "neutral",
       "text": "それもう夜更かしじゃねぇだろ！ 朝まで何やってたんだ！？"
     },
-    "version": "9f98509a3a46a1daba8c"
+    "version": "94e17fd4c08a52ea82fa"
   },
   {
     "id": "[\"cat\",\"動画見てたニャ……。あと一本だけって思ってたら、朝になってたニャ。\",\"moku\",false]",
@@ -2187,7 +2150,7 @@ export const VOICE_REVIEW_CATALOG = [
       "emotion": "tired",
       "text": "動画見てたニャ……。あと一本だけって思ってたら、朝になってたニャ。"
     },
-    "version": "91f0ab485c70dd80b4f9"
+    "version": "d13be7d8297925a55121"
   },
   {
     "id": "[\"manager\",\"何本見たんだよ……。\",\"normal\",false]",
@@ -2235,7 +2198,7 @@ export const VOICE_REVIEW_CATALOG = [
       "emotion": "neutral",
       "text": "そこまで見たらもう修行だろ！！"
     },
-    "version": "49c491d6ac3a963b6f48"
+    "version": "04ed941f4a3df846fcf6"
   },
   {
     "id": "[\"cat\",\"とりあえず……飯作るニャ……。\",\"moku\",false]",
@@ -2251,7 +2214,7 @@ export const VOICE_REVIEW_CATALOG = [
       "emotion": "tired",
       "text": "とりあえず……飯作るニャ……。"
     },
-    "version": "ed6cdbd88370deeb1b22"
+    "version": "1dc14f2a2ddaf8bf0db3"
   },
   {
     "id": "[\"manager\",\"おい待て。その状態で火使う気か！？\",\"normal\",false]",
@@ -2267,7 +2230,7 @@ export const VOICE_REVIEW_CATALOG = [
       "emotion": "neutral",
       "text": "おい待て。その状態で火使う気か！？"
     },
-    "version": "b317b01cef06b70d398a"
+    "version": "a1d9be46415c7fe8d005"
   },
   {
     "id": "[\"cat\",\"大丈夫ニャ……。料理くらい、目つぶっててもできるニャ……。\",\"moku\",false]",
@@ -2283,7 +2246,7 @@ export const VOICE_REVIEW_CATALOG = [
       "emotion": "tired",
       "text": "大丈夫ニャ……。料理くらい、目つぶっててもできるニャ……。"
     },
-    "version": "f77a14c2138092d0c4c9"
+    "version": "b97f2a794c752728a120"
   },
   {
     "id": "[\"manager\",\"目つぶるな！！ 寝るだろ！！\",\"normal\",false]",
@@ -2347,7 +2310,7 @@ export const VOICE_REVIEW_CATALOG = [
       "emotion": "tired",
       "text": "……大家、さっきから声でかいニャ。頭に響くニャ……。"
     },
-    "version": "009cfb05f35cad7fb959"
+    "version": "b59a9bf83ab23aedc01b"
   },
   {
     "id": "[\"manager\",\"誰のせいだよ！！\",\"retort\",false]",
@@ -2363,7 +2326,7 @@ export const VOICE_REVIEW_CATALOG = [
       "emotion": "neutral",
       "text": "誰のせいだよ！！"
     },
-    "version": "55c9619a6928f4924a09"
+    "version": "f3058a3bb708b8b342eb"
   },
   {
     "id": "[\"cat\",\"……もう考えるのも面倒ニャ。大家、どうすればいいニャ……？\",\"moku\",false]",
@@ -2379,7 +2342,7 @@ export const VOICE_REVIEW_CATALOG = [
       "emotion": "tired",
       "text": "……もう考えるのも面倒ニャ。大家、どうすればいいニャ……？"
     },
-    "version": "f6e4b14283e58121414d"
+    "version": "be5a03303b23068af8ef"
   },
   {
     "id": "[\"manager\",\"はぁ……結局、俺が決めるのかよ……。\",\"weary\",false]",
@@ -2395,7 +2358,7 @@ export const VOICE_REVIEW_CATALOG = [
       "emotion": "neutral",
       "text": "はぁ……結局、俺が決めるのかよ……。"
     },
-    "version": "00a070877bf0b0107b02"
+    "version": "ef403cc82b01f644d27c"
   },
   {
     "id": "[\"manager\",\"先にタバコでも吸って落ち着け！\",\"normal\",false]",
@@ -2427,7 +2390,7 @@ export const VOICE_REVIEW_CATALOG = [
       "emotion": "happy",
       "text": "おっ、大家もたまにはいいこと言うニャ。"
     },
-    "version": "5a8c2218e4d14783e8eb"
+    "version": "ceb51afaabc29d5148e7"
   },
   {
     "id": "[\"manager\",\"ただしコンロには触るなよ！ まずその眠気をどうにかしろ！\",\"normal\",false]",
@@ -2443,7 +2406,7 @@ export const VOICE_REVIEW_CATALOG = [
       "emotion": "neutral",
       "text": "ただしコンロには触るなよ！ まずその眠気をどうにかしろ！"
     },
-    "version": "82b02c42071b61b8fe37"
+    "version": "d77e1427b9c5ae23db1f"
   },
   {
     "id": "[\"cat\",\"わかってるニャ……。ちょっと一服するだけニャ……。\",\"moku\",false]",
@@ -2459,7 +2422,7 @@ export const VOICE_REVIEW_CATALOG = [
       "emotion": "tired",
       "text": "わかってるニャ……。ちょっと一服するだけニャ……。"
     },
-    "version": "48ab57aea6a7b97e6627"
+    "version": "9c5ac696fff11f6e8838"
   },
   {
     "id": "[\"cat\",\"はぁ〜……落ち着くニャ……。\",\"moku\",false]",
@@ -2475,7 +2438,7 @@ export const VOICE_REVIEW_CATALOG = [
       "emotion": "tired",
       "text": "はぁ〜……落ち着くニャ……。"
     },
-    "version": "c6948d1ceb41d8b62a83"
+    "version": "dad14a471aaa6b9677cf"
   },
   {
     "id": "[\"manager\",\"……おい、目が閉じかけてるぞ。\",\"normal\",false]",
@@ -2507,7 +2470,7 @@ export const VOICE_REVIEW_CATALOG = [
       "emotion": "tired",
       "text": "閉じてないニャ……ちょっと休憩してるだけニャ……。"
     },
-    "version": "2fd8d414be09cd4d0dd9"
+    "version": "d7631106b0d98b2b22fc"
   },
   {
     "id": "[\"manager\",\"だからタバコ持ったまま寝るなって……。\",\"normal\",false]",
@@ -2603,7 +2566,7 @@ export const VOICE_REVIEW_CATALOG = [
       "emotion": "neutral",
       "text": "何してんだこのバカ猫！！ 火事になるだろうがぁぁ！！"
     },
-    "version": "b18bee059d65267f2e8f"
+    "version": "4f43f3a0b774c451ab02"
   },
   {
     "id": "[\"cat\",\"……んにゃ……大家……うるさいニャ……。\",\"moku\",false]",
@@ -2619,7 +2582,7 @@ export const VOICE_REVIEW_CATALOG = [
       "emotion": "tired",
       "text": "……んにゃ……大家……うるさいニャ……。"
     },
-    "version": "882ccf80471b829e32f5"
+    "version": "83ae4c9878ddc246daa3"
   },
   {
     "id": "[\"manager\",\"誰のせいで騒いでると思ってんだよ！！\",\"normal\",false]",
@@ -2651,7 +2614,7 @@ export const VOICE_REVIEW_CATALOG = [
       "emotion": "tired",
       "text": "……あと五分……寝かせてニャ……。"
     },
-    "version": "da6672949cb9bca229dd"
+    "version": "534e924d353bba3a202d"
   },
   {
     "id": "[\"manager\",\"五分で足りるか！！ 今日はもう寝てろ！！ 料理は禁止だ！！\",\"normal\",false]",
@@ -2667,7 +2630,7 @@ export const VOICE_REVIEW_CATALOG = [
       "emotion": "neutral",
       "text": "五分で足りるか！！ 今日はもう寝てろ！！ 料理は禁止だ！！"
     },
-    "version": "1060a1b90ef101257ad3"
+    "version": "f196d9ceb8a28a1ceac0"
   },
   {
     "id": "[\"cat\",\"……ありがとニャ……。\",\"moku\",false]",
@@ -2699,7 +2662,7 @@ export const VOICE_REVIEW_CATALOG = [
       "emotion": "neutral",
       "text": "……ったく。手のかかる猫だな。"
     },
-    "version": "e898121756f6deeff726"
+    "version": "35d5b41babd13fef0fed"
   },
   {
     "id": "[\"manager\",\"……腹減ってんのは俺もなんだけどな。\",\"normal\",false]",
@@ -2747,7 +2710,7 @@ export const VOICE_REVIEW_CATALOG = [
       "emotion": "surprised",
       "text": "……ニャ？ 大家が買い物行ってくれるニャ？"
     },
-    "version": "6f86834168378de1eba9"
+    "version": "eb12da615d28b382b178"
   },
   {
     "id": "[\"manager\",\"お前にコンロ使わせるよりマシだろ。何食いたい？\",\"normal\",false]",
@@ -2763,7 +2726,7 @@ export const VOICE_REVIEW_CATALOG = [
       "emotion": "neutral",
       "text": "お前にコンロ使わせるよりマシだろ。何食いたい？"
     },
-    "version": "da37303b7524345fc4b3"
+    "version": "ef2fa6beee4f9bc30a73"
   },
   {
     "id": "[\"cat\",\"唐揚げ弁当。大盛り。あとプリンも頼むニャ。\",\"moku-happy\",false]",
@@ -2779,7 +2742,7 @@ export const VOICE_REVIEW_CATALOG = [
       "emotion": "happy",
       "text": "唐揚げ弁当。大盛り。あとプリンも頼むニャ。"
     },
-    "version": "efcecf4222e408b0e5c4"
+    "version": "b0eda378469f67d657cf"
   },
   {
     "id": "[\"manager\",\"遠慮って言葉、知ってるか？\",\"normal\",false]",
@@ -2811,7 +2774,7 @@ export const VOICE_REVIEW_CATALOG = [
       "emotion": "neutral",
       "text": "知ってるけど、今は使わないニャ。"
     },
-    "version": "0c5995014c47cd47ce10"
+    "version": "ecb3d8b20310812066f9"
   },
   {
     "id": "[\"manager\",\"……ったく。絶対に火使うなよ！ 弁当買ってくるから！\",\"normal\",false]",
@@ -2827,7 +2790,7 @@ export const VOICE_REVIEW_CATALOG = [
       "emotion": "neutral",
       "text": "……ったく。絶対に火使うなよ！ 弁当買ってくるから！"
     },
-    "version": "a881bb085712aa6709d1"
+    "version": "53a6cabe1da428ead02c"
   },
   {
     "id": "[\"cat\",\"わかったニャ〜。行ってらっしゃいニャ〜。\",\"moku-happy\",false]",
@@ -2843,7 +2806,7 @@ export const VOICE_REVIEW_CATALOG = [
       "emotion": "happy",
       "text": "わかったニャ〜。行ってらっしゃいニャ〜。"
     },
-    "version": "64b51308318cebfef43f"
+    "version": "6a9d278c8d22f9df8ab7"
   },
   {
     "id": "[\"cat\",\"……さて、飯作るかニャ。\",\"moku\",false]",
@@ -2875,7 +2838,7 @@ export const VOICE_REVIEW_CATALOG = [
       "emotion": "neutral",
       "text": "大家が帰ってくるまでに、ちょっと何か食べるニャ。"
     },
-    "version": "96a2a9b6d1ecef9072ee"
+    "version": "f38e71d484bf9537f4a9"
   },
   {
     "id": "[\"cat\",\"おっ、ちょうどいいニャ。\",\"moku-happy\",false]",
@@ -2907,7 +2870,7 @@ export const VOICE_REVIEW_CATALOG = [
       "emotion": "tired",
       "text": "……焼けるまで、ちょっと座るニャ。"
     },
-    "version": "0ec696bf37cd86b3e3a7"
+    "version": "087878f6d721e4c474ab"
   },
   {
     "id": "[\"manager\",\"……ん？ なんだ、あの煙……。\",\"normal\",false]",
@@ -2928,9 +2891,7 @@ export const VOICE_REVIEW_CATALOG = [
   {
     "id": "[\"manager\",\"……って、おい！！ 俺のアパートじゃねぇか！！\",\"normal\",false]",
     "reviewId": "e2eb9f91dd9f884d",
-    "repaired": true,
-    "repairReview": true,
-    "repairComment": "再生成。ツッコミの勢いを残しつつ末尾の異音と音割れを修正。",
+    "repaired": false,
     "chapter": 1,
     "scene": "1:dinner",
     "sceneLabel": "トラブル2｜料理",
@@ -2941,7 +2902,7 @@ export const VOICE_REVIEW_CATALOG = [
       "emotion": "neutral",
       "text": "……って、おい！！ 俺のアパートじゃねぇか！！"
     },
-    "version": "844e6e0e5c6ac9f4394a"
+    "version": "3c579590e3013fab7621"
   },
   {
     "id": "[\"manager\",\"モク！！ 起きろ！！ 火事だぞ！！\",\"normal\",false]",
@@ -2973,7 +2934,7 @@ export const VOICE_REVIEW_CATALOG = [
       "emotion": "tired",
       "text": "……ニャ？ もう弁当買ってきたニャ？"
     },
-    "version": "20052fee7b5ebfeb4078"
+    "version": "dcc1821927406ec5b75d"
   },
   {
     "id": "[\"manager\",\"買い物すら行けてねぇよ！！ お前、火使ったな！？\",\"normal\",false]",
@@ -2989,7 +2950,7 @@ export const VOICE_REVIEW_CATALOG = [
       "emotion": "neutral",
       "text": "買い物すら行けてねぇよ！！ お前、火使ったな！？"
     },
-    "version": "ad5520f911be5583cb7b"
+    "version": "b350dc3d438616071e0e"
   },
   {
     "id": "[\"cat\",\"……ちょっとソーセージを……。\",\"moku\",false]",
@@ -3037,7 +2998,7 @@ export const VOICE_REVIEW_CATALOG = [
       "emotion": "tired",
       "text": "……大家、唐揚げ弁当は……？"
     },
-    "version": "e10f4b2da56cdcab0a5c"
+    "version": "5c5fe165dc98f2e1afe6"
   },
   {
     "id": "[\"manager\",\"アパート燃やしといて弁当の心配かよ！！\",\"normal\",false]",
@@ -3053,7 +3014,7 @@ export const VOICE_REVIEW_CATALOG = [
       "emotion": "neutral",
       "text": "アパート燃やしといて弁当の心配かよ！！"
     },
-    "version": "74591e10e28112b2b203"
+    "version": "a62228b84dc98920dfe3"
   },
   {
     "id": "[\"manager\",\"俺が見張ってるから好きに作れ！\",\"normal\",false]",
@@ -3085,7 +3046,7 @@ export const VOICE_REVIEW_CATALOG = [
       "emotion": "happy",
       "text": "おっ、今日は監督付きニャ。安心ニャ〜。"
     },
-    "version": "348ca5b74849f56dc1d9"
+    "version": "b808b0b63808953037a0"
   },
   {
     "id": "[\"manager\",\"ただし、寝そうになったら即中止だからな！\",\"normal\",false]",
@@ -3101,7 +3062,7 @@ export const VOICE_REVIEW_CATALOG = [
       "emotion": "neutral",
       "text": "ただし、寝そうになったら即中止だからな！"
     },
-    "version": "d289ab50ab33d4d12320"
+    "version": "a25669c3b0ae2adc134c"
   },
   {
     "id": "[\"cat\",\"わかってるニャ。そこまで子供じゃないニャ。\",\"moku\",false]",
@@ -3117,7 +3078,7 @@ export const VOICE_REVIEW_CATALOG = [
       "emotion": "neutral",
       "text": "わかってるニャ。そこまで子供じゃないニャ。"
     },
-    "version": "1f5981092b8418d639e7"
+    "version": "115efb0951b1e5e9c44e"
   },
   {
     "id": "[\"cat\",\"今日はチャーハンにするニャ……。\",\"moku\",false]",
@@ -3149,7 +3110,7 @@ export const VOICE_REVIEW_CATALOG = [
       "emotion": "neutral",
       "text": "お前、冷凍チャーハン持ってただろ。あれでいいじゃねぇか。"
     },
-    "version": "a8fe166a247476ca7ed0"
+    "version": "bc546ab36add186c71d0"
   },
   {
     "id": "[\"cat\",\"あれは非常食ニャ。今は通常時ニャ。\",\"moku\",false]",
@@ -3165,7 +3126,7 @@ export const VOICE_REVIEW_CATALOG = [
       "emotion": "neutral",
       "text": "あれは非常食ニャ。今は通常時ニャ。"
     },
-    "version": "8c3ad632a7ed6c8d91c0"
+    "version": "9dafd47a8713e4d17f80"
   },
   {
     "id": "[\"manager\",\"非常事態みてぇな顔してんだろうが！\",\"normal\",false]",
@@ -3197,7 +3158,7 @@ export const VOICE_REVIEW_CATALOG = [
       "emotion": "tired",
       "text": "……大家、ちょっと頼みがあるニャ。"
     },
-    "version": "f2c8a6c43676af4d8256"
+    "version": "17dfca9c1a87d33f0b98"
   },
   {
     "id": "[\"manager\",\"今度はなんだよ。\",\"normal\",false]",
@@ -3229,7 +3190,7 @@ export const VOICE_REVIEW_CATALOG = [
       "emotion": "tired",
       "text": "冷蔵庫の麦茶、取ってほしいニャ。喉カラカラだニャ……。"
     },
-    "version": "ef9dc391b5390fb89bb7"
+    "version": "0b8a6a1e62c4c13f0823"
   },
   {
     "id": "[\"manager\",\"自分で取れよ……。ったく。\",\"normal\",false]",
@@ -3277,7 +3238,7 @@ export const VOICE_REVIEW_CATALOG = [
       "emotion": "neutral",
       "text": "おい、麦茶……って、寝てんじゃねぇか！！"
     },
-    "version": "7ed3f956ce39d9a24d5f"
+    "version": "fa56aa49215eab21a765"
   },
   {
     "id": "[\"manager\",\"うわっ！？ おい！！ 火！ 火が出てんぞ！！\",\"normal\",false]",
@@ -3293,7 +3254,7 @@ export const VOICE_REVIEW_CATALOG = [
       "emotion": "neutral",
       "text": "うわっ！？ おい！！ 火！ 火が出てんぞ！！"
     },
-    "version": "97c5ce40024f72a3bc54"
+    "version": "fa7e94aca9d81a14ad8f"
   },
   {
     "id": "[\"cat\",\"……ニャ？ チャーハン、もうできたニャ……？\",\"moku-surprised\",false]",
@@ -3309,7 +3270,7 @@ export const VOICE_REVIEW_CATALOG = [
       "emotion": "surprised",
       "text": "……ニャ？ チャーハン、もうできたニャ……？"
     },
-    "version": "43684e74d1fc0ff0a989"
+    "version": "ea3dc8ab07c8370cba05"
   },
   {
     "id": "[\"manager\",\"できてねぇよ！！ 部屋が燃えてんだよ！！\",\"normal\",false]",
@@ -3325,7 +3286,7 @@ export const VOICE_REVIEW_CATALOG = [
       "emotion": "neutral",
       "text": "できてねぇよ！！ 部屋が燃えてんだよ！！"
     },
-    "version": "275b537a1b2b7fc8f39d"
+    "version": "52cf9d64b2cb52af3e34"
   },
   {
     "id": "[\"manager\",\"くそっ……！ 見張ってるって言ったのに、何やってんだ俺！！\",\"inner\",false]",
@@ -3342,7 +3303,7 @@ export const VOICE_REVIEW_CATALOG = [
       "text": "くそっ……！ 見張ってるって言ったのに、何やってんだ俺！！",
       "innerVoice": true
     },
-    "version": "ebb1bc0fafddd1c78048"
+    "version": "83c6139906c6b525fac2"
   },
   {
     "id": "[\"manager\",\"モク！！ もういい、逃げるぞ！！\",\"normal\",false]",
@@ -3374,7 +3335,7 @@ export const VOICE_REVIEW_CATALOG = [
       "emotion": "surprised",
       "text": "ニャ！？ ご飯はどうするニャ！？"
     },
-    "version": "ab6996d2100008ca1b64"
+    "version": "c4ff62e0c3b84966b99d"
   },
   {
     "id": "[\"manager\",\"こんな時に飯の心配すんな！！\",\"normal\",false]",
@@ -3406,7 +3367,7 @@ export const VOICE_REVIEW_CATALOG = [
       "emotion": "neutral",
       "text": "……なあ、モク。"
     },
-    "version": "7533af35c77ec80955ce"
+    "version": "4d8e95348a6dfa09086f"
   },
   {
     "id": "[\"manager\",\"……モク！？\",\"normal\",false]",
@@ -3422,7 +3383,7 @@ export const VOICE_REVIEW_CATALOG = [
       "emotion": "neutral",
       "text": "……モク！？"
     },
-    "version": "4a94873277b2999b55e3"
+    "version": "e867d6c8c1fa4cc192fe"
   },
   {
     "id": "[\"manager\",\"お前……無事なのか！？\",\"normal\",false]",
@@ -3454,7 +3415,7 @@ export const VOICE_REVIEW_CATALOG = [
       "emotion": "neutral",
       "text": "無事も何も、ずっとここにいるニャ。"
     },
-    "version": "0c9362121fda0aceeb8e"
+    "version": "c1b12de1974e20726c76"
   },
   {
     "id": "[\"manager\",\"いや、だって……さっきまで火事で……！\",\"normal\",false]",
@@ -3470,7 +3431,7 @@ export const VOICE_REVIEW_CATALOG = [
       "emotion": "neutral",
       "text": "いや、だって……さっきまで火事で……！"
     },
-    "version": "7bc7d9084d9235b19e59"
+    "version": "f13a8a5cdcaac20467b1"
   },
   {
     "id": "[\"cat\",\"火事？ 何の話ニャ？\",\"moku-surprised\",false]",
@@ -3486,7 +3447,7 @@ export const VOICE_REVIEW_CATALOG = [
       "emotion": "surprised",
       "text": "火事？ 何の話ニャ？"
     },
-    "version": "46c9c608a80138ad3722"
+    "version": "79f07063199fa802cdbb"
   },
   {
     "id": "[\"cat\",\"大家？ 顔色悪いニャ。\",\"moku\",false]",
@@ -3502,7 +3463,7 @@ export const VOICE_REVIEW_CATALOG = [
       "emotion": "tired",
       "text": "大家？ 顔色悪いニャ。"
     },
-    "version": "255645f08510bfabb076"
+    "version": "28f03ccacfb68b969d20"
   },
   {
     "id": "[\"manager\",\"……戻ってる？ 時間が……？\",\"inner\",false]",
@@ -3524,9 +3485,7 @@ export const VOICE_REVIEW_CATALOG = [
   {
     "id": "[\"manager\",\"なんでだ……？ あんなに熱かったのに。煙も、炎も……全部覚えてる。\",\"inner\",false]",
     "reviewId": "ef9dfa08af2eea9d",
-    "repaired": true,
-    "repairReview": true,
-    "repairComment": "再生成。悲劇の余韻を保ちつつ全体を聞き取りやすくする。",
+    "repaired": false,
     "chapter": 1,
     "scene": "1:rewind",
     "sceneLabel": "巻き戻り後の会話",
@@ -3538,14 +3497,12 @@ export const VOICE_REVIEW_CATALOG = [
       "text": "なんでだ……？ あんなに熱かったのに。煙も、炎も……全部覚えてる。",
       "innerVoice": true
     },
-    "version": "0bd8ff9611036ab629f5"
+    "version": "3d3778b6d38ab7a547b1"
   },
   {
     "id": "[\"manager\",\"だったら……今度こそ、間違えられねぇ。\",\"inner\",false]",
     "reviewId": "3f670529f34e1d16",
-    "repaired": true,
-    "repairReview": true,
-    "repairComment": "再生成。静かな決意を声量を落とさず明瞭に表現。",
+    "repaired": false,
     "chapter": 1,
     "scene": "1:rewind",
     "sceneLabel": "巻き戻り後の会話",
@@ -3557,14 +3514,12 @@ export const VOICE_REVIEW_CATALOG = [
       "text": "だったら……今度こそ、間違えられねぇ。",
       "innerVoice": true
     },
-    "version": "b26769fb84cc7e9f2d72"
+    "version": "0b79941d2ccda16aaad9"
   },
   {
     "id": "[\"manager\",\"……また戻った。今度こそ大丈夫だと思ったのに。\",\"inner\",false]",
     "reviewId": "5d2526ac4a2dcde2",
-    "repaired": true,
-    "repairReview": true,
-    "repairComment": "再生成。喪失感を保ちながら語尾まで聞き取りやすくする。",
+    "repaired": false,
     "chapter": 1,
     "scene": "1:rewind",
     "sceneLabel": "巻き戻り後の会話",
@@ -3576,7 +3531,7 @@ export const VOICE_REVIEW_CATALOG = [
       "text": "……また戻った。今度こそ大丈夫だと思ったのに。",
       "innerVoice": true
     },
-    "version": "e4d575110cb9cda6d9a8"
+    "version": "dc53fda0a66f1d52f2cc"
   },
   {
     "id": "[\"cat\",\"大家？ 何かあったニャ？\",\"moku-surprised\",false]",
@@ -3592,7 +3547,7 @@ export const VOICE_REVIEW_CATALOG = [
       "emotion": "surprised",
       "text": "大家？ 何かあったニャ？"
     },
-    "version": "83fd7faa84ce8361c461"
+    "version": "e72b1a13df423751dd47"
   },
   {
     "id": "[\"manager\",\"いや。今度こそ、このアパートを燃やさせねぇ。\",\"normal\",false]",
@@ -3608,7 +3563,7 @@ export const VOICE_REVIEW_CATALOG = [
       "emotion": "neutral",
       "text": "いや。今度こそ、このアパートを燃やさせねぇ。"
     },
-    "version": "472cc6fb784375890786"
+    "version": "22d40a8abc4f72a34b1f"
   },
   {
     "id": "[\"cat\",\"ニャ！？ 急にどうしたニャ？\",\"moku-surprised\",false]",
@@ -3624,7 +3579,7 @@ export const VOICE_REVIEW_CATALOG = [
       "emotion": "surprised",
       "text": "ニャ！？ 急にどうしたニャ？"
     },
-    "version": "525416d01cc4be8c0a06"
+    "version": "f2172e5bffb35abed657"
   },
   {
     "id": "[\"manager\",\"同じ失敗はもうしねぇ。次こそは……！\",\"inner\",false]",
@@ -3641,7 +3596,7 @@ export const VOICE_REVIEW_CATALOG = [
       "text": "同じ失敗はもうしねぇ。次こそは……！",
       "innerVoice": true
     },
-    "version": "83c86609c1dba502b4cc"
+    "version": "b84235e2fa79691046ee"
   },
   {
     "id": "[\"manager\",\"……生き残った。\",\"normal\",false]",
@@ -3657,7 +3612,7 @@ export const VOICE_REVIEW_CATALOG = [
       "emotion": "neutral",
       "text": "……生き残った。"
     },
-    "version": "8a9611049536f1b1e94f"
+    "version": "afbe5d353d013138e557"
   },
   {
     "id": "[\"cat\",\"ニャ？ 誰がニャ？\",\"moku-surprised\",false]",
@@ -3694,8 +3649,7 @@ export const VOICE_REVIEW_CATALOG = [
   {
     "id": "[\"cat\",\"変な大家ニャ。アパートは生き物じゃないニャ。\",\"moku\",false]",
     "reviewId": "dea2e2598446316a",
-    "repaired": true,
-    "repairComment": "前後の余分な無音を調整。",
+    "repaired": false,
     "chapter": 1,
     "scene": "1:ending",
     "sceneLabel": "エンディング",
@@ -3706,7 +3660,7 @@ export const VOICE_REVIEW_CATALOG = [
       "emotion": "tired",
       "text": "変な大家ニャ。アパートは生き物じゃないニャ。"
     },
-    "version": "26967038070ede3b3a88"
+    "version": "3857708f8356c7443ac8"
   },
   {
     "id": "[\"manager\",\"そういう意味じゃねぇよ……。\",\"normal\",false]",
@@ -3754,7 +3708,7 @@ export const VOICE_REVIEW_CATALOG = [
       "emotion": "angry",
       "text": "知ってるニャ。時計くらい読めるニャ。"
     },
-    "version": "db9b1c55bc01b8059c28"
+    "version": "d22d54cdaafcdd4fc53e"
   },
   {
     "id": "[\"manager\",\"じゃあなんで酒飲んでんだよ！\",\"normal\",false]",
@@ -3770,7 +3724,7 @@ export const VOICE_REVIEW_CATALOG = [
       "emotion": "neutral",
       "text": "じゃあなんで酒飲んでんだよ！"
     },
-    "version": "a136359e7138b807835c"
+    "version": "bc9082779c2a10e6be73"
   },
   {
     "id": "[\"cat\",\"ちゃんと寝たから、今日はもう働いた気分ニャ。\",\"moku-happy\",false]",
@@ -3786,7 +3740,7 @@ export const VOICE_REVIEW_CATALOG = [
       "emotion": "happy",
       "text": "ちゃんと寝たから、今日はもう働いた気分ニャ。"
     },
-    "version": "a0961a1fefbf28c93c00"
+    "version": "ea18ea38c701f4a682f8"
   },
   {
     "id": "[\"cat\",\"大家、最近ずっとピリピリしてるニャ。\",\"moku\",false]",
@@ -3802,7 +3756,7 @@ export const VOICE_REVIEW_CATALOG = [
       "emotion": "neutral",
       "text": "大家、最近ずっとピリピリしてるニャ。"
     },
-    "version": "b0a8a6e3a73d294a0113"
+    "version": "9d2d266695809eb3df32"
   },
   {
     "id": "[\"manager\",\"誰のせいだと思ってんだ……。\",\"weary\",false]",
@@ -3850,7 +3804,7 @@ export const VOICE_REVIEW_CATALOG = [
       "emotion": "neutral",
       "text": "ぶっ飛ばすぞ！！"
     },
-    "version": "62a6053fc456317b03e8"
+    "version": "c778e469f7acbd47bf80"
   },
   {
     "id": "[\"manager\",\"……まぁ、いいか。\",\"inner\",false]",
@@ -3867,7 +3821,7 @@ export const VOICE_REVIEW_CATALOG = [
       "text": "……まぁ、いいか。",
       "innerVoice": true
     },
-    "version": "6b27c7484de6d34ab3bc"
+    "version": "cea670c0111ef07d055f"
   },
   {
     "id": "[\"manager\",\"こいつがこうしてバカなこと言ってられるなら。\",\"inner\",false]",
@@ -3884,7 +3838,7 @@ export const VOICE_REVIEW_CATALOG = [
       "text": "こいつがこうしてバカなこと言ってられるなら。",
       "innerVoice": true
     },
-    "version": "771d530a3b36491db80c"
+    "version": "b73f57efa51bf8cc0ad6"
   },
   {
     "id": "[\"cat\",\"大家、なんか笑ってるニャ。\",\"moku-surprised\",false]",
@@ -3900,7 +3854,7 @@ export const VOICE_REVIEW_CATALOG = [
       "emotion": "surprised",
       "text": "大家、なんか笑ってるニャ。"
     },
-    "version": "9ff3b899d294032f197b"
+    "version": "d3a11c3e7683dc82cb4d"
   },
   {
     "id": "[\"manager\",\"笑ってねぇよ。\",\"normal\",false]",
@@ -3948,7 +3902,7 @@ export const VOICE_REVIEW_CATALOG = [
       "emotion": "neutral",
       "text": "せっかくいい気分だったのに台無しだよ！"
     },
-    "version": "7b90ef0d8de8d780219c"
+    "version": "137d1e543d1cddfe64a4"
   },
   {
     "id": "[\"manager\",\"ん？ 郵便？\",\"normal\",false]",
@@ -4012,7 +3966,7 @@ export const VOICE_REVIEW_CATALOG = [
       "emotion": "neutral",
       "text": "どうもー。"
     },
-    "version": "e414f2282f5b7b644c43"
+    "version": "01a4f74ab456d8a84a21"
   },
   {
     "id": "[\"manager\",\"……入居申込書？\",\"normal\",false]",
@@ -4108,7 +4062,7 @@ export const VOICE_REVIEW_CATALOG = [
       "emotion": "neutral",
       "text": "お前も住んでんだろ！！"
     },
-    "version": "20141b0e5d0c92f90181"
+    "version": "68cba7bad09ccb97dce7"
   },
   {
     "id": "[\"cat\",\"モクはもう手遅れニャ。\",\"moku\",false]",
@@ -4188,7 +4142,7 @@ export const VOICE_REVIEW_CATALOG = [
       "emotion": "neutral",
       "text": "ああ。どうやら、ここに住みたい奴がいるらしい。"
     },
-    "version": "7720fb7b571e7a02a637"
+    "version": "357c5e23d6c8ca93aff5"
   },
   {
     "id": "[\"cat\",\"静かな人がいいニャ。\",\"moku\",false]",
@@ -4236,7 +4190,7 @@ export const VOICE_REVIEW_CATALOG = [
       "emotion": "shy",
       "text": "タバコ吸っても怒らない人がいいニャ。"
     },
-    "version": "f03902e7c5ffae597f4b"
+    "version": "5549a5991a47b7ad3485"
   },
   {
     "id": "[\"manager\",\"もっと無理だろ！\",\"normal\",false]",
@@ -4301,12 +4255,13 @@ export const VOICE_REVIEW_CATALOG = [
       "emotion": "neutral",
       "text": "お、珍しくまともなこと言うじゃねぇか。"
     },
-    "version": "d4d144bdba87db14fec8"
+    "version": "7460e081fa07cd8a3bc5"
   },
   {
     "id": "[\"cat\",\"酒代は大家持ちで。\",\"moku-happy\",false]",
     "reviewId": "2a2e23a1d38cd1a4",
     "repaired": false,
+    "repairComment": "モクの「酒代は大家持ちで。」。先の音声では2系統の聞き取りとも「大家持ち」の頭が曖昧だった。「さけだいは、おーやもちで」と読みを明示して再録し、2系統とも「おーや持ち」に対応する発音を認識。",
     "chapter": 1,
     "scene": "1:ending",
     "sceneLabel": "エンディング",
@@ -4317,7 +4272,7 @@ export const VOICE_REVIEW_CATALOG = [
       "emotion": "happy",
       "text": "酒代は大家持ちで。"
     },
-    "version": "e09181ef946d9b93c0de"
+    "version": "81bda84dacfca64263bd"
   },
   {
     "id": "[\"manager\",\"やっぱりお前は黙ってろ！！\",\"normal\",false]",
@@ -4349,7 +4304,7 @@ export const VOICE_REVIEW_CATALOG = [
       "emotion": "surprised",
       "text": "……っ！？"
     },
-    "version": "c8d406797d164d3d6437"
+    "version": "609486ec4c070d257c0f"
   },
   {
     "id": "[\"manager\",\"……誰だ？ 今の声……。\",\"normal\",false]",
@@ -4371,8 +4326,7 @@ export const VOICE_REVIEW_CATALOG = [
   {
     "id": "[\"cat\",\"大家、何ぼーっとしてるニャ？\",\"moku-surprised\",false]",
     "reviewId": "2ecfef5674075752",
-    "repaired": true,
-    "repairComment": "音声を再生成し、音量を調整。",
+    "repaired": false,
     "chapter": 1,
     "scene": "1:ending",
     "sceneLabel": "エンディング",
@@ -4383,7 +4337,7 @@ export const VOICE_REVIEW_CATALOG = [
       "emotion": "surprised",
       "text": "大家、何ぼーっとしてるニャ？"
     },
-    "version": "a7d21d85098921aa1075"
+    "version": "50895cb5da5a9d9028c9"
   },
   {
     "id": "[\"manager\",\"……いや、なんでもねぇ。\",\"normal\",false]",
@@ -4431,7 +4385,7 @@ export const VOICE_REVIEW_CATALOG = [
       "emotion": "neutral",
       "text": "お前はそればっかりか！！"
     },
-    "version": "552714cf9a2e69bb86b2"
+    "version": "02e5944c7bf277118da4"
   },
   {
     "id": "[\"hostess\",\"……しつこい……。\",\"luna-film-tense\",false]",
@@ -4475,7 +4429,7 @@ export const VOICE_REVIEW_CATALOG = [
       "emotion": "sad",
       "text": "……あたし、そんなに悪いことしたかな……。"
     },
-    "version": "5208a8d7aa34fc6acce5"
+    "version": "0cff3fbfc38326c9ab3e"
   },
   {
     "id": "[\"hostess\",\"……はぁ、はぁ……っ。\",\"luna-film-tense\",false]",
@@ -4582,7 +4536,7 @@ export const VOICE_REVIEW_CATALOG = [
       "text": "こんにちはー！ 今日からお世話になります、金城ルナです♡",
       "voiceChapter": 2
     },
-    "version": "70428635c068d629159c"
+    "version": "2477a86674af97b08c06"
   },
   {
     "id": "[\"manager\",\"ああ、入居予定の人か。俺が大家だ。よろしく。\",\"act2-manager\",false]",
@@ -4599,7 +4553,7 @@ export const VOICE_REVIEW_CATALOG = [
       "text": "ああ、入居予定の人か。俺が大家だ。よろしく。",
       "voiceChapter": 2
     },
-    "version": "4c830d55dafe51bb91b1"
+    "version": "055ddd14c8194bdc7503"
   },
   {
     "id": "[\"hostess\",\"よろしくお願いします！ いや～、本当に助かりました！\",\"luna-happy\",false]",
@@ -4616,7 +4570,7 @@ export const VOICE_REVIEW_CATALOG = [
       "text": "よろしくお願いします！ いや～、本当に助かりました！",
       "voiceChapter": 2
     },
-    "version": "f4ec88e7f06bf5a4c179"
+    "version": "d084fdb98cd22bcdecf0"
   },
   {
     "id": "[\"manager\",\"そんなに急いで引っ越したかったのか？\",\"act2-manager\",false]",
@@ -4650,7 +4604,7 @@ export const VOICE_REVIEW_CATALOG = [
       "text": "えっ？",
       "voiceChapter": 2
     },
-    "version": "fc4ad241ed00ec7cc615"
+    "version": "78d5c7ee31e28b6192ea"
   },
   {
     "id": "[\"hostess\",\"……あはは！ ちょっと前の家が合わなくて！\",\"luna-flirt\",false]",
@@ -4667,7 +4621,7 @@ export const VOICE_REVIEW_CATALOG = [
       "text": "……あはは！ ちょっと前の家が合わなくて！",
       "voiceChapter": 2
     },
-    "version": "4b8d7a744b46b3020039"
+    "version": "488f158a07ead984eec9"
   },
   {
     "id": "[\"manager\",\"ふーん。まあ、うちは安さだけが取り柄だからな。\",\"act2-manager\",false]",
@@ -4684,7 +4638,7 @@ export const VOICE_REVIEW_CATALOG = [
       "text": "ふーん。まあ、うちは安さだけが取り柄だからな。",
       "voiceChapter": 2
     },
-    "version": "b72ec43798d52e6acbd3"
+    "version": "8df229e54f87c5d508ac"
   },
   {
     "id": "[\"cat\",\"安さ以外にも取り柄はあるニャ。\",\"act2-moku\",false]",
@@ -4718,7 +4672,7 @@ export const VOICE_REVIEW_CATALOG = [
       "text": "例えば？",
       "voiceChapter": 2
     },
-    "version": "9350f79e8ba7d89ad974"
+    "version": "3eeed321438594f3ec34"
   },
   {
     "id": "[\"cat\",\"家賃を待ってくれるニャ。\",\"act2-moku-happy\",false]",
@@ -4752,7 +4706,7 @@ export const VOICE_REVIEW_CATALOG = [
       "text": "待たねぇよ！！",
       "voiceChapter": 2
     },
-    "version": "43ca118c8d5cba79f64e"
+    "version": "2b7f25e990918bbf0d4b"
   },
   {
     "id": "[\"hostess\",\"あははっ！ 面白い人たちですね！\",\"luna-happy\",false]",
@@ -4769,7 +4723,7 @@ export const VOICE_REVIEW_CATALOG = [
       "text": "あははっ！ 面白い人たちですね！",
       "voiceChapter": 2
     },
-    "version": "eca5afd806039fbe8837"
+    "version": "e144456e0d9d8f02f8ce"
   },
   {
     "id": "[\"hostess\",\"……っ。\",\"luna-surprised\",false]",
@@ -4786,7 +4740,7 @@ export const VOICE_REVIEW_CATALOG = [
       "text": "……っ。",
       "voiceChapter": 2
     },
-    "version": "d5e027d21e56c4ef63ff"
+    "version": "0f032ac95cfabacb00e6"
   },
   {
     "id": "[\"manager\",\"どうした？\",\"act2-manager\",false]",
@@ -4803,14 +4757,12 @@ export const VOICE_REVIEW_CATALOG = [
       "text": "どうした？",
       "voiceChapter": 2
     },
-    "version": "25c12581df6c23ecda0a"
+    "version": "18bbe60622ef42301ce7"
   },
   {
     "id": "[\"hostess\",\"ううん、なんでもないです！ それより、102号室ってこっちですか？\",\"luna-happy\",false]",
     "reviewId": "752b226cdd306b85",
-    "repaired": true,
-    "repairReview": true,
-    "repairComment": "再生成。102号室を「いちまるにごうしつ」と発音。",
+    "repaired": false,
     "chapter": 2,
     "scene": "2:opening",
     "sceneLabel": "プロローグ・オープニング",
@@ -4822,7 +4774,7 @@ export const VOICE_REVIEW_CATALOG = [
       "text": "ううん、なんでもないです！ それより、102号室ってこっちですか？",
       "voiceChapter": 2
     },
-    "version": "77a32b0007c860f29414"
+    "version": "22f3593c243dd723c242"
   },
   {
     "id": "[\"manager\",\"ああ、101号室の隣だ。\",\"act2-manager\",false]",
@@ -4856,7 +4808,7 @@ export const VOICE_REVIEW_CATALOG = [
       "text": "隣人のモクですニャ。よろしくニャ。",
       "voiceChapter": 2
     },
-    "version": "a4ecb6aefae6e524be20"
+    "version": "a12bf9189e32c72d62ad"
   },
   {
     "id": "[\"hostess\",\"モクちゃんね！ よろしく♡\",\"luna-happy\",false]",
@@ -4977,7 +4929,7 @@ export const VOICE_REVIEW_CATALOG = [
       "voicePerformance": "four-kings-thinking",
       "voiceChapter": 2
     },
-    "version": "471418fbc3615ec0d0b2"
+    "version": "6e5d4b2af80a87f38c82"
   },
   {
     "id": "[\"hostess\",\"……また変に期待させちゃダメだよね。\",\"four-kings-determined\",false]",
@@ -4996,7 +4948,7 @@ export const VOICE_REVIEW_CATALOG = [
       "voicePerformance": "four-kings-determined",
       "voiceChapter": 2
     },
-    "version": "4563855f5c08ee45b5e7"
+    "version": "7f182307af91431c0483"
   },
   {
     "id": "[\"hostess\",\"……よしっ。今度こそ、ちゃんと話そう。\",\"four-kings-determined\",false]",
@@ -5015,7 +4967,7 @@ export const VOICE_REVIEW_CATALOG = [
       "voicePerformance": "four-kings-determined",
       "voiceChapter": 2
     },
-    "version": "173aaaea248a4ac37973"
+    "version": "f493c31d2c514c26c20c"
   },
   {
     "id": "[\"hostess\",\"あ、ちょっとごめんね。\",\"four-kings-bright\",false]",
@@ -5056,7 +5008,7 @@ export const VOICE_REVIEW_CATALOG = [
       "miniEmotion": "confused",
       "voiceChapter": 2
     },
-    "version": "8f8e84cf5c0580b39b8c"
+    "version": "53c76f9c98a2ddf6fd08"
   },
   {
     "id": "[\"manager\",\"どうした？\",\"four-kings-manager-alert\",false]",
@@ -5075,7 +5027,7 @@ export const VOICE_REVIEW_CATALOG = [
       "voicePerformance": "four-kings-manager-alert",
       "voiceChapter": 2
     },
-    "version": "f5a87f851b0de5d2253f"
+    "version": "eb7485ab8c36f399c55f"
   },
   {
     "id": "[\"hostess\",\"ううん、何でもない♡\",\"four-kings-tease\",false]",
@@ -5173,7 +5125,7 @@ export const VOICE_REVIEW_CATALOG = [
       "voicePerformance": "four-kings-manager-surprise",
       "voiceChapter": 2
     },
-    "version": "1ff2b5dbbfeaec6bf0c8"
+    "version": "7920bf7051e5e4b13093"
   },
   {
     "id": "[\"hostess\",\"実はね、ほかにも何人か、ちょっと誤解させちゃった人がいて……。\",\"four-kings-confess\",false]",
@@ -5193,7 +5145,7 @@ export const VOICE_REVIEW_CATALOG = [
       "miniEmotion": "shy",
       "voiceChapter": 2
     },
-    "version": "4fefe3bdb9e48600aac0"
+    "version": "c9afd3e7259e8ab417db"
   },
   {
     "id": "[\"manager\",\"お前……いったい何人に勘違いさせてんだよ！？\",\"four-kings-manager-retort\",false]",
@@ -5212,7 +5164,7 @@ export const VOICE_REVIEW_CATALOG = [
       "voicePerformance": "four-kings-manager-retort",
       "voiceChapter": 2
     },
-    "version": "621f75119a3b21bc282a"
+    "version": "d1a47f7ef33be0ddc139"
   },
   {
     "id": "[\"hostess\",\"えへへ……ちょっとだけ♡\",\"four-kings-tease\",false]",
@@ -5252,7 +5204,7 @@ export const VOICE_REVIEW_CATALOG = [
       "miniEmotion": "exasperated",
       "voiceChapter": 2
     },
-    "version": "23c019a4d8f2e6bf54a7"
+    "version": "5c3e57480b17da437f25"
   },
   {
     "id": "[\"manager\",\"前座ってなんだよ！\",\"four-kings-manager-retort\",false]",
@@ -5368,7 +5320,7 @@ export const VOICE_REVIEW_CATALOG = [
       "voicePerformance": "four-kings-manager-retort",
       "voiceChapter": 2
     },
-    "version": "96612942ea65230612e6"
+    "version": "0d7d644334ab8c447ae6"
   },
   {
     "id": "[\"hostess\",\"……え？\",\"four-kings-surprise\",false]",
@@ -5389,7 +5341,7 @@ export const VOICE_REVIEW_CATALOG = [
       "observationSfx": "phone",
       "voiceChapter": 2
     },
-    "version": "a502b7248c230cb71f83"
+    "version": "b46f4bb0de3194b7520c"
   },
   {
     "id": "[\"hostess\",\"……今日来るの！？\",\"four-kings-surprise\",false]",
@@ -5429,7 +5381,7 @@ export const VOICE_REVIEW_CATALOG = [
       "miniEmotion": "confused",
       "voiceChapter": 2
     },
-    "version": "a68e51f4467c57d83331"
+    "version": "65c7f86723051fb01ab5"
   },
   {
     "id": "[\"hostess\",\"……あっ。そうだ♡\",\"four-kings-bright\",false]",
@@ -5455,9 +5407,7 @@ export const VOICE_REVIEW_CATALOG = [
   {
     "id": "[\"manager\",\"ったく……。昨日みたいな騒ぎはもう勘弁してくれよ。\",\"four-kings-manager-alert\",false]",
     "reviewId": "5b43eae6edc5bd56",
-    "repaired": true,
-    "repairReview": true,
-    "repairComment": "再生成。呆れた自然な話し方で読みを明瞭にする。",
+    "repaired": false,
     "chapter": 2,
     "scene": "2:observation2",
     "sceneLabel": "観察2｜ルナと四天王",
@@ -5471,7 +5421,7 @@ export const VOICE_REVIEW_CATALOG = [
       "voicePerformance": "four-kings-manager-alert",
       "voiceChapter": 2
     },
-    "version": "401706135815e7bd4824"
+    "version": "69bcc3aaaf93c199a539"
   },
   {
     "id": "[\"hostess\",\"……うん。ごめんね、大家さん。\",\"four-kings-confess\",false]",
@@ -5491,14 +5441,12 @@ export const VOICE_REVIEW_CATALOG = [
       "miniEmotion": "shy",
       "voiceChapter": 2
     },
-    "version": "ac3068e2e22320615818"
+    "version": "19a075135498682c3579"
   },
   {
     "id": "[\"manager\",\"謝ることじゃねぇけど、困ったら早めに言えよ。\",\"four-kings-manager-warm\",false]",
     "reviewId": "612d48f42f85919e",
-    "repaired": true,
-    "repairReview": true,
-    "repairComment": "再生成。「謝る」を「あやまる」と明示して自然に読む。",
+    "repaired": false,
     "chapter": 2,
     "scene": "2:observation2",
     "sceneLabel": "観察2｜ルナと四天王",
@@ -5512,7 +5460,7 @@ export const VOICE_REVIEW_CATALOG = [
       "voicePerformance": "four-kings-manager-warm",
       "voiceChapter": 2
     },
-    "version": "7b9197cf9cd9afbfdea0"
+    "version": "2072671937e15749c52f"
   },
   {
     "id": "[\"hostess\",\"……ありがと♡\",\"four-kings-bright\",false]",
@@ -5553,7 +5501,7 @@ export const VOICE_REVIEW_CATALOG = [
       "motionSeconds": 1,
       "voiceChapter": 2
     },
-    "version": "7c89e543ce723e08cbd3"
+    "version": "be7c3a39573a825570d7"
   },
   {
     "id": "[\"hostess\",\"ん？ なあに？\",\"four-kings-bright\",false]",
@@ -5593,12 +5541,13 @@ export const VOICE_REVIEW_CATALOG = [
       "miniEmotion": "laughing",
       "voiceChapter": 2
     },
-    "version": "3feb44e88eed6673e856"
+    "version": "6d575709fb47ce456792"
   },
   {
     "id": "[\"hostess\",\"ふふっ。モクちゃん、戦ってくれるの？\",\"four-kings-tease\",false]",
     "reviewId": "8fb26e3462a1417a",
     "repaired": false,
+    "repairComment": "冒頭の笑いが音の立った位置から始まっていた。再収録で頭切れを解消し、「モクちゃん、戦ってくれるの？」も再照合。",
     "chapter": 2,
     "scene": "2:observation2",
     "sceneLabel": "観察2｜ルナと四天王",
@@ -5613,14 +5562,12 @@ export const VOICE_REVIEW_CATALOG = [
       "miniEmotion": "charm",
       "voiceChapter": 2
     },
-    "version": "ebdd89d9a2420eeb45e5"
+    "version": "5e552e104cfffc8a1fd2"
   },
   {
     "id": "[\"cat\",\"もちろんニャ！ ……大家が。\",\"four-kings-moku-proud\",false]",
     "reviewId": "3ba39102a4f2c1c1",
-    "repaired": true,
-    "repairReview": true,
-    "repairComment": "再生成。モクの声量変化を抑え、語尾まで一定に聞き取れるよう調整。",
+    "repaired": false,
     "chapter": 2,
     "scene": "2:observation2",
     "sceneLabel": "観察2｜ルナと四天王",
@@ -5635,7 +5582,7 @@ export const VOICE_REVIEW_CATALOG = [
       "miniEmotion": "laughing",
       "voiceChapter": 2
     },
-    "version": "46535c76121086273846"
+    "version": "45cda5c847b37df84410"
   },
   {
     "id": "[\"hostess\",\"あははっ！ モクちゃんは？\",\"four-kings-laugh\",false]",
@@ -5655,7 +5602,7 @@ export const VOICE_REVIEW_CATALOG = [
       "miniEmotion": "laughing",
       "voiceChapter": 2
     },
-    "version": "494b72922f07f3b013e8"
+    "version": "7e4fe0c6e5167a7dae5d"
   },
   {
     "id": "[\"cat\",\"モクは後方支援ニャ。\",\"four-kings-moku-proud\",false]",
@@ -5695,7 +5642,7 @@ export const VOICE_REVIEW_CATALOG = [
       "voicePerformance": "new-ally-retort",
       "voiceChapter": 2
     },
-    "version": "fd1bd345126789df6087"
+    "version": "d50c3a247814f26354ef"
   },
   {
     "id": "[\"cat\",\"大家のケチ！ 鬼！ 悪徳大家ニャ！\",\"new-ally-protest\",false]",
@@ -5715,7 +5662,7 @@ export const VOICE_REVIEW_CATALOG = [
       "miniEmotion": "furious",
       "voiceChapter": 2
     },
-    "version": "c8d4cd2a174fb9936c10"
+    "version": "3ba34ecb1da342fa3445"
   },
   {
     "id": "[\"manager\",\"誰が悪徳大家だ！\",\"new-ally-retort\",false]",
@@ -5734,7 +5681,7 @@ export const VOICE_REVIEW_CATALOG = [
       "voicePerformance": "new-ally-retort",
       "voiceChapter": 2
     },
-    "version": "2126b287f3f7784fb569"
+    "version": "cbc0ddc5007ee10e2bdd"
   },
   {
     "id": "[\"cat\",\"ルナ！ 助けてくれニャー！\",\"new-ally-call\",false]",
@@ -5755,7 +5702,7 @@ export const VOICE_REVIEW_CATALOG = [
       "motionSeconds": 0.8,
       "voiceChapter": 2
     },
-    "version": "e141bd344c8cac88e7f0"
+    "version": "90a1d2625f9bf408cc6e"
   },
   {
     "id": "[\"hostess\",\"えっ！？ どうしたの？\",\"new-ally-surprise\",false]",
@@ -5814,7 +5761,7 @@ export const VOICE_REVIEW_CATALOG = [
       "voicePerformance": "new-ally-retort",
       "voiceChapter": 2
     },
-    "version": "4aaba5a081be6be6a7b3"
+    "version": "0ff2dcc6c595606dc204"
   },
   {
     "id": "[\"hostess\",\"まあまあ、二人とも落ち着いて。何があったの？\",\"new-ally-bright\",false]",
@@ -5835,7 +5782,7 @@ export const VOICE_REVIEW_CATALOG = [
       "motionSeconds": 0.8,
       "voiceChapter": 2
     },
-    "version": "3a7015d4574297d2f11a"
+    "version": "13a2a82207b64f95b02a"
   },
   {
     "id": "[\"cat\",\"モクはちょっとお願いしただけニャ！\",\"new-ally-protest\",false]",
@@ -5855,7 +5802,7 @@ export const VOICE_REVIEW_CATALOG = [
       "miniEmotion": "furious",
       "voiceChapter": 2
     },
-    "version": "ee84fe2e881092a04cca"
+    "version": "15297fa7c667eb081330"
   },
   {
     "id": "[\"manager\",\"ちょっとじゃねぇだろ！ 俺の部屋の冷蔵庫を勝手に使おうとしやがって！\",\"new-ally-retort\",false]",
@@ -5874,7 +5821,7 @@ export const VOICE_REVIEW_CATALOG = [
       "voicePerformance": "new-ally-retort",
       "voiceChapter": 2
     },
-    "version": "45cb18fbf1c67856c8d0"
+    "version": "d53a9bb178f4dee9eac6"
   },
   {
     "id": "[\"hostess\",\"冷蔵庫？\",\"new-ally-surprise\",false]",
@@ -5899,9 +5846,7 @@ export const VOICE_REVIEW_CATALOG = [
   {
     "id": "[\"cat\",\"モクの冷蔵庫、ビールでいっぱいになったニャ。\",\"new-ally-proud\",false]",
     "reviewId": "985d5297ecece8fd",
-    "repaired": true,
-    "repairReview": true,
-    "repairComment": "再生成。冷蔵庫を「れいぞうこ」と明示。",
+    "repaired": false,
     "chapter": 2,
     "scene": "2:observation1",
     "sceneLabel": "観察1｜新入りの味方",
@@ -5916,7 +5861,7 @@ export const VOICE_REVIEW_CATALOG = [
       "miniEmotion": "laughing",
       "voiceChapter": 2
     },
-    "version": "11a28628bc1540810902"
+    "version": "38d5ac71037bb2be9500"
   },
   {
     "id": "[\"manager\",\"だからって俺の冷蔵庫にまで入れるな！\",\"new-ally-retort\",false]",
@@ -5935,7 +5880,7 @@ export const VOICE_REVIEW_CATALOG = [
       "voicePerformance": "new-ally-retort",
       "voiceChapter": 2
     },
-    "version": "2d6f0da8f099c3e46b00"
+    "version": "b6b9f3dcd75fa764dec5"
   },
   {
     "id": "[\"hostess\",\"ふふっ。モクちゃん、お酒好きなんだね♡\",\"new-ally-tease\",false]",
@@ -5955,7 +5900,7 @@ export const VOICE_REVIEW_CATALOG = [
       "miniEmotion": "charm",
       "voiceChapter": 2
     },
-    "version": "263b28098712ed883111"
+    "version": "4ddac1c8d00bb963c4b0"
   },
   {
     "id": "[\"cat\",\"ルナは分かってくれるニャ！\",\"new-ally-proud\",false]",
@@ -5995,7 +5940,7 @@ export const VOICE_REVIEW_CATALOG = [
       "miniEmotion": "relieved",
       "voiceChapter": 2
     },
-    "version": "1992af8e7737b67a84fa"
+    "version": "7046474047db09ffc87d"
   },
   {
     "id": "[\"cat\",\"……ニャ？\",\"new-ally-shock\",false]",
@@ -6015,7 +5960,7 @@ export const VOICE_REVIEW_CATALOG = [
       "miniEmotion": "stunned",
       "voiceChapter": 2
     },
-    "version": "7f4786862c2d54356439"
+    "version": "2a6b23d14eaa8dc82413"
   },
   {
     "id": "[\"hostess\",\"せっかくだし、今日は休肝日にしよっか♡\",\"new-ally-tease\",false]",
@@ -6035,7 +5980,7 @@ export const VOICE_REVIEW_CATALOG = [
       "miniEmotion": "wicked",
       "voiceChapter": 2
     },
-    "version": "609d8bed2d04999b4b05"
+    "version": "a6cc9e00d2b098964005"
   },
   {
     "id": "[\"cat\",\"……大家。\",\"new-ally-shock\",false]",
@@ -6076,7 +6021,7 @@ export const VOICE_REVIEW_CATALOG = [
       "voicePerformance": "new-ally-plain",
       "voiceChapter": 2
     },
-    "version": "f2926fa4f0bf1407ea68"
+    "version": "30812c7006063c8b9c4a"
   },
   {
     "id": "[\"cat\",\"この女、大家より厳しいニャ。\",\"new-ally-shock\",false]",
@@ -6096,7 +6041,7 @@ export const VOICE_REVIEW_CATALOG = [
       "miniEmotion": "stunned",
       "voiceChapter": 2
     },
-    "version": "10b1c0c39aa8278e5456"
+    "version": "e7a736548d0f77a31853"
   },
   {
     "id": "[\"manager\",\"お前が味方に呼んだんだろ！\",\"new-ally-retort\",false]",
@@ -6120,8 +6065,7 @@ export const VOICE_REVIEW_CATALOG = [
   {
     "id": "[\"cat\",\"ふんっ！ 二人ともグルだったのかニャ！ もう信用しないニャ！\",\"new-ally-protest\",false]",
     "reviewId": "fd46413db8464175",
-    "repaired": true,
-    "repairComment": "前後の余分な無音を調整。",
+    "repaired": false,
     "chapter": 2,
     "scene": "2:observation1",
     "sceneLabel": "観察1｜新入りの味方",
@@ -6136,7 +6080,7 @@ export const VOICE_REVIEW_CATALOG = [
       "miniEmotion": "furious",
       "voiceChapter": 2
     },
-    "version": "2f2978d20e6faaad572e"
+    "version": "993d226abfdf3fa38893"
   },
   {
     "id": "[\"manager\",\"今日初めて会ったばっかりだろ！\",\"new-ally-retort\",false]",
@@ -6160,8 +6104,7 @@ export const VOICE_REVIEW_CATALOG = [
   {
     "id": "[\"hostess\",\"あははっ。モクちゃん、面白いね。\",\"new-ally-laugh\",false]",
     "reviewId": "6b3372c49f7597d0",
-    "repaired": true,
-    "repairComment": "前後の余分な無音を調整。",
+    "repaired": false,
     "chapter": 2,
     "scene": "2:observation1",
     "sceneLabel": "観察1｜新入りの味方",
@@ -6177,7 +6120,7 @@ export const VOICE_REVIEW_CATALOG = [
       "motionSeconds": 1.35,
       "voiceChapter": 2
     },
-    "version": "560fc219aee16327ddde"
+    "version": "ce61b5b3dbef74086b6c"
   },
   {
     "id": "[\"manager\",\"面白がってられるのは今のうちだぞ……。\",\"new-ally-plain\",false]",
@@ -6216,7 +6159,7 @@ export const VOICE_REVIEW_CATALOG = [
       "miniEmotion": "relieved",
       "voiceChapter": 2
     },
-    "version": "1ce323184173bc114f93"
+    "version": "c154be25d1194dac1803"
   },
   {
     "id": "[\"manager\",\"毎日あんな調子じゃ、こっちは身が持たねぇよ。\",\"new-ally-plain\",false]",
@@ -6235,7 +6178,7 @@ export const VOICE_REVIEW_CATALOG = [
       "voicePerformance": "new-ally-plain",
       "voiceChapter": 2
     },
-    "version": "8a10a07716b5553893d9"
+    "version": "13c4d7074c797baa4f8a"
   },
   {
     "id": "[\"manager\",\"さて、外でも掃除するか。\",\"new-ally-plain\",false]",
@@ -6274,7 +6217,7 @@ export const VOICE_REVIEW_CATALOG = [
       "miniEmotion": "relieved",
       "voiceChapter": 2
     },
-    "version": "63953ad048a7622cc9ed"
+    "version": "81f7517b6a2680336c21"
   },
   {
     "id": "[\"manager\",\"別に許可なんかいらねぇよ。\",\"new-ally-plain\",false]",
@@ -6331,7 +6274,7 @@ export const VOICE_REVIEW_CATALOG = [
       "text": "……っ！",
       "voiceChapter": 2
     },
-    "version": "d497d3878fae3e6c3c16"
+    "version": "d2c04cb536f9fbea0d2c"
   },
   {
     "id": "[\"hostess\",\"……なんで……ここが……。\",\"luna-surprised\",false]",
@@ -6450,7 +6393,7 @@ export const VOICE_REVIEW_CATALOG = [
       "text": "……大家さん。それだけだよ。",
       "voiceChapter": 2
     },
-    "version": "0a03e67083894b227529"
+    "version": "41164599c073522fb84c"
   },
   {
     "id": "[\"manager\",\"ルナは帰ってくれって言ってるだろ。今日はもう帰れ。\",\"act2-manager-firm\",false]",
@@ -6467,7 +6410,7 @@ export const VOICE_REVIEW_CATALOG = [
       "text": "ルナは帰ってくれって言ってるだろ。今日はもう帰れ。",
       "voiceChapter": 2
     },
-    "version": "32d96409a708685e151c"
+    "version": "b144141ad2ff90def003"
   },
   {
     "id": "[\"cat\",\"……ルナが帰れって言ってるニャ。\",\"act2-moku-firm\",false]",
@@ -6501,7 +6444,7 @@ export const VOICE_REVIEW_CATALOG = [
       "text": "……お前、そんな怖い顔できたのか。",
       "voiceChapter": 2
     },
-    "version": "769a5ad15f453013cf05"
+    "version": "94fcae8e4e6c986cdabc"
   },
   {
     "id": "[\"cat\",\"モクはいつも優しいニャ。\",\"act2-moku\",false]",
@@ -6586,7 +6529,7 @@ export const VOICE_REVIEW_CATALOG = [
       "text": "……本当に、もう来ないかな……。",
       "voiceChapter": 2
     },
-    "version": "822d19b5d0ec387b3e83"
+    "version": "77b9a096807debfc6518"
   },
   {
     "id": "[\"manager\",\"……今度は、どうする……？\",\"act2-manager\",false]",
@@ -6620,7 +6563,7 @@ export const VOICE_REVIEW_CATALOG = [
       "text": "もう大丈夫だろ。今日はゆっくり休め。",
       "voiceChapter": 2
     },
-    "version": "46481f14efee552498bf"
+    "version": "ca018ee8066a0fccf8b4"
   },
   {
     "id": "[\"hostess\",\"……うん。ありがとう、大家さん。\",\"luna-serious\",false]",
@@ -6637,7 +6580,7 @@ export const VOICE_REVIEW_CATALOG = [
       "text": "……うん。ありがとう、大家さん。",
       "voiceChapter": 2
     },
-    "version": "2d9335c53f8ea95f1d1b"
+    "version": "bc525fe6c9fec744bdc5"
   },
   {
     "id": "[\"cat\",\"また来たらモクが追い払うニャ！\",\"act2-moku-happy\",false]",
@@ -6757,7 +6700,7 @@ export const VOICE_REVIEW_CATALOG = [
       "voicePerformance": "tragedy-shock",
       "voiceChapter": 2
     },
-    "version": "0e311dccbeb97573deb9"
+    "version": "c66efe9b030229f7679e"
   },
   {
     "id": "[\"manager\",\"……おい……。\",\"act2-manager\",false]",
@@ -6774,7 +6717,7 @@ export const VOICE_REVIEW_CATALOG = [
       "text": "……おい……。",
       "voiceChapter": 2
     },
-    "version": "e8ec8a7a0c6506f8b71e"
+    "version": "49bf668be6a077cb427a"
   },
   {
     "id": "[\"manager\",\"ルナ！！ しっかりしろ！！\",\"tragedy-panic\",false]",
@@ -6862,7 +6805,7 @@ export const VOICE_REVIEW_CATALOG = [
       "text": "俺がルナの彼氏だ。文句あるか！",
       "voiceChapter": 2
     },
-    "version": "88b85185680e1fa4f4ae"
+    "version": "06cf82b97cdf54fc71ca"
   },
   {
     "id": "[\"hostess\",\"……えっ！？\",\"luna-surprised\",false]",
@@ -6879,7 +6822,7 @@ export const VOICE_REVIEW_CATALOG = [
       "text": "……えっ！？",
       "voiceChapter": 2
     },
-    "version": "0617b7cb7d729d48f739"
+    "version": "b8d0d1bab1d22011ca82"
   },
   {
     "id": "[\"manager\",\"嘘じゃねぇよ。\",\"act2-manager\",false]",
@@ -6896,7 +6839,7 @@ export const VOICE_REVIEW_CATALOG = [
       "text": "嘘じゃねぇよ。",
       "voiceChapter": 2
     },
-    "version": "9ff03858ce8c5fa65f76"
+    "version": "3caed41ac5a09f27d07e"
   },
   {
     "id": "[\"hostess\",\"……大家さん……。\",\"luna-surprised\",false]",
@@ -6930,7 +6873,7 @@ export const VOICE_REVIEW_CATALOG = [
       "text": "知らねぇよ。ルナは最初から、お前と付き合ってねぇだろ。",
       "voiceChapter": 2
     },
-    "version": "48d246265322ee6d9dda"
+    "version": "4c8bb188db621bf040db"
   },
   {
     "id": "[\"manager\",\"だから何だよ。\",\"act2-manager\",false]",
@@ -6964,7 +6907,7 @@ export const VOICE_REVIEW_CATALOG = [
       "text": "好きだからって、嫌がる相手を追い回していい理由にはならねぇだろ。",
       "voiceChapter": 2
     },
-    "version": "6168c75c2d32abc2cd0c"
+    "version": "b1724dbcc527dc763195"
   },
   {
     "id": "[\"manager\",\"もうルナに近づくな。分かったな？\",\"act2-manager-firm\",false]",
@@ -6981,7 +6924,7 @@ export const VOICE_REVIEW_CATALOG = [
       "text": "もうルナに近づくな。分かったな？",
       "voiceChapter": 2
     },
-    "version": "e287cd79f05a23ace2c6"
+    "version": "38ad01d43c7fb47ad27e"
   },
   {
     "id": "[\"hostess\",\"……ずるいなぁ。\",\"luna-flirt\",false]",
@@ -7003,9 +6946,7 @@ export const VOICE_REVIEW_CATALOG = [
   {
     "id": "[\"hostess\",\"大家さん、今日は本当にありがとう♡\",\"luna-flirt\",false]",
     "reviewId": "b04ab0a1a92e9dd1",
-    "repaired": true,
-    "repairReview": true,
-    "repairComment": "「大家さん」を「おおやさん」と明示して自然なお礼に。",
+    "repaired": false,
     "chapter": 2,
     "scene": "2:bag",
     "sceneLabel": "トラブル1｜夕暮れの待ち伏せ",
@@ -7017,7 +6958,7 @@ export const VOICE_REVIEW_CATALOG = [
       "text": "大家さん、今日は本当にありがとう♡",
       "voiceChapter": 2
     },
-    "version": "e53549d2746fb7295047"
+    "version": "02d6261fd2c24dd9e689"
   },
   {
     "id": "[\"manager\",\"ああ。まあ、無事でよかったよ。\",\"act2-manager\",false]",
@@ -7068,7 +7009,7 @@ export const VOICE_REVIEW_CATALOG = [
       "text": "ん？",
       "voiceChapter": 2
     },
-    "version": "48366e21e5953fa567f0"
+    "version": "1f9efd4da7c49e276f7f"
   },
   {
     "id": "[\"hostess\",\"ちょっと、二人きりで相談したいことがあるんだけど……♡\",\"luna-flirt\",false]",
@@ -7085,7 +7026,7 @@ export const VOICE_REVIEW_CATALOG = [
       "text": "ちょっと、二人きりで相談したいことがあるんだけど……♡",
       "voiceChapter": 2
     },
-    "version": "1d69007b6e9cbeb8dbed"
+    "version": "798f9e55d310f8864958"
   },
   {
     "id": "[\"manager\",\"ここじゃ駄目なのか？\",\"act2-manager\",false]",
@@ -7119,7 +7060,7 @@ export const VOICE_REVIEW_CATALOG = [
       "text": "……駄目。二人だけの秘密にしたいの。",
       "voiceChapter": 2
     },
-    "version": "2dd8a8e091bdcc086824"
+    "version": "49c123ffd25ef6331f16"
   },
   {
     "id": "[\"cat\",\"大家ー！ 朝ニャ！\",\"act2-moku\",false]",
@@ -7170,7 +7111,7 @@ export const VOICE_REVIEW_CATALOG = [
       "text": "……大家、なんで何も着てないニャ？",
       "voiceChapter": 2
     },
-    "version": "09b8c35e263e22854649"
+    "version": "232e29f310d48c617723"
   },
   {
     "id": "[\"manager\",\"ち、違うんだーーー！！\",\"act2-retort\",false]",
@@ -7193,6 +7134,7 @@ export const VOICE_REVIEW_CATALOG = [
     "id": "[\"cat\",\"…………。\",\"act2-moku-surprised\",false]",
     "reviewId": "370a111bbb2a4754",
     "repaired": false,
+    "repairComment": "無言の台詞を2つの音声認識がともに「こいつだ」に近い単語と検出。余計な発話を取り除き、同じ長さの無言の間に戻す。",
     "chapter": 2,
     "scene": "2:bag",
     "sceneLabel": "トラブル1｜夕暮れの待ち伏せ",
@@ -7204,7 +7146,7 @@ export const VOICE_REVIEW_CATALOG = [
       "text": "…………。",
       "voiceChapter": 2
     },
-    "version": "8b8a993cfc94b8384a90"
+    "version": "d51ac3be42f62ead9920"
   },
   {
     "id": "[\"manager\",\"……今度は何だよ？\",\"act2-manager\",false]",
@@ -7238,7 +7180,7 @@ export const VOICE_REVIEW_CATALOG = [
       "text": "……バ、バケモノニャーーー！！",
       "voiceChapter": 2
     },
-    "version": "a9d23d08f41414b1a1c8"
+    "version": "032e14d67b48b15be914"
   },
   {
     "id": "[\"manager\",\"何がバケモノだーーー！！\",\"act2-retort\",false]",
@@ -7272,7 +7214,7 @@ export const VOICE_REVIEW_CATALOG = [
       "text": "……ったく……。",
       "voiceChapter": 2
     },
-    "version": "9bffa289a40b41e5dec0"
+    "version": "8e6ac11a01a9d15f17fc"
   },
   {
     "id": "[\"manager\",\"……そういや、ルナはどこ行ったんだ？\",\"act2-manager\",false]",
@@ -7306,14 +7248,12 @@ export const VOICE_REVIEW_CATALOG = [
       "text": "大家、102号室の募集はどうするニャ？",
       "voiceChapter": 2
     },
-    "version": "33178889fe7d9ca61d42"
+    "version": "573672b42cd61771b69d"
   },
   {
     "id": "[\"manager\",\"……募集しない。\",\"act2-manager-serious\",false]",
     "reviewId": "8bc32dcba2fb957b",
-    "repaired": true,
-    "repairReview": true,
-    "repairComment": "再生成済み。読み補正",
+    "repaired": false,
     "chapter": 2,
     "scene": "2:bag",
     "sceneLabel": "トラブル1｜夕暮れの待ち伏せ",
@@ -7325,7 +7265,7 @@ export const VOICE_REVIEW_CATALOG = [
       "text": "……募集しない。",
       "voiceChapter": 2
     },
-    "version": "a8bcaaf00ae88e8f25af"
+    "version": "abfd45f83a6acbef67cc"
   },
   {
     "id": "[\"cat\",\"……は？\",\"act2-moku-surprised\",false]",
@@ -7342,7 +7282,7 @@ export const VOICE_REVIEW_CATALOG = [
       "text": "……は？",
       "voiceChapter": 2
     },
-    "version": "308df09ec17f8de5737a"
+    "version": "b36709a9580dadcc4969"
   },
   {
     "id": "[\"manager\",\"ルナが帰ってくるかもしれないだろ。\",\"act2-manager-serious\",false]",
@@ -7393,7 +7333,7 @@ export const VOICE_REVIEW_CATALOG = [
       "text": "……分からねぇ。",
       "voiceChapter": 2
     },
-    "version": "aeb97d4add40cebc4455"
+    "version": "f1821ef31bac603d85c0"
   },
   {
     "id": "[\"cat\",\"じゃあ、いつまで空けておくニャ？\",\"act2-moku\",false]",
@@ -7444,14 +7384,12 @@ export const VOICE_REVIEW_CATALOG = [
       "text": "大家！ また入居希望が来てたニャ！",
       "voiceChapter": 2
     },
-    "version": "8c3b70ce51deb539c56b"
+    "version": "1ce0c12f6c51b297a930"
   },
   {
     "id": "[\"manager\",\"……断ってくれ。\",\"act2-manager\",false]",
     "reviewId": "131fc135975f3fc9",
-    "repaired": true,
-    "repairReview": true,
-    "repairComment": "再生成済み。読み補正",
+    "repaired": false,
     "chapter": 2,
     "scene": "2:bag",
     "sceneLabel": "トラブル1｜夕暮れの待ち伏せ",
@@ -7463,7 +7401,7 @@ export const VOICE_REVIEW_CATALOG = [
       "text": "……断ってくれ。",
       "voiceChapter": 2
     },
-    "version": "dc8a10c5de3fab4c6aab"
+    "version": "8e82e032ff5cf8706891"
   },
   {
     "id": "[\"cat\",\"またニャ！？ これで何人目ニャ！\",\"act2-moku-firm\",false]",
@@ -7480,7 +7418,7 @@ export const VOICE_REVIEW_CATALOG = [
       "text": "またニャ！？ これで何人目ニャ！",
       "voiceChapter": 2
     },
-    "version": "d0b0d149cc084a6b112f"
+    "version": "21dee39325f98d2e71a7"
   },
   {
     "id": "[\"manager\",\"……ルナが戻った時に、部屋がなかったら困るだろ。\",\"act2-manager-serious\",false]",
@@ -7497,7 +7435,7 @@ export const VOICE_REVIEW_CATALOG = [
       "text": "……ルナが戻った時に、部屋がなかったら困るだろ。",
       "voiceChapter": 2
     },
-    "version": "760b6c47201c5576f2de"
+    "version": "9113248ef96d237c28c6"
   },
   {
     "id": "[\"cat\",\"空いてる部屋はほかにもあるニャ！！\",\"act2-moku-firm\",false]",
@@ -7519,9 +7457,7 @@ export const VOICE_REVIEW_CATALOG = [
   {
     "id": "[\"manager\",\"……ルナが知らないやつと同じアパートに住みたくないかもしれないだろ。\",\"act2-manager-serious\",false]",
     "reviewId": "daafed230c763d2e",
-    "repaired": true,
-    "repairReview": true,
-    "repairComment": "再生成済み。演技補正",
+    "repaired": false,
     "chapter": 2,
     "scene": "2:bag",
     "sceneLabel": "トラブル1｜夕暮れの待ち伏せ",
@@ -7533,7 +7469,7 @@ export const VOICE_REVIEW_CATALOG = [
       "text": "……ルナが知らないやつと同じアパートに住みたくないかもしれないだろ。",
       "voiceChapter": 2
     },
-    "version": "f96ea96e24ec6428d06d"
+    "version": "0e2faac2fd0be333a6a9"
   },
   {
     "id": "[\"cat\",\"……大家、もうおかしくなってるニャ。\",\"act2-moku-sad\",false]",
@@ -7550,7 +7486,7 @@ export const VOICE_REVIEW_CATALOG = [
       "text": "……大家、もうおかしくなってるニャ。",
       "voiceChapter": 2
     },
-    "version": "e9d1e76bd238e7b0b0c4"
+    "version": "9b3d01ac8d5c9b36263d"
   },
   {
     "id": "[\"cat\",\"……大家。ルナが帰ってきても、もう部屋はないニャ。\",\"act2-moku-sad\",false]",
@@ -7567,12 +7503,13 @@ export const VOICE_REVIEW_CATALOG = [
       "text": "……大家。ルナが帰ってきても、もう部屋はないニャ。",
       "voiceChapter": 2
     },
-    "version": "08c88f689ea4b2899749"
+    "version": "0821205ed83c921063cc"
   },
   {
     "id": "[\"manager\",\"…………。\",\"act2-manager\",false]",
     "reviewId": "d539db5731562c2a",
     "repaired": false,
+    "repairComment": "無言の台詞を2つの音声認識がともに「おす」と検出。余計な発話を取り除き、同じ長さの無言の間に戻す。",
     "chapter": 2,
     "scene": "2:bag",
     "sceneLabel": "トラブル1｜夕暮れの待ち伏せ",
@@ -7584,7 +7521,7 @@ export const VOICE_REVIEW_CATALOG = [
       "text": "…………。",
       "voiceChapter": 2
     },
-    "version": "d564b4fc741ab3e5cff6"
+    "version": "da35ada90998b1dd722b"
   },
   {
     "id": "[\"manager\",\"モク、お前がルナの彼氏のフリをしろ！\",\"act2-manager\",false]",
@@ -7601,7 +7538,7 @@ export const VOICE_REVIEW_CATALOG = [
       "text": "モク、お前がルナの彼氏のフリをしろ！",
       "voiceChapter": 2
     },
-    "version": "ad12c0976802aa6d6058"
+    "version": "073a05634aee2ae1d8c2"
   },
   {
     "id": "[\"cat\",\"馬鹿じゃないのかニャ？ モクは女ニャ。大家がやれニャ。\",\"act2-moku\",false]",
@@ -7618,7 +7555,7 @@ export const VOICE_REVIEW_CATALOG = [
       "text": "馬鹿じゃないのかニャ？ モクは女ニャ。大家がやれニャ。",
       "voiceChapter": 2
     },
-    "version": "32446e23d0138855790a"
+    "version": "6b28c52f3aaae8e06338"
   },
   {
     "id": "[\"manager\",\"あっ……そうだった。\",\"act2-manager\",false]",
@@ -7669,7 +7606,7 @@ export const VOICE_REVIEW_CATALOG = [
       "text": "あー……実は俺がルナの彼氏だ！",
       "voiceChapter": 2
     },
-    "version": "b1e3831daa83ccb571c9"
+    "version": "0a68c5a4ce0349cb3eda"
   },
   {
     "id": "[\"hostess\",\"えっ！？\",\"luna-surprised\",false]",
@@ -7686,7 +7623,7 @@ export const VOICE_REVIEW_CATALOG = [
       "text": "えっ！？",
       "voiceChapter": 2
     },
-    "version": "2cb28dee188717edd30c"
+    "version": "5e84f8231d586679ef2b"
   },
   {
     "id": "[\"hostess\",\"……言う必要ないでしょ。\",\"luna-normal\",false]",
@@ -7720,7 +7657,7 @@ export const VOICE_REVIEW_CATALOG = [
       "text": "そうなの♡ この人があたしの彼氏。",
       "voiceChapter": 2
     },
-    "version": "ecbf7a92572d07f4ace3"
+    "version": "9cb03bec02172e49889e"
   },
   {
     "id": "[\"manager\",\"……お、おう！\",\"act2-manager\",false]",
@@ -7737,7 +7674,7 @@ export const VOICE_REVIEW_CATALOG = [
       "text": "……お、おう！",
       "voiceChapter": 2
     },
-    "version": "1ee35b46991cffda002f"
+    "version": "a73764379048e159cdeb"
   },
   {
     "id": "[\"cat\",\"大家、顔が赤いニャ。\",\"act2-moku\",false]",
@@ -7788,7 +7725,7 @@ export const VOICE_REVIEW_CATALOG = [
       "text": "だから、待ってなんて頼んでない！",
       "voiceChapter": 2
     },
-    "version": "31634d2f324242b21631"
+    "version": "2a1cd81e29d8d9f8e52c"
   },
   {
     "id": "[\"manager\",\"違うだろ。ルナは最初から嫌がってるじゃねぇか。\",\"act2-manager\",false]",
@@ -7805,7 +7742,7 @@ export const VOICE_REVIEW_CATALOG = [
       "text": "違うだろ。ルナは最初から嫌がってるじゃねぇか。",
       "voiceChapter": 2
     },
-    "version": "6bdbb4cd88c9634966b9"
+    "version": "e50da6ce3ef4a1515e01"
   },
   {
     "id": "[\"cat\",\"……おい。\",\"act2-moku\",false]",
@@ -7822,7 +7759,7 @@ export const VOICE_REVIEW_CATALOG = [
       "text": "……おい。",
       "voiceChapter": 2
     },
-    "version": "01bfe1c34f71f00bc034"
+    "version": "f98264a1df4839ebd3ed"
   },
   {
     "id": "[\"cat\",\"……ルナが嫌がってるニャ。\",\"act2-moku-firm\",false]",
@@ -7946,8 +7883,7 @@ export const VOICE_REVIEW_CATALOG = [
   {
     "id": "[\"hostess\",\"さっき……『俺の彼女』って言ってくれたよね♡\",\"luna-flirt\",false]",
     "reviewId": "45f61e73aa2c1d5e",
-    "repaired": true,
-    "repairComment": "前後の余分な無音を調整。",
+    "repaired": false,
     "chapter": 2,
     "scene": "2:bag",
     "sceneLabel": "トラブル1｜夕暮れの待ち伏せ",
@@ -7959,7 +7895,7 @@ export const VOICE_REVIEW_CATALOG = [
       "text": "さっき……『俺の彼女』って言ってくれたよね♡",
       "voiceChapter": 2
     },
-    "version": "063ac3739acefe0569a9"
+    "version": "070caea9ab59fa987b5a"
   },
   {
     "id": "[\"manager\",\"あ、あれは！ あいつを追い払うためにだな……！\",\"act2-manager\",false]",
@@ -7976,7 +7912,7 @@ export const VOICE_REVIEW_CATALOG = [
       "text": "あ、あれは！ あいつを追い払うためにだな……！",
       "voiceChapter": 2
     },
-    "version": "fa8e9b7608a8742fc03c"
+    "version": "4e2312050d0749437d06"
   },
   {
     "id": "[\"hostess\",\"ふふっ♡ 分かってるよ。\",\"luna-happy\",false]",
@@ -7998,9 +7934,7 @@ export const VOICE_REVIEW_CATALOG = [
   {
     "id": "[\"hostess\",\"……でも、ちょっと嬉しかったな♡\",\"luna-flirt\",false]",
     "reviewId": "de12ca36d00421b9",
-    "repaired": true,
-    "repairReview": true,
-    "repairComment": "再生成済み。異音補正",
+    "repaired": false,
     "chapter": 2,
     "scene": "2:bag",
     "sceneLabel": "トラブル1｜夕暮れの待ち伏せ",
@@ -8012,7 +7946,7 @@ export const VOICE_REVIEW_CATALOG = [
       "text": "……でも、ちょっと嬉しかったな♡",
       "voiceChapter": 2
     },
-    "version": "356fc96d87b626eebd6a"
+    "version": "0c7a795c252eb145ccb9"
   },
   {
     "id": "[\"manager\",\"……そ、そうか。\",\"act2-manager\",false]",
@@ -8063,7 +7997,7 @@ export const VOICE_REVIEW_CATALOG = [
       "text": "うるせぇ！！",
       "voiceChapter": 2
     },
-    "version": "71760b339e8bc7137d92"
+    "version": "b2da27b05cc322d8e9f9"
   },
   {
     "id": "[\"manager\",\"……前も、あいつは帰っていった。\",\"inner\",false]",
@@ -8116,13 +8050,12 @@ export const VOICE_REVIEW_CATALOG = [
       "text": "……ルナ。今日は1人で過ごすな、俺も部屋に泊まる。",
       "voiceChapter": 2
     },
-    "version": "cce0a7eeea0a661afe0e"
+    "version": "5bc7aed3a5e205f6efde"
   },
   {
     "id": "[\"hostess\",\"……えっ？\",\"luna-surprised\",false]",
     "reviewId": "4a62913c54b8a881",
-    "repaired": true,
-    "repairComment": "前後の余分な無音を調整。",
+    "repaired": false,
     "chapter": 2,
     "scene": "2:bag",
     "sceneLabel": "トラブル1｜夕暮れの待ち伏せ",
@@ -8134,7 +8067,7 @@ export const VOICE_REVIEW_CATALOG = [
       "text": "……えっ？",
       "voiceChapter": 2
     },
-    "version": "1a17bdb0367ff5ec5a88"
+    "version": "6a8cd3405ecdac826916"
   },
   {
     "id": "[\"cat\",\"……大家、さっき彼氏のフリって言ってなかったかニャ？\",\"act2-moku\",false]",
@@ -8151,7 +8084,7 @@ export const VOICE_REVIEW_CATALOG = [
       "text": "……大家、さっき彼氏のフリって言ってなかったかニャ？",
       "voiceChapter": 2
     },
-    "version": "ea8cb82641a70da3edd2"
+    "version": "85bcde86ccbaa080f4d1"
   },
   {
     "id": "[\"manager\",\"……は？\",\"act2-manager\",false]",
@@ -8168,7 +8101,7 @@ export const VOICE_REVIEW_CATALOG = [
       "text": "……は？",
       "voiceChapter": 2
     },
-    "version": "ce53332337bfa4376c0b"
+    "version": "d00796eb3a5d650742f4"
   },
   {
     "id": "[\"cat\",\"もう本物の彼氏になるつもりかニャ？\",\"act2-moku\",false]",
@@ -8185,7 +8118,7 @@ export const VOICE_REVIEW_CATALOG = [
       "text": "もう本物の彼氏になるつもりかニャ？",
       "voiceChapter": 2
     },
-    "version": "6329620ea47bbddf3dad"
+    "version": "716f8cc7d5063c2d24e0"
   },
   {
     "id": "[\"manager\",\"ちげぇよ！！ あいつがまた来るかもしれねぇだろ！\",\"act2-retort\",false]",
@@ -8202,7 +8135,7 @@ export const VOICE_REVIEW_CATALOG = [
       "text": "ちげぇよ！！ あいつがまた来るかもしれねぇだろ！",
       "voiceChapter": 2
     },
-    "version": "e9a1eefa28091dad4335"
+    "version": "178b41d666ad64e594ea"
   },
   {
     "id": "[\"hostess\",\"ふふっ♡ あたしは嬉しいけど？\",\"luna-happy\",false]",
@@ -8219,7 +8152,7 @@ export const VOICE_REVIEW_CATALOG = [
       "text": "ふふっ♡ あたしは嬉しいけど？",
       "voiceChapter": 2
     },
-    "version": "b78ee7524f308907629c"
+    "version": "6a8e8d2d688580138a2b"
   },
   {
     "id": "[\"manager\",\"ルナまで茶化すな！！\",\"act2-manager\",false]",
@@ -8236,7 +8169,7 @@ export const VOICE_REVIEW_CATALOG = [
       "text": "ルナまで茶化すな！！",
       "voiceChapter": 2
     },
-    "version": "2709d1785b4e206f2233"
+    "version": "1c1a673bd56ca77a540b"
   },
   {
     "id": "[\"cat\",\"……じゃあモクも泊まるニャ。\",\"act2-moku\",false]",
@@ -8270,7 +8203,7 @@ export const VOICE_REVIEW_CATALOG = [
       "text": "……お前も？",
       "voiceChapter": 2
     },
-    "version": "026c809b38052ab44eb1"
+    "version": "d10a1a07ed120f7a6e7d"
   },
   {
     "id": "[\"cat\",\"大家が変なことしないように見張るニャ！\",\"act2-moku\",false]",
@@ -8287,7 +8220,7 @@ export const VOICE_REVIEW_CATALOG = [
       "text": "大家が変なことしないように見張るニャ！",
       "voiceChapter": 2
     },
-    "version": "03d20b32849f90e80079"
+    "version": "f73ae78131b68213757c"
   },
   {
     "id": "[\"manager\",\"見張る相手が違うだろ！！\",\"act2-retort\",false]",
@@ -8304,14 +8237,12 @@ export const VOICE_REVIEW_CATALOG = [
       "text": "見張る相手が違うだろ！！",
       "voiceChapter": 2
     },
-    "version": "e87bc539da63e3fadc40"
+    "version": "ed5f3d34de6a7751cc9f"
   },
   {
     "id": "[\"hostess\",\"あははっ♡ 二人ともありがとう。\",\"luna-happy\",false]",
     "reviewId": "ee7544b7136a6171",
-    "repaired": true,
-    "repairReview": true,
-    "repairComment": "再生成済み。読み補正",
+    "repaired": false,
     "chapter": 2,
     "scene": "2:bag",
     "sceneLabel": "トラブル1｜夕暮れの待ち伏せ",
@@ -8323,7 +8254,7 @@ export const VOICE_REVIEW_CATALOG = [
       "text": "あははっ♡ 二人ともありがとう。",
       "voiceChapter": 2
     },
-    "version": "12cdcffd6e909af4723e"
+    "version": "26af6ccc2e41fdeb2840"
   },
   {
     "id": "[\"cat\",\"ふぁぁ……見張りは完璧だったニャ。\",\"act2-moku\",false]",
@@ -8340,7 +8271,7 @@ export const VOICE_REVIEW_CATALOG = [
       "text": "ふぁぁ……見張りは完璧だったニャ。",
       "voiceChapter": 2
     },
-    "version": "dd72be43d1d21bc3f013"
+    "version": "55bbdde52cbb78c17c38"
   },
   {
     "id": "[\"manager\",\"お前、真っ先に寝てただろ！！\",\"act2-retort\",false]",
@@ -8357,7 +8288,7 @@ export const VOICE_REVIEW_CATALOG = [
       "text": "お前、真っ先に寝てただろ！！",
       "voiceChapter": 2
     },
-    "version": "9e91c4643bdbebf00e3c"
+    "version": "a5a6e875bc4ffc45631a"
   },
   {
     "id": "[\"hostess\",\"あははっ♡\",\"luna-happy\",false]",
@@ -8374,7 +8305,7 @@ export const VOICE_REVIEW_CATALOG = [
       "text": "あははっ♡",
       "voiceChapter": 2
     },
-    "version": "61d8a33a81aa58ce827c"
+    "version": "33d0f951368b5acc2a36"
   },
   {
     "id": "[\"manager\",\"……よかった。今度は守れたんだ。\",\"inner\",false]",
@@ -8392,7 +8323,7 @@ export const VOICE_REVIEW_CATALOG = [
       "innerVoice": true,
       "voiceChapter": 2
     },
-    "version": "4d1ac1a87d5971ddd896"
+    "version": "d2e8aa5425b1912ba07e"
   },
   {
     "id": "[\"manager\",\"ルナ、俺の後ろに隠れてろ！\",\"act2-manager\",false]",
@@ -8443,7 +8374,7 @@ export const VOICE_REVIEW_CATALOG = [
       "text": "女の子一人を寄ってたかって追い回すんじゃねぇ！",
       "voiceChapter": 2
     },
-    "version": "effc9de06ed778040761"
+    "version": "6d199ef18a0619b0d76b"
   },
   {
     "id": "[\"cat\",\"確かに一人ニャ。\",\"act2-moku\",false]",
@@ -8494,7 +8425,7 @@ export const VOICE_REVIEW_CATALOG = [
       "text": "当たり前だ。俺はここの大家だからな！",
       "voiceChapter": 2
     },
-    "version": "2c162b2a00d565929cea"
+    "version": "776bb66c0c98ce3046eb"
   },
   {
     "id": "[\"cat\",\"いつもは家賃のことで泣いてるニャ。\",\"act2-moku\",false]",
@@ -8511,7 +8442,7 @@ export const VOICE_REVIEW_CATALOG = [
       "text": "いつもは家賃のことで泣いてるニャ。",
       "voiceChapter": 2
     },
-    "version": "52766b3dd62441bebe9a"
+    "version": "9028d826b9ea855a9df4"
   },
   {
     "id": "[\"manager\",\"今いいところなんだよ！！\",\"act2-retort\",false]",
@@ -8545,7 +8476,7 @@ export const VOICE_REVIEW_CATALOG = [
       "text": "……ふふっ。大家さんって、こういう人なんだ♡",
       "voiceChapter": 2
     },
-    "version": "009c37929b52c56f6c78"
+    "version": "6dd4df9f544c874eabb7"
   },
   {
     "id": "[\"hostess\",\"……大家さん、怖かったぁ……。\",\"luna-serious\",false]",
@@ -8562,7 +8493,7 @@ export const VOICE_REVIEW_CATALOG = [
       "text": "……大家さん、怖かったぁ……。",
       "voiceChapter": 2
     },
-    "version": "0736ca526621728e3caa"
+    "version": "f2afbe81c4ad6d9f59fe"
   },
   {
     "id": "[\"manager\",\"ああ、もう大丈夫だ。俺が追い払ったからな。\",\"act2-manager\",false]",
@@ -8579,7 +8510,7 @@ export const VOICE_REVIEW_CATALOG = [
       "text": "ああ、もう大丈夫だ。俺が追い払ったからな。",
       "voiceChapter": 2
     },
-    "version": "10d1779b9c7b30fb2031"
+    "version": "387abca019f3f2d88b81"
   },
   {
     "id": "[\"cat\",\"また来るって言ってたニャ。\",\"act2-moku\",false]",
@@ -8630,7 +8561,7 @@ export const VOICE_REVIEW_CATALOG = [
       "text": "……本当にありがとう。あたし、誰かに守ってもらったの、久しぶりで……。",
       "voiceChapter": 2
     },
-    "version": "db413c8bf6450aa283cf"
+    "version": "cacffa841648113502da"
   },
   {
     "id": "[\"manager\",\"……お、おう。\",\"act2-manager\",false]",
@@ -8647,7 +8578,7 @@ export const VOICE_REVIEW_CATALOG = [
       "text": "……お、おう。",
       "voiceChapter": 2
     },
-    "version": "a3775d53bc8bafa9c5da"
+    "version": "834a083a9afc231d739c"
   },
   {
     "id": "[\"hostess\",\"ねえ、大家さん。ちょっとだけ、お礼させて？♡\",\"luna-flirt\",false]",
@@ -8664,14 +8595,12 @@ export const VOICE_REVIEW_CATALOG = [
       "text": "ねえ、大家さん。ちょっとだけ、お礼させて？♡",
       "voiceChapter": 2
     },
-    "version": "74de8e0a854548cbe3d6"
+    "version": "cfe7f5b0be8f14853e36"
   },
   {
     "id": "[\"manager\",\"礼？ いや、別にいいって。\",\"act2-manager\",false]",
     "reviewId": "8d798f4d1ce41482",
-    "repaired": true,
-    "repairReview": true,
-    "repairComment": "再生成済み。読み補正",
+    "repaired": false,
     "chapter": 2,
     "scene": "2:bag",
     "sceneLabel": "トラブル1｜夕暮れの待ち伏せ",
@@ -8683,7 +8612,7 @@ export const VOICE_REVIEW_CATALOG = [
       "text": "礼？ いや、別にいいって。",
       "voiceChapter": 2
     },
-    "version": "21ba48dc7917f3b0767e"
+    "version": "f1bc4cca920db0219f5c"
   },
   {
     "id": "[\"hostess\",\"だめ♡ 二人きりで、ちゃんとお礼したいの。\",\"luna-flirt\",false]",
@@ -8700,7 +8629,7 @@ export const VOICE_REVIEW_CATALOG = [
       "text": "だめ♡ 二人きりで、ちゃんとお礼したいの。",
       "voiceChapter": 2
     },
-    "version": "0fc9908d2a7b08660302"
+    "version": "3287df32e738f6af5057"
   },
   {
     "id": "[\"cat\",\"……大家、顔がニヤけてるニャ。\",\"act2-moku\",false]",
@@ -8717,7 +8646,7 @@ export const VOICE_REVIEW_CATALOG = [
       "text": "……大家、顔がニヤけてるニャ。",
       "voiceChapter": 2
     },
-    "version": "2db7de6b943d232f9762"
+    "version": "66f15ae2fbccc7f405f7"
   },
   {
     "id": "[\"manager\",\"ニヤけてねぇよ！\",\"act2-retort\",false]",
@@ -8751,7 +8680,7 @@ export const VOICE_REVIEW_CATALOG = [
       "text": "ふふっ。行こ、大家さん♡",
       "voiceChapter": 2
     },
-    "version": "b5c035dae060a71b5baa"
+    "version": "31808a7b8615358156f2"
   },
   {
     "id": "[\"cat\",\"……うわぁ……ニャ。\",\"act2-moku\",false]",
@@ -8802,7 +8731,7 @@ export const VOICE_REVIEW_CATALOG = [
       "text": "……ルナ？",
       "voiceChapter": 2
     },
-    "version": "753b984f3d0a34e55dc4"
+    "version": "137bf73022d0eed6b4fb"
   },
   {
     "id": "[\"cat\",\"……大家、なんで服着てないニャ？\",\"act2-moku-surprised\",false]",
@@ -8819,7 +8748,7 @@ export const VOICE_REVIEW_CATALOG = [
       "text": "……大家、なんで服着てないニャ？",
       "voiceChapter": 2
     },
-    "version": "9fe2d19b5462f6bdc890"
+    "version": "8364d57d70412206c912"
   },
   {
     "id": "[\"manager\",\"……え？\",\"act2-manager\",false]",
@@ -8836,7 +8765,7 @@ export const VOICE_REVIEW_CATALOG = [
       "text": "……え？",
       "voiceChapter": 2
     },
-    "version": "808bfe4259a6c00fe533"
+    "version": "ceb7db0c8e2cc1abcee5"
   },
   {
     "id": "[\"manager\",\"うわああああああ！！\",\"act2-retort\",false]",
@@ -8853,7 +8782,7 @@ export const VOICE_REVIEW_CATALOG = [
       "text": "うわああああああ！！",
       "voiceChapter": 2
     },
-    "version": "81d7d87abb6ef92be7b0"
+    "version": "f08a2daeb50c3b5d83aa"
   },
   {
     "id": "[\"cat\",\"ヘンタイニャ！！\",\"act2-moku-firm\",false]",
@@ -8904,7 +8833,7 @@ export const VOICE_REVIEW_CATALOG = [
       "text": "……嘘だろ……。",
       "voiceChapter": 2
     },
-    "version": "530995aa46c5f8013cf2"
+    "version": "a94293a524fe42de961f"
   },
   {
     "id": "[\"cat\",\"大家、今日も仕事しないのかニャ？\",\"act2-moku\",false]",
@@ -8921,7 +8850,7 @@ export const VOICE_REVIEW_CATALOG = [
       "text": "大家、今日も仕事しないのかニャ？",
       "voiceChapter": 2
     },
-    "version": "34f139f34dcfa1fd1c6a"
+    "version": "9ac210fc7c70af2ebd6f"
   },
   {
     "id": "[\"cat\",\"家賃の集金はどうするニャ？\",\"act2-moku\",false]",
@@ -8955,7 +8884,7 @@ export const VOICE_REVIEW_CATALOG = [
       "text": "……ルナ……。",
       "voiceChapter": 2
     },
-    "version": "c7dc29d8309dfcb000b4"
+    "version": "cb359e3c08a5f60a070c"
   },
   {
     "id": "[\"cat\",\"……重症ニャ。\",\"act2-moku\",false]",
@@ -8989,7 +8918,7 @@ export const VOICE_REVIEW_CATALOG = [
       "text": "大家、女ひとりでアパート失ったニャ。",
       "voiceChapter": 2
     },
-    "version": "16aa44404c0b2b34c2dd"
+    "version": "396ad30e569be18c8b91"
   },
   {
     "id": "[\"manager\",\"……うるせぇ……。\",\"act2-retort\",false]",
@@ -9006,7 +8935,7 @@ export const VOICE_REVIEW_CATALOG = [
       "text": "……うるせぇ……。",
       "voiceChapter": 2
     },
-    "version": "971b298847cb1960f6d3"
+    "version": "62c47c45d562423c3145"
   },
   {
     "id": "[\"cat\",\"恋は盲目ニャ。\",\"act2-moku\",false]",
@@ -9045,9 +8974,7 @@ export const VOICE_REVIEW_CATALOG = [
   {
     "id": "[\"hostess\",\"大家さ〜ん♡ ちょっとお願いがあるんだけど\",\"luna-happy\",false]",
     "reviewId": "e268ab17ad8bb24a",
-    "repaired": true,
-    "repairReview": true,
-    "repairComment": "大家の読みと語の区切りを補正し、全体の発話を聞き取りやすく再構成。",
+    "repaired": false,
     "chapter": 2,
     "scene": "2:duel-intro",
     "sceneLabel": "トラブル2｜バトル前後の会話",
@@ -9059,7 +8986,7 @@ export const VOICE_REVIEW_CATALOG = [
       "emotion": "happy",
       "voiceChapter": 2
     },
-    "version": "d67c91a81109daa57e90"
+    "version": "2fb9daa16dab63078afb"
   },
   {
     "id": "[\"manager\",\"……嫌な予感しかしねぇ。\",\"act2-manager\",false]",
@@ -9093,7 +9020,7 @@ export const VOICE_REVIEW_CATALOG = [
       "emotion": "happy",
       "voiceChapter": 2
     },
-    "version": "c614367340f3bbc31b79"
+    "version": "7e481cbda506df5b3f3f"
   },
   {
     "id": "[\"manager\",\"はぁ！？ 昨日も似たようなことやっただろ！！\",\"act2-manager\",false]",
@@ -9110,14 +9037,12 @@ export const VOICE_REVIEW_CATALOG = [
       "emotion": "neutral",
       "voiceChapter": 2
     },
-    "version": "e766a6743f0ee36301b5"
+    "version": "175e4e633c10664cfc46"
   },
   {
     "id": "[\"hostess\",\"昨日は昨日。今日は今日♡\",\"luna-happy\",false]",
     "reviewId": "73823abe54b01c3f",
-    "repaired": true,
-    "repairReview": true,
-    "repairComment": "末尾の異音を避けるため装飾音を読ませず簡潔に発話させて再生成。",
+    "repaired": false,
     "chapter": 2,
     "scene": "2:duel-intro",
     "sceneLabel": "トラブル2｜バトル前後の会話",
@@ -9129,7 +9054,7 @@ export const VOICE_REVIEW_CATALOG = [
       "emotion": "happy",
       "voiceChapter": 2
     },
-    "version": "e66580ba8f5114fceeac"
+    "version": "b50b8c40f4476e0c0943"
   },
   {
     "id": "[\"cat\",\"大家、彼氏のアルバイト始めたニャ？\",\"act2-moku\",false]",
@@ -9146,7 +9071,7 @@ export const VOICE_REVIEW_CATALOG = [
       "emotion": "neutral",
       "voiceChapter": 2
     },
-    "version": "6833985cead9e9537e45"
+    "version": "768074716244c2c36bf8"
   },
   {
     "id": "[\"hostess\",\"できれば結婚してほしいんだけど。少しだけでいいから♡\",\"luna-happy\",false]",
@@ -9163,7 +9088,7 @@ export const VOICE_REVIEW_CATALOG = [
       "emotion": "happy",
       "voiceChapter": 2
     },
-    "version": "dbfbdcae8699b1bcf797"
+    "version": "7a7befc6523a8864c461"
   },
   {
     "id": "[\"manager\",\"結婚にお試し期間をつけるな！！\",\"act2-manager\",false]",
@@ -9197,7 +9122,7 @@ export const VOICE_REVIEW_CATALOG = [
       "emotion": "sad",
       "voiceChapter": 2
     },
-    "version": "a102b336cf77859a9a08"
+    "version": "f5cb0fb6e265af17f529"
   },
   {
     "id": "[\"manager\",\"ちょっと、で何人来るんだ。\",\"act2-manager\",false]",
@@ -9231,7 +9156,7 @@ export const VOICE_REVIEW_CATALOG = [
       "emotion": "neutral",
       "voiceChapter": 2
     },
-    "version": "7321d6954451a50e9d03"
+    "version": "8e742486612130cfb32f"
   },
   {
     "id": "[\"manager\",\"彼氏でも夫でもねぇ。大家として話は聞く。お前も、自分で説明しろよ。\",\"act2-manager\",false]",
@@ -9248,14 +9173,12 @@ export const VOICE_REVIEW_CATALOG = [
       "emotion": "neutral",
       "voiceChapter": 2
     },
-    "version": "2332d095bab868213e52"
+    "version": "045290ee18a2db0ea5ff"
   },
   {
     "id": "[\"hostess\",\"はぁい♡ 頼りにしてるね、大家さん。\",\"luna-happy\",false]",
     "reviewId": "c7160b76d4d23bb8",
-    "repaired": true,
-    "repairReview": true,
-    "repairComment": "大家の読みを明示し、自然に弾む甘いイントネーションへ。",
+    "repaired": false,
     "chapter": 2,
     "scene": "2:duel-intro",
     "sceneLabel": "トラブル2｜バトル前後の会話",
@@ -9267,7 +9190,7 @@ export const VOICE_REVIEW_CATALOG = [
       "emotion": "happy",
       "voiceChapter": 2
     },
-    "version": "73742447f6261757f526"
+    "version": "b68df653e3871cce50c2"
   },
   {
     "id": "[\"cat\",\"モクは廊下で見守るニャ。手に負えなかったら呼ぶニャ。\",\"act2-moku\",false]",
@@ -9284,14 +9207,12 @@ export const VOICE_REVIEW_CATALOG = [
       "emotion": "neutral",
       "voiceChapter": 2
     },
-    "version": "2063302b41aee3e675af"
+    "version": "ca0fb467c1dc5d18d8dc"
   },
   {
     "id": "[\"hostess\",\"……はぁ〜。やっと帰ってくれたぁ……。\",\"luna-normal\",false]",
     "reviewId": "5896d7c52a042c78",
-    "repaired": true,
-    "repairReview": true,
-    "repairComment": "息遣いと伸ばしを整理し、全文を明瞭に話すよう修正。",
+    "repaired": false,
     "chapter": 2,
     "scene": "2:duel-intro",
     "sceneLabel": "トラブル2｜バトル前後の会話",
@@ -9304,7 +9225,7 @@ export const VOICE_REVIEW_CATALOG = [
       "duelEnding": "clear",
       "voiceChapter": 2
     },
-    "version": "a3333cf3ceeabf8fe9f6"
+    "version": "14ee7c80d325b2d502ef"
   },
   {
     "id": "[\"manager\",\"お前なぁ……二度とこんな騒ぎ起こすなよ？\",\"act2-manager\",false]",
@@ -9322,13 +9243,12 @@ export const VOICE_REVIEW_CATALOG = [
       "duelEnding": "clear",
       "voiceChapter": 2
     },
-    "version": "2d96a9e91d55327ec201"
+    "version": "0c3737a151e5ee1e762d"
   },
   {
     "id": "[\"hostess\",\"えへへ……でも、大家さん、ちょっとカッコよかったよ♡\",\"luna-flirt\",false]",
     "reviewId": "1807d90490c88176",
-    "repaired": true,
-    "repairComment": "前後の余分な無音を調整。",
+    "repaired": false,
     "chapter": 2,
     "scene": "2:duel-intro",
     "sceneLabel": "トラブル2｜バトル前後の会話",
@@ -9341,7 +9261,7 @@ export const VOICE_REVIEW_CATALOG = [
       "duelEnding": "clear",
       "voiceChapter": 2
     },
-    "version": "db12d7e6573b5b45ef9e"
+    "version": "8afd8021ba23133ba0a3"
   },
   {
     "id": "[\"manager\",\"褒めても説教はなくならねぇぞ。\",\"act2-manager\",false]",
@@ -9377,7 +9297,7 @@ export const VOICE_REVIEW_CATALOG = [
       "duelEnding": "clear",
       "voiceChapter": 2
     },
-    "version": "0cce0fb8f83bc197a6cb"
+    "version": "eb602d34481ca25556c8"
   },
   {
     "id": "[\"manager\",\"赤くねぇ！！\",\"act2-manager\",false]",
@@ -9395,7 +9315,7 @@ export const VOICE_REVIEW_CATALOG = [
       "duelEnding": "clear",
       "voiceChapter": 2
     },
-    "version": "aec31929d53a7c6aec2c"
+    "version": "40c147853fd9850c0e6d"
   },
   {
     "id": "[\"hostess\",\"ふふっ♡\",\"luna-happy\",false]",
@@ -9413,13 +9333,12 @@ export const VOICE_REVIEW_CATALOG = [
       "duelEnding": "clear",
       "voiceChapter": 2
     },
-    "version": "deb97e1fff289df76163"
+    "version": "f55be8168f115a8281ad"
   },
   {
     "id": "[\"hostess\",\"大家さん、今日は……助かった。\",\"luna-serious\",false]",
     "reviewId": "189390ef37445399",
-    "repaired": true,
-    "repairComment": "前後の余分な無音を調整。",
+    "repaired": false,
     "chapter": 2,
     "scene": "2:duel-intro",
     "sceneLabel": "トラブル2｜バトル前後の会話",
@@ -9432,7 +9351,7 @@ export const VOICE_REVIEW_CATALOG = [
       "duelEnding": "clear",
       "voiceChapter": 2
     },
-    "version": "8d30c544d55a8144ecb5"
+    "version": "8afd0635f386d4edb5d5"
   },
   {
     "id": "[\"manager\",\"じゃあまず、さっきの四人に訂正の連絡だ。変な期待を持たせたところは、お前も謝れ。\",\"act2-manager\",false]",
@@ -9450,13 +9369,12 @@ export const VOICE_REVIEW_CATALOG = [
       "duelEnding": "clear",
       "voiceChapter": 2
     },
-    "version": "b9197ac653f966249344"
+    "version": "9fea25a72ee3e73e1e98"
   },
   {
     "id": "[\"hostess\",\"えー、お説教まで付いてるの？\",\"luna-happy\",false]",
     "reviewId": "90dd143470d82d1e",
-    "repaired": true,
-    "repairComment": "前後の余分な無音を調整。",
+    "repaired": false,
     "chapter": 2,
     "scene": "2:duel-intro",
     "sceneLabel": "トラブル2｜バトル前後の会話",
@@ -9469,7 +9387,7 @@ export const VOICE_REVIEW_CATALOG = [
       "duelEnding": "clear",
       "voiceChapter": 2
     },
-    "version": "bc6dba9dd2d30983bc5f"
+    "version": "d894e35dbf794185fed4"
   },
   {
     "id": "[\"manager\",\"彼氏代行は終了。ここからは大家の通常業務だ。\",\"act2-manager\",false]",
@@ -9487,7 +9405,7 @@ export const VOICE_REVIEW_CATALOG = [
       "duelEnding": "clear",
       "voiceChapter": 2
     },
-    "version": "a0281a484036f7d7e068"
+    "version": "450809e8d15fa6b30f66"
   },
   {
     "id": "[\"cat\",\"延長料金は家賃に上乗せニャ。\",\"act2-moku\",false]",
@@ -9505,7 +9423,7 @@ export const VOICE_REVIEW_CATALOG = [
       "duelEnding": "clear",
       "voiceChapter": 2
     },
-    "version": "7e502fdf35cfc16f1107"
+    "version": "5004100951efc1830345"
   },
   {
     "id": "[\"manager\",\"お前が請求するな。\",\"act2-manager\",false]",
@@ -9541,7 +9459,7 @@ export const VOICE_REVIEW_CATALOG = [
       "duelEnding": "clear",
       "voiceChapter": 2
     },
-    "version": "ce82d6bb3708878578ff"
+    "version": "e6f6ff50a99baeec8b81"
   },
   {
     "id": "[\"manager\",\"一人で不安なら相談しろ。ただし、結婚は相談料に含まれてねぇからな。\",\"act2-manager\",false]",
@@ -9559,7 +9477,7 @@ export const VOICE_REVIEW_CATALOG = [
       "duelEnding": "clear",
       "voiceChapter": 2
     },
-    "version": "c5d7f1a6ab72d80fa4cd"
+    "version": "3f8a35b3cd564ff3a314"
   },
   {
     "id": "[\"hostess\",\"ふふ。じゃあ、お礼はお茶で♡\",\"luna-happy\",false]",
@@ -9577,7 +9495,7 @@ export const VOICE_REVIEW_CATALOG = [
       "duelEnding": "clear",
       "voiceChapter": 2
     },
-    "version": "6d0fbdb3f524ddc9f718"
+    "version": "c6fcf70546c622cd9db2"
   },
   {
     "id": "[\"cat\",\"モクにはツナ缶ニャ。\",\"act2-moku\",false]",
@@ -9651,7 +9569,7 @@ export const VOICE_REVIEW_CATALOG = [
       "duelEnding": "clear",
       "voiceChapter": 2
     },
-    "version": "aaef9aadca4af56cf530"
+    "version": "4e113c61b50a8d14dc17"
   },
   {
     "id": "[\"cat\",\"予約制の迷惑男ニャ。\",\"act2-moku\",false]",
@@ -9692,9 +9610,7 @@ export const VOICE_REVIEW_CATALOG = [
   {
     "id": "[\"manager\",\"花束、モク宛てってことにできない？\",\"duel-manager\",false]",
     "reviewId": "76ddbfc9c6a5c157",
-    "repaired": true,
-    "repairReview": true,
-    "repairComment": "四天王ミニゲームの掛け合い・攻撃・援護・勝利を採用済みV3寄せV4で再収録。語尾の保護と音量調整。",
+    "repaired": false,
     "chapter": 2,
     "scene": "2:battle",
     "sceneLabel": "ミニゲームバトル",
@@ -9708,14 +9624,12 @@ export const VOICE_REVIEW_CATALOG = [
       "duelRound": 0,
       "voiceChapter": 2
     },
-    "version": "79ccf18d700581911747"
+    "version": "20e32919ae47defcc32f"
   },
   {
     "id": "[\"cat\",\"勝手にモクの縁談をまとめるなニャ。\",\"duel-moku\",false]",
     "reviewId": "db46b2efb7780000",
-    "repaired": true,
-    "repairReview": true,
-    "repairComment": "台本の文字だけを入力して自然な会話テンションで再収録。勝手な笑い声・掛け声・ニャの付け足し指示なし。",
+    "repaired": false,
     "chapter": 2,
     "scene": "2:battle",
     "sceneLabel": "ミニゲームバトル",
@@ -9729,7 +9643,7 @@ export const VOICE_REVIEW_CATALOG = [
       "duelRound": 0,
       "voiceChapter": 2
     },
-    "version": "30db7d3b40d8cc64a251"
+    "version": "d300830a425b39fd126f"
   },
   {
     "id": "[\"cat\",\"その縁談、お断りニャ！！\",\"duel-moku-attack\",false]",
@@ -9754,9 +9668,7 @@ export const VOICE_REVIEW_CATALOG = [
   {
     "id": "[\"hostess\",\"あたしの代わりにモクちゃんを差し出すの……？ 大家さん、そこは頑張ってよ。\",\"duel-luna\",false]",
     "reviewId": "950fdf4aaa402141",
-    "repaired": true,
-    "repairReview": true,
-    "repairComment": "四天王ミニゲームの掛け合い・攻撃・援護・勝利を採用済みV3寄せV4で再収録。語尾の保護と音量調整。",
+    "repaired": false,
     "chapter": 2,
     "scene": "2:battle",
     "sceneLabel": "ミニゲームバトル",
@@ -9770,14 +9682,12 @@ export const VOICE_REVIEW_CATALOG = [
       "duelRound": 0,
       "voiceChapter": 2
     },
-    "version": "d96b9c02aace2c6340c5"
+    "version": "e9525fa9fffc47195076"
   },
   {
     "id": "[\"cat\",\"仲人料じゃなくて迷惑料を払うニャ。\",\"duel-moku\",false]",
     "reviewId": "7897be49a494a971",
-    "repaired": true,
-    "repairReview": true,
-    "repairComment": "台本の文字だけを入力して自然な会話テンションで再収録。勝手な笑い声・掛け声・ニャの付け足し指示なし。",
+    "repaired": false,
     "chapter": 2,
     "scene": "2:battle",
     "sceneLabel": "ミニゲームバトル",
@@ -9790,14 +9700,12 @@ export const VOICE_REVIEW_CATALOG = [
       "duelRound": 0,
       "voiceChapter": 2
     },
-    "version": "e21aed0e3779b0ec6733"
+    "version": "8a1b8783cc5633a2176b"
   },
   {
     "id": "[\"manager\",\"悪かった！ お前を巻き込むんじゃなかった！\",\"duel-manager\",false]",
     "reviewId": "d19d320600aac950",
-    "repaired": true,
-    "repairReview": true,
-    "repairComment": "四天王ミニゲームの掛け合い・攻撃・援護・勝利を採用済みV3寄せV4で再収録。語尾の保護と音量調整。",
+    "repaired": false,
     "chapter": 2,
     "scene": "2:battle",
     "sceneLabel": "ミニゲームバトル",
@@ -9810,7 +9718,7 @@ export const VOICE_REVIEW_CATALOG = [
       "duelRound": 0,
       "voiceChapter": 2
     },
-    "version": "2d6f3180615da3cf2a20"
+    "version": "b415b7b4238e6880bc07"
   },
   {
     "id": "[\"manager\",\"こいつの明日は、俺が守る！\",\"duel-manager-attack\",false]",
@@ -9835,9 +9743,7 @@ export const VOICE_REVIEW_CATALOG = [
   {
     "id": "[\"hostess\",\"明日も守ってくれるんだ……♡ じゃあ、朝いちばんに会いに行ってもいい？\",\"duel-luna\",false]",
     "reviewId": "ec575f22d570c700",
-    "repaired": true,
-    "repairReview": true,
-    "repairComment": "四天王ミニゲームの掛け合い・攻撃・援護・勝利を採用済みV3寄せV4で再収録。語尾の保護と音量調整。",
+    "repaired": false,
     "chapter": 2,
     "scene": "2:battle",
     "sceneLabel": "ミニゲームバトル",
@@ -9851,14 +9757,12 @@ export const VOICE_REVIEW_CATALOG = [
       "duelRound": 0,
       "voiceChapter": 2
     },
-    "version": "4fe38b92ead9cc312498"
+    "version": "ecb6148193f57d69e078"
   },
   {
     "id": "[\"cat\",\"大家、一日だけの彼氏が明日の予約まで取ってるニャ。\",\"duel-moku\",false]",
     "reviewId": "b7df794197c63dfb",
-    "repaired": true,
-    "repairReview": true,
-    "repairComment": "台本の文字だけを入力して自然な会話テンションで再収録。勝手な笑い声・掛け声・ニャの付け足し指示なし。",
+    "repaired": false,
     "chapter": 2,
     "scene": "2:battle",
     "sceneLabel": "ミニゲームバトル",
@@ -9871,14 +9775,12 @@ export const VOICE_REVIEW_CATALOG = [
       "duelRound": 0,
       "voiceChapter": 2
     },
-    "version": "960935ed7d1f2c89d23d"
+    "version": "d297bd449c6a142bb190"
   },
   {
     "id": "[\"manager\",\"警備の話だ！！ 予約は取ってねぇ！\",\"duel-manager\",false]",
     "reviewId": "90b164f03f5e2f38",
-    "repaired": true,
-    "repairReview": true,
-    "repairComment": "四天王ミニゲームの掛け合い・攻撃・援護・勝利を採用済みV3寄せV4で再収録。語尾の保護と音量調整。",
+    "repaired": false,
     "chapter": 2,
     "scene": "2:battle",
     "sceneLabel": "ミニゲームバトル",
@@ -9891,14 +9793,12 @@ export const VOICE_REVIEW_CATALOG = [
       "duelRound": 0,
       "voiceChapter": 2
     },
-    "version": "ab364d54deb38ca10eb5"
+    "version": "0a50a1d7621a1eb9bfcd"
   },
   {
     "id": "[\"manager\",\"そんなに金あるなら、うちの修繕費も出してくれない？\",\"duel-manager\",false]",
     "reviewId": "8bd56b6f5f292961",
-    "repaired": true,
-    "repairReview": true,
-    "repairComment": "四天王ミニゲームの掛け合い・攻撃・援護・勝利を採用済みV3寄せV4で再収録。語尾の保護と音量調整。",
+    "repaired": false,
     "chapter": 2,
     "scene": "2:battle",
     "sceneLabel": "ミニゲームバトル",
@@ -9912,14 +9812,12 @@ export const VOICE_REVIEW_CATALOG = [
       "duelRound": 1,
       "voiceChapter": 2
     },
-    "version": "ab17cac61da2a02cb489"
+    "version": "b0d4df0deadb2859d4f2"
   },
   {
     "id": "[\"cat\",\"便乗して貢がせる相手を増やすなニャ。\",\"duel-moku\",false]",
     "reviewId": "91b9d8f44226fabf",
-    "repaired": true,
-    "repairReview": true,
-    "repairComment": "台本の文字だけを入力して自然な会話テンションで再収録。勝手な笑い声・掛け声・ニャの付け足し指示なし。",
+    "repaired": false,
     "chapter": 2,
     "scene": "2:battle",
     "sceneLabel": "ミニゲームバトル",
@@ -9933,7 +9831,7 @@ export const VOICE_REVIEW_CATALOG = [
       "duelRound": 1,
       "voiceChapter": 2
     },
-    "version": "d4d1bc8879641231b59e"
+    "version": "6168f927c320b03ad28d"
   },
   {
     "id": "[\"cat\",\"抱き枕だけ連れて帰るニャ！！\",\"duel-moku-attack\",false]",
@@ -9958,9 +9856,7 @@ export const VOICE_REVIEW_CATALOG = [
   {
     "id": "[\"hostess\",\"ちょっと。あたしを助ける話だったよね？\",\"duel-luna\",false]",
     "reviewId": "b398ddf1192693cd",
-    "repaired": true,
-    "repairReview": true,
-    "repairComment": "四天王ミニゲームの掛け合い・攻撃・援護・勝利を採用済みV3寄せV4で再収録。語尾の保護と音量調整。",
+    "repaired": false,
     "chapter": 2,
     "scene": "2:battle",
     "sceneLabel": "ミニゲームバトル",
@@ -9974,14 +9870,12 @@ export const VOICE_REVIEW_CATALOG = [
       "duelRound": 1,
       "voiceChapter": 2
     },
-    "version": "760eb07f27bbba3850a2"
+    "version": "fa81f9d60bad9ef9efc5"
   },
   {
     "id": "[\"cat\",\"修繕費なら、大家の抱き枕を売って稼ぐニャ。\",\"duel-moku\",false]",
     "reviewId": "7ec62ba3e80bbc08",
-    "repaired": true,
-    "repairReview": true,
-    "repairComment": "台本の文字だけを入力して自然な会話テンションで再収録。勝手な笑い声・掛け声・ニャの付け足し指示なし。",
+    "repaired": false,
     "chapter": 2,
     "scene": "2:battle",
     "sceneLabel": "ミニゲームバトル",
@@ -9994,7 +9888,7 @@ export const VOICE_REVIEW_CATALOG = [
       "duelRound": 1,
       "voiceChapter": 2
     },
-    "version": "8f555c367035cd535d05"
+    "version": "fb4cba824b76170e9c7e"
   },
   {
     "id": "[\"manager\",\"誰が買うんだよ！！\",\"duel-manager\",false]",
@@ -10037,9 +9931,7 @@ export const VOICE_REVIEW_CATALOG = [
   {
     "id": "[\"hostess\",\"じゃあ、この笑顔は大家さんにあげる♡ ……お金じゃ買えないんだもんね？\",\"duel-luna\",false]",
     "reviewId": "7df81ec86c560094",
-    "repaired": true,
-    "repairReview": true,
-    "repairComment": "四天王ミニゲームの掛け合い・攻撃・援護・勝利を採用済みV3寄せV4で再収録。語尾の保護と音量調整。",
+    "repaired": false,
     "chapter": 2,
     "scene": "2:battle",
     "sceneLabel": "ミニゲームバトル",
@@ -10053,14 +9945,12 @@ export const VOICE_REVIEW_CATALOG = [
       "duelRound": 1,
       "voiceChapter": 2
     },
-    "version": "a138b06a76cba28ab171"
+    "version": "3a27ed3c1ab7d8918d70"
   },
   {
     "id": "[\"cat\",\"無料の笑顔がいちばん高くつきそうニャ。\",\"duel-moku\",false]",
     "reviewId": "19c9486d70f6ecbe",
-    "repaired": true,
-    "repairReview": true,
-    "repairComment": "台本の文字だけを入力して自然な会話テンションで再収録。勝手な笑い声・掛け声・ニャの付け足し指示なし。",
+    "repaired": false,
     "chapter": 2,
     "scene": "2:battle",
     "sceneLabel": "ミニゲームバトル",
@@ -10073,14 +9963,12 @@ export const VOICE_REVIEW_CATALOG = [
       "duelRound": 1,
       "voiceChapter": 2
     },
-    "version": "0676599a63decb0c5372"
+    "version": "ca0b8a57a8b75c7070b2"
   },
   {
     "id": "[\"manager\",\"勝手に見積もるな。俺は買ってねぇ。\",\"duel-manager\",false]",
     "reviewId": "54a5c1308c8d07c4",
-    "repaired": true,
-    "repairReview": true,
-    "repairComment": "四天王ミニゲームの掛け合い・攻撃・援護・勝利を採用済みV3寄せV4で再収録。語尾の保護と音量調整。",
+    "repaired": false,
     "chapter": 2,
     "scene": "2:battle",
     "sceneLabel": "ミニゲームバトル",
@@ -10093,14 +9981,12 @@ export const VOICE_REVIEW_CATALOG = [
       "duelRound": 1,
       "voiceChapter": 2
     },
-    "version": "83bb9acfdc970ee75876"
+    "version": "115889573089afd8d6b1"
   },
   {
     "id": "[\"manager\",\"こいつの未来に、勝手な値札をつけるな！\",\"duel-manager-attack\",false]",
     "reviewId": "fb5d90dc6e0aa6a0",
-    "repaired": true,
-    "repairReview": true,
-    "repairComment": "四天王ミニゲームの掛け合い・攻撃・援護・勝利を採用済みV3寄せV4で再収録。語尾の保護と音量調整。",
+    "repaired": false,
     "chapter": 2,
     "scene": "2:battle",
     "sceneLabel": "ミニゲームバトル",
@@ -10115,14 +10001,12 @@ export const VOICE_REVIEW_CATALOG = [
       "duelRound": 2,
       "voiceChapter": 2
     },
-    "version": "5c0149d274d7c593b945"
+    "version": "68764137a370a570f583"
   },
   {
     "id": "[\"hostess\",\"あたしの未来、そんなふうに考えてくれるんだ。……大家さんの隣も、空けといてね♡\",\"duel-luna\",false]",
     "reviewId": "8ef14158da27c8d6",
-    "repaired": true,
-    "repairReview": true,
-    "repairComment": "四天王ミニゲームの掛け合い・攻撃・援護・勝利を採用済みV3寄せV4で再収録。語尾の保護と音量調整。",
+    "repaired": false,
     "chapter": 2,
     "scene": "2:battle",
     "sceneLabel": "ミニゲームバトル",
@@ -10136,14 +10020,12 @@ export const VOICE_REVIEW_CATALOG = [
       "duelRound": 2,
       "voiceChapter": 2
     },
-    "version": "d83b56651e67d09d6ade"
+    "version": "f55e289e43f33fe82061"
   },
   {
     "id": "[\"cat\",\"大家、ずいぶん先まで面倒見るニャ。\",\"duel-moku\",false]",
     "reviewId": "52d621745c1cb7e4",
-    "repaired": true,
-    "repairReview": true,
-    "repairComment": "台本の文字だけを入力して自然な会話テンションで再収録。勝手な笑い声・掛け声・ニャの付け足し指示なし。",
+    "repaired": false,
     "chapter": 2,
     "scene": "2:battle",
     "sceneLabel": "ミニゲームバトル",
@@ -10156,14 +10038,12 @@ export const VOICE_REVIEW_CATALOG = [
       "duelRound": 2,
       "voiceChapter": 2
     },
-    "version": "5883758daf20a4206ab0"
+    "version": "b37bef32d1c2023009d0"
   },
   {
     "id": "[\"manager\",\"勧誘を断っただけだ！ 話を広げるな！\",\"duel-manager\",false]",
     "reviewId": "74fa9ac45170a3d8",
-    "repaired": true,
-    "repairReview": true,
-    "repairComment": "四天王ミニゲームの掛け合い・攻撃・援護・勝利を採用済みV3寄せV4で再収録。語尾の保護と音量調整。",
+    "repaired": false,
     "chapter": 2,
     "scene": "2:battle",
     "sceneLabel": "ミニゲームバトル",
@@ -10176,14 +10056,12 @@ export const VOICE_REVIEW_CATALOG = [
       "duelRound": 2,
       "voiceChapter": 2
     },
-    "version": "d66f8fa17d07340d2468"
+    "version": "5ba3eddd20a0c6108372"
   },
   {
     "id": "[\"manager\",\"モク先生の無料お昼寝講座に変更で……\",\"duel-manager\",false]",
     "reviewId": "ae5971084aa23a86",
-    "repaired": true,
-    "repairReview": true,
-    "repairComment": "四天王ミニゲームの掛け合い・攻撃・援護・勝利を採用済みV3寄せV4で再収録。語尾の保護と音量調整。",
+    "repaired": false,
     "chapter": 2,
     "scene": "2:battle",
     "sceneLabel": "ミニゲームバトル",
@@ -10197,14 +10075,12 @@ export const VOICE_REVIEW_CATALOG = [
       "duelRound": 2,
       "voiceChapter": 2
     },
-    "version": "e9e1bec5306e9681f441"
+    "version": "054bae095f96a12149c8"
   },
   {
     "id": "[\"cat\",\"講座は休講ニャ。いまから実技だけやるニャ。\",\"duel-moku\",false]",
     "reviewId": "b054c37d94225c6b",
-    "repaired": true,
-    "repairReview": true,
-    "repairComment": "台本の文字だけを入力して自然な会話テンションで再収録。勝手な笑い声・掛け声・ニャの付け足し指示なし。",
+    "repaired": false,
     "chapter": 2,
     "scene": "2:battle",
     "sceneLabel": "ミニゲームバトル",
@@ -10218,7 +10094,7 @@ export const VOICE_REVIEW_CATALOG = [
       "duelRound": 2,
       "voiceChapter": 2
     },
-    "version": "4ccd49bc90f646c09da8"
+    "version": "26f322329e29648be65f"
   },
   {
     "id": "[\"cat\",\"迷惑営業、おやすみニャ！！\",\"duel-moku-attack\",false]",
@@ -10243,9 +10119,7 @@ export const VOICE_REVIEW_CATALOG = [
   {
     "id": "[\"hostess\",\"大家さん、断るところまでモクちゃんに丸投げ……。無料だからって頼りすぎじゃない？\",\"duel-luna\",false]",
     "reviewId": "ed58bfd15f712275",
-    "repaired": true,
-    "repairReview": true,
-    "repairComment": "四天王ミニゲームの掛け合い・攻撃・援護・勝利を採用済みV3寄せV4で再収録。語尾の保護と音量調整。",
+    "repaired": false,
     "chapter": 2,
     "scene": "2:battle",
     "sceneLabel": "ミニゲームバトル",
@@ -10259,14 +10133,12 @@ export const VOICE_REVIEW_CATALOG = [
       "duelRound": 2,
       "voiceChapter": 2
     },
-    "version": "1743dc7a2ba294bc57a0"
+    "version": "4d009a5f1ed63a3f8519"
   },
   {
     "id": "[\"cat\",\"無料なのは昼寝だけニャ。起こした分は有料ニャ。\",\"duel-moku\",false]",
     "reviewId": "2a22a539e16f9036",
-    "repaired": true,
-    "repairReview": true,
-    "repairComment": "台本の文字だけを入力して自然な会話テンションで再収録。勝手な笑い声・掛け声・ニャの付け足し指示なし。",
+    "repaired": false,
     "chapter": 2,
     "scene": "2:battle",
     "sceneLabel": "ミニゲームバトル",
@@ -10279,7 +10151,7 @@ export const VOICE_REVIEW_CATALOG = [
       "duelRound": 2,
       "voiceChapter": 2
     },
-    "version": "9d95ae2085fa709a73d6"
+    "version": "3ec674232bc19e5fd49d"
   },
   {
     "id": "[\"manager\",\"さっきまで普通に起きてただろ！\",\"duel-manager\",false]",
@@ -10302,9 +10174,7 @@ export const VOICE_REVIEW_CATALOG = [
   {
     "id": "[\"manager\",\"モク！ 悪い、ちょっと助けてくれ！\",\"duel-manager\",false]",
     "reviewId": "6be99b2802dd7000",
-    "repaired": true,
-    "repairReview": true,
-    "repairComment": "四天王ミニゲームの掛け合い・攻撃・援護・勝利を採用済みV3寄せV4で再収録。語尾の保護と音量調整。",
+    "repaired": false,
     "chapter": 2,
     "scene": "2:battle",
     "sceneLabel": "ミニゲームバトル",
@@ -10318,14 +10188,12 @@ export const VOICE_REVIEW_CATALOG = [
       "duelRound": 3,
       "voiceChapter": 2
     },
-    "version": "358638498360a74752e1"
+    "version": "d9b2f0912a122d6673e7"
   },
   {
     "id": "[\"cat\",\"煙幕代はツナ缶三つニャ。目、閉じとくニャ！\",\"duel-moku\",false]",
     "reviewId": "bf18dc80f7409676",
-    "repaired": true,
-    "repairReview": true,
-    "repairComment": "台本の文字だけを入力して自然な会話テンションで再収録。勝手な笑い声・掛け声・ニャの付け足し指示なし。",
+    "repaired": false,
     "chapter": 2,
     "scene": "2:battle",
     "sceneLabel": "ミニゲームバトル",
@@ -10339,14 +10207,12 @@ export const VOICE_REVIEW_CATALOG = [
       "duelRound": 3,
       "voiceChapter": 2
     },
-    "version": "3685ec14f23c38352ed3"
+    "version": "8d7481418d19ae8859c0"
   },
   {
     "id": "[\"cat\",\"モク流奥義・煙ノ肉球乱舞ニャ！！\",\"duel-moku-attack\",false]",
     "reviewId": "3e505d4a9dcd62ec",
-    "repaired": true,
-    "repairReview": true,
-    "repairComment": "台本の文字だけを入力して自然な会話テンションで再収録。勝手な笑い声・掛け声・ニャの付け足し指示なし。",
+    "repaired": false,
     "chapter": 2,
     "scene": "2:battle",
     "sceneLabel": "ミニゲームバトル",
@@ -10362,14 +10228,12 @@ export const VOICE_REVIEW_CATALOG = [
       "duelRound": 3,
       "voiceChapter": 2
     },
-    "version": "2108a25dfea1d94f5efd"
+    "version": "16f9e694d9a3fb239469"
   },
   {
     "id": "[\"hostess\",\"……大家さん。あたしをかばったまま、モクちゃんのほう見ないでよ。\",\"duel-luna\",false]",
     "reviewId": "f2271f58c275c0ae",
-    "repaired": true,
-    "repairReview": true,
-    "repairComment": "四天王ミニゲームの掛け合い・攻撃・援護・勝利を採用済みV3寄せV4で再収録。語尾の保護と音量調整。",
+    "repaired": false,
     "chapter": 2,
     "scene": "2:battle",
     "sceneLabel": "ミニゲームバトル",
@@ -10383,14 +10247,12 @@ export const VOICE_REVIEW_CATALOG = [
       "duelRound": 3,
       "voiceChapter": 2
     },
-    "version": "7d8e2b3ce3d0c6c36d03"
+    "version": "44e85d5a3ec9891dd393"
   },
   {
     "id": "[\"cat\",\"煙に巻いてお見送りニャ。大家、ツナ缶は三つニャ。\",\"duel-moku\",false]",
     "reviewId": "186f70d4b5972e35",
-    "repaired": true,
-    "repairReview": true,
-    "repairComment": "台本の文字だけを入力して自然な会話テンションで再収録。勝手な笑い声・掛け声・ニャの付け足し指示なし。",
+    "repaired": false,
     "chapter": 2,
     "scene": "2:battle",
     "sceneLabel": "ミニゲームバトル",
@@ -10403,14 +10265,12 @@ export const VOICE_REVIEW_CATALOG = [
       "duelRound": 3,
       "voiceChapter": 2
     },
-    "version": "75cfe67f78e7d7a45d90"
+    "version": "19124e6fe473350dcc6c"
   },
   {
     "id": "[\"manager\",\"分かったから、俺の顔に煙を吐くな！！\",\"duel-manager\",false]",
     "reviewId": "ba5e5d67ef99dd24",
-    "repaired": true,
-    "repairReview": true,
-    "repairComment": "四天王ミニゲームの掛け合い・攻撃・援護・勝利を採用済みV3寄せV4で再収録。語尾の保護と音量調整。",
+    "repaired": false,
     "chapter": 2,
     "scene": "2:battle",
     "sceneLabel": "ミニゲームバトル",
@@ -10423,7 +10283,7 @@ export const VOICE_REVIEW_CATALOG = [
       "duelRound": 3,
       "voiceChapter": 2
     },
-    "version": "0cf8855f8233cd021664"
+    "version": "000a617fc6fef2431384"
   },
   {
     "id": "[\"manager\",\"大家流超絶漢気奥義！\",\"duel-manager-attack\",false]",
@@ -10448,9 +10308,7 @@ export const VOICE_REVIEW_CATALOG = [
   {
     "id": "[\"hostess\",\"……あたしのために、そこまでしてくれるんだ。今の大家さん、ずっと見てたい……♡\",\"duel-luna\",false]",
     "reviewId": "65807fa61e2f4459",
-    "repaired": true,
-    "repairReview": true,
-    "repairComment": "四天王ミニゲームの掛け合い・攻撃・援護・勝利を採用済みV3寄せV4で再収録。語尾の保護と音量調整。",
+    "repaired": false,
     "chapter": 2,
     "scene": "2:battle",
     "sceneLabel": "ミニゲームバトル",
@@ -10464,14 +10322,12 @@ export const VOICE_REVIEW_CATALOG = [
       "duelRound": 3,
       "voiceChapter": 2
     },
-    "version": "3d492ed861c6169f28ba"
+    "version": "0e267a4f812e2c90dd99"
   },
   {
     "id": "[\"cat\",\"奥義のあともその構えニャ？ 肩、つるニャ。\",\"duel-moku\",false]",
     "reviewId": "5810e1a4db258f18",
-    "repaired": true,
-    "repairReview": true,
-    "repairComment": "台本の文字だけを入力して自然な会話テンションで再収録。勝手な笑い声・掛け声・ニャの付け足し指示なし。",
+    "repaired": false,
     "chapter": 2,
     "scene": "2:battle",
     "sceneLabel": "ミニゲームバトル",
@@ -10484,14 +10340,12 @@ export const VOICE_REVIEW_CATALOG = [
       "duelRound": 3,
       "voiceChapter": 2
     },
-    "version": "9c269939ccadf91efe1d"
+    "version": "baf7790be1db999713bc"
   },
   {
     "id": "[\"manager\",\"……もうつってる。腕が下ろせねぇ。\",\"duel-manager\",false]",
     "reviewId": "e25d0ee1674842cd",
-    "repaired": true,
-    "repairReview": true,
-    "repairComment": "四天王ミニゲームの掛け合い・攻撃・援護・勝利を採用済みV3寄せV4で再収録。語尾の保護と音量調整。",
+    "repaired": false,
     "chapter": 2,
     "scene": "2:battle",
     "sceneLabel": "ミニゲームバトル",
@@ -10504,14 +10358,12 @@ export const VOICE_REVIEW_CATALOG = [
       "duelRound": 3,
       "voiceChapter": 2
     },
-    "version": "91073127d7e167efefbf"
+    "version": "be83a1a5066065d6a749"
   },
   {
     "id": "[\"hostess\",\"好みの話が、いつの間にか婚姻届に……。\",\"duel-luna\",false]",
     "reviewId": "89529a8d1bb10011",
-    "repaired": true,
-    "repairReview": true,
-    "repairComment": "四天王ミニゲームの掛け合い・攻撃・援護・勝利を採用済みV3寄せV4で再収録。語尾の保護と音量調整。",
+    "repaired": false,
     "chapter": 2,
     "scene": "2:battle",
     "sceneLabel": "ミニゲームバトル",
@@ -10524,14 +10376,12 @@ export const VOICE_REVIEW_CATALOG = [
       "duelRound": 0,
       "voiceChapter": 2
     },
-    "version": "667669a2c3b2ff89a2dc"
+    "version": "01c3afe383ddd57b698d"
   },
   {
     "id": "[\"cat\",\"モクも大家におはようって言ったニャ。危なかったニャ。\",\"duel-moku\",false]",
     "reviewId": "f5b257623e80e4d5",
-    "repaired": true,
-    "repairReview": true,
-    "repairComment": "台本の文字だけを入力して自然な会話テンションで再収録。勝手な笑い声・掛け声・ニャの付け足し指示なし。",
+    "repaired": false,
     "chapter": 2,
     "scene": "2:battle",
     "sceneLabel": "ミニゲームバトル",
@@ -10544,14 +10394,12 @@ export const VOICE_REVIEW_CATALOG = [
       "duelRound": 0,
       "voiceChapter": 2
     },
-    "version": "d3f3cd2293425bb15757"
+    "version": "c2d5f12c1d5f3edd194e"
   },
   {
     "id": "[\"manager\",\"好みと約束は別だ。本人の返事を聞け！\",\"duel-manager-attack\",false]",
     "reviewId": "0a98c7a2bb933388",
-    "repaired": true,
-    "repairReview": true,
-    "repairComment": "四天王ミニゲームの掛け合い・攻撃・援護・勝利を採用済みV3寄せV4で再収録。語尾の保護と音量調整。",
+    "repaired": false,
     "chapter": 2,
     "scene": "2:battle",
     "sceneLabel": "ミニゲームバトル",
@@ -10566,7 +10414,7 @@ export const VOICE_REVIEW_CATALOG = [
       "duelRound": 0,
       "voiceChapter": 2
     },
-    "version": "5a71d6651e7fb7975f18"
+    "version": "67270213270f3e0fbea2"
   },
   {
     "id": "[\"manager\",\"贈り物と交際は別会計だ！\",\"duel-manager-attack\",false]",
@@ -10591,9 +10439,7 @@ export const VOICE_REVIEW_CATALOG = [
   {
     "id": "[\"manager\",\"本人が断ってる。勧誘もここで終了だ！\",\"duel-manager-attack\",false]",
     "reviewId": "4090273b9b3577c7",
-    "repaired": true,
-    "repairReview": true,
-    "repairComment": "四天王ミニゲームの掛け合い・攻撃・援護・勝利を採用済みV3寄せV4で再収録。語尾の保護と音量調整。",
+    "repaired": false,
     "chapter": 2,
     "scene": "2:battle",
     "sceneLabel": "ミニゲームバトル",
@@ -10608,14 +10454,12 @@ export const VOICE_REVIEW_CATALOG = [
       "duelRound": 2,
       "voiceChapter": 2
     },
-    "version": "dc719e96a5727f7ad67f"
+    "version": "62110b606862484ca16b"
   },
   {
     "id": "[\"manager\",\"忘れ物だけ返せ。今の暮らしは本人が決める！\",\"duel-manager-attack\",false]",
     "reviewId": "84893ee6e85be64e",
-    "repaired": true,
-    "repairReview": true,
-    "repairComment": "四天王ミニゲームの掛け合い・攻撃・援護・勝利を採用済みV3寄せV4で再収録。語尾の保護と音量調整。",
+    "repaired": false,
     "chapter": 2,
     "scene": "2:battle",
     "sceneLabel": "ミニゲームバトル",
@@ -10630,14 +10474,12 @@ export const VOICE_REVIEW_CATALOG = [
       "duelRound": 3,
       "voiceChapter": 2
     },
-    "version": "57d5bd11b477d3115163"
+    "version": "89ad37879db746371624"
   },
   {
     "id": "[\"hostess\",\"好みを聞かれただけなのにね。……うん、婚約してないって、ちゃんと言えた。\",\"duel-luna\",false]",
     "reviewId": "ced0c6d7e513a6f6",
-    "repaired": true,
-    "repairReview": true,
-    "repairComment": "四天王ミニゲームの掛け合い・攻撃・援護・勝利を採用済みV3寄せV4で再収録。語尾の保護と音量調整。",
+    "repaired": false,
     "chapter": 2,
     "scene": "2:battle",
     "sceneLabel": "ミニゲームバトル",
@@ -10651,14 +10493,12 @@ export const VOICE_REVIEW_CATALOG = [
       "duelRound": 0,
       "voiceChapter": 2
     },
-    "version": "764efcdc154970612d0d"
+    "version": "547f1b082b5bed009703"
   },
   {
     "id": "[\"hostess\",\"贈り物を受け取ったら、断っちゃいけない気がしてた。……そこは別でいいんだね。\",\"duel-luna\",false]",
     "reviewId": "dfec1491687b45ca",
-    "repaired": true,
-    "repairReview": true,
-    "repairComment": "四天王ミニゲームの掛け合い・攻撃・援護・勝利を採用済みV3寄せV4で再収録。語尾の保護と音量調整。",
+    "repaired": false,
     "chapter": 2,
     "scene": "2:battle",
     "sceneLabel": "ミニゲームバトル",
@@ -10672,14 +10512,12 @@ export const VOICE_REVIEW_CATALOG = [
       "duelRound": 1,
       "voiceChapter": 2
     },
-    "version": "2e58f395b3b3a11ee4a2"
+    "version": "297f17a4d7e265c93834"
   },
   {
     "id": "[\"hostess\",\"もう。断ったときも、それくらい素直に帰ってよね。\",\"duel-luna\",false]",
     "reviewId": "2aca2d96e1b56270",
-    "repaired": true,
-    "repairReview": true,
-    "repairComment": "四天王ミニゲームの掛け合い・攻撃・援護・勝利を採用済みV3寄せV4で再収録。語尾の保護と音量調整。",
+    "repaired": false,
     "chapter": 2,
     "scene": "2:battle",
     "sceneLabel": "ミニゲームバトル",
@@ -10693,14 +10531,12 @@ export const VOICE_REVIEW_CATALOG = [
       "duelRound": 2,
       "voiceChapter": 2
     },
-    "version": "56fa8c531155f50a9231"
+    "version": "f155f418051bdba2d76f"
   },
   {
     "id": "[\"hostess\",\"うん。忘れ物は受け取る。でも働きには戻らない。……あたしが、そう決めた。\",\"duel-luna\",false]",
     "reviewId": "aa09127ef4016560",
-    "repaired": true,
-    "repairReview": true,
-    "repairComment": "四天王ミニゲームの掛け合い・攻撃・援護・勝利を採用済みV3寄せV4で再収録。語尾の保護と音量調整。",
+    "repaired": false,
     "chapter": 2,
     "scene": "2:battle",
     "sceneLabel": "ミニゲームバトル",
@@ -10714,14 +10550,12 @@ export const VOICE_REVIEW_CATALOG = [
       "duelRound": 3,
       "voiceChapter": 2
     },
-    "version": "a0a1f43a13ccf77922a0"
+    "version": "e13d27f8530bd785287f"
   },
   {
     "id": "[\"cat\",\"花束、置いてってくれてもよかったニャ。\",\"duel-moku\",false]",
     "reviewId": "5d6649415eec2300",
-    "repaired": true,
-    "repairReview": true,
-    "repairComment": "台本の文字だけを入力して自然な会話テンションで再収録。勝手な笑い声・掛け声・ニャの付け足し指示なし。",
+    "repaired": false,
     "chapter": 2,
     "scene": "2:battle",
     "sceneLabel": "ミニゲームバトル",
@@ -10734,14 +10568,12 @@ export const VOICE_REVIEW_CATALOG = [
       "duelRound": 0,
       "voiceChapter": 2
     },
-    "version": "df2196b7a9900c5ed6e3"
+    "version": "6d55caa55a1c85c7d848"
   },
   {
     "id": "[\"cat\",\"モクもツナ缶で釣られないようにするニャ。\",\"duel-moku\",false]",
     "reviewId": "d60de37350e53f10",
-    "repaired": true,
-    "repairReview": true,
-    "repairComment": "台本の文字だけを入力して自然な会話テンションで再収録。勝手な笑い声・掛け声・ニャの付け足し指示なし。",
+    "repaired": false,
     "chapter": 2,
     "scene": "2:battle",
     "sceneLabel": "ミニゲームバトル",
@@ -10754,14 +10586,12 @@ export const VOICE_REVIEW_CATALOG = [
       "duelRound": 1,
       "voiceChapter": 2
     },
-    "version": "0e935a660c4a6a24fa68"
+    "version": "30cc726d71386fd975ef"
   },
   {
     "id": "[\"cat\",\"モクも掃除当番を断ったら終了でいいニャ？\",\"duel-moku\",false]",
     "reviewId": "9a168226197fb202",
-    "repaired": true,
-    "repairReview": true,
-    "repairComment": "台本の文字だけを入力して自然な会話テンションで再収録。勝手な笑い声・掛け声・ニャの付け足し指示なし。",
+    "repaired": false,
     "chapter": 2,
     "scene": "2:battle",
     "sceneLabel": "ミニゲームバトル",
@@ -10774,14 +10604,12 @@ export const VOICE_REVIEW_CATALOG = [
       "duelRound": 2,
       "voiceChapter": 2
     },
-    "version": "2161fab18906dc412bd2"
+    "version": "d3f66b903baa1cf169dc"
   },
   {
     "id": "[\"cat\",\"ついでにモクの暮らしも、昼寝中心に決めたいニャ。\",\"duel-moku\",false]",
     "reviewId": "e6cd579b1b926576",
-    "repaired": true,
-    "repairReview": true,
-    "repairComment": "台本の文字だけを入力して自然な会話テンションで再収録。勝手な笑い声・掛け声・ニャの付け足し指示なし。",
+    "repaired": false,
     "chapter": 2,
     "scene": "2:battle",
     "sceneLabel": "ミニゲームバトル",
@@ -10794,14 +10622,12 @@ export const VOICE_REVIEW_CATALOG = [
       "duelRound": 3,
       "voiceChapter": 2
     },
-    "version": "c5eb3fba2cd2b7526340"
+    "version": "b629081ab777040740b2"
   },
   {
     "id": "[\"manager\",\"お前が受け取ると、また話がこじれるだろ。\",\"duel-manager\",false]",
     "reviewId": "96b69f0a398178d6",
-    "repaired": true,
-    "repairReview": true,
-    "repairComment": "四天王ミニゲームの掛け合い・攻撃・援護・勝利を採用済みV3寄せV4で再収録。語尾の保護と音量調整。",
+    "repaired": false,
     "chapter": 2,
     "scene": "2:battle",
     "sceneLabel": "ミニゲームバトル",
@@ -10814,14 +10640,12 @@ export const VOICE_REVIEW_CATALOG = [
       "duelRound": 0,
       "voiceChapter": 2
     },
-    "version": "2051c8654426aac812b9"
+    "version": "cbf3e75cbd5e96a70cd3"
   },
   {
     "id": "[\"manager\",\"お前、三つも積まれたらついていくだろ。\",\"duel-manager\",false]",
     "reviewId": "89e08cae63184176",
-    "repaired": true,
-    "repairReview": true,
-    "repairComment": "四天王ミニゲームの掛け合い・攻撃・援護・勝利を採用済みV3寄せV4で再収録。語尾の保護と音量調整。",
+    "repaired": false,
     "chapter": 2,
     "scene": "2:battle",
     "sceneLabel": "ミニゲームバトル",
@@ -10834,14 +10658,12 @@ export const VOICE_REVIEW_CATALOG = [
       "duelRound": 1,
       "voiceChapter": 2
     },
-    "version": "ab991e2e167e6d4b82a4"
+    "version": "15566a4d3f6c7e1a6545"
   },
   {
     "id": "[\"manager\",\"それは勧誘じゃなくて当番だ。ほうきを持て。\",\"duel-manager\",false]",
     "reviewId": "3a64fd1466d1f118",
-    "repaired": true,
-    "repairReview": true,
-    "repairComment": "四天王ミニゲームの掛け合い・攻撃・援護・勝利を採用済みV3寄せV4で再収録。語尾の保護と音量調整。",
+    "repaired": false,
     "chapter": 2,
     "scene": "2:battle",
     "sceneLabel": "ミニゲームバトル",
@@ -10854,7 +10676,7 @@ export const VOICE_REVIEW_CATALOG = [
       "duelRound": 2,
       "voiceChapter": 2
     },
-    "version": "38bc108b81ccea85ddc1"
+    "version": "29c70523607c3a27d844"
   },
   {
     "id": "[\"manager\",\"お前は最初からそう暮らしてるだろ。\",\"duel-manager\",false]",
@@ -10915,9 +10737,7 @@ export const VOICE_REVIEW_CATALOG = [
   {
     "id": "[\"hostess\",\"夢の話はしたけど、会員にはならないってば。\",\"duel-luna\",false]",
     "reviewId": "6376d5b590e58378",
-    "repaired": true,
-    "repairReview": true,
-    "repairComment": "四天王ミニゲームの掛け合い・攻撃・援護・勝利を採用済みV3寄せV4で再収録。語尾の保護と音量調整。",
+    "repaired": false,
     "chapter": 2,
     "scene": "2:battle",
     "sceneLabel": "ミニゲームバトル",
@@ -10930,14 +10750,12 @@ export const VOICE_REVIEW_CATALOG = [
       "duelRound": 2,
       "voiceChapter": 2
     },
-    "version": "e50ef01cb4f3f8d39dac"
+    "version": "6328a5ddca07c5b0aba0"
   },
   {
     "id": "[\"hostess\",\"あれはお店で忘れ物を受け取る話！ 働きに戻るとは言ってない！\",\"duel-luna\",false]",
     "reviewId": "0e60d9159a64208a",
-    "repaired": true,
-    "repairReview": true,
-    "repairComment": "四天王ミニゲームの掛け合い・攻撃・援護・勝利を採用済みV3寄せV4で再収録。語尾の保護と音量調整。",
+    "repaired": false,
     "chapter": 2,
     "scene": "2:battle",
     "sceneLabel": "ミニゲームバトル",
@@ -10950,7 +10768,7 @@ export const VOICE_REVIEW_CATALOG = [
       "duelRound": 3,
       "voiceChapter": 2
     },
-    "version": "390d2c058056c5f14f08"
+    "version": "369400b5f0fd897fb068"
   },
   {
     "id": "[\"manager\",\"……全員、帰った！\",\"duel-manager\",false]",
@@ -10974,9 +10792,7 @@ export const VOICE_REVIEW_CATALOG = [
   {
     "id": "[\"manager\",\"待て。その抱き枕、誰が売った。\",\"duel-manager\",false]",
     "reviewId": "34d6724fd1b05dc6",
-    "repaired": true,
-    "repairReview": true,
-    "repairComment": "四天王ミニゲームの掛け合い・攻撃・援護・勝利を採用済みV3寄せV4で再収録。語尾の保護と音量調整。",
+    "repaired": false,
     "chapter": 2,
     "scene": "2:battle",
     "sceneLabel": "ミニゲームバトル",
@@ -10989,14 +10805,12 @@ export const VOICE_REVIEW_CATALOG = [
       "duelRound": 1,
       "voiceChapter": 2
     },
-    "version": "aebb50f34551ce64a62c"
+    "version": "8644f1af27b661a0f8f5"
   },
   {
     "id": "[\"cat\",\"寝るだけならモクが無料で教えるニャ。\",\"duel-moku\",false]",
     "reviewId": "579e7ec844c61c49",
-    "repaired": true,
-    "repairReview": true,
-    "repairComment": "台本の文字だけを入力して自然な会話テンションで再収録。勝手な笑い声・掛け声・ニャの付け足し指示なし。",
+    "repaired": false,
     "chapter": 2,
     "scene": "2:battle",
     "sceneLabel": "ミニゲームバトル",
@@ -11009,14 +10823,12 @@ export const VOICE_REVIEW_CATALOG = [
       "duelRound": 2,
       "voiceChapter": 2
     },
-    "version": "c60c8957e838e2c219ec"
+    "version": "f6e67527bd707da9e079"
   },
   {
     "id": "[\"cat\",\"忘れ物ひとつで、本人まで回収しに来るなニャ。\",\"duel-moku\",false]",
     "reviewId": "a8d87277861fac67",
-    "repaired": true,
-    "repairReview": true,
-    "repairComment": "台本の文字だけを入力して自然な会話テンションで再収録。勝手な笑い声・掛け声・ニャの付け足し指示なし。",
+    "repaired": false,
     "chapter": 2,
     "scene": "2:battle",
     "sceneLabel": "ミニゲームバトル",
@@ -11029,14 +10841,12 @@ export const VOICE_REVIEW_CATALOG = [
       "duelRound": 3,
       "voiceChapter": 2
     },
-    "version": "3428dab1de23ded2c6c9"
+    "version": "4e3c0cb229dd47b55ab9"
   },
   {
     "id": "[\"cat\",\"玄関前の渋滞解消ニャ。\",\"duel-moku\",false]",
     "reviewId": "fef06cc2bdde6054",
-    "repaired": true,
-    "repairReview": true,
-    "repairComment": "台本の文字だけを入力して自然な会話テンションで再収録。勝手な笑い声・掛け声・ニャの付け足し指示なし。",
+    "repaired": false,
     "chapter": 2,
     "scene": "2:battle",
     "sceneLabel": "ミニゲームバトル",
@@ -11050,7 +10860,7 @@ export const VOICE_REVIEW_CATALOG = [
       "duelDefeated": true,
       "voiceChapter": 2
     },
-    "version": "a2427c1a6b3a69080ecb"
+    "version": "ca3136c4d5059eb2b164"
   },
   {
     "id": "[\"hostess\",\"……通販って便利だよね♡\",\"duel-luna\",false]",
@@ -11073,9 +10883,7 @@ export const VOICE_REVIEW_CATALOG = [
   {
     "id": "[\"cat\",\"本人より先に枕が入居しそうニャ。\",\"duel-moku\",false]",
     "reviewId": "eb1ab7dc7a647773",
-    "repaired": true,
-    "repairReview": true,
-    "repairComment": "台本の文字だけを入力して自然な会話テンションで再収録。勝手な笑い声・掛け声・ニャの付け足し指示なし。",
+    "repaired": false,
     "chapter": 2,
     "scene": "2:battle",
     "sceneLabel": "ミニゲームバトル",
@@ -11088,7 +10896,96 @@ export const VOICE_REVIEW_CATALOG = [
       "duelRound": 1,
       "voiceChapter": 2
     },
-    "version": "d8ad3cd8aca9d954ae82"
+    "version": "6b59c95200944a94f83b"
+  },
+  {
+    "id": "[\"manager\",\"……っ！？ 俺、部屋に閉じ込められてたはずじゃ……。\",\"inner\",false]",
+    "reviewId": "3769474a8233f43e",
+    "repaired": false,
+    "chapter": 2,
+    "scene": "2:rewind",
+    "sceneLabel": "巻き戻り後の会話",
+    "order": 70,
+    "source": "act2/act2-rewind/runtime:0",
+    "line": {
+      "speaker": "manager",
+      "emotion": "neutral",
+      "text": "……っ！？ 俺、部屋に閉じ込められてたはずじゃ……。",
+      "innerVoice": true,
+      "voiceChapter": 2
+    },
+    "version": "9a28f31fa7ecb4151b9f"
+  },
+  {
+    "id": "[\"manager\",\"……っ！？ 俺は……どうしてここに……？\",\"inner\",false]",
+    "reviewId": "d1f4acd37f475434",
+    "repaired": false,
+    "chapter": 2,
+    "scene": "2:rewind",
+    "sceneLabel": "巻き戻り後の会話",
+    "order": 70,
+    "source": "act2/act2-rewind/runtime:0",
+    "line": {
+      "speaker": "manager",
+      "emotion": "neutral",
+      "text": "……っ！？ 俺は……どうしてここに……？",
+      "innerVoice": true,
+      "voiceChapter": 2
+    },
+    "version": "ba88fdb765655268168b"
+  },
+  {
+    "id": "[\"manager\",\"……戻ったのか。ルナに彼氏役を頼まれた、あの時に……。\",\"inner\",false]",
+    "reviewId": "3d1dc5a1852c2251",
+    "repaired": false,
+    "chapter": 2,
+    "scene": "2:rewind",
+    "sceneLabel": "巻き戻り後の会話",
+    "order": 70,
+    "source": "act2/act2-rewind/runtime:2",
+    "line": {
+      "speaker": "manager",
+      "emotion": "neutral",
+      "text": "……戻ったのか。ルナに彼氏役を頼まれた、あの時に……。",
+      "innerVoice": true,
+      "voiceChapter": 2
+    },
+    "version": "94c5c2bd7dcc0e101fee"
+  },
+  {
+    "id": "[\"hostess\",\"大家さん？ どうしたの？\",\"luna-surprised\",false]",
+    "reviewId": "21b360134834e201",
+    "repaired": false,
+    "chapter": 2,
+    "scene": "2:rewind",
+    "sceneLabel": "巻き戻り後の会話",
+    "order": 70,
+    "source": "act2/act2-rewind/runtime:3",
+    "line": {
+      "speaker": "hostess",
+      "emotion": "surprised",
+      "text": "大家さん？ どうしたの？",
+      "voiceChapter": 2
+    },
+    "version": "e0f808a1648633612239"
+  },
+  {
+    "id": "[\"manager\",\"……ルナ。\",\"tragedy-shock\",false]",
+    "reviewId": "61345ef02835e3c6",
+    "repaired": false,
+    "chapter": 2,
+    "scene": "2:rewind",
+    "sceneLabel": "巻き戻り後の会話",
+    "order": 70,
+    "source": "act2/act2-rewind/runtime:4",
+    "line": {
+      "speaker": "manager",
+      "emotion": "neutral",
+      "text": "……ルナ。",
+      "voicePerformance": "tragedy-shock",
+      "voiceChapter": 2
+    },
+    "version": "80d16eee5a36e4e91b49"
   },
   {
     "id": "[\"hostess\",\"えっ？ な、なに？\",\"luna-surprised\",false]",
@@ -11108,6 +11005,129 @@ export const VOICE_REVIEW_CATALOG = [
     "version": "9b1b5bab4c128bdc3172"
   },
   {
+    "id": "[\"manager\",\"……助けるつもりが、あんなことになるなんて……。\",\"inner\",false]",
+    "reviewId": "544746f7e74c2e3c",
+    "repaired": false,
+    "chapter": 2,
+    "scene": "2:rewind",
+    "sceneLabel": "巻き戻り後の会話",
+    "order": 70,
+    "source": "act2/act2-rewind/runtime:6",
+    "line": {
+      "speaker": "manager",
+      "emotion": "neutral",
+      "text": "……助けるつもりが、あんなことになるなんて……。",
+      "innerVoice": true,
+      "voiceChapter": 2
+    },
+    "version": "76ea5851af1ab3a4aba8"
+  },
+  {
+    "id": "[\"manager\",\"……鍵も帳簿も、まだ俺の手にある。今度は全部言いなりになんかならねぇ。\",\"inner\",false]",
+    "reviewId": "fc7e24f35a9a1979",
+    "repaired": false,
+    "chapter": 2,
+    "scene": "2:rewind",
+    "sceneLabel": "巻き戻り後の会話",
+    "order": 70,
+    "source": "act2/act2-rewind/runtime:6",
+    "line": {
+      "speaker": "manager",
+      "emotion": "neutral",
+      "text": "……鍵も帳簿も、まだ俺の手にある。今度は全部言いなりになんかならねぇ。",
+      "innerVoice": true,
+      "voiceChapter": 2
+    },
+    "version": "c76527241b0681afb0dd"
+  },
+  {
+    "id": "[\"manager\",\"今度は調子に乗って、期待させすぎないように……ちゃんと線を引かねぇと。\",\"inner\",false]",
+    "reviewId": "ae11ca6977ac1880",
+    "repaired": false,
+    "chapter": 2,
+    "scene": "2:rewind",
+    "sceneLabel": "巻き戻り後の会話",
+    "order": 70,
+    "source": "act2/act2-rewind/runtime:7",
+    "line": {
+      "speaker": "manager",
+      "emotion": "neutral",
+      "text": "今度は調子に乗って、期待させすぎないように……ちゃんと線を引かねぇと。",
+      "innerVoice": true,
+      "voiceChapter": 2
+    },
+    "version": "2b672549af0a0b60b0e0"
+  },
+  {
+    "id": "[\"manager\",\"頼まれても、大家として決めるべきことは俺が決める……。\",\"inner\",false]",
+    "reviewId": "79bdb1d24157ede5",
+    "repaired": false,
+    "chapter": 2,
+    "scene": "2:rewind",
+    "sceneLabel": "巻き戻り後の会話",
+    "order": 70,
+    "source": "act2/act2-rewind/runtime:7",
+    "line": {
+      "speaker": "manager",
+      "emotion": "neutral",
+      "text": "頼まれても、大家として決めるべきことは俺が決める……。",
+      "innerVoice": true,
+      "voiceChapter": 2
+    },
+    "version": "ca1d89aebb04cacb00d6"
+  },
+  {
+    "id": "[\"manager\",\"……いや、なんでもねぇ。力にはなる。ただし、できることとできないことは別だ。\",\"act2-manager\",false]",
+    "reviewId": "7b7720e498d5dbf8",
+    "repaired": false,
+    "chapter": 2,
+    "scene": "2:rewind",
+    "sceneLabel": "巻き戻り後の会話",
+    "order": 70,
+    "source": "act2/act2-rewind/runtime:8",
+    "line": {
+      "speaker": "manager",
+      "emotion": "neutral",
+      "text": "……いや、なんでもねぇ。力にはなる。ただし、できることとできないことは別だ。",
+      "voiceChapter": 2
+    },
+    "version": "1cabd91c36da50b68746"
+  },
+  {
+    "id": "[\"manager\",\"……いや、なんでもねぇ。力にはなる。ただし、判断するのは俺だ。\",\"act2-manager\",false]",
+    "reviewId": "fa1a09c5b5e90449",
+    "repaired": false,
+    "chapter": 2,
+    "scene": "2:rewind",
+    "sceneLabel": "巻き戻り後の会話",
+    "order": 70,
+    "source": "act2/act2-rewind/runtime:8",
+    "line": {
+      "speaker": "manager",
+      "emotion": "neutral",
+      "text": "……いや、なんでもねぇ。力にはなる。ただし、判断するのは俺だ。",
+      "voiceChapter": 2
+    },
+    "version": "3eda9a97f261a3be70a0"
+  },
+  {
+    "id": "[\"cat\",\"大家、今日はやけに慎重ニャ。\",\"act2-moku\",false]",
+    "reviewId": "725f69b0b2e0562c",
+    "repaired": false,
+    "chapter": 2,
+    "scene": "2:rewind",
+    "sceneLabel": "巻き戻り後の会話",
+    "order": 70,
+    "source": "act2/act2-rewind/runtime:9",
+    "line": {
+      "speaker": "cat",
+      "emotion": "neutral",
+      "text": "大家、今日はやけに慎重ニャ。",
+      "voiceChapter": 2
+    },
+    "version": "4c73a92347612d946668"
+  },
+  {
     "id": "[\"manager\",\"……っ！？\",\"tragedy-shock\",false]",
     "reviewId": "7260c4896296cf34",
     "repaired": false,
@@ -11123,7 +11143,7 @@ export const VOICE_REVIEW_CATALOG = [
       "voicePerformance": "tragedy-shock",
       "voiceChapter": 2
     },
-    "version": "e9a2a352c118e05283f5"
+    "version": "2712237c093234326d9b"
   },
   {
     "id": "[\"manager\",\"……待て……ここ……さっきの……？\",\"act2-manager\",false]",
@@ -11140,7 +11160,7 @@ export const VOICE_REVIEW_CATALOG = [
       "text": "……待て……ここ……さっきの……？",
       "voiceChapter": 2
     },
-    "version": "c94342aa91fd68a3afd8"
+    "version": "32c13e856f113be845d1"
   },
   {
     "id": "[\"hostess\",\"……大家さん？ 大丈夫？\",\"luna-surprised\",false]",
@@ -11157,7 +11177,7 @@ export const VOICE_REVIEW_CATALOG = [
       "text": "……大家さん？ 大丈夫？",
       "voiceChapter": 2
     },
-    "version": "ce4f70dd2ed6e086ef9a"
+    "version": "9af41a0fb204a485a946"
   },
   {
     "id": "[\"manager\",\"……ルナ……？\",\"act2-manager\",false]",
@@ -11174,13 +11194,12 @@ export const VOICE_REVIEW_CATALOG = [
       "text": "……ルナ……？",
       "voiceChapter": 2
     },
-    "version": "d6c525a28fa7cf4e5402"
+    "version": "3fe4f9a1ae24c916dbab"
   },
   {
     "id": "[\"manager\",\"……生きてる……。\",\"act2-manager-serious\",false]",
     "reviewId": "78950073988f2c55",
-    "repaired": true,
-    "repairComment": "前後の余分な無音を調整。",
+    "repaired": false,
     "chapter": 2,
     "scene": "2:rewind",
     "sceneLabel": "巻き戻り後の会話",
@@ -11192,7 +11211,7 @@ export const VOICE_REVIEW_CATALOG = [
       "text": "……生きてる……。",
       "voiceChapter": 2
     },
-    "version": "666e3a2879b50bc686f5"
+    "version": "0ebb25d364045e9b684b"
   },
   {
     "id": "[\"hostess\",\"えっ？ 何言ってるの？\",\"luna-surprised\",false]",
@@ -11244,7 +11263,7 @@ export const VOICE_REVIEW_CATALOG = [
       "voicePerformance": "tragedy-shock",
       "voiceChapter": 2
     },
-    "version": "4a2056bb8d490789979e"
+    "version": "d259d329c1e31a621ada"
   },
   {
     "id": "[\"hostess\",\"大家さん！？\",\"luna-surprised\",false]",
@@ -11297,7 +11316,7 @@ export const VOICE_REVIEW_CATALOG = [
       "innerVoice": true,
       "voiceChapter": 2
     },
-    "version": "4987df44fa54cb82b496"
+    "version": "6fbc2371affb3b45692d"
   },
   {
     "id": "[\"manager\",\"……こいつが……ルナを……？\",\"inner\",false]",
@@ -11333,7 +11352,7 @@ export const VOICE_REVIEW_CATALOG = [
       "innerVoice": true,
       "voiceChapter": 2
     },
-    "version": "295b1651a24a7b18d0c6"
+    "version": "4883d418c9f3f60a0ca7"
   },
   {
     "id": "[\"manager\",\"……そうだ。このあとモクが、あいつを追い返した……。\",\"inner\",false]",
@@ -11351,7 +11370,7 @@ export const VOICE_REVIEW_CATALOG = [
       "innerVoice": true,
       "voiceChapter": 2
     },
-    "version": "cb3e248e1da8586959d0"
+    "version": "7d4d2d4fb9a1e2f29be6"
   },
   {
     "id": "[\"manager\",\"……俺は、あれでもう大丈夫だと思った……。\",\"inner\",false]",
@@ -11369,7 +11388,7 @@ export const VOICE_REVIEW_CATALOG = [
       "innerVoice": true,
       "voiceChapter": 2
     },
-    "version": "3a732e9d8b584b699d1d"
+    "version": "71a9104a53a3e1c9980c"
   },
   {
     "id": "[\"manager\",\"……また同じことが起きるかもしれない……。\",\"inner\",false]",
@@ -11421,13 +11440,12 @@ export const VOICE_REVIEW_CATALOG = [
       "text": "……また戻った。今度こそルナを守る。",
       "voiceChapter": 2
     },
-    "version": "731fba868c1741daae64"
+    "version": "e50b89de11c5a58a7dde"
   },
   {
     "id": "[\"hostess\",\"大家さん？ 何かあった？\",\"luna-surprised\",false]",
     "reviewId": "bc211d4884f02d53",
-    "repaired": true,
-    "repairComment": "前後の余分な無音を調整。",
+    "repaired": false,
     "chapter": 2,
     "scene": "2:rewind",
     "sceneLabel": "巻き戻り後の会話",
@@ -11439,7 +11457,7 @@ export const VOICE_REVIEW_CATALOG = [
       "text": "大家さん？ 何かあった？",
       "voiceChapter": 2
     },
-    "version": "1bee2baa3b5c964ec730"
+    "version": "c0ca20b805ff84e56878"
   },
   {
     "id": "[\"manager\",\"ああ。取り返しのつかない未来を見た。\",\"act2-manager\",false]",
@@ -11456,7 +11474,7 @@ export const VOICE_REVIEW_CATALOG = [
       "text": "ああ。取り返しのつかない未来を見た。",
       "voiceChapter": 2
     },
-    "version": "5058e7f834793d50df33"
+    "version": "a1233a2ccfd03abc567f"
   },
   {
     "id": "[\"cat\",\"大家、寝不足ニャ？\",\"act2-moku\",false]",
@@ -11508,7 +11526,7 @@ export const VOICE_REVIEW_CATALOG = [
       "duelEnding": "domination",
       "voiceChapter": 2
     },
-    "version": "de3fcdc834a2f38a2174"
+    "version": "0a96bb26f08bf20f66fb"
   },
   {
     "id": "[\"hostess\",\"あたしに全部押し付けて、自分じゃ何も決められなくて。\",\"luna-quiet\",false]",
@@ -11526,7 +11544,7 @@ export const VOICE_REVIEW_CATALOG = [
       "duelEnding": "domination",
       "voiceChapter": 2
     },
-    "version": "5969a770304d05d0b87e"
+    "version": "ee9b4d30c4de9543c91a"
   },
   {
     "id": "[\"manager\",\"いや、それは……。\",\"act2-manager\",false]",
@@ -11549,8 +11567,7 @@ export const VOICE_REVIEW_CATALOG = [
   {
     "id": "[\"hostess\",\"ふーん。言い訳はできるんだ？\",\"luna-quiet\",false]",
     "reviewId": "04930df6545b84b4",
-    "repaired": true,
-    "repairComment": "前後の余分な無音を調整。",
+    "repaired": false,
     "chapter": 2,
     "scene": "2:bad",
     "sceneLabel": "バトル後のBAD END",
@@ -11563,7 +11580,7 @@ export const VOICE_REVIEW_CATALOG = [
       "duelEnding": "domination",
       "voiceChapter": 2
     },
-    "version": "2d1190179d7aae23d56a"
+    "version": "5a30f5954cc860cda2e6"
   },
   {
     "id": "[\"cat\",\"……大家、急に小さくなったニャ。\",\"act2-moku\",false]",
@@ -11581,7 +11598,7 @@ export const VOICE_REVIEW_CATALOG = [
       "duelEnding": "domination",
       "voiceChapter": 2
     },
-    "version": "b74bd92d73246cabc4fd"
+    "version": "3ccdc9cd11b69394d037"
   },
   {
     "id": "[\"hostess\",\"じゃあ大家さん。これからは、あたしの言うこと聞いてね？\",\"luna-quiet\",false]",
@@ -11599,7 +11616,7 @@ export const VOICE_REVIEW_CATALOG = [
       "duelEnding": "domination",
       "voiceChapter": 2
     },
-    "version": "39409dd2b76252fc3db2"
+    "version": "1fdf9466b4215493af50"
   },
   {
     "id": "[\"hostess\",\"大家さん。そこ、立ってないで。\",\"luna-quiet\",false]",
@@ -11617,7 +11634,7 @@ export const VOICE_REVIEW_CATALOG = [
       "duelEnding": "domination",
       "voiceChapter": 2
     },
-    "version": "798c8df26a1c32094fe5"
+    "version": "5415d7311af3a553cdf9"
   },
   {
     "id": "[\"manager\",\"へ？\",\"act2-manager\",false]",
@@ -11635,7 +11652,7 @@ export const VOICE_REVIEW_CATALOG = [
       "duelEnding": "domination",
       "voiceChapter": 2
     },
-    "version": "475541547ce4bfe04d29"
+    "version": "46579353b5d8e336e677"
   },
   {
     "id": "[\"hostess\",\"モクちゃんのツナ缶買って、廊下を磨いて、帳簿はあたしに渡して。返事は？\",\"luna-happy\",false]",
@@ -11653,7 +11670,7 @@ export const VOICE_REVIEW_CATALOG = [
       "duelEnding": "domination",
       "voiceChapter": 2
     },
-    "version": "66b109bc88aa8bb209f0"
+    "version": "9f2c6b9e08d9c5717e60"
   },
   {
     "id": "[\"manager\",\"……はい。\",\"act2-manager\",false]",
@@ -11671,7 +11688,7 @@ export const VOICE_REVIEW_CATALOG = [
       "duelEnding": "domination",
       "voiceChapter": 2
     },
-    "version": "1ad7aa00f6126eedf400"
+    "version": "d52a8f0b8f054e344ce1"
   },
   {
     "id": "[\"cat\",\"大家が管理される側になったニャ。\",\"act2-moku\",false]",
@@ -11689,7 +11706,7 @@ export const VOICE_REVIEW_CATALOG = [
       "duelEnding": "domination",
       "voiceChapter": 2
     },
-    "version": "d5cf891da3511bb8fc77"
+    "version": "54a362e5594e094154a0"
   },
   {
     "id": "[\"hostess\",\"自分で何も決められないんでしょ？ じゃあ、鍵もお金もあたしが持つね♡\",\"luna-happy\",false]",
@@ -11707,7 +11724,7 @@ export const VOICE_REVIEW_CATALOG = [
       "duelEnding": "domination",
       "voiceChapter": 2
     },
-    "version": "95f089b0e25eb9887104"
+    "version": "b78217a89fd276297835"
   },
   {
     "id": "[\"hostess\",\"言い訳は聞いてないよ。終わったら報告。褒めるかどうかは、あたしが決めるから。\",\"luna-happy\",false]",
@@ -11725,7 +11742,7 @@ export const VOICE_REVIEW_CATALOG = [
       "duelEnding": "domination",
       "voiceChapter": 2
     },
-    "version": "3811bfa0a987b5847327"
+    "version": "a2af852a3cff20b02523"
   },
   {
     "id": "[\"cat\",\"大家、家賃の交渉だけは……ニャ？\",\"act2-moku\",false]",
@@ -11743,7 +11760,7 @@ export const VOICE_REVIEW_CATALOG = [
       "duelEnding": "domination",
       "voiceChapter": 2
     },
-    "version": "4ded815307e6d78c09af"
+    "version": "93cbe8cbef6093c510cb"
   },
   {
     "id": "[\"manager\",\"……まずルナに、お伺いを……。\",\"act2-manager\",false]",
@@ -11766,8 +11783,7 @@ export const VOICE_REVIEW_CATALOG = [
   {
     "id": "[\"hostess\",\"……大家さん、すごい。あたしのために、あんなに必死になってくれるなんて……♡\",\"luna-flirt\",false]",
     "reviewId": "9458f47cbabaa09e",
-    "repaired": true,
-    "repairComment": "前後の余分な無音を調整。",
+    "repaired": false,
     "chapter": 2,
     "scene": "2:bad",
     "sceneLabel": "バトル後のBAD END",
@@ -11780,7 +11796,7 @@ export const VOICE_REVIEW_CATALOG = [
       "duelEnding": "yandere",
       "voiceChapter": 2
     },
-    "version": "b1310eeef510ebf19429"
+    "version": "6e10eebaac73c000882a"
   },
   {
     "id": "[\"manager\",\"いや、別にお前のためだけってわけじゃ……。\",\"act2-manager\",false]",
@@ -11798,7 +11814,7 @@ export const VOICE_REVIEW_CATALOG = [
       "duelEnding": "yandere",
       "voiceChapter": 2
     },
-    "version": "775c1af489a73dc0788c"
+    "version": "37170dd975fae87a539f"
   },
   {
     "id": "[\"hostess\",\"ふふっ♡ もう、隠さなくてもいいのに♡\",\"luna-happy\",false]",
@@ -11816,7 +11832,7 @@ export const VOICE_REVIEW_CATALOG = [
       "duelEnding": "yandere",
       "voiceChapter": 2
     },
-    "version": "63fa59f107d0900bb3f1"
+    "version": "89a2acac184a9a96777d"
   },
   {
     "id": "[\"cat\",\"……なんか、話が噛み合ってないニャ。\",\"act2-moku\",false]",
@@ -11834,13 +11850,12 @@ export const VOICE_REVIEW_CATALOG = [
       "duelEnding": "yandere",
       "voiceChapter": 2
     },
-    "version": "53c33f8dc021383f859a"
+    "version": "9ba036828d59838c466a"
   },
   {
     "id": "[\"hostess\",\"ねえ大家さん。これからも、ずーっと守ってくれるよね？♡\",\"luna-flirt\",false]",
     "reviewId": "9b135bd12b33a929",
-    "repaired": true,
-    "repairComment": "前後の余分な無音を調整。",
+    "repaired": false,
     "chapter": 2,
     "scene": "2:bad",
     "sceneLabel": "バトル後のBAD END",
@@ -11853,7 +11868,7 @@ export const VOICE_REVIEW_CATALOG = [
       "duelEnding": "yandere",
       "voiceChapter": 2
     },
-    "version": "e5e5bf088851dd1ac66b"
+    "version": "eb3138a7818ca55e9e0a"
   },
   {
     "id": "[\"manager\",\"……おい、なんでそうなる。\",\"act2-manager\",false]",
@@ -11876,9 +11891,7 @@ export const VOICE_REVIEW_CATALOG = [
   {
     "id": "[\"hostess\",\"大家さ〜ん♡ 昨日のこと思い出したら、また好きになっちゃった♡\",\"luna-happy\",false]",
     "reviewId": "c0bf0559b7c7563f",
-    "repaired": true,
-    "repairReview": true,
-    "repairComment": "「大家」を「おおや」と明示し、柔らかく明瞭な口調へ。",
+    "repaired": false,
     "chapter": 2,
     "scene": "2:bad",
     "sceneLabel": "バトル後のBAD END",
@@ -11894,7 +11907,7 @@ export const VOICE_REVIEW_CATALOG = [
       "duelEnding": "yandere",
       "voiceChapter": 2
     },
-    "version": "8b0b8abd6c7fe026af7b"
+    "version": "8f27664b5423de24d03e"
   },
   {
     "id": "[\"manager\",\"……いや、俺は大家として当然のことをしただけだぞ？\",\"act2-manager\",false]",
@@ -11914,14 +11927,12 @@ export const VOICE_REVIEW_CATALOG = [
       "duelEnding": "yandere",
       "voiceChapter": 2
     },
-    "version": "a8832e9f34b34b8f3d84"
+    "version": "3e51af6390bf64e6f821"
   },
   {
     "id": "[\"hostess\",\"大家さんのために、お弁当作ったの♡ 朝・昼・晩の三食分♡\",\"luna-flirt\",false]",
     "reviewId": "bc8c68fc92ed1161",
-    "repaired": true,
-    "repairReview": true,
-    "repairComment": "「大家さん」の発音を「おおやさん」と明示。",
+    "repaired": false,
     "chapter": 2,
     "scene": "2:bad",
     "sceneLabel": "バトル後のBAD END",
@@ -11937,7 +11948,7 @@ export const VOICE_REVIEW_CATALOG = [
       "duelEnding": "yandere",
       "voiceChapter": 2
     },
-    "version": "aefba1196b5886c38967"
+    "version": "33a060f9db99e2c862d2"
   },
   {
     "id": "[\"manager\",\"……ありがたいけど、なんで全部ハート形なんだよ。\",\"act2-manager\",false]",
@@ -11957,7 +11968,7 @@ export const VOICE_REVIEW_CATALOG = [
       "duelEnding": "yandere",
       "voiceChapter": 2
     },
-    "version": "8d2c9516dc6c9a1547c3"
+    "version": "7324a1fd77279fd75a48"
   },
   {
     "id": "[\"hostess\",\"大家さんの予定、全部あたしのスマホに入れといたよ♡\",\"luna-normal\",false]",
@@ -11978,7 +11989,7 @@ export const VOICE_REVIEW_CATALOG = [
       "duelEnding": "yandere",
       "voiceChapter": 2
     },
-    "version": "9445dd58aedaae3806f5"
+    "version": "d086ed45db8393b14f3c"
   },
   {
     "id": "[\"manager\",\"……なんで俺より俺の予定に詳しいんだよ！？\",\"act2-manager\",false]",
@@ -11998,7 +12009,7 @@ export const VOICE_REVIEW_CATALOG = [
       "duelEnding": "yandere",
       "voiceChapter": 2
     },
-    "version": "e97b129073029a1d5ffc"
+    "version": "ce9ef7b7c69c8ba49799"
   },
   {
     "id": "[\"hostess\",\"今日の内見のお客さん？ 大家さんが疲れちゃうから、全部断っといた♡\",\"luna-normal\",false]",
@@ -12019,7 +12030,7 @@ export const VOICE_REVIEW_CATALOG = [
       "duelEnding": "yandere",
       "voiceChapter": 2
     },
-    "version": "e1c624831800c6cd73a8"
+    "version": "1b1dd8f22f074ff43b00"
   },
   {
     "id": "[\"manager\",\"おい！！ それ俺の仕事だぞ！？ 勝手に断るな！！\",\"act2-manager\",false]",
@@ -12039,7 +12050,7 @@ export const VOICE_REVIEW_CATALOG = [
       "duelEnding": "yandere",
       "voiceChapter": 2
     },
-    "version": "cfb6c0a73e9e98b0838d"
+    "version": "a239aae25ed6978a1e1b"
   },
   {
     "id": "[\"hostess\",\"もう誰にも邪魔されないように、大家さんのお部屋、外から鍵かけちゃった♡\",\"luna-flirt\",false]",
@@ -12060,7 +12071,7 @@ export const VOICE_REVIEW_CATALOG = [
       "duelEnding": "yandere",
       "voiceChapter": 2
     },
-    "version": "ef43a188fb73d0b63cc6"
+    "version": "d1535ab385900cac162e"
   },
   {
     "id": "[\"manager\",\"……おい、ルナ。冗談だろ……？ 開けろ！！\",\"act2-manager\",false]",
@@ -12080,7 +12091,7 @@ export const VOICE_REVIEW_CATALOG = [
       "duelEnding": "yandere",
       "voiceChapter": 2
     },
-    "version": "5e42509eb870fa2853a6"
+    "version": "72bac023d45489941f6c"
   },
   {
     "id": "[\"hostess\",\"……ねえ、大家さん。これからは、あたし以外の声に返事しちゃダメだよ♡\",\"luna-flirt\",false]",
@@ -12100,7 +12111,7 @@ export const VOICE_REVIEW_CATALOG = [
       "duelEnding": "yandere",
       "voiceChapter": 2
     },
-    "version": "b38b2f46d64955d9f77d"
+    "version": "8ad992d83fedfc18b9c5"
   },
   {
     "id": "[\"manager\",\"……頼む、ルナ。俺をここから出してくれ……。\",\"act2-manager\",false]",
@@ -12120,7 +12131,7 @@ export const VOICE_REVIEW_CATALOG = [
       "duelEnding": "yandere",
       "voiceChapter": 2
     },
-    "version": "a4a94bdf87513b7b7d1b"
+    "version": "5510ea8fd32325f69a80"
   },
   {
     "id": "[\"hostess\",\"ふふっ♡ 大丈夫。あたしはずーっと、そばにいるからね♡\",\"luna-flirt\",false]",
@@ -12140,7 +12151,7 @@ export const VOICE_REVIEW_CATALOG = [
       "duelEnding": "yandere",
       "voiceChapter": 2
     },
-    "version": "b02424f3496328314615"
+    "version": "a72d17f340514a68f7d2"
   },
   {
     "id": "[\"manager\",\"……やっと、いつもの大家の仕事に戻れるな。\",\"act2-manager\",false]",
@@ -12159,7 +12170,7 @@ export const VOICE_REVIEW_CATALOG = [
       "epilogueShot": "company",
       "voiceChapter": 2
     },
-    "version": "5165220400833c65dc2f"
+    "version": "f05c8ccaf773d9488072"
   },
   {
     "id": "[\"hostess\",\"大家さ〜ん♡\",\"luna-happy\",false]",
@@ -12197,7 +12208,7 @@ export const VOICE_REVIEW_CATALOG = [
       "epilogueShot": "company",
       "voiceChapter": 2
     },
-    "version": "4dd2d41c037642575ba3"
+    "version": "39c019de5e6efc1c2ecd"
   },
   {
     "id": "[\"hostess\",\"ひどーい！ せっかくお礼を言いに来たのに。\",\"luna-surprised\",false]",
@@ -12216,7 +12227,7 @@ export const VOICE_REVIEW_CATALOG = [
       "epilogueShot": "company",
       "voiceChapter": 2
     },
-    "version": "f364ec43e1df0cbd3c7f"
+    "version": "50510d15c77dee9af68c"
   },
   {
     "id": "[\"manager\",\"お礼？\",\"act2-manager\",false]",
@@ -12235,14 +12246,12 @@ export const VOICE_REVIEW_CATALOG = [
       "epilogueShot": "company",
       "voiceChapter": 2
     },
-    "version": "91b31927a948f0668d67"
+    "version": "a8d384a359a89d081d0e"
   },
   {
     "id": "[\"hostess\",\"うん。昨日は……ありがとね。大家さんのおかげで、ちゃんとみんなに断れたよ。\",\"luna-flirt\",false]",
     "reviewId": "c53cdb8312cd6ee2",
-    "repaired": true,
-    "repairReview": true,
-    "repairComment": "再生成済み。読み補正",
+    "repaired": false,
     "chapter": 2,
     "scene": "2:ending",
     "sceneLabel": "エンディング",
@@ -12256,7 +12265,7 @@ export const VOICE_REVIEW_CATALOG = [
       "epilogueShot": "company",
       "voiceChapter": 2
     },
-    "version": "e9106e0e1e877e04c7e6"
+    "version": "8424313829f720877efd"
   },
   {
     "id": "[\"manager\",\"……まあ、分かってくれたならいい。\",\"act2-manager\",false]",
@@ -12294,7 +12303,7 @@ export const VOICE_REVIEW_CATALOG = [
       "epilogueShot": "company",
       "voiceChapter": 2
     },
-    "version": "af2eaa84ae0172698f29"
+    "version": "7a01bfe5adc28aec3835"
   },
   {
     "id": "[\"manager\",\"だからって、もう彼氏役はやらねぇぞ。\",\"act2-manager\",false]",
@@ -12313,7 +12322,7 @@ export const VOICE_REVIEW_CATALOG = [
       "epilogueShot": "company",
       "voiceChapter": 2
     },
-    "version": "e2a8a215b7da7aecddca"
+    "version": "5eaf651935b5613973de"
   },
   {
     "id": "[\"hostess\",\"え〜？ 一日くらいいいじゃん♡\",\"luna-flirt\",false]",
@@ -12332,7 +12341,7 @@ export const VOICE_REVIEW_CATALOG = [
       "epilogueShot": "company",
       "voiceChapter": 2
     },
-    "version": "6162e4b65a9203f9a4c9"
+    "version": "0283241f1bb4e6c31e3d"
   },
   {
     "id": "[\"manager\",\"昨日ので懲りろ！！\",\"act2-manager\",false]",
@@ -12351,7 +12360,7 @@ export const VOICE_REVIEW_CATALOG = [
       "epilogueShot": "company",
       "voiceChapter": 2
     },
-    "version": "3d7396e13d33da683d2d"
+    "version": "9e0ffee3f80b7fc39bb8"
   },
   {
     "id": "[\"cat\",\"大家、モクの彼氏役もお願いするニャ。\",\"act2-moku\",false]",
@@ -12370,7 +12379,7 @@ export const VOICE_REVIEW_CATALOG = [
       "epilogueShot": "company",
       "voiceChapter": 2
     },
-    "version": "97a0a18c7c80d2646c49"
+    "version": "24867bb820071c54018f"
   },
   {
     "id": "[\"manager\",\"なんでお前まで参加するんだよ！！\",\"act2-manager\",false]",
@@ -12408,7 +12417,7 @@ export const VOICE_REVIEW_CATALOG = [
       "epilogueShot": "company",
       "voiceChapter": 2
     },
-    "version": "fb11fad21336546353ab"
+    "version": "d227d2aae281cb1bea19"
   },
   {
     "id": "[\"manager\",\"それ彼氏じゃなくて便利な財布だろ！！\",\"act2-manager\",false]",
@@ -12427,7 +12436,7 @@ export const VOICE_REVIEW_CATALOG = [
       "epilogueShot": "company",
       "voiceChapter": 2
     },
-    "version": "938849d2c0d16f7a0c66"
+    "version": "a37320e49103d36b0a3a"
   },
   {
     "id": "[\"hostess\",\"ふふっ♡ モクちゃん、理想高いね。\",\"luna-happy\",false]",
@@ -12446,7 +12455,7 @@ export const VOICE_REVIEW_CATALOG = [
       "epilogueShot": "company",
       "voiceChapter": 2
     },
-    "version": "beb9a93d00aa4a842cd9"
+    "version": "9b3c337414645bec4117"
   },
   {
     "id": "[\"cat\",\"大家は不合格ニャ。\",\"act2-moku\",false]",
@@ -12561,7 +12570,7 @@ export const VOICE_REVIEW_CATALOG = [
       "epilogueShot": "company",
       "voiceChapter": 2
     },
-    "version": "a7c03d29d54e6323b05e"
+    "version": "c3e1446a146c997b2de5"
   },
   {
     "id": "[\"manager\",\"……ったく。朝から疲れる連中だぜ。\",\"act2-manager\",false]",
@@ -12580,7 +12589,7 @@ export const VOICE_REVIEW_CATALOG = [
       "epilogueShot": "steps",
       "voiceChapter": 2
     },
-    "version": "b00f46419f5735d6d5ae"
+    "version": "7b42d27d8db71c681f10"
   },
   {
     "id": "[\"manager\",\"……終わった、んだよな。\",\"inner\",false]",
@@ -12698,7 +12707,7 @@ export const VOICE_REVIEW_CATALOG = [
       "epilogueShot": "steps",
       "voiceChapter": 2
     },
-    "version": "da3afe51cabf74a995cd"
+    "version": "b3b09958617ce640e6b8"
   },
   {
     "id": "[\"manager\",\"……待て！！\",\"act2-manager\",false]",
@@ -12717,7 +12726,7 @@ export const VOICE_REVIEW_CATALOG = [
       "epilogueShot": "burn",
       "voiceChapter": 2
     },
-    "version": "abc0989645fc6ae9e96a"
+    "version": "bce7cd36b64ebdacc9ad"
   },
   {
     "id": "[\"manager\",\"……っ、はぁ……！\",\"act2-manager\",false]",
@@ -12816,7 +12825,7 @@ export const VOICE_REVIEW_CATALOG = [
       "epilogueTransition": "fade",
       "voiceChapter": 2
     },
-    "version": "cf5a48d6ce7bbed9fce0"
+    "version": "aa3dcc9e49d0acc8ac45"
   },
   {
     "id": "[\"hostess\",\"……大家さん、ほんとにいい人♡\",\"luna-flirt\",false]",
@@ -12835,7 +12844,7 @@ export const VOICE_REVIEW_CATALOG = [
       "epilogueShot": "vanity",
       "voiceChapter": 2
     },
-    "version": "e8125ff250a8dbe5059f"
+    "version": "db7c658aa17e53b08b35"
   },
   {
     "id": "[\"hostess\",\"あんなに必死になって……。\",\"luna-flirt\",false]",
@@ -12873,7 +12882,7 @@ export const VOICE_REVIEW_CATALOG = [
       "epilogueShot": "vanity",
       "voiceChapter": 2
     },
-    "version": "606ec16815a58daeee0c"
+    "version": "c536791656b38e758d50"
   },
   {
     "id": "[\"hostess\",\"……でも、大家さん。\",\"luna-normal\",false]",
@@ -12912,7 +12921,7 @@ export const VOICE_REVIEW_CATALOG = [
       "epilogueShot": "close",
       "voiceChapter": 2
     },
-    "version": "a7f3bff05d53f2c1831d"
+    "version": "c2bb1e4adc9c3f4bad0b"
   },
   {
     "id": "[\"hostess\",\"全部は、ね♡\",\"luna-flirt\",false]",
@@ -12972,8 +12981,7 @@ export const VOICE_REVIEW_CATALOG = [
   {
     "id": "[\"manager\",\"下がってろ！！\",\"act3-urgent\",false]",
     "reviewId": "91a95774d4b28402",
-    "repaired": true,
-    "repairComment": "第3幕のゾンビ襲撃プロローグを、恐怖・焦り・必死さを込めた演技で再収録。台本・台詞はそのまま。",
+    "repaired": false,
     "chapter": 3,
     "scene": "3:opening",
     "sceneLabel": "プロローグ・オープニング",
@@ -12986,13 +12994,12 @@ export const VOICE_REVIEW_CATALOG = [
       "end": 7.6,
       "voicePerformance": "act3-urgent"
     },
-    "version": "b4dcf5e3a3b7d8faf726"
+    "version": "bcfafdfa43dc8053948d"
   },
   {
     "id": "[\"manager\",\"……弾切れか\",\"act3-urgent\",false]",
     "reviewId": "f74e6813ee1eca4f",
-    "repaired": true,
-    "repairComment": "第3幕のゾンビ襲撃プロローグを、恐怖・焦り・必死さを込めた演技で再収録。台本・台詞はそのまま。",
+    "repaired": false,
     "chapter": 3,
     "scene": "3:opening",
     "sceneLabel": "プロローグ・オープニング",
@@ -13005,7 +13012,7 @@ export const VOICE_REVIEW_CATALOG = [
       "end": 3.5,
       "voicePerformance": "act3-urgent"
     },
-    "version": "4ee39c616d0facbce89a"
+    "version": "ab3e4e616cf7de5955a2"
   },
   {
     "id": "[\"manager\",\"モク、ルナ。裏から行け\",\"act3-urgent\",false]",
@@ -13046,8 +13053,7 @@ export const VOICE_REVIEW_CATALOG = [
   {
     "id": "[\"manager\",\"俺が止める\",\"act3-urgent\",false]",
     "reviewId": "4be7bad180367b4f",
-    "repaired": true,
-    "repairComment": "第3幕のゾンビ襲撃プロローグを、恐怖・焦り・必死さを込めた演技で再収録。台本・台詞はそのまま。",
+    "repaired": false,
     "chapter": 3,
     "scene": "3:opening",
     "sceneLabel": "プロローグ・オープニング",
@@ -13060,7 +13066,7 @@ export const VOICE_REVIEW_CATALOG = [
       "end": 8.1,
       "voicePerformance": "act3-urgent"
     },
-    "version": "69ed06b656d4a13032ff"
+    "version": "ea0aa9974ffaae1f95e1"
   },
   {
     "id": "[\"cat\",\"無茶だニャ！！\",\"act3-urgent\",false]",
@@ -13083,8 +13089,7 @@ export const VOICE_REVIEW_CATALOG = [
   {
     "id": "[\"manager\",\"いいから行け！！\",\"act3-urgent\",false]",
     "reviewId": "333ad7064f6668cc",
-    "repaired": true,
-    "repairComment": "第3幕のゾンビ襲撃プロローグを、恐怖・焦り・必死さを込めた演技で再収録。台本・台詞はそのまま。",
+    "repaired": false,
     "chapter": 3,
     "scene": "3:opening",
     "sceneLabel": "プロローグ・オープニング",
@@ -13097,7 +13102,7 @@ export const VOICE_REVIEW_CATALOG = [
       "end": 13.8,
       "voicePerformance": "act3-urgent"
     },
-    "version": "2d99e5acfb8c1ff9f513"
+    "version": "fd08d030d919e891bf24"
   },
   {
     "id": "[\"cat\",\"減ってないニャ！！\",\"act3-urgent\",false]",
@@ -13210,7 +13215,7 @@ export const VOICE_REVIEW_CATALOG = [
   {
     "id": "[\"manager\",\"戻り先は……今回は変わってないな\",\"act3-manager\",false]",
     "reviewId": "bcc70b3318f50018",
-    "repaired": true,
+    "repaired": false,
     "chapter": 3,
     "scene": "3:after",
     "sceneLabel": "死に戻り後・再出発",
@@ -13221,12 +13226,12 @@ export const VOICE_REVIEW_CATALOG = [
       "text": "戻り先は……今回は変わってないな",
       "voiceChapter": 3
     },
-    "version": "81d1e1dd798fb44a264c"
+    "version": "6ccfb1f60ee84987e2a7"
   },
   {
     "id": "[\"manager\",\"銃も弾薬もある。準備はできてる\",\"act3-manager\",false]",
     "reviewId": "72216135d256da39",
-    "repaired": true,
+    "repaired": false,
     "chapter": 3,
     "scene": "3:after",
     "sceneLabel": "死に戻り後・再出発",
@@ -13237,7 +13242,7 @@ export const VOICE_REVIEW_CATALOG = [
       "text": "銃も弾薬もある。準備はできてる",
       "voiceChapter": 3
     },
-    "version": "5d7a170c38194415b728"
+    "version": "83117260ec19bd4cb4c5"
   },
   {
     "id": "[\"manager\",\"……今度こそ、二人とも生き残らせる\",\"act3-resolute\",false]",
@@ -13258,7 +13263,7 @@ export const VOICE_REVIEW_CATALOG = [
   {
     "id": "[\"cat\",\"外、えらいことになってるニャ……\",\"act3-alert\",false]",
     "reviewId": "30bd45739ee37917",
-    "repaired": true,
+    "repaired": false,
     "chapter": 3,
     "scene": "3:map-departure",
     "sceneLabel": "出発",
@@ -13269,12 +13274,12 @@ export const VOICE_REVIEW_CATALOG = [
       "text": "外、えらいことになってるニャ……",
       "voiceChapter": 3
     },
-    "version": "eadb9f6acce373fa21c5"
+    "version": "b89f810a973041500628"
   },
   {
     "id": "[\"hostess\",\"ねえ大家さん……本当にここから逃げられるの？\",\"act3-tense\",false]",
     "reviewId": "0ca024394d3ec652",
-    "repaired": true,
+    "repaired": false,
     "chapter": 3,
     "scene": "3:map-departure",
     "sceneLabel": "出発",
@@ -13286,12 +13291,12 @@ export const VOICE_REVIEW_CATALOG = [
       "voiceChapter": 3,
       "emotion": "sad"
     },
-    "version": "de2951b0d33db5536778"
+    "version": "06e75aca0091ed820c17"
   },
   {
     "id": "[\"manager\",\"ああ。脱出地点までの道は分かってる\",\"act3-manager\",false]",
     "reviewId": "82a1203f4ee9605c",
-    "repaired": true,
+    "repaired": false,
     "chapter": 3,
     "scene": "3:map-departure",
     "sceneLabel": "出発",
@@ -13302,12 +13307,12 @@ export const VOICE_REVIEW_CATALOG = [
       "text": "ああ。脱出地点までの道は分かってる",
       "voiceChapter": 3
     },
-    "version": "71d8b223df87135c272c"
+    "version": "cba6fdb748edc44eb451"
   },
   {
     "id": "[\"cat\",\"そんな簡単に言って大丈夫なのかニャ？\",\"act3-alert\",false]",
     "reviewId": "307caa743914976f",
-    "repaired": true,
+    "repaired": false,
     "chapter": 3,
     "scene": "3:map-departure",
     "sceneLabel": "出発",
@@ -13318,7 +13323,7 @@ export const VOICE_REVIEW_CATALOG = [
       "text": "そんな簡単に言って大丈夫なのかニャ？",
       "voiceChapter": 3
     },
-    "version": "1705105d0b3169b8b123"
+    "version": "22ee3f711d5fa76c0b4e"
   },
   {
     "id": "[\"manager\",\"大丈夫だ。何度も確認してる\",\"act3-manager\",false]",
@@ -13371,7 +13376,7 @@ export const VOICE_REVIEW_CATALOG = [
   {
     "id": "[\"manager\",\"いいか。何があっても俺から離れるな\",\"act3-resolute\",false]",
     "reviewId": "5e0f9bc461d54508",
-    "repaired": true,
+    "repaired": false,
     "chapter": 3,
     "scene": "3:map-departure",
     "sceneLabel": "出発",
@@ -13382,7 +13387,7 @@ export const VOICE_REVIEW_CATALOG = [
       "text": "いいか。何があっても俺から離れるな",
       "voiceChapter": 3
     },
-    "version": "2aa0ad6db47bef893b1f"
+    "version": "8ae8b7398b7934e17445"
   },
   {
     "id": "[\"cat\",\"分かったニャ！\",\"act3-alert\",false]",
@@ -13403,7 +13408,7 @@ export const VOICE_REVIEW_CATALOG = [
   {
     "id": "[\"hostess\",\"うん。大家さんを信じる\",\"act3-relieved\",false]",
     "reviewId": "ab349cef43e4aa4b",
-    "repaired": true,
+    "repaired": false,
     "chapter": 3,
     "scene": "3:map-departure",
     "sceneLabel": "出発",
@@ -13415,12 +13420,12 @@ export const VOICE_REVIEW_CATALOG = [
       "voiceChapter": 3,
       "emotion": "happy"
     },
-    "version": "24306f630e0e84e96317"
+    "version": "c658871d679641a2cde2"
   },
   {
     "id": "[\"manager\",\"……行くぞ\",\"act3-manager\",false]",
     "reviewId": "8189325031d90ecc",
-    "repaired": true,
+    "repaired": false,
     "chapter": 3,
     "scene": "3:map-departure",
     "sceneLabel": "出発",
@@ -13431,12 +13436,12 @@ export const VOICE_REVIEW_CATALOG = [
       "text": "……行くぞ",
       "voiceChapter": 3
     },
-    "version": "db1dd191b5a5d58cedc3"
+    "version": "50bd0ef748824735c256"
   },
   {
     "id": "[\"manager\",\"止まれ\",\"act3-resolute\",false]",
     "reviewId": "fd0204863637ea74",
-    "repaired": true,
+    "repaired": false,
     "chapter": 3,
     "scene": "3:map-crossing",
     "sceneLabel": "交差点",
@@ -13447,7 +13452,7 @@ export const VOICE_REVIEW_CATALOG = [
       "text": "止まれ",
       "voiceChapter": 3
     },
-    "version": "3c9788c49b777584c96a"
+    "version": "af4a05bbf83c2a3f8b36"
   },
   {
     "id": "[\"cat\",\"ど、どうしたニャ？\",\"act3-startled\",false]",
@@ -13553,7 +13558,7 @@ export const VOICE_REVIEW_CATALOG = [
   {
     "id": "[\"manager\",\"いいから静かに。今のうちに裏道へ回る\",\"act3-manager\",false]",
     "reviewId": "98517696f3efd076",
-    "repaired": true,
+    "repaired": false,
     "chapter": 3,
     "scene": "3:map-crossing",
     "sceneLabel": "交差点",
@@ -13565,12 +13570,12 @@ export const VOICE_REVIEW_CATALOG = [
       "voiceChapter": 3,
       "horde": true
     },
-    "version": "2df2d86a3609feb73f0e"
+    "version": "d6b107f1fd64c17a5b5c"
   },
   {
     "id": "[\"cat\",\"大家、何者なんだニャ……\",\"act3-alert\",false]",
     "reviewId": "b54680b0f4debcd0",
-    "repaired": true,
+    "repaired": false,
     "chapter": 3,
     "scene": "3:map-crossing",
     "sceneLabel": "交差点",
@@ -13582,7 +13587,7 @@ export const VOICE_REVIEW_CATALOG = [
       "voiceChapter": 3,
       "horde": true
     },
-    "version": "5f10fc5b365dbe142629"
+    "version": "77d16b0228fe29cd0ffa"
   },
   {
     "id": "[\"manager\",\"ただの大家だよ\",\"act3-manager\",false]",
@@ -13604,7 +13609,7 @@ export const VOICE_REVIEW_CATALOG = [
   {
     "id": "[\"cat\",\"はぁ……やっとゾンビから離れられたニャ\",\"act3-tense\",false]",
     "reviewId": "60da462b1acffd9b",
-    "repaired": true,
+    "repaired": false,
     "chapter": 3,
     "scene": "3:map-detour",
     "sceneLabel": "裏道の爆発",
@@ -13616,12 +13621,12 @@ export const VOICE_REVIEW_CATALOG = [
       "voiceChapter": 3,
       "emotion": "tired"
     },
-    "version": "77c10ce5ddff1d3f361f"
+    "version": "96a9ccd69dc044f24272"
   },
   {
     "id": "[\"hostess\",\"でも、こんな細い道で大丈夫かな……\",\"act3-tense\",false]",
     "reviewId": "8fec9d036a32cfda",
-    "repaired": true,
+    "repaired": false,
     "chapter": 3,
     "scene": "3:map-detour",
     "sceneLabel": "裏道の爆発",
@@ -13633,7 +13638,7 @@ export const VOICE_REVIEW_CATALOG = [
       "voiceChapter": 3,
       "emotion": "sad"
     },
-    "version": "4cc16d5aea2a846604bd"
+    "version": "ff0265b639bba6bb697a"
   },
   {
     "id": "[\"manager\",\"……二人とも、そこから動くな\",\"act3-resolute\",false]",
@@ -13671,7 +13676,7 @@ export const VOICE_REVIEW_CATALOG = [
   {
     "id": "[\"manager\",\"……そろそろか\",\"act3-manager\",false]",
     "reviewId": "21c4175b42565a78",
-    "repaired": true,
+    "repaired": false,
     "chapter": 3,
     "scene": "3:map-detour",
     "sceneLabel": "裏道の爆発",
@@ -13682,7 +13687,7 @@ export const VOICE_REVIEW_CATALOG = [
       "text": "……そろそろか",
       "voiceChapter": 3
     },
-    "version": "e433b89f72a295ea4077"
+    "version": "f5fd8c46a1871fa8b34b"
   },
   {
     "id": "[\"hostess\",\"何が……？\",\"act3-tense\",false]",
@@ -13722,7 +13727,7 @@ export const VOICE_REVIEW_CATALOG = [
   {
     "id": "[\"hostess\",\"きゃあっ！！\",\"act3-panic\",false]",
     "reviewId": "3a629c2f079f3c20",
-    "repaired": true,
+    "repaired": false,
     "chapter": 3,
     "scene": "3:map-detour",
     "sceneLabel": "裏道の爆発",
@@ -13735,12 +13740,12 @@ export const VOICE_REVIEW_CATALOG = [
       "emotion": "surprised",
       "aftermath": true
     },
-    "version": "25e731e883b61f0bc0f1"
+    "version": "1f050bf26f6de3314563"
   },
   {
     "id": "[\"cat\",\"し、死ぬかと思ったニャ！！\",\"act3-panic\",false]",
     "reviewId": "c3156a44358a93ee",
-    "repaired": true,
+    "repaired": false,
     "chapter": 3,
     "scene": "3:map-detour",
     "sceneLabel": "裏道の爆発",
@@ -13753,12 +13758,12 @@ export const VOICE_REVIEW_CATALOG = [
       "emotion": "surprised",
       "aftermath": true
     },
-    "version": "9169d5c89621d2e7a1c2"
+    "version": "93d14497c9f58ab4d380"
   },
   {
     "id": "[\"hostess\",\"大家さん……どうして分かったの？\",\"act3-panic\",false]",
     "reviewId": "85b95b1171736565",
-    "repaired": true,
+    "repaired": false,
     "chapter": 3,
     "scene": "3:map-detour",
     "sceneLabel": "裏道の爆発",
@@ -13771,7 +13776,7 @@ export const VOICE_REVIEW_CATALOG = [
       "emotion": "surprised",
       "aftermath": true
     },
-    "version": "daeec556014cd32d854e"
+    "version": "2a44845e73c5234c32ec"
   },
   {
     "id": "[\"manager\",\"……前は、ここで失敗したからな\",\"act3-manager\",false]",
@@ -13828,7 +13833,7 @@ export const VOICE_REVIEW_CATALOG = [
   {
     "id": "[\"cat\",\"はぁ……はぁ……生きた心地がしなかったニャ……\",\"act3-tense\",false]",
     "reviewId": "cd1c9e3ed92be79a",
-    "repaired": true,
+    "repaired": false,
     "chapter": 3,
     "scene": "3:map-store",
     "sceneLabel": "コンビニ・ミミ",
@@ -13840,12 +13845,12 @@ export const VOICE_REVIEW_CATALOG = [
       "voiceChapter": 3,
       "emotion": "tired"
     },
-    "version": "a3b3949f341c324618e2"
+    "version": "25173bfe3b2a1703c73c"
   },
   {
     "id": "[\"hostess\",\"でも、本当に一度も襲われなかったね\",\"act3-alert\",false]",
     "reviewId": "a94b7913feeb85c9",
-    "repaired": true,
+    "repaired": false,
     "chapter": 3,
     "scene": "3:map-store",
     "sceneLabel": "コンビニ・ミミ",
@@ -13856,7 +13861,7 @@ export const VOICE_REVIEW_CATALOG = [
       "text": "でも、本当に一度も襲われなかったね",
       "voiceChapter": 3
     },
-    "version": "417bd0b11431247dc698"
+    "version": "50c2bb273aec88d802f7"
   },
   {
     "id": "[\"manager\",\"ここまでは予定どおりだ\",\"act3-manager\",false]",
@@ -13877,7 +13882,7 @@ export const VOICE_REVIEW_CATALOG = [
   {
     "id": "[\"cat\",\"予定どおりって……全部知ってたみたいな言い方ニャ\",\"act3-alert\",false]",
     "reviewId": "a2609165a36619ef",
-    "repaired": true,
+    "repaired": false,
     "chapter": 3,
     "scene": "3:map-store",
     "sceneLabel": "コンビニ・ミミ",
@@ -13888,12 +13893,12 @@ export const VOICE_REVIEW_CATALOG = [
       "text": "予定どおりって……全部知ってたみたいな言い方ニャ",
       "voiceChapter": 3
     },
-    "version": "94d3b59cc8d92dfe8e80"
+    "version": "7b4186dfb09bbbef09c6"
   },
   {
     "id": "[\"manager\",\"……少し休むぞ。必要な物もある\",\"act3-manager\",false]",
     "reviewId": "949f0d03f03b176f",
-    "repaired": true,
+    "repaired": false,
     "chapter": 3,
     "scene": "3:map-store",
     "sceneLabel": "コンビニ・ミミ",
@@ -13904,12 +13909,12 @@ export const VOICE_REVIEW_CATALOG = [
       "text": "……少し休むぞ。必要な物もある",
       "voiceChapter": 3
     },
-    "version": "fafb6f071c38ae15ee47"
+    "version": "d57eecfa1ea641dc7f24"
   },
   {
     "id": "[\"hostess\",\"あれ？ ねえ、店の中に誰かいる……\",\"act3-alert\",false]",
     "reviewId": "6b0cc350d09c3ba5",
-    "repaired": true,
+    "repaired": false,
     "chapter": 3,
     "scene": "3:map-store",
     "sceneLabel": "コンビニ・ミミ",
@@ -13920,12 +13925,12 @@ export const VOICE_REVIEW_CATALOG = [
       "text": "あれ？ ねえ、店の中に誰かいる……",
       "voiceChapter": 3
     },
-    "version": "79165e2d6285ba32c0fb"
+    "version": "12c83e6420487b22f780"
   },
   {
     "id": "[\"manager\",\"……生存者か\",\"act3-manager\",false]",
     "reviewId": "93397920cacc1357",
-    "repaired": true,
+    "repaired": false,
     "chapter": 3,
     "scene": "3:map-store",
     "sceneLabel": "コンビニ・ミミ",
@@ -13936,7 +13941,7 @@ export const VOICE_REVIEW_CATALOG = [
       "text": "……生存者か",
       "voiceChapter": 3
     },
-    "version": "cac808a3f79eabee555d"
+    "version": "554915a2608c6f241075"
   },
   {
     "id": "[\"hostess\",\"……誰かいるの？\",\"act3-alert\",false]",
@@ -13958,7 +13963,7 @@ export const VOICE_REVIEW_CATALOG = [
   {
     "id": "[\"rabbit\",\"ひっ……！？\",\"act3-mimi-afraid\",false]",
     "reviewId": "1d1a708f768cbe0c",
-    "repaired": true,
+    "repaired": false,
     "chapter": 3,
     "scene": "3:map-store",
     "sceneLabel": "コンビニ・ミミ",
@@ -13971,7 +13976,7 @@ export const VOICE_REVIEW_CATALOG = [
       "inside": true,
       "voicePerformance": "act3-mimi-afraid"
     },
-    "version": "37ba072d517be8ab4b2d"
+    "version": "20b2acd4d0d4aa1eaa1e"
   },
   {
     "id": "[\"rabbit\",\"ぞ、ゾンビじゃない……？\",\"act3-mimi-afraid\",false]",
@@ -13994,7 +13999,7 @@ export const VOICE_REVIEW_CATALOG = [
   {
     "id": "[\"cat\",\"どこをどう見たらゾンビに見えるニャ！\",\"act3-alert\",false]",
     "reviewId": "2e716270c0f14ea2",
-    "repaired": true,
+    "repaired": false,
     "chapter": 3,
     "scene": "3:map-store",
     "sceneLabel": "コンビニ・ミミ",
@@ -14007,12 +14012,12 @@ export const VOICE_REVIEW_CATALOG = [
       "emotion": "angry",
       "inside": true
     },
-    "version": "283b80c46dfbed3b308e"
+    "version": "3a0c4e5c281c7cbeaa64"
   },
   {
     "id": "[\"rabbit\",\"だ、だって！ さっきから怖い人ばっかり来るんだもん！\",\"act3-mimi-afraid\",false]",
     "reviewId": "138223aab57e4c4c",
-    "repaired": true,
+    "repaired": false,
     "chapter": 3,
     "scene": "3:map-store",
     "sceneLabel": "コンビニ・ミミ",
@@ -14025,12 +14030,12 @@ export const VOICE_REVIEW_CATALOG = [
       "emotion": "sad",
       "inside": true
     },
-    "version": "6c65dfdaaac4155c3095"
+    "version": "109605c0fd149f5976d6"
   },
   {
     "id": "[\"hostess\",\"大丈夫だよ。私たちは普通の人だから\",\"act3-alert\",false]",
     "reviewId": "41e599970ebcf350",
-    "repaired": true,
+    "repaired": false,
     "chapter": 3,
     "scene": "3:map-store",
     "sceneLabel": "コンビニ・ミミ",
@@ -14042,12 +14047,12 @@ export const VOICE_REVIEW_CATALOG = [
       "voiceChapter": 3,
       "inside": true
     },
-    "version": "a057d643335fb4b54428"
+    "version": "413f1ae237c12566f9ef"
   },
   {
     "id": "[\"rabbit\",\"銃！\",\"act3-startled\",false]",
     "reviewId": "0d19664f328f8e8d",
-    "repaired": true,
+    "repaired": false,
     "chapter": 3,
     "scene": "3:map-store",
     "sceneLabel": "コンビニ・ミミ",
@@ -14060,12 +14065,12 @@ export const VOICE_REVIEW_CATALOG = [
       "emotion": "surprised",
       "inside": true
     },
-    "version": "8dc1d70ebcaade6e3a21"
+    "version": "d9485dc69c1fc23ce003"
   },
   {
     "id": "[\"manager\",\"ああ…緊急事態だ気にすんな\",\"act3-manager\",false]",
     "reviewId": "e6e29e1a7061449e",
-    "repaired": true,
+    "repaired": false,
     "chapter": 3,
     "scene": "3:map-store",
     "sceneLabel": "コンビニ・ミミ",
@@ -14077,12 +14082,12 @@ export const VOICE_REVIEW_CATALOG = [
       "voiceChapter": 3,
       "inside": true
     },
-    "version": "832c114c4d3c1fed7fe5"
+    "version": "ff76b4b5c3eb05ca3745"
   },
   {
     "id": "[\"rabbit\",\"はい…\",\"act3-mimi-afraid\",false]",
     "reviewId": "713f6160798c53c7",
-    "repaired": true,
+    "repaired": false,
     "chapter": 3,
     "scene": "3:map-store",
     "sceneLabel": "コンビニ・ミミ",
@@ -14095,7 +14100,7 @@ export const VOICE_REVIEW_CATALOG = [
       "emotion": "sad",
       "inside": true
     },
-    "version": "2d0a8c96a37a116c8811"
+    "version": "e8d2e97e91edf2e491ca"
   },
   {
     "id": "[\"manager\",\"……怪我してるのか？\",\"act3-manager\",false]",
@@ -14117,7 +14122,7 @@ export const VOICE_REVIEW_CATALOG = [
   {
     "id": "[\"rabbit\",\"うん……逃げるときに転んじゃって……\",\"act3-mimi-afraid\",false]",
     "reviewId": "d8af38d1f88d4b00",
-    "repaired": true,
+    "repaired": false,
     "chapter": 3,
     "scene": "3:map-store",
     "sceneLabel": "コンビニ・ミミ",
@@ -14130,12 +14135,12 @@ export const VOICE_REVIEW_CATALOG = [
       "emotion": "sad",
       "inside": true
     },
-    "version": "70cca74d4b7d8beedc7e"
+    "version": "c3983d7faa99099465c4"
   },
   {
     "id": "[\"manager\",\"俺たちは街の外に向かってる。一緒に来るか？\",\"act3-manager\",false]",
     "reviewId": "2c0b91ee528496fb",
-    "repaired": true,
+    "repaired": false,
     "chapter": 3,
     "scene": "3:map-store",
     "sceneLabel": "コンビニ・ミミ",
@@ -14147,7 +14152,7 @@ export const VOICE_REVIEW_CATALOG = [
       "voiceChapter": 3,
       "inside": true
     },
-    "version": "8a106543a0cba90317da"
+    "version": "d0c5a2b8aa4e6721f1dd"
   },
   {
     "id": "[\"rabbit\",\"えっ！ 本当に！？\",\"act3-mimi-bright\",false]",
@@ -14170,7 +14175,7 @@ export const VOICE_REVIEW_CATALOG = [
   {
     "id": "[\"rabbit\",\"いたっ……！\",\"act3-mimi-afraid\",false]",
     "reviewId": "e41ef55b05ed6d73",
-    "repaired": true,
+    "repaired": false,
     "chapter": 3,
     "scene": "3:map-store",
     "sceneLabel": "コンビニ・ミミ",
@@ -14183,7 +14188,7 @@ export const VOICE_REVIEW_CATALOG = [
       "emotion": "sad",
       "inside": true
     },
-    "version": "a70a40b33a87be72ff44"
+    "version": "f6cacbd390dc11259ae6"
   },
   {
     "id": "[\"hostess\",\"無理しないで！\",\"act3-tense\",false]",
@@ -14258,7 +14263,7 @@ export const VOICE_REVIEW_CATALOG = [
   {
     "id": "[\"manager\",\"少し戻ったところに、俺のアパートがある\",\"act3-manager\",false]",
     "reviewId": "71aabb9546f317cc",
-    "repaired": true,
+    "repaired": false,
     "chapter": 3,
     "scene": "3:map-store",
     "sceneLabel": "コンビニ・ミミ",
@@ -14270,12 +14275,12 @@ export const VOICE_REVIEW_CATALOG = [
       "voiceChapter": 3,
       "inside": true
     },
-    "version": "61927ae07a5a8b0e5ae8"
+    "version": "627166f7b6f395a53196"
   },
   {
     "id": "[\"rabbit\",\"アパート……？\",\"act3-mimi\",false]",
     "reviewId": "23742582fbcaf577",
-    "repaired": true,
+    "repaired": false,
     "chapter": 3,
     "scene": "3:map-store",
     "sceneLabel": "コンビニ・ミミ",
@@ -14287,12 +14292,12 @@ export const VOICE_REVIEW_CATALOG = [
       "voiceChapter": 3,
       "inside": true
     },
-    "version": "00ffbc53c34e890815e5"
+    "version": "37fac84e07ea70d7b59f"
   },
   {
     "id": "[\"manager\",\"二階に空き部屋がある。そこを使っていい\",\"act3-manager\",false]",
     "reviewId": "6c91aa1040a9d535",
-    "repaired": true,
+    "repaired": false,
     "chapter": 3,
     "scene": "3:map-store",
     "sceneLabel": "コンビニ・ミミ",
@@ -14304,12 +14309,12 @@ export const VOICE_REVIEW_CATALOG = [
       "voiceChapter": 3,
       "inside": true
     },
-    "version": "53f8b821e6eaadc06a65"
+    "version": "786bbd6a9eb837d54d58"
   },
   {
     "id": "[\"rabbit\",\"えっ……知らない人なのに、いいの？\",\"act3-mimi\",false]",
     "reviewId": "957e9627ef685a2b",
-    "repaired": true,
+    "repaired": false,
     "chapter": 3,
     "scene": "3:map-store",
     "sceneLabel": "コンビニ・ミミ",
@@ -14321,12 +14326,12 @@ export const VOICE_REVIEW_CATALOG = [
       "voiceChapter": 3,
       "inside": true
     },
-    "version": "cfcc9e3e1ffcc878cc54"
+    "version": "769c7df2aa124aeff434"
   },
   {
     "id": "[\"manager\",\"ああ。足が治るまで好きに使ってくれ\",\"act3-manager\",false]",
     "reviewId": "d4d18af16416c096",
-    "repaired": true,
+    "repaired": false,
     "chapter": 3,
     "scene": "3:map-store",
     "sceneLabel": "コンビニ・ミミ",
@@ -14338,12 +14343,12 @@ export const VOICE_REVIEW_CATALOG = [
       "voiceChapter": 3,
       "inside": true
     },
-    "version": "9deeee193847b9dc327d"
+    "version": "6ab4f59886ee7cb0d24f"
   },
   {
     "id": "[\"rabbit\",\"……ありがとう！\",\"act3-mimi-bright\",false]",
     "reviewId": "7ebd1534b3a3d7fc",
-    "repaired": true,
+    "repaired": false,
     "chapter": 3,
     "scene": "3:map-store",
     "sceneLabel": "コンビニ・ミミ",
@@ -14357,12 +14362,12 @@ export const VOICE_REVIEW_CATALOG = [
       "inside": true,
       "keyGiven": true
     },
-    "version": "e6ff6b37e97ae67585fd"
+    "version": "b7ef04e85e34c5c18a6a"
   },
   {
     "id": "[\"cat\",\"大家、ずいぶん太っ腹ニャ！\",\"act3-relieved\",false]",
     "reviewId": "1ea58484edcc034f",
-    "repaired": true,
+    "repaired": false,
     "chapter": 3,
     "scene": "3:map-store",
     "sceneLabel": "コンビニ・ミミ",
@@ -14375,7 +14380,7 @@ export const VOICE_REVIEW_CATALOG = [
       "emotion": "happy",
       "inside": true
     },
-    "version": "8103a3a80b279ffaae31"
+    "version": "a2fc236d2a9dde8d20dd"
   },
   {
     "id": "[\"manager\",\"お前も少しは見習え\",\"act3-manager\",false]",
@@ -14415,7 +14420,7 @@ export const VOICE_REVIEW_CATALOG = [
   {
     "id": "[\"hostess\",\"ミミちゃん、だったよね？ 無理しないでね\",\"act3-alert\",false]",
     "reviewId": "a05a484828bef175",
-    "repaired": true,
+    "repaired": false,
     "chapter": 3,
     "scene": "3:map-store",
     "sceneLabel": "コンビニ・ミミ",
@@ -14427,7 +14432,7 @@ export const VOICE_REVIEW_CATALOG = [
       "voiceChapter": 3,
       "inside": true
     },
-    "version": "f5b7671301f848d9c7e2"
+    "version": "e5f97315678a49227b27"
   },
   {
     "id": "[\"rabbit\",\"うん！ みんなも気をつけて！\",\"act3-mimi-bright\",false]",
@@ -14450,7 +14455,7 @@ export const VOICE_REVIEW_CATALOG = [
   {
     "id": "[\"manager\",\"表通りは危険だ。裏道を使えばアパートまで行ける\",\"act3-resolute\",false]",
     "reviewId": "ebedf3f20a398912",
-    "repaired": true,
+    "repaired": false,
     "chapter": 3,
     "scene": "3:map-store",
     "sceneLabel": "コンビニ・ミミ",
@@ -14462,7 +14467,7 @@ export const VOICE_REVIEW_CATALOG = [
       "voiceChapter": 3,
       "inside": true
     },
-    "version": "778b8811fe9d3c630eff"
+    "version": "4f45673ffc65c6d0f30c"
   },
   {
     "id": "[\"rabbit\",\"分かった。……あの！\",\"act3-mimi\",false]",
@@ -14484,7 +14489,7 @@ export const VOICE_REVIEW_CATALOG = [
   {
     "id": "[\"manager\",\"ん？\",\"act3-manager\",false]",
     "reviewId": "20fb898f3d8e77d6",
-    "repaired": true,
+    "repaired": false,
     "chapter": 3,
     "scene": "3:map-store",
     "sceneLabel": "コンビニ・ミミ",
@@ -14496,7 +14501,7 @@ export const VOICE_REVIEW_CATALOG = [
       "voiceChapter": 3,
       "inside": true
     },
-    "version": "2f6ffce9fa78b7c97991"
+    "version": "8b658e775f58639dc729"
   },
   {
     "id": "[\"rabbit\",\"また……会える？\",\"act3-mimi-afraid\",false]",
@@ -14536,7 +14541,7 @@ export const VOICE_REVIEW_CATALOG = [
   {
     "id": "[\"rabbit\",\"……うん！\",\"act3-mimi-bright\",false]",
     "reviewId": "a1c86619252a71be",
-    "repaired": true,
+    "repaired": false,
     "chapter": 3,
     "scene": "3:map-store",
     "sceneLabel": "コンビニ・ミミ",
@@ -14549,12 +14554,12 @@ export const VOICE_REVIEW_CATALOG = [
       "emotion": "happy",
       "inside": true
     },
-    "version": "7b14c8a92467fb26f6e3"
+    "version": "ad31386f52c31d8c76a8"
   },
   {
     "id": "[\"cat\",\"街を出たら、まず何するニャ？\",\"act3-alert\",false]",
     "reviewId": "bbd979db2f7b732b",
-    "repaired": true,
+    "repaired": false,
     "chapter": 3,
     "scene": "3:map-bridge",
     "sceneLabel": "橋の悲劇",
@@ -14565,12 +14570,12 @@ export const VOICE_REVIEW_CATALOG = [
       "text": "街を出たら、まず何するニャ？",
       "voiceChapter": 3
     },
-    "version": "df0532a5dcdea1762f43"
+    "version": "761d651f5c27bd8c48de"
   },
   {
     "id": "[\"hostess\",\"私は……温かいお風呂に入りたいかな\",\"act3-alert\",false]",
     "reviewId": "912ebbf343c6a0ec",
-    "repaired": true,
+    "repaired": false,
     "chapter": 3,
     "scene": "3:map-bridge",
     "sceneLabel": "橋の悲劇",
@@ -14581,12 +14586,12 @@ export const VOICE_REVIEW_CATALOG = [
       "text": "私は……温かいお風呂に入りたいかな",
       "voiceChapter": 3
     },
-    "version": "2c2ad79fe849fe38563e"
+    "version": "335676734e1e2e714820"
   },
   {
     "id": "[\"cat\",\"モクは冷えた酒が飲みたいニャ！\",\"act3-relieved\",false]",
     "reviewId": "25dcafbceffe8722",
-    "repaired": true,
+    "repaired": false,
     "chapter": 3,
     "scene": "3:map-bridge",
     "sceneLabel": "橋の悲劇",
@@ -14598,7 +14603,7 @@ export const VOICE_REVIEW_CATALOG = [
       "voiceChapter": 3,
       "emotion": "happy"
     },
-    "version": "dcc88925e2d2367236ab"
+    "version": "e06357f23705aab9fac4"
   },
   {
     "id": "[\"hostess\",\"こんな時までお酒なの？\",\"act3-alert\",false]",
@@ -14636,7 +14641,7 @@ export const VOICE_REVIEW_CATALOG = [
   {
     "id": "[\"manager\",\"……そうだな\",\"act3-manager\",false]",
     "reviewId": "fa9bda064535c030",
-    "repaired": true,
+    "repaired": false,
     "chapter": 3,
     "scene": "3:map-bridge",
     "sceneLabel": "橋の悲劇",
@@ -14647,12 +14652,12 @@ export const VOICE_REVIEW_CATALOG = [
       "text": "……そうだな",
       "voiceChapter": 3
     },
-    "version": "38e203278c22b896a4e2"
+    "version": "9aa8dd83d4db458b4617"
   },
   {
     "id": "[\"manager\",\"…………え？\",\"act3-shocked\",false]",
     "reviewId": "5c875d1da53d3828",
-    "repaired": true,
+    "repaired": false,
     "chapter": 3,
     "scene": "3:map-bridge",
     "sceneLabel": "橋の悲劇",
@@ -14664,12 +14669,12 @@ export const VOICE_REVIEW_CATALOG = [
       "voiceChapter": 3,
       "collapse": true
     },
-    "version": "7268741820bf9a9ff895"
+    "version": "d492a7f41dce0a91bb37"
   },
   {
     "id": "[\"manager\",\"……は？\",\"act3-shocked\",false]",
     "reviewId": "2a8d08c13fb92daf",
-    "repaired": true,
+    "repaired": false,
     "chapter": 3,
     "scene": "3:map-return",
     "sceneLabel": "コンビニへの帰還",
@@ -14681,12 +14686,12 @@ export const VOICE_REVIEW_CATALOG = [
       "voiceChapter": 3,
       "inside": true
     },
-    "version": "07f2929e0b8f03022332"
+    "version": "d74963f025f3f622c66a"
   },
   {
     "id": "[\"manager\",\"……コンビニ？\",\"act3-manager\",false]",
     "reviewId": "2bceedefd28e8911",
-    "repaired": true,
+    "repaired": false,
     "chapter": 3,
     "scene": "3:map-return",
     "sceneLabel": "コンビニへの帰還",
@@ -14699,7 +14704,7 @@ export const VOICE_REVIEW_CATALOG = [
       "inside": true,
       "innerVoice": true
     },
-    "version": "712da3d781afbdef4f3d"
+    "version": "9a245a35457ff00a807e"
   },
   {
     "id": "[\"manager\",\"……待て。何が起きた？\",\"act3-manager\",false]",
@@ -14830,7 +14835,7 @@ export const VOICE_REVIEW_CATALOG = [
   {
     "id": "[\"manager\",\"……予定変更だ。アパートに戻るぞ\",\"act3-manager\",false]",
     "reviewId": "cf36c88ff0b16e96",
-    "repaired": true,
+    "repaired": false,
     "chapter": 3,
     "scene": "3:map-return",
     "sceneLabel": "コンビニへの帰還",
@@ -14842,12 +14847,12 @@ export const VOICE_REVIEW_CATALOG = [
       "voiceChapter": 3,
       "inside": true
     },
-    "version": "dee5eb8a81e845de4d22"
+    "version": "4a4059740c122e46a17e"
   },
   {
     "id": "[\"cat\",\"ニャ！？ 脱出地点はどうするニャ？\",\"act3-startled\",false]",
     "reviewId": "5b0356d56d8c3637",
-    "repaired": true,
+    "repaired": false,
     "chapter": 3,
     "scene": "3:map-return",
     "sceneLabel": "コンビニへの帰還",
@@ -14860,12 +14865,12 @@ export const VOICE_REVIEW_CATALOG = [
       "inside": true,
       "emotion": "surprised"
     },
-    "version": "2947f522e4dcfb2b9f15"
+    "version": "34d44fa2be5c84d3f6c7"
   },
   {
     "id": "[\"manager\",\"ミミを一人で帰らせるわけにはいかないだろ\",\"act3-manager\",false]",
     "reviewId": "ff4b01567eb1de55",
-    "repaired": true,
+    "repaired": false,
     "chapter": 3,
     "scene": "3:map-return",
     "sceneLabel": "コンビニへの帰還",
@@ -14877,12 +14882,12 @@ export const VOICE_REVIEW_CATALOG = [
       "voiceChapter": 3,
       "inside": true
     },
-    "version": "e0ea2a87558881f44e2f"
+    "version": "88b45473f2ff0449c2a8"
   },
   {
     "id": "[\"rabbit\",\"えっ……？\",\"act3-startled\",false]",
     "reviewId": "1c6ca096affb2709",
-    "repaired": true,
+    "repaired": false,
     "chapter": 3,
     "scene": "3:map-return",
     "sceneLabel": "コンビニへの帰還",
@@ -14895,12 +14900,12 @@ export const VOICE_REVIEW_CATALOG = [
       "inside": true,
       "emotion": "surprised"
     },
-    "version": "558469c063ef165798fc"
+    "version": "9c3dd1747e0c14351589"
   },
   {
     "id": "[\"manager\",\"その足じゃ、ゾンビに襲われても逃げられない\",\"act3-manager\",false]",
     "reviewId": "033fc920947d26d7",
-    "repaired": true,
+    "repaired": false,
     "chapter": 3,
     "scene": "3:map-return",
     "sceneLabel": "コンビニへの帰還",
@@ -14912,12 +14917,12 @@ export const VOICE_REVIEW_CATALOG = [
       "voiceChapter": 3,
       "inside": true
     },
-    "version": "2e0d011581c6a3ccb33d"
+    "version": "8b805066fbdb16d723d7"
   },
   {
     "id": "[\"hostess\",\"確かに……ミミちゃんを一人にするのは危ないよね\",\"act3-tense\",false]",
     "reviewId": "3e34d7801e2007d6",
-    "repaired": true,
+    "repaired": false,
     "chapter": 3,
     "scene": "3:map-return",
     "sceneLabel": "コンビニへの帰還",
@@ -14930,12 +14935,12 @@ export const VOICE_REVIEW_CATALOG = [
       "inside": true,
       "emotion": "sad"
     },
-    "version": "df8a66d6fa011c05b9b5"
+    "version": "c9714fc7bfe55a0633fc"
   },
   {
     "id": "[\"rabbit\",\"でも、みんなは街から逃げるんじゃ……\",\"act3-mimi-afraid\",false]",
     "reviewId": "9f6287dd2a506969",
-    "repaired": true,
+    "repaired": false,
     "chapter": 3,
     "scene": "3:map-return",
     "sceneLabel": "コンビニへの帰還",
@@ -14948,12 +14953,12 @@ export const VOICE_REVIEW_CATALOG = [
       "inside": true,
       "emotion": "sad"
     },
-    "version": "396b21fc2405171fbb71"
+    "version": "1a99bf6574fdb9de14e7"
   },
   {
     "id": "[\"manager\",\"気にするな。俺たちも一度戻った方がいい\",\"act3-manager\",false]",
     "reviewId": "4506ef1850540744",
-    "repaired": true,
+    "repaired": false,
     "chapter": 3,
     "scene": "3:map-return",
     "sceneLabel": "コンビニへの帰還",
@@ -14965,12 +14970,12 @@ export const VOICE_REVIEW_CATALOG = [
       "voiceChapter": 3,
       "inside": true
     },
-    "version": "4d43ed1aac2531a6676e"
+    "version": "f88eb953ed5420daeeb0"
   },
   {
     "id": "[\"cat\",\"……大家がそう言うなら仕方ないニャ\",\"act3-alert\",false]",
     "reviewId": "7d12d0781b89b783",
-    "repaired": true,
+    "repaired": false,
     "chapter": 3,
     "scene": "3:map-return",
     "sceneLabel": "コンビニへの帰還",
@@ -14982,7 +14987,7 @@ export const VOICE_REVIEW_CATALOG = [
       "voiceChapter": 3,
       "inside": true
     },
-    "version": "0de85350b0aefec3f64e"
+    "version": "0771440dedbccb7b0264"
   },
   {
     "id": "[\"manager\",\"よし、行くぞ\",\"act3-manager\",false]",

@@ -50,5 +50,6 @@ test('all registered art is a unique cue and an existing local WebP',async()=>{
   const buffer=await readFile(new URL('../'+entry.src,import.meta.url));
   assert.equal(buffer.subarray(8,12).toString(),'WEBP');
  }
- assert.equal(keys.size,15);
+ assert.equal(keys.size,16);
+ assert.ok(COMIC_INSERTS.some(x=>x.scene==='duel:gifter'&&/抱き枕/.test(x.text)));
 });

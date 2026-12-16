@@ -8,7 +8,7 @@ import {createGame,validateSave} from '../src/simulation.js';
 import {validActOne} from '../src/act-one.js';
 import {beginActTwo,advanceActTwo,answerActTwo,rewindActTwo,resumeActTwoRewind} from '../src/act-two.js';
 import {continueDestination,rememberConversation} from '../src/conversation-progress.js';
-import {storyCheckpointTarget,validStoryCheckpoint} from '../src/story-checkpoints.js';
+import {storyCheckpointTarget,validStoryCheckpoint,showFirstFireProtectTitle} from '../src/story-checkpoints.js';
 import {createVoicePlayer} from '../src/voice-player.js';
 import {voiceLineKey} from '../src/voice-policy.js';
 import {mountDuelPlayback} from '../src/act-two-duel-stage.js';
@@ -65,7 +65,7 @@ test('real resume button reaches choices without replaying trouble dialogue, inc
   if(route==='bag')answer(s,'guarantee');
   else {answer(s,'loan');advanceActTwo(s,100);for(const id of route==='yandere'?['vow','shield','future','ultimate']:['help','discount','sleep','catapult'])answer(s,id);}
   s=structuredClone(rewindActTwo(s));if(legacy)delete s.events.find(e=>e.actScene==='act2-rewind').resumeDuel;
-  const context={state:s,resumeActTwoRewind,eventConversation,messagePages,button:{hasAttribute:()=>true},save(){valid(s);},showEvent(id,index){context.landed={id,index};},closeModal(){assert.fail('must not return to observation');}};
+  const context={state:s,resumeActTwoRewind,eventConversation,messagePages,showFirstFireProtectTitle,button:{hasAttribute:()=>true,closest:()=>null},save(){valid(s);},showEvent(id,index){context.landed={id,index};},closeModal(){assert.fail('must not return to observation');}};
   vm.createContext(context);vm.runInContext('(function(){'+branch+'})()',context);
   assert.equal(context.landed.id,s.actOne.pending.eventId);assert.equal(context.landed.index,eventConversation(s.events.find(e=>e.id===s.actOne.pending.eventId)).length-1);
   assert.equal(s.events.find(e=>e.id===s.actOne.pending.eventId).rewindChoiceReady,true);

@@ -1,3 +1,4 @@
+import {comicInsertFor} from './comic-insert.js';
 import {DUEL_ART,DUEL_ROUNDS} from './act-two-duel.js?v=2026.10.29.1';
 import {eventConversation,eventStageHTML,eventEscape,eventIcon} from './event-stage.js';
 import {MINI_EMOTION_ART} from './mini-emotions.js';
@@ -54,6 +55,15 @@ function duelHeartSlots(hearts,before=hearts,updated=false,final=false){
  }).join('');
 }
 const duelHeartMood=hearts=>hearts<0?'heart-negative':hearts>=10?'heart-hot'+(hearts>10?' over-limit':''):'';
+const DUEL_ATTACK_PORTRAITS=Object.freeze({
+ manager:{role:'manager',src:'assets/comic-inserts/landlord-duel-cut-in.webp'},
+ cat:{role:'moku',src:'assets/comic-inserts/moku-duel-cut-in.webp'}
+});
+let duelPortraitWarmup=null;
+export function prepareDuelAttackArtwork(){
+ if(duelPortraitWarmup||typeof Image!=='function')return;
+ duelPortraitWarmup=Object.values(DUEL_ATTACK_PORTRAITS).map(item=>{const image=new Image();image.decoding='async';image.fetchPriority='low';image.src=item.src;return image;});
+}
 function duelPawBurst(){
  return `<span class="duel-paw-burst" aria-hidden="true">${Array.from({length:5},(_,i)=>`<svg style="--paw-index:${i}" viewBox="0 0 64 64"><ellipse cx="13" cy="23" rx="7" ry="10"/><ellipse cx="27" cy="14" rx="7" ry="10"/><ellipse cx="43" cy="16" rx="7" ry="10"/><ellipse cx="54" cy="29" rx="7" ry="10"/><path d="M12 47c0-8 8-20 20-20s20 12 20 20c0 14-13 8-20 8s-20 6-20-8Z"/></svg>`).join('')}</span>`;
 }
@@ -122,21 +132,77 @@ export function duelStageHTML(event,residents,index=0,page=0){
  const lunaEmotion=({shy:'charm',tired:'confused'})[lunaLine?.emotion]||lunaLine?.emotion;
  const luna=duelMini('hostess',lunaEmotion,`duel-luna ${line.duelHeartUpdate?'duel-react':''} ${lunaBeat?'duel-finale-'+lunaBeat:''}`,'ルナ');
  const mokuEmotion=postBattle?(line.speaker==='cat'?(finale==='domination'?'confused':'happy'):'relieved'):line.duelRank===1?'angry':line.speaker==='cat'?'exasperated':null;
- const moku=duelMini('cat',mokuEmotion,`duel-moku ${line.duelRank===1?'duel-charge':''} ${line.speaker==='cat'?'duel-speaking':''} ${mokuBeat?'duel-finale-'+mokuBeat:''}`,'モク');
+ const moku=duelMini('cat',mokuEmotion,`duel-moku ${line.duelRank===1&&!strike?'duel-charge':''} ${line.speaker==='cat'?'duel-speaking':''} ${mokuBeat?'duel-finale-'+mokuBeat:''}`,'モク');
 
  const legacyYandereReveal=ending==='yandere'&&!line.duelEndingPhase&&!event.lines?.some(item=>item.duelEndingPhase);
  const scene=(ending==='domination'||(ending==='yandere'&&line.duelEndingPhase==='reveal')||legacyYandereReveal)?`<img class="duel-cg" src="${DUEL_ART[ending]}" alt="${ending==='yandere'?'独占するルナ':'管理椅子から見下ろすルナ'}">`:
- `<div class="duel-field"><div class="duel-set ${strike?'duel-striking rank-'+line.duelRank:''}${line.duelCatUltimate?' duel-cat-ultimate':''}"><img class="duel-building" src="assets/apartments.png" alt="">${luna}<img class="duel-mini duel-manager ${holdUltimate?'duel-manager-held':''} ${line.speaker==='manager'?'duel-speaking':''} ${managerBeat?'duel-finale-'+managerBeat:''}" src="${managerPose}" alt="大家">${ultimateStatic?duelStaticElectricity():''}${moku}<img class="duel-mini duel-enemy ${intro?'duel-enemy-waiting ':''}${defeated?'duel-defeated':entrance?'duel-arriving':''}" src="${DUEL_ART[enemy.enemy]}" alt="${enemy.name}"><span class="duel-hit-ring" aria-hidden="true"></span></div>${entrance?`<div class="duel-arrival" aria-hidden="true"><small>${round===3?'最後の来訪者':'来訪者'}</small><strong>${enemy.name}</strong></div>`:''}${showResult&&page===0?'<div class="duel-result" aria-label="撃退成功">撃退！<span>あと'+(3-round)+'人</span></div>':''}</div>`;
+ `<div class="duel-field"><div class="duel-set ${strike?(page===0&&DUEL_ATTACK_PORTRAITS[line.speaker]?'duel-attack-ready duel-attack-'+DUEL_ATTACK_PORTRAITS[line.speaker].role:'duel-striking')+' rank-'+line.duelRank:''}${line.duelCatUltimate?' duel-cat-ultimate':''}"><img class="duel-building" src="assets/apartments.png" alt="">${luna}<img class="duel-mini duel-manager ${holdUltimate?'duel-manager-held':''} ${line.speaker==='manager'?'duel-speaking':''} ${managerBeat?'duel-finale-'+managerBeat:''}" src="${managerPose}" alt="大家">${ultimateStatic?duelStaticElectricity():''}${moku}<img class="duel-mini duel-enemy ${intro?'duel-enemy-waiting ':''}${defeated?'duel-defeated':entrance?'duel-arriving':''}" src="${DUEL_ART[enemy.enemy]}" alt="${enemy.name}"><span class="duel-hit-ring" aria-hidden="true"></span></div>${entrance?`<div class="duel-arrival" aria-hidden="true"><small>${round===3?'最後の来訪者':'来訪者'}</small><strong>${enemy.name}</strong></div>`:''}${showResult&&page===0?'<div class="duel-result" aria-label="撃退成功">撃退！<span>あと'+(3-round)+'人</span></div>':''}</div>`;
  const hud=ending||intro?'':`<div class="duel-hud"><div class="duel-opponent"><span class="duel-round">${round===3?'最終戦':`${round+1}人目`}<small> / 4人</small></span><strong>${enemy.name}</strong><div class="duel-progress" aria-label="${cleared}人撃退済">${DUEL_ROUNDS.map((r,i)=>`<i class="${i<cleared?'done':i===round?'current':''}" aria-hidden="true"></i>`).join('')}</div></div><div class="duel-affection ${duelHeartMood(hearts)}">${hearts>10?'<span class="duel-limit-badge">限界突破</span>':''}<span class="duel-heart-label">ルナの感情メーター <b>${hearts}<small> / 10</small></b></span><div class="duel-hearts" role="img" aria-label="ルナの感情メーター ${hearts}個、基準10個">${duelHeartSlots(hearts,before,line.duelHeartUpdate)}</div>${line.duelHeartUpdate?`<span class="duel-heart-delta ${delta<0?'down':''}" role="status">${delta>0?'+':''}${delta||'±0'}</span>`:''}</div></div>`;
  const ultimateAura=strike&&line.duelRank===4&&page===0?'<div class="duel-manager-aura" aria-hidden="true"><i></i><i></i><i></i></div>':'';
  const cut=strike&&page===0?`<div class="duel-impact rank-${line.duelRank}${line.duelCatUltimate?' duel-cat-ultimate':''}" aria-hidden="true"><strong>${line.duelCatUltimate?'<span>'+eventEscape(line.duelAttack).replace('・','・</span><span>')+'</span>':eventEscape(line.duelAttack)}</strong>${line.duelCatUltimate?duelPawBurst():''}</div>`:'';
- const stage=eventStageHTML(event,residents,index,page,{hideCharacters:true,cinematic:true});
+ const comicInsert=!ending&&!strike&&enemy.enemy==='gifter'?comicInsertFor('duel:gifter',line,{page}):null;
+ const stage=eventStageHTML(event,residents,index,page,{hideCharacters:true,cinematic:true,comicInsert});
+ const actor=strike&&page===0?DUEL_ATTACK_PORTRAITS[line.speaker]:null;
+ const attackCutIn=actor?'<div class="duel-actor-cut-in duel-'+actor.role+'-cut-in rank-'+line.duelRank+(line.duelCatUltimate?' duel-cutin-paw':'')+'" aria-hidden="true"><div class="duel-cut-in-panel"><img src="'+actor.src+'" alt="" fetchpriority="high"></div></div>':'';
  const resultOutcome=line.duelVictoryResult;
  const resultLabel={yandere:'超完全勝利！',clear:'完全勝利！',domination:'完全勝利？'}[resultOutcome];
  const resultHearts=duelHeartSlots(hearts,hearts,false,true);
  const finalResult=resultLabel&&page===0?`<div class="duel-final-result duel-final-${resultOutcome} ${duelHeartMood(hearts)}" role="img" aria-label="${resultLabel} ルナのハート ${hearts}個 / 10個"><strong class="duel-final-title">${resultLabel}</strong><div class="duel-final-hearts duel-hearts">${resultHearts}</div><span class="duel-final-count">${hearts}<small> / 10</small>${hearts>10?'<em>限界突破</em>':''}</span></div>`:'';
 
- return stage.replace('class="event-stage ',`class="event-stage duel-stage ${strike&&line.duelRank===4?'duel-ultimate-waiting':''} ${ending?'duel-ending-scene':''} ${postBattle?'duel-post-battle':''} ${intro?'duel-intro-scene':''} `).replace(/^(<div[^>]*>)/,'$1'+scene+hud+ultimateAura+cut+startTitle+finalResult);
+ return stage.replace('class="event-stage ',`class="event-stage duel-stage ${actor?'duel-portrait-phase':strike&&line.duelRank===4?'duel-ultimate-waiting':''} ${ending?'duel-ending-scene':''} ${postBattle?'duel-post-battle':''} ${intro?'duel-intro-scene':''} `).replace(/^(<div[^>]*>)/,'$1'+scene+hud+ultimateAura+attackCutIn+cut+startTitle+finalResult);
+}
+
+// The cast should first speak over the scene, not under the opening title.
+export function mountDuelTitleVoice(title,play,{blocked=()=>false}={}){
+ if(!title)return {cancel:()=>{},released:()=>true};
+ let disposed=false,released=false,finished=false,timer;
+ const commit=()=>{
+  if(disposed||released||!title.isConnected)return;
+  if(blocked()){timer=setTimeout(commit,100);return;}
+  title.style.visibility='hidden';
+  title.style.opacity='0';
+  title.style.display='none';
+  released=true;
+  play();
+ };
+ const done=()=>{if(!finished){finished=true;commit();}};
+ const animate=title.getAnimations?.().find(a=>a.animationName==='duel-title-vanish');
+ if(animate)animate.finished.then(done,()=>{});
+ else{
+  const css=getComputedStyle(title);
+  const ms=s=>parseFloat(s)*(s.trim().endsWith('ms')?1:1000)||0;
+  const total=ms(css.animationDuration.split(',')[0])+ms(css.animationDelay.split(',')[0]);
+  timer=setTimeout(done,Math.max(16,total+16));
+ }
+ return {cancel:()=>{disposed=true;clearTimeout(timer);},released:()=>released};
+}
+
+export function mountDuelStrike(portrait,hit,{blocked=()=>false}={}){
+ if(!portrait)return {cancel:()=>{},released:()=>true};
+ const stage=portrait.closest('.duel-portrait-phase');
+ const field=stage?.querySelector('.duel-attack-ready');
+ let timer,disposed=false,released=false;
+ const finish=()=>{
+  if(disposed||released||!portrait.isConnected)return;
+  if(blocked()){timer=setTimeout(finish,80);return;}
+  portrait.hidden=true;
+  field?.classList.add('duel-striking');
+  stage?.classList.remove('duel-portrait-phase');
+  released=true;
+  hit();
+ };
+ const animation=portrait.getAnimations?.().find(a=>a.animationName.startsWith('duel-')&&a.animationName.includes('cutin'));
+ if(animation){
+  animation.finished.then(finish,()=>{
+   // A preference change can replace the active animation before it finishes.
+   if(!disposed)timer=setTimeout(finish,220);
+  });
+ }else{
+  const duration=getComputedStyle(portrait).animationDuration.split(',')[0];
+  const ms=(parseFloat(duration)||0)*(duration.trim().endsWith('ms')?1:1000);
+  timer=setTimeout(finish,ms+24);
+ }
+ return {cancel:()=>{disposed=true;clearTimeout(timer);},released:()=>released};
 }
 
 // Only the brief attack montage advances itself; conversation and choices stay manual.
@@ -144,7 +210,7 @@ export function duelStageHTML(event,residents,index=0,page=0){
 export function duelReadDelay(line){
  return Math.max(1800,Math.min(3200,Array.from(line?.text||'').length*65+650));
 }
-export function mountDuelPlayback(line,{advance,blocked,onDayReveal,onAttack,voiceOutcome=()=>null,schedule=setTimeout,cancel=clearTimeout,now=()=>performance.now()}){
+export function mountDuelPlayback(line,{advance,blocked,onDayReveal,onAttack,strikeStartedAt=()=>null,voiceOutcome=()=>null,schedule=setTimeout,cancel=clearTimeout,now=()=>performance.now()}){
  if(!line)return ()=>{};
  // Reduced motion changes movement, never the time available to read a line.
  // Attack callouts stay on-screen until the voice actually finishes.
@@ -159,6 +225,8 @@ export function mountDuelPlayback(line,{advance,blocked,onDayReveal,onAttack,voi
  const ATTACK_TAIL_MS=450;
  let voiceEndedAt=null,attackStartedAt=null;
  const finishAttack=()=>{
+  const playedAt=strikeStartedAt();
+  if(playedAt!==null)return now()>=playedAt+(line.duelRank===4?1200:780);
   if(line.duelRank!==4)return true;
   if(attackStartedAt===null){attackStartedAt=now();onAttack?.();}
   return now()>=attackStartedAt+1600;

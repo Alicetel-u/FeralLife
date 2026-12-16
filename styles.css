@@ -800,8 +800,7 @@ dialog.act-modal:has(.debt-cinematic){width:100vw;height:100dvh;max-width:100vw;
 .game-ink dialog:has(.persona-help) .modal-footer .primary-button:hover{background:#ee4059}
 @media(max-width:680px){.persona-help-steps{grid-template-columns:1fr;padding:16px 12px;gap:8px}.persona-help-hero{padding:16px 18px 22px}.persona-help-hero>p{font-size:11px}.persona-help-step{padding:13px;gap:14px}.persona-help-step>b{font-size:45px}.persona-help-step p,.persona-help-note p{font-size:11px}.persona-help-note{margin:0 12px 15px;display:block;padding:12px}.persona-help-note strong{display:block;margin-bottom:5px}.game-ink dialog:has(.persona-help) .modal-header{padding:12px 16px}}
 
-/* Mobile-only trouble layout: dedicate a compact top band to the alert,
-   and start character art underneath it instead of letting both overlap. */
+/* Place the trouble notice independently from the character art. */
 @media(max-width:700px){
   .game-ink .conversation-modal .trouble-card:not(.slam){
     top:12px;left:3%;right:3%;width:94%;max-width:none;
@@ -818,17 +817,9 @@ dialog.act-modal:has(.debt-cinematic){width:100vw;height:100dvh;max-width:100vw;
     font-size:clamp(12px,3.2vw,16px);line-height:1.3;
     background:#17121df5;border-right:3px solid #df304c;
   }
-  .game-ink .conversation-modal:has(.trouble-card:not(.slam)) .stage-character.expression-art{
-    top:100px;height:calc(66% - 80px);
-  }
-  .game-ink .conversation-modal:has(.trouble-card:not(.slam)) .stage-character.fullbody-art{
-    bottom:6%;height:calc(83% - 80px);
-  }
 }
 @media(max-width:700px) and (max-height:500px){
   .game-ink .conversation-modal .trouble-card:not(.slam){top:6px}
-  .game-ink .conversation-modal:has(.trouble-card:not(.slam)) .stage-character.expression-art{top:68px;height:calc(66% - 55px)}
-  .game-ink .conversation-modal:has(.trouble-card:not(.slam)) .stage-character.fullbody-art{height:calc(83% - 55px)}
 }
 
 /* Portrait observation mode: a closer room view, clean thumb controls,
@@ -1668,7 +1659,7 @@ body.conversation-active .scene-caption.story-observation{visibility:hidden}
 .conversation-modal.choice-mode:has(.duel-stage){--duel-dock:clamp(240px,37dvh,330px)}
 .conversation-modal:has(.duel-stage) .trouble-card,.duel-stage .stage-page{display:none}
 .duel-stage{container-type:size}
-.duel-field{position:absolute;inset:100px 0 var(--duel-dock);overflow:hidden;container-type:size;z-index:-1;background:#342736 url('assets/apartments.png') center bottom / cover no-repeat;border-block:1px solid #a47b6944}
+.duel-field{position:absolute;inset:100px 0 var(--duel-dock);overflow:hidden;container-type:size;z-index:-1;background:linear-gradient(0deg,#2a203400 62%,#2d1d4870 100%),#74557a url('assets/comic-inserts/duel-dusk-sky.webp') center top / auto 66% no-repeat;border-block:1px solid #a47b6944}
 .duel-set{position:absolute;bottom:0;left:50%;width:max(100%,177.78cqh);aspect-ratio:16/9;transform:translateX(-50%)}
 .duel-building{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
 .duel-field::after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(#1b11212b,transparent 20% 85%,#1b11215c)}
@@ -2395,16 +2386,11 @@ body.conversation-active .scene-caption.story-observation{visibility:hidden}
 .act3-map[data-dialogue=true] .map-location-label{display:none}
 .act3-map[data-dialogue=true] .map-world{opacity:.5}
 .act3-map[data-dialogue=true] .map-zombies{z-index:7;opacity:1}
-@media(max-width:600px){.map-dialogue .stage-character{bottom:210px!important;top:auto!important;height:55dvh!important;max-height:500px}.map-dialogue .stage-character img{object-position:center bottom}}
-
-@media(max-width:600px){.game-ink .conversation-modal .map-dialogue .stage-character{left:5%!important;right:5%!important;width:90%!important;transform:none!important;max-width:none!important}}
-
 /* Chapter scenes share the ordinary message window and advance-button styling. */
 .chapter-dialogue-controls{position:absolute;inset:0;z-index:12;pointer-events:none}
 .chapter-dialogue-controls button,.chapter-dialogue-controls input,.chapter-dialogue-controls details,.chapter-dialogue-controls .event-menu{pointer-events:auto}
 .act3-film[data-cut="white"] .chapter-dialogue-controls{visibility:hidden}
 .chapter-dialogue-controls .conversation-log{z-index:15}
-@media(max-height:500px) and (orientation:landscape){.map-dialogue .stage-character{top:0!important;bottom:110px!important;height:auto!important}}
 
 
 /* Act III: only existing zombie art is placed in the longer store-to-bridge leg.
@@ -2607,14 +2593,21 @@ body.conversation-active .scene-caption.story-observation{visibility:hidden}
   .opening-room101 .room101-place{top:8%;right:12%}
 }
 
-/* Per-line small panels. With no assigned art, there is no new element or space. */
+/* Per-line cutaways. With no assigned art, there is no new element or space. */
 .story-comic-insert{
   position:absolute;visibility:hidden;display:block;box-sizing:border-box;margin:0;
-  padding:4px;overflow:hidden;z-index:2;pointer-events:none;
+  padding:4px;overflow:hidden;z-index:3;pointer-events:none;
   border:3px solid #171219;background:#f6ecdb;
   outline:1px solid #f6ecdb;box-shadow:4px 5px 0 #151119dd;
 }
-.story-comic-insert[data-comic-fit]{visibility:visible}
+.story-comic-insert[data-comic-fit]{visibility:visible;pointer-events:auto}
+.story-comic-insert[data-comic-feature]{
+  z-index:3;padding:0;border:3px solid #f6ecdb;outline:2px solid #171219;
+  box-shadow:0 12px 36px #100b14ba,5px 6px 0 #171219;
+}
+.event-stage:has(.story-comic-insert[data-comic-feature]) .stage-character{
+  opacity:.4;
+}
 .story-comic-insert img{display:block;width:100%;height:100%;object-fit:contain;background:#18141c}
 .story-comic-insert::after{
   content:'';position:absolute;inset:0 auto auto 0;width:24px;height:13px;
@@ -2648,4 +2641,182 @@ body.conversation-active .scene-caption.story-observation{visibility:hidden}
 @media (prefers-reduced-motion:reduce){
   .rewind-screen[data-clock-style="quiet"] .rewind-clock{transition:opacity .2s ease-out}
   .rewind-screen[data-clock-style="quiet"] .rewind-white-fade{transition:opacity .18s ease-out}
+}
+
+/* The first fire return changes the chapter's promise, not its checkpoint. */
+.game-ink .act-title-protect .act-tagline { letter-spacing:.015em; }
+.game-ink .act-title-protect .act-title-copy h2 {
+  transform-origin:top left;
+  animation:protect-moku-reveal 280ms cubic-bezier(.2,0,0,1) both;
+}
+@keyframes protect-moku-reveal {
+  from { opacity:0; transform:translateY(8px); }
+  to { opacity:1; transform:translateY(0); }
+}
+@media(prefers-reduced-motion:reduce) {
+  .game-ink .act-title-protect .act-title-copy h2 { animation:none; }
+}
+
+/* One cut-in, animated as a group. It never changes the figure layout. */
+.game-ink .conversation-modal .trouble-card.slam {
+  z-index:9; isolation:isolate; top:clamp(62px,10dvh,108px); width:min(90%,760px);
+  padding:.45em 3% .22em; pointer-events:none;
+  filter:drop-shadow(7px 9px 0 #0d0c10bf);
+}
+.trouble-card.slam .trouble-slash,.trouble-card.slam .trouble-slash::before,.trouble-card.slam .trouble-slash::after {
+  position:absolute; content:""; pointer-events:none;
+}
+.trouble-card.slam .trouble-slash {
+  z-index:-1; inset:6% -1% 9%;
+  clip-path:polygon(0 27%,98% 0,94% 83%,4% 100%); background:#141419;
+  transform-origin:12% center;
+  animation:trouble-cut-slash 320ms cubic-bezier(.18,.77,.22,1) both;
+}
+.trouble-card.slam .trouble-cut-words {
+  animation:trouble-cut-lettering 300ms 84ms cubic-bezier(.22,.82,.24,1) both;
+}
+.trouble-card.slam::after {
+  content:"";position:absolute;pointer-events:none;z-index:-1;
+  top:6%;left:0;right:1%;height:6px;
+  background:linear-gradient(90deg,transparent,#fd2d57 19%,#fff4eb 86%,transparent);
+  clip-path:polygon(0 100%,100% 0,92% 69%,19% 100%);
+  animation:trouble-cut-edge 265ms cubic-bezier(.18,.82,.25,1) both;
+}
+.trouble-card.slam .trouble-slash::before {
+  inset:2% 2% 9% 0; background:#eb1744;
+  clip-path:polygon(0 25%,100% 0,93% 82%,4% 98%);
+}
+.trouble-card.slam .trouble-slash::after {
+  inset:50% 1% 7% 43%;
+  background:repeating-linear-gradient(-46deg,transparent 0 7px,#09091145 7px 13px);
+  clip-path:polygon(5% 0,100% 0,96% 60%,0 100%);
+}
+.game-ink .conversation-modal .trouble-card.slam .trouble-headline {
+  justify-content:center; gap:clamp(4px,1.4vw,18px);
+}
+.game-ink .conversation-modal .trouble-card.slam .trouble-bang {
+  margin:0; padding:.17em .06em .2em; background:none; border:0; box-shadow:none;
+  color:#fff8ee; font:1000 clamp(30px,6.6cqw,80px)/1.12 var(--sans);
+  letter-spacing:-.045em; text-shadow:3px 4px #151419;
+  transform:skewX(-8deg) rotate(-5deg); animation:none;
+}
+.game-ink .conversation-modal .trouble-card.slam .trouble-loop {
+  font:900 clamp(11px,2.4cqw,24px)/1 var(--sans);
+  padding:.23em .4em; background:#17151a; color:#fff8ee; border:2px solid #fff8ee;
+  box-shadow:3px 3px #77102c; transform:rotate(7deg); animation:none;
+}
+.game-ink .conversation-modal .trouble-card.slam .trouble-name {
+  display:table; max-width:93%; margin:.1em auto 0; padding:.34em .85em .37em;
+  color:#18141b; background:#fff8ee; border:0; font:900 clamp(16px,2.6cqw,35px)/1.2 var(--sans);
+  clip-path:polygon(2% 0,100% 5%,96% 100%,0 87%);
+  text-shadow:none; transform:rotate(-3deg); animation:none;
+}
+@keyframes trouble-cut-slash {
+  0% {opacity:.78;transform:translate(-24%,8px) scaleX(.07) skewX(-22deg)}
+  54% {opacity:1;transform:translate(1%,0) scaleX(1.035) skewX(-3deg)}
+  100% {opacity:1;transform:none}
+}
+@keyframes trouble-cut-lettering {
+  0% {opacity:0;transform:translate(-16px,7px) skewX(-11deg)}
+  55% {opacity:1;transform:translate(3px,-1px) skewX(-2deg)}
+  100% {opacity:1;transform:none}
+}
+@keyframes trouble-cut-edge {
+  0% {opacity:0;transform:translateX(-70%) rotate(-6deg)}
+  32% {opacity:.72}
+  100% {opacity:0;transform:translateX(35%) rotate(-6deg)}
+}
+@media(max-height:500px) and (orientation:landscape) {
+  .game-ink .conversation-modal .trouble-card.slam {top:48px;width:min(77%,610px)}
+  .game-ink .conversation-modal .trouble-card.slam .trouble-bang {font-size:clamp(27px,7dvh,41px)}
+}
+@media(prefers-reduced-motion:reduce){
+  .trouble-card.slam .trouble-cut-words,.trouble-card.slam .trouble-slash{animation:none}
+  .trouble-card.slam::after{display:none}
+}
+
+/* Blend only the inner viewport edge of a two-person conversation on phones. */
+@media(max-width:700px){
+  .game-ink .conversation-modal:not(.choice-mode) .event-stage:has(>.stage-character.expression-art.left):has(>.stage-character.expression-art.right) > .stage-character.expression-art.left img {
+    -webkit-mask-image:linear-gradient(90deg,#000 0 calc(100% - 38px),transparent 100%);
+    mask-image:linear-gradient(90deg,#000 0 calc(100% - 38px),transparent 100%);
+  }
+  .game-ink .conversation-modal:not(.choice-mode) .event-stage:has(>.stage-character.expression-art.left):has(>.stage-character.expression-art.right) > .stage-character.expression-art.right img {
+    -webkit-mask-image:linear-gradient(270deg,#000 0 calc(100% - 38px),transparent 100%);
+    mask-image:linear-gradient(270deg,#000 0 calc(100% - 38px),transparent 100%);
+  }
+}
+
+/* The flashback is the old bridge memory in the home sequence, not the live bridge scene. */
+[data-act3-home-story][data-home-cut="memory"] .act3-rig::before{
+  content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:radial-gradient(ellipse at 50% 48%,transparent 29%,#070914b3 100%),
+    url('assets/events/chapter3-cel/home-memory-grain.webp') repeat;
+  background-size:auto,128px 128px;
+}
+@media(max-width:700px) and (orientation:portrait){
+  [data-act3-home-story][data-home-cut="memory"] .act3-rig::before{
+    inset:50% 0 auto;height:min(66.667vw,100%);transform:translateY(-50%);
+  }
+}
+
+/* Keep the chapter handoff visible and leave a return-to-title option. */
+.epilogue-complete-actions{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:12px}
+.epilogue-complete-actions .epilogue-back-title{min-height:44px;padding:8px 12px;border:1px solid #ecd9b47d;border-radius:9px;background:#1d1824cc;color:#f6e5d7;font:inherit;font-weight:700}
+
+/* Reduced motion keeps the title still but must still dismiss it before speech. */
+@media(prefers-reduced-motion:reduce){.conversation-modal .duel-stage .duel-start-title{animation:duel-title-vanish .65s linear both!important}}
+
+/* A single building; feather the image into the extended evening sky, not another roof. */
+.duel-field .duel-building{-webkit-mask-image:linear-gradient(to bottom,transparent 0%,#000 11%);mask-image:linear-gradient(to bottom,transparent 0%,#000 11%)}
+
+/* Attack portrait uses the upper battle area, with the HUD, dialogue, and paw cut-ins unchanged. */
+.duel-actor-cut-in{--portrait-time:.64s;position:absolute;left:5%;right:5%;top:calc(100px + 4%);height:clamp(142px,30dvh,280px);max-width:870px;margin-inline:auto;z-index:6;pointer-events:none;isolation:isolate;animation:duel-cutin-hit var(--portrait-time) cubic-bezier(.19,.76,.24,1) both;filter:drop-shadow(0 9px 8px #0d080fb0)}
+.duel-actor-cut-in.rank-3{--portrait-time:.74s}
+.duel-actor-cut-in.rank-4{--portrait-time:.9s}
+.duel-cut-in-panel{height:100%;position:relative;background:#f7e5cf;clip-path:polygon(2% 13%,99% 0,96% 87%,0 100%);padding:3px 0}
+.duel-cut-in-panel img{display:block;width:100%;height:100%;object-fit:cover;object-position:59% 47%;clip-path:polygon(2% 13%,99% 0,96% 87%,0 100%)}
+@keyframes duel-cutin-hit{0%{opacity:0;transform:translateX(-9%) skewX(-10deg);clip-path:inset(44% 80% 44% 0)}17%{opacity:1;transform:none;clip-path:inset(0)}65%{opacity:1;transform:none;clip-path:inset(0)}100%{opacity:0;transform:translateX(5%);clip-path:inset(16% 0 18% 64%);visibility:hidden}}
+@media(max-width:700px){.duel-actor-cut-in{top:136px;left:1%;right:1%;height:clamp(130px,28dvh,225px)}.duel-cut-in-panel img{object-position:60% 47%}}
+@media(max-height:500px) and (min-width:601px){.duel-actor-cut-in{top:74px;height:clamp(100px,36dvh,180px)}}
+@media(prefers-reduced-motion:reduce){.duel-stage .duel-actor-cut-in{animation:duel-cutin-still .56s steps(1,end) both!important}}
+@keyframes duel-cutin-still{0%{opacity:1}100%{opacity:0;visibility:hidden}}
+
+.duel-moku-cut-in{--portrait-time:.62s;animation-name:duel-moku-cutin-hit}
+.duel-moku-cut-in.duel-cutin-paw{--portrait-time:.78s}
+.duel-moku-cut-in .duel-cut-in-panel{background:#f3e7d1;clip-path:polygon(0 3%,98% 13%,100% 100%,3% 87%)}
+.duel-moku-cut-in .duel-cut-in-panel img{object-position:42% 47%;clip-path:polygon(0 2%,98% 13%,100% 100%,3% 87%)}
+@keyframes duel-moku-cutin-hit{0%{opacity:0;transform:translateX(10%) skewX(8deg);clip-path:inset(45% 0 45% 80%)}15%{opacity:1;transform:none;clip-path:inset(0)}64%{opacity:1;transform:none;clip-path:inset(0)}100%{opacity:0;transform:translateX(-5%);clip-path:inset(18% 60% 17% 0);visibility:hidden}}
+
+/* One cue sheet: portrait, then type + attacker, then the impact and recoil. */
+.duel-actor-cut-in[hidden]{display:none}
+.duel-portrait-phase .duel-impact,.duel-portrait-phase .duel-manager-aura,.duel-portrait-phase .duel-static-electricity,.duel-portrait-phase .duel-set.duel-cat-ultimate::before{display:none}
+.duel-striking.duel-attack-manager:not(.rank-4) .duel-manager{animation:duel-manager-lunge .57s both}
+.duel-striking.duel-attack-moku .duel-moku{animation:duel-moku-dash .62s both}
+.duel-striking.duel-attack-moku .duel-manager{animation:none}
+.duel-striking.duel-attack-ready .duel-enemy{animation-delay:.21s}
+.duel-striking.duel-attack-ready .duel-hit-ring{animation-delay:.19s;box-shadow:0 0 14px #ffab64aa}
+.duel-striking.duel-attack-moku .duel-hit-ring{border-color:#d8e9ff;box-shadow:0 0 16px #86bcffb0}
+@keyframes duel-manager-lunge{
+ 0%{transform:none}16%{transform:translateX(-8%) rotate(-6deg)}
+ 37%{transform:translateX(33%) rotate(8deg)}55%{transform:translateX(27%) rotate(5deg)}
+ 100%{transform:none}
+}
+@keyframes duel-moku-dash{
+ 0%{transform:none}14%{transform:translateX(-9%) rotate(-9deg)}
+ 36%{transform:translate(265%,-22%) rotate(13deg)}
+ 49%{transform:translate(255%,-8%) rotate(8deg)}
+ 100%{transform:none}
+}
+
+/* Chapter III conversation art is cut to the viewport. Feather only its
+   lower edge so the top/face and the existing inner-side mask stay intact. */
+.game-ink .conversation-modal .map-dialogue .event-stage>.stage-character.expression-art {
+  -webkit-mask-image:linear-gradient(to bottom,#000 0 calc(100% - clamp(54px,12dvh,106px)),transparent 100%);
+  mask-image:linear-gradient(to bottom,#000 0 calc(100% - clamp(54px,12dvh,106px)),transparent 100%);
+}
+
+/* The portrait's shadow was clipped at the top of its mobile crop. */
+@media(max-width:700px){
+ .game-ink .conversation-modal .map-dialogue .stage-character.expression-art img{filter:none}
 }

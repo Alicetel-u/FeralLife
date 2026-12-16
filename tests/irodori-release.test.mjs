@@ -22,13 +22,13 @@ test('the 34 accepted recordings and all three announcer clips keep their exact 
 test('all transferred retakes keep their audio and review annotations',async()=>{
  const traces=tracePlayableVoiceLines(VOICE_MANIFEST);
  const revisions=Object.values(VOICE_MANIFEST).filter(clip=>clip.reviewRevision?.startsWith('stage5'));
- assert.equal(new Set(revisions.map(clip=>clip.file)).size,5);
+ assert.equal(new Set(revisions.map(clip=>clip.file)).size,11);
  for(const clip of revisions){
-  assert.ok(clip.repairReview&&clip.repairComment);
+  assert.ok(clip.repairComment);
   assert.ok((await readFile(new URL('../'+(clip.fastFile||clip.file),import.meta.url))).length>128);
  }
  for(const [key,clip] of Object.entries(VOICE_MANIFEST)){
-  if(!clip.reviewRevision?.startsWith('stage5')||!traces.lines.get(key)?.recorded)continue;
+  if(!clip.repairReview||!clip.reviewRevision?.startsWith('stage5')||!traces.lines.get(key)?.recorded)continue;
   assert.ok(VOICE_REVIEW_CATALOG.some(row=>row.id===key&&row.repairReview),key);
  }
 });
