@@ -29,7 +29,8 @@ test('chapter two film keeps its current utterance through a page suspension',()
 });
 test('chapter three travel frames skip dialogue, button and landmark rewrites',()=>{
  const f=region('function startActThreeMap(', 'function developerObservationBeats');
- assert.match(f,/paint\(!f.finished\)/);
+ assert.match(f,/\}else paint\(true\);/);
+ assert.match(f,/presentMapFrame\(actThreeMapFrameAssets\(step,progress,moving\?step-1:null\),\(\)=>paint\(\)\)/);
  assert.ok(f.indexOf('if(motionOnly===true)return;')<f.indexOf('next.innerHTML'));
  assert.match(f,/if\(motionOnly!==true\|\|!width\)/);
 });
