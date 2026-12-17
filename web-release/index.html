@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
   <meta name="theme-color" content="#131118">
-  <meta name="app-version" content="story-quality-62">
+  <meta name="app-version" content="image-flow-3">
   <meta name="build-updated" content="2026-12-16T06:51:10.174Z">
   <title>けもの荘</title>
   <style>
@@ -69,8 +69,22 @@ body:not(.world-art-started) .scene{background-image:none!important}
   document.addEventListener('readystatechange',paint);
 })();
   </script>
-  <script>window.kemonoBoot.loadBundle('src/game-bundle.js?v=story-quality-62',2640364);</script>
-  <link rel="stylesheet" href="styles.css?v=story-quality-62">
+  <script>window.kemonoBoot.loadBundle('src/game-bundle.js?v=image-flow-3',2612818);
+  if(!new URLSearchParams(location.search).get('preview')){
+    const titleArt=window.kemonoBoot.titleArt=new Map();
+    const warm=(src,priority)=>{
+      const image=new Image();image.decoding='async';image.fetchPriority=priority;image.src=src;
+      titleArt.set(src,image);image.decode?.().catch(()=>{});
+    };
+    warm(new URL('./assets/title-fast/moku.webp?v=1',location.href).href,'high');
+    warm(new URL('./assets/title-fast/background.webp?v=1',location.href).href,'high');
+    if(!matchMedia('(max-width:700px)').matches){
+      warm('assets/events/luna-cel/hostess-happy.compact.webp?v=61283340b912','low');
+      warm('assets/events/busts/sister-happy.compact.webp?v=28706cd9331d','low');
+    }
+  }
+</script>
+  <link rel="stylesheet" href="styles.css?v=image-flow-3">
 </head>
 <body class="game-ink">
   <div id="boot-screen" aria-label="ゲームの読み込み">

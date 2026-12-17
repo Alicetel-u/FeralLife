@@ -3222,7 +3222,7 @@ function allyCast(index,elapsed,reduced){
   let pose='chat',action='chat',dy=0,rotate=0,props=[],lockPose=false;
   if(type==='manager'){
    const caller=ACT_TWO_OBSERVATION_BEATS[0].lines[index]?.speaker;
-   pose=index>=31&&p.zone==='street'&&!p.moving?'clean':index===25||index===27?'tired':index===28?'think':caller!=='manager'?'idle':RETORT_LINES.has(index)?'retort':'talk';
+   pose=index>=31&&p.zone==='street'&&!p.moving?'idle':index===25||index===27?'tired':index===28?'think':caller!=='manager'?'idle':RETORT_LINES.has(index)?'retort':'talk';
   }
   if(type==='manager'&&RETORT_LINES.has(index)){dy=-3*pulse;rotate=-.035*pulse;}
   if(type==='cat'){
@@ -4171,11 +4171,9 @@ const CHARACTER_ART = {
       walk_pass_a:catPose('assets/characters/manager/matched-v4/walk_pass_a.webp?v=73364385ce29',[256,492]),
       walk_pass_b:catPose('assets/characters/manager/matched-v4/walk_pass_b.webp?v=dd95e877e419',[256,492]),
       walk_b:catPose('assets/characters/manager/matched-v4/walk_b.webp?v=48ec9558ecfe',[256,492]),
-      angry:catPose('assets/characters/manager/expression-v7/angry.webp?v=454a7325d8d1',[256,492]),
       happy:catPose('assets/characters/manager/matched-v4/happy.webp?v=360dd7c6ff53',[256,492]),
       neutral:catPose('assets/characters/manager/matched-v4/neutral.webp?v=eabb07e5965b',[256,492]),
       sad:catPose('assets/characters/manager/matched-v4/sad.webp?v=01dc085604e2',[256,492]),
-      serious:catPose('assets/characters/manager/expression-v7/serious.webp?v=913bf8981b74',[256,492]),
       shy:catPose('assets/characters/manager/matched-v4/shy.webp?v=648a8b06bbb3',[256,492]),
       surprised:catPose('assets/characters/manager/matched-v4/surprised.webp?v=03d8db26de9c',[256,492]),
       tired:catPose('assets/characters/manager/matched-v4/tired.webp?v=ad727b30b319',[256,492]),
@@ -4267,16 +4265,11 @@ const CHARACTER_ART = {
 };
 
 // 起動時に全画像の完了を待たない。表示に必要な画像から順番に読み込む。
-const imageCache = new Map();
-function loadImage(src) {
-  if (!imageCache.has(src)) imageCache.set(src,new Promise(resolve=>{
-    const image=Object.assign(new Image(),{crossOrigin:"anonymous"});
-    image.onload=()=>resolve(image);
-    image.onerror=()=>{console.warn('Image could not load:',src);resolve(null);};
-    image.src=src;
-  }));
-  return imageCache.get(src);
+const imageCache=new Map();
+function requestWorldImage(src,{cors=false,attempt=0}={}){
+ return new Promise(resolve=>{const image=new Image();if(cors)image.crossOrigin='anonymous';image.decoding='async';image.onload=()=>resolve(image);image.onerror=()=>{if(attempt<2)setTimeout(()=>resolve(requestWorldImage(src,{cors,attempt:attempt+1})),attempt===0?750:2000);else resolve(null);};image.src=src;});
 }
+function loadImage(src){if(!imageCache.has(src))imageCache.set(src,requestWorldImage(src,{cors:true}));return imageCache.get(src);}
 async function assignImage(art,property,src,onReady) {
   if (!src) return;
   const image=await loadImage(src);
@@ -13092,9 +13085,13 @@ function refreshActTwoEpilogue(state){
  const event=state.events.find(item=>item.actScene==='act2-epilogue');
  if(!event||event.epilogueVersion===2)return false;
  const old=event.lines?.[0]?.text===event.detail?event.lines:[{text:event.detail},...(event.lines||[])];
- const cursor=Math.min(act.epilogueCursor||0,old.length-1),line=old[cursor];
+ const saved=resumeConversation(state);
+ const active=saved?.event.id===event.id?saved:null;
+ const oldCursor=active?.cursor??act.epilogueCursor??0;
+ const cursor=Math.max(0,Math.min(Number.isInteger(oldCursor)?oldCursor:0,old.length-1)),line=old[cursor];
  let next=ACT_TWO_EPILOGUE_LINES.findIndex(item=>item.text===line?.text&&item.speaker===line?.speaker);
- if(next<0){
+ const sameLine=next>=0;
+ if(!sameLine){
   const night=old.findIndex(item=>item.text?.startsWith('その夜。'));
   const memory=old.findIndex(item=>item.flashbackEffect==='whiteout');
   const after=memory<0?-1:old.findIndex((item,index)=>index>memory&&item.flashbackEffect!=='whiteout');
@@ -13103,7 +13100,9 @@ function refreshActTwoEpilogue(state){
  }
  event.detail=ACT_TWO_EPILOGUE_LINES[0].text;
  event.lines=ACT_TWO_EPILOGUE_LINES.map(item=>({...item}));event.epilogueVersion=2;
- act.epilogueCursor=Math.max(0,next);return true;
+ act.epilogueCursor=Math.max(0,next);
+ if(active)rememberConversation(state,event,act.epilogueCursor,sameLine?active.page:0);
+ return true;
 }
 
 
@@ -13711,7 +13710,7 @@ function actTwoOpeningFrame(index,seconds,reduced=false){
 function actTwoOpeningHTML(){
  return `<section class="act-screen luna-film directed-luna-film" data-act2-opening data-opening-version="${ACT_TWO_OPENING_REVISION}" aria-label="第二幕オープニング・逃げる女" tabindex="-1">
  <h2 id="modal-title" class="visually-hidden">第二幕・逃げる女</h2>
- <div class="luna-film-frame"><div class="luna-film-rig"><div class="luna-film-camera"><img class="luna-film-image" alt=""><div class="luna-film-phone-ui" aria-label="スマートフォンの通知" hidden><span>メッセージ</span><p>まだ話は<br>終わっていない</p></div></div><div class="luna-film-foreground"><div class="luna-film-contact-shadow"></div><img class="luna-film-person" src="${ACT_TWO_SEATED_ART}" alt="地面に座り込んだルナの後ろ姿"></div></div><div class="luna-film-shade"></div><div class="luna-film-phone-light"></div><div class="luna-film-notice" hidden><small>けもの荘</small><strong>入居者募集</strong><span>お気軽にお問い合わせください</span></div><div class="luna-film-grain"></div><div class="luna-film-black"></div></div>
+ <div class="luna-film-frame"><div class="luna-film-rig"><div class="luna-film-camera"><img class="luna-film-image" alt=""><div class="luna-film-phone-ui" aria-label="スマートフォンの通知" hidden><span>メッセージ</span><p>まだ話は<br>終わっていない</p></div></div><div class="luna-film-foreground"><div class="luna-film-contact-shadow"></div><img class="luna-film-person" alt="地面に座り込んだルナの後ろ姿"></div></div><div class="luna-film-shade"></div><div class="luna-film-phone-light"></div><div class="luna-film-notice" hidden><small>けもの荘</small><strong>入居者募集</strong><span>お気軽にお問い合わせください</span></div><div class="luna-film-grain"></div><div class="luna-film-black"></div></div>
  <p class="luna-film-subtitle" aria-live="polite" aria-atomic="true"></p>
  <div class="luna-film-loading" role="status"><span></span><button type="button" data-film-retry hidden>もう一度読み込む</button></div></section>`;
 }
@@ -13762,6 +13761,41 @@ function createLunaFilmSound(settings,voice){
  };
 }
 
+// Decode the current shot first and warm only the next distinct image set.
+function createCinemaArtWindow(){
+ const cache=new Map();
+ const urls=sources=>[...new Set(sources.filter(Boolean))];
+ function get(src,priority){
+  if(cache.has(src)){
+   const old=cache.get(src);
+   if(priority==='high')old.image.fetchPriority='high';
+   return old.pending;
+  }
+  const image=Object.assign(new Image(),{crossOrigin:'anonymous',decoding:'async',fetchPriority:priority});
+  const entry={image,ready:false,pending:null};
+  entry.pending=new Promise((resolve,reject)=>{
+   let finished=false;
+   const finish=ok=>{if(finished)return;finished=true;clearTimeout(timer);image.onload=null;image.onerror=null;if(ok){entry.ready=true;resolve();}else reject(new Error('Could not load scene image'));};
+   const timer=setTimeout(()=>finish(false),12000);
+   image.onload=()=>{Promise.resolve().then(()=>image.decode?.()).then(()=>finish(true),()=>finish(false));};
+   image.onerror=()=>finish(false);
+   image.src=src;
+  }).catch(err=>{if(cache.get(src)===entry)cache.delete(src);throw err;});
+  cache.set(src,entry);
+  return entry.pending;
+ }
+ return {
+  ready:sources=>urls(sources).every(src=>cache.get(src)?.ready),
+  wait:(sources,priority='high')=>Promise.all(urls(sources).map(src=>get(src,priority))),
+  warm:(current,next)=>{const desired=new Set(urls([...current,...next]));for(const key of cache.keys())if(!desired.has(key))cache.delete(key);void Promise.all(urls(next).map(src=>get(src,'low'))).catch(()=>{});},
+  clear:()=>cache.clear()
+ };
+}
+function nextCinemaArt(current, candidates){
+ const previous=new Set(current);
+ return candidates.find(next=>next.some(src=>src&&!previous.has(src)))||[];
+}
+
 function startActTwoOpening(root,onDone,voice=null,sound=null){
  const section=root.querySelector('[data-act2-opening]');if(!section)return ()=>{};
  const image=section.querySelector('.luna-film-image'),camera=section.querySelector('.luna-film-camera'),foreground=section.querySelector('.luna-film-foreground'),rig=section.querySelector('.luna-film-rig');
@@ -13771,18 +13805,20 @@ function startActTwoOpening(root,onDone,voice=null,sound=null){
  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches,foley=createLunaFilmSound(sound,voice);
  let index=0,elapsed=0,last=null,raf=0,ready=false,destroyed=false,loadVersion=0,activeCue=null;
  let soundsPlayed=new Set();
+ const art=createCinemaArtWindow(), person=foreground.querySelector('.luna-film-person');
+ const shotArt=shot=>shot?[shot.image,...(shot.person?[ACT_TWO_SEATED_ART]:[])]:[];
  const announce=()=>section.dispatchEvent(new CustomEvent('luna-film-phase',{bubbles:true}));
  const paint=()=>{const frame=actTwoOpeningFrame(index,elapsed,reduced);camera.style.transform=frame.transform;foreground.style.transform=frame.foreground;rig.style.transform=frame.rig;rig.style.filter=frame.blur?`blur(${frame.blur}px)`:'none';black.style.opacity=frame.black;light.style.opacity=frame.glow;phoneUI.hidden=!frame.notification;subtitle.textContent=textForPlayer(frame.subtitle);subtitle.classList.toggle('visible',!!frame.subtitle);};
  const show=()=>{
   const shot=ACT_TWO_OPENING_SCENES[index];section.dataset.cut=shot.shot;section.dataset.quiet=String(!!shot.quiet);
   notice.hidden=shot.shot!=='notice';
   if(image.getAttribute('src')!==shot.image)image.src=shot.image;image.alt=({cold:'人気のない深夜の裏道',heel:'濡れた路面を蹴るヒール',chase:'走る視点から見える深夜の路地',glance:'背後を気にするルナの表情',listen:'暗がりで息を潜めるルナ',call:'手の中のスマートフォンに届いたメッセージ',dismiss:'壁にもたれてスマートフォンを見るルナ',collapse:'けもの荘の前で座り込んだルナ',silence:'静まり返った路地とルナの後ろ姿',reveal:'ルナの背後から見上げる夜のけもの荘',look:'けもの荘の灯りを見上げるルナ'}[shot.shot]||'夜のけもの荘');
-  foreground.hidden=!shot.person;activeCue=null;soundsPlayed=new Set();voice?.stop();voice?.prepare(shot.cues.find(c=>!c.silent)||null);
+  foreground.hidden=!shot.person;if(shot.person&&!person.getAttribute('src'))person.src=ACT_TWO_SEATED_ART;activeCue=null;soundsPlayed=new Set();voice?.stop();voice?.prepare(shot.cues.find(c=>!c.silent)||null);
   if(!storyStopped())foley.scene(!!shot.quiet);paint();announce();
  };
- function cleanup(){if(destroyed)return;destroyed=true;loadVersion++;cancelAnimationFrame(raf);voice?.stop();foley.close();section.removeEventListener('click',click);document.removeEventListener('feralplaybackchange',visibility);}
+ function cleanup(){if(destroyed)return;destroyed=true;loadVersion++;art.clear();cancelAnimationFrame(raf);voice?.stop();foley.close();section.removeEventListener('click',click);document.removeEventListener('feralplaybackchange',visibility);}
  const finish=()=>{if(destroyed)return;cleanup();onDone();};
- const next=()=>{if(!ready||destroyed)return;if(index===ACT_TWO_OPENING_SCENES.length-1){finish();return;}index++;elapsed=0;last=null;show();};
+ const next=()=>{if(!ready||destroyed)return;if(index===ACT_TWO_OPENING_SCENES.length-1){finish();return;}index++;elapsed=0;last=null;load();};
  const tick=now=>{
   if(destroyed)return;now=storyNow(now);const delta=last===null?0:Math.min(.1,(now-last)/1000);last=now;
   if(ready&&!storyStopped()){
@@ -13795,9 +13831,12 @@ function startActTwoOpening(root,onDone,voice=null,sound=null){
   if(!destroyed)raf=requestAnimationFrame(tick);
  };
  const load=()=>{
-  const version=++loadVersion;ready=false;loading.hidden=false;loading.querySelector('span').textContent='';loading.querySelector('button').hidden=true;
-  const sources=[...new Set([...ACT_TWO_OPENING_SCENES.map(s=>s.image),ACT_TWO_SEATED_ART])];
-  Promise.all(sources.map(src=>new Promise((resolve,reject)=>{const asset=Object.assign(new Image(),{crossOrigin:"anonymous"});asset.onload=async()=>{try{await asset.decode?.();resolve();}catch(error){reject(error);}};asset.onerror=reject;asset.src=src;}))).then(()=>{if(destroyed||version!==loadVersion)return;ready=true;last=null;loading.hidden=true;show();}).catch(()=>{if(destroyed||version!==loadVersion)return;loading.querySelector('span').textContent='画像の読み込みに失敗しました';loading.querySelector('button').hidden=false;});
+  const version=++loadVersion,current=shotArt(ACT_TWO_OPENING_SCENES[index]);
+  const success=()=>{if(destroyed||version!==loadVersion)return;ready=true;last=null;loading.hidden=true;show();
+   art.warm(current,nextCinemaArt(current,ACT_TWO_OPENING_SCENES.slice(index+1).map(shotArt)));};
+  if(art.ready(current)){success();return;}
+  ready=false;voice?.stop();foley.pause();loading.hidden=false;loading.querySelector('span').textContent='';loading.querySelector('button').hidden=true;
+  art.wait(current).then(success,()=>{if(destroyed||version!==loadVersion)return;loading.querySelector('span').textContent='画像の読み込みに失敗しました';loading.querySelector('button').hidden=false;});
  };
  function click(e){if(!e.target.closest('[data-film-retry]'))return;e.preventDefault();e.stopPropagation();load();}
  function visibility(){last=null;if(storyStopped()){foley.pause();}else if(ready){foley.scene(!!ACT_TWO_OPENING_SCENES[index].quiet);}}
@@ -13936,10 +13975,11 @@ function firstFireCut(lines,index){
  if(reached('その場を離れた'))return 'departure';
  return 'trust';
 }
+function firstFireArtwork(cut){if(cut==='trust')return null;if(cut==='departure')return 'assets/events/fire-cel/first-fire-corridor.webp?v=0219f06dfdd5';if(cut==='rush'||cut==='blocked')return 'assets/events/fire-cel/first-fire-entrance.webp?v=bf4159cc6ed7';if(cut==='smoke')return 'assets/apartments.compact.webp?v=7a52377342ca';return 'assets/events/fire-cel/first-fire-exterior.webp?v=df82e8b6ff62';}
 function firstFireStageHTML(event,residents,index=0,page=0){
  const lines=eventConversation(event),cut=firstFireCut(lines,index),inside=cut==='trust',corridor=['departure','rush','blocked'].includes(cut);
  if(inside)return eventStageHTML(event,residents,index,page);
- const background=inside?'assets/rooms/cat/interior-cel-v1.png?v=3b5b6406f30e':corridor?(cut==='departure'?'assets/events/fire-cel/first-fire-corridor.webp?v=0219f06dfdd5':'assets/events/fire-cel/first-fire-entrance.webp?v=bf4159cc6ed7'):cut==='smoke'?'assets/apartments.compact.webp?v=7a52377342ca':'assets/events/fire-cel/first-fire-exterior.webp?v=df82e8b6ff62';
+ const background=firstFireArtwork(cut);
  const shot=`<div class="first-fire-shot" aria-hidden="true"><img class="first-fire-background" src="${background}" alt=""><div class="first-fire-smoke"></div><div class="first-fire-vignette"></div><div class="first-fire-slash"></div></div><div class="first-fire-bars" aria-hidden="true"></div><span class="first-fire-location" aria-hidden="true">${inside?'101 / 23:00':corridor?'けもの荘 · 一階廊下':'けもの荘 · 屋外'}</span>`;
  // Reuse the exact normal message window, nameplate, colors, pagination and tap target.
  return eventStageHTML(event,residents,index,page,{hideCharacters:!inside})
@@ -14714,7 +14754,7 @@ function managerTarget(state,bubbles=[],reduced=false){
  const speaking=bubbles[0];
  const visitor=outside.find(({r})=>r.type===speaking?.speaker)||outside.find(({r})=>r.room===state.selected);
  if(visitor){const {p}=visitor;return {x:Math.min(930,p.x+110),y:p.y,zone:p.zone,chat:true,direction:-1,pose:speaking?.speaker==='manager'?managerReaction(speaking):'idle'};}
- return {x:650,y:513,zone:'street',chat:false,direction:1,pose:'clean'};
+ return {x:650,y:513,zone:'street',chat:false,direction:1,pose:'idle'};
 }
 // Four phases follow travelled distance, so pauses and frame rate never make
 // the feet step in place or jump to an unrelated global animation phase.
@@ -14903,28 +14943,11 @@ function phoneSearchWalk(state,r,position,t,reduced=false){
   const eased=progress*progress*(3-2*progress),walking=progress<1;
   return {...position,x:273+from[0]+(to[0]-from[0])*eased,y:436+from[1]+(to[1]-from[1])*eased,moving:walking,direction:to[0]>=from[0]?1:-1};
 }
-function managerObservationAngry(line){
-  return line?.speaker==='manager'&&(line.emotion==='angry'||line.voicePerformance==='new-ally-retort'||line.voicePerformance==='four-kings-manager-retort');
-}
 // Keep fractional coordinates through the final high-quality draw. A sine
 // envelope replaces the old one-pixel on/off hop without shifting foot anchors.
 function spriteIdleBob(tick,suppressed=false){
  return suppressed?0:-.92*(1-Math.cos(tick*2))*.5;
 }
-// Draw the outdoor broom behind the existing hand; the indoor cloth poses remain intact.
-function drawCaretakerBroom(ctx,t,reduced,px){
- ctx.save();ctx.scale(px,px);ctx.translate(319-256,366-492);
- ctx.rotate(reduced?-.25:-.32+.15*Math.sin(t*4.2));
- ctx.lineCap='round';ctx.lineJoin='round';
- const stroke=(x,y,xx,yy,w,color)=>{ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(xx,yy);ctx.lineWidth=w;ctx.strokeStyle=color;ctx.stroke();};
- stroke(0,-121,0,100,15,'#2c2020');stroke(-1,-121,-1,101,8,'#b98054');
- ctx.beginPath();ctx.moveTo(-10,85);ctx.quadraticCurveTo(-16,103,-31,123);ctx.quadraticCurveTo(0,130,32,123);ctx.quadraticCurveTo(18,106,10,85);ctx.closePath();
- ctx.fillStyle='#9e7346';ctx.fill();ctx.strokeStyle='#2c2020';ctx.lineWidth=5;ctx.stroke();
- for(const n of [-2,-1,0,1,2])stroke(n*3,94,n*12,121,3,n%2?'#e5bf7e':'#6e4d36');
- stroke(-12,92,12,92,7,'#65422f');stroke(-10,88,10,88,3,'#dcb37a');
- ctx.restore();
-}
-function isCaretakerSweeping({zone,pose,moving=false,angry=false}){return zone==='street'&&!moving&&!angry&&/^clean(?:_[ab])?$/.test(pose||'');}
 function drawSprite(ctx, type, x, y, tick = 0, action = 'idle', scale = 1, direction = 1, opts = {}) {
   const art = CHARACTER_ART[type];
   const moving=opts.pose?.startsWith('walk')||action==='outing';
@@ -14938,9 +14961,8 @@ function drawSprite(ctx, type, x, y, tick = 0, action = 'idle', scale = 1, direc
     }
   }
   if (art?.image) {
-    // The scripted pose still drives gait and gestures. Only the face changes for an angry observation line.
-    const poseName = type==='manager'&&!moving&&opts.observationAngry?'angry':
-      type==='manager'&&!moving&&!opts.poseLocked&&opts.emotionActive&&art.poses?.[emotion]?emotion:opts.pose;
+    // The scripted pose still drives gait and gestures.
+    const poseName = type==='manager'&&!moving&&!opts.poseLocked&&opts.emotionActive&&art.poses?.[emotion]?emotion:opts.pose;
     const pose = poseName && poseName !== 'base' ? art.poses?.[poseName] : null;
     const image = pose?.image || art.image, origin = pose?.image ? pose.origin : art.origin;
     // 基本立ち絵と同じ比率で全ポーズを描く。
@@ -14956,7 +14978,6 @@ function drawSprite(ctx, type, x, y, tick = 0, action = 'idle', scale = 1, direc
     // Smooth the sprite once at the final display resolution; room pixels stay crisp.
     ctx.imageSmoothingEnabled = true;
     ctx.imageSmoothingQuality = 'high';
-    if(opts.sweeping&&type==='manager')drawCaretakerBroom(ctx,tick,opts.reduced,px);
     ctx.drawImage(opts.tint ? tintedImage(image, opts.tint) : image, -ox, -oy, width, height);
     ctx.restore();
     return;
@@ -14984,21 +15005,9 @@ const hdSpecs={
  hostess:{room:102,plate:'assets/rooms/hd2d/luna-night.webp',prop:'assets/rooms/hd2d/heart-mirror.webp',
       x:.819,y:.500,w:.107,h:.212}
 };
-function warmHD2DRoom(room){
- const spec=room===101?hdSpecs.cat:room===102?hdSpecs.hostess:null;
- if(spec)for(const name of ['plate','prop','sofa','table'])roomDepthImage(spec[name]);
-}
+function warmHD2DRoom(room,hour){const spec=room===101?hdSpecs.cat:room===102?hdSpecs.hostess:null;if(!spec)return;const h=hour%24;roomDepthImage(spec.nightPlate&&(h>=20||h<5)?spec.nightPlate:spec.plate);}
 const hdRemote=new Map();
-function roomDepthImage(src){
- if(!src||typeof Image!=='function')return null;
- if(!hdRemote.has(src)){
-   const image=new Image();image.decoding='async';
-   image.onload=()=>{worldRenderGate.state=null;};
-   image.onerror=()=>{worldRenderGate.state=null;};
-   hdRemote.set(src,image);image.src=src;
- }
- const image=hdRemote.get(src);return image.complete&&image.naturalWidth?image:null;
-}
+function roomDepthImage(src){if(!src||typeof Image!=='function')return null;if(!hdRemote.has(src)){const entry={image:null,failed:false};hdRemote.set(src,entry);requestWorldImage(src).then(image=>{entry.image=image;entry.failed=!image;worldRenderGate.state=null;});}return hdRemote.get(src).image;}
 const hdClamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
 const hdEase=x=>{x=hdClamp(x);return x*x*(3-2*x);};
 function roomDepthSpec(type,room){
@@ -15251,7 +15260,6 @@ class WorldRenderer {
   draw(state, timestamp, paused, bubbles = []) {
     const ctx = this.ctx;
     this.bubbles = bubbles;
-    this.managerObservationAngry=bubbles.some(managerObservationAngry);
     this.observationAnchors={};
     const speechKey = bubbles.map(b => `${b.speaker}:${b.text}`).join('|');
     if (speechKey !== this.speechKey) { this.speechKey = speechKey; this.speechStarted = timestamp; }
@@ -15285,8 +15293,9 @@ class WorldRenderer {
     if(spec){
        this.storyHD2DTarget=hdRoom;primeStoryRoomSprites(residentHD.type);
        const n=!!(spec.nightPlate&&(h>=20||h<5));
-       const src=spec.plate, dayPlate=roomDepthImage(src), nightPlate=n?roomDepthImage(spec.nightPlate):null;
-       const plate=nightPlate||dayPlate,prop=roomDepthImage(spec.prop);
+       const preferred=n?spec.nightPlate:spec.plate;
+       const requested=roomDepthImage(preferred),nightPlate=n?requested:null;
+       const plate=requested||(n&&hdRemote.get(preferred)?.failed?roomDepthImage(spec.plate):null);
        // Only the approved diorama plate controls readiness; optional furniture cannot send the room back to the legacy art.
        if(plate){
         const p=this.interiorResidentPosition(state,residentHD,t),base=exteriorRoomBounds(spec.room);
@@ -15302,7 +15311,7 @@ class WorldRenderer {
           // Keep this separate from reaction and character timing in the authored scene.
           beat={...beat,t:beat.t??0,lit:true,gleam:this.reducedMotion?0:Math.max(beat.gleam,pulse*.55)};
         }
-        this.storyDepth={spec,plate,prop,beat,active,ashtrayPulse:tap?.kind==='ashtray'?pulse:0,night:!!nightPlate,hour:h,art:nightPlate?spec.nightPlate:src,
+        this.storyDepth={spec,plate,prop:roomDepthImage(spec.prop),beat,active,ashtrayPulse:tap?.kind==='ashtray'?pulse:0,night:!!nightPlate,hour:h,art:nightPlate?spec.nightPlate:spec.plate,
           table:roomDepthImage(spec.table),sofa:roomDepthImage(spec.sofa),
           shift:roomParallax(Number.isFinite(p.x)?(p.x-base.x)/base.w:.5,this.reducedMotion,beat,residentHD.type),reduced:this.reducedMotion};
        }
@@ -15373,8 +15382,7 @@ class WorldRenderer {
         if(p.visible===false||p.zone==='away'||p.zone==='room')continue;
         if(CHARACTER_ART.manager?.image){
           rect(ctx,p.x-13,p.y+1,26,3,'#17211b66');
-          const sweeping=isCaretakerSweeping({zone:p.zone,pose:caretakerPose,moving:this.managerMoving,angry:this.managerObservationAngry});
-          drawSprite(ctx,'manager',p.x,p.y+(p.dy||0),t,this.managerMoving?'outing':'idle',OBSERVATION_CHARACTER_SIZE.exterior/44,this.managerMoving?p.direction:(this.managerTarget?.direction||1),{pose:sweeping?'happy':caretakerPose,rotate:p.rotate||0,...this.miniReaction('manager',t),sweeping,reduced:this.reducedMotion,poseLocked:sweeping||!!this.directedManager,observationAngry:this.managerObservationAngry});
+          drawSprite(ctx,'manager',p.x,p.y+(p.dy||0),t,this.managerMoving?'outing':'idle',OBSERVATION_CHARACTER_SIZE.exterior/44,this.managerMoving?p.direction:(this.managerTarget?.direction||1),{pose:caretakerPose,rotate:p.rotate||0,...this.miniReaction('manager',t),reduced:this.reducedMotion,poseLocked:!!this.directedManager});
           anchor('manager',p.x,p.y+(p.dy||0),p.rotate||0,1,p.direction);
           ctx.save();ctx.beginPath();ctx.rect(p.x-70,p.y-115,140,120);ctx.clip();
           drawExteriorForeground(ctx,SCENE_ART.image,p,darkness);ctx.restore();
@@ -15497,7 +15505,7 @@ class WorldRenderer {
     this.recordObservationAnchor('manager',x,y+(p.dy||0)*u,height,p.rotate,1,false,p.direction);
     const ctx=this.ctx;ctx.save();ctx.beginPath();ctx.rect(b.x,b.y,b.w,b.h+27);ctx.clip();
     rect(ctx,x-height*.18,y+3,height*.36,5,'#23302255');
-    drawSprite(ctx,'manager',x,y+(p.dy||0)*u,t,p.moving?'outing':'idle',height/44,p.direction,{pose,rotate:p.rotate||0,...this.miniReaction('manager',t),poseLocked:true,observationAngry:this.managerObservationAngry});ctx.restore();
+    drawSprite(ctx,'manager',x,y+(p.dy||0)*u,t,p.moving?'outing':'idle',height/44,p.direction,{pose,rotate:p.rotate||0,...this.miniReaction('manager',t),poseLocked:true});ctx.restore();
   }
   drawRoom(room,r,t,darkness) {
     const ctx = this.ctx, b = exteriorRoomBounds(room), {x,y,w,h} = b;
@@ -15508,7 +15516,7 @@ class WorldRenderer {
       rect(ctx,x,y,w,h,'#211922');
       const missing=hdRemote.get(roomDepthSpec(type,room)?.plate);
       ctx.fillStyle='#fff0df';ctx.textAlign='center';ctx.font='5px sans-serif';
-      ctx.fillText(textForPlayer(missing?.complete&&!missing.naturalWidth?'部屋を読み込めませんでした':'読み込み中…'),x+w/2,y+h/2);ctx.textAlign='left';
+      ctx.fillText(textForPlayer(missing?.failed?'部屋を読み込めませんでした':'読み込み中…'),x+w/2,y+h/2);ctx.textAlign='left';
       return;
     }
     if (hasStoryDepth||ROOM_ART[type]?.image) {
@@ -16181,14 +16189,8 @@ function eventDialogueName(line,{speakerNames=null,offCameraLabel=false}={}){
  if(line.speaker==='manager'&&offCameraLabel)return '大家（画面外）';
  return speakerNames?.[line.speaker]||eventSpeakerName(line.speaker);
 }
-function eventStageHTML(event,residents,index=0,page=0,{hideCharacters=false,cinematic=false,comicInsert=null,strictCast=false,speakerNames=null,offCameraLabel=false}={}) {
-  const lines=eventConversation(event),cursor=Math.max(0,Math.min(index,lines.length-1)),line=lines[cursor];
-  const pages=messagePages(line.text),pageIndex=Math.max(0,Math.min(page,pages.length-1)),pageText=globalThis.KemonoLanguage?.page(line.text,pages,pageIndex)??pages[pageIndex];
-  if(!cinematic&&line.flashbackEffect==='whiteout'){
-    const name=line.memoryVoice?'大家（過去の声）':line.innerVoice?'大家（心の声）':eventSpeakerName(line.speaker);
-    return `<div class="event-stage memory-whiteout"><div class="memory-text" style="${speakerColorStyle(line)}" aria-live="polite" aria-atomic="true"><span class="visually-hidden">${eventEscape(name)}：</span><p>${eventEscape(pageText)}</p></div>${line.hideMemoryPrompt?'':'<span class="memory-prompt" aria-hidden="true">CLICK / ENTER</span>'}</div>`;
-  }
-  const cast=Array.isArray(event.cast)?event.cast.filter(type=>CHARACTERS[type]):eventParticipants(event,residents);
+function eventPortraitPlan(event,residents,lines,cursor,strictCast=false){
+  const line=lines[cursor],cast=Array.isArray(event.cast)?event.cast.filter(type=>CHARACTERS[type]):eventParticipants(event,residents);
   // The unseen man has no portrait. Moku stays once she has actually joined the scene.
   const manFocus=line.speaker==='narrator'&&/^(?:男[「はがの]|翌朝。スーツ姿の男)/.test(line.text);
   const catEntrance=lines.findIndex(l=>l.speaker==='cat'||/モクが(?:現れる|男の前に歩み出た|廊下から顔を出す)/.test(l.text));
@@ -16196,8 +16198,9 @@ function eventStageHTML(event,residents,index=0,page=0,{hideCharacters=false,cin
   const lunaOnly=cast.includes('hostess')&&!catArrived&&(manFocus||['act2-prologue','bag','act2-rewind'].includes(event.actScene));
   const participants=[...new Set(cast)].filter(type=>eventPortraitVisible(type,line)&&!(lunaOnly&&type!=='hostess')&&!(Number.isInteger(event.revealCharacterAt)&&cursor<event.revealCharacterAt&&type==='cat'));
   const {left,right}=eventPortraitSlots(participants,lines,cursor,{strictCast:strictCast||lunaOnly||Number.isInteger(event.revealCharacterAt),initialRight:event.initialPortraitRight});
-  const character=(type,side)=> {
-    if(!eventPortraitVisible(type,line,{hideCharacters}))return '';
+  return {participants,left,right};
+}
+function eventPortraitSource(type,event,lines,cursor){
     const previous=lines.slice(0,cursor+1).reverse().find(item=>item.speaker===type);
     const resolvedEmotion=eventEmotion(previous,event);
     const reaction=type==='hostess'&&event.actScene==='act2-rewind'
@@ -16209,8 +16212,20 @@ function eventStageHTML(event,residents,index=0,page=0,{hideCharacters=false,cin
     // images; their different internal framing made her shrink between lines.
     // Use the same portrait framing for all of her conversation emotions.
     const lunaPortrait=type==='hostess';
-    const src=lunaPortrait&&emotion==='neutral'?LUNA_DIALOGUE_NEUTRAL_ART:expression||EVENT_ART[type]||CHARACTER_ART[type]?.src,active=line.speaker===type;
-    const bustLayout=lunaPortrait||!!expression;
+    const src=lunaPortrait&&emotion==='neutral'?LUNA_DIALOGUE_NEUTRAL_ART:expression||EVENT_ART[type]||CHARACTER_ART[type]?.src;
+    return {src,emotion,bustLayout:lunaPortrait||!!expression};
+}
+function eventStageHTML(event,residents,index=0,page=0,{hideCharacters=false,cinematic=false,comicInsert=null,strictCast=false,speakerNames=null,offCameraLabel=false}={}) {
+  const lines=eventConversation(event),cursor=Math.max(0,Math.min(index,lines.length-1)),line=lines[cursor];
+  const pages=messagePages(line.text),pageIndex=Math.max(0,Math.min(page,pages.length-1)),pageText=globalThis.KemonoLanguage?.page(line.text,pages,pageIndex)??pages[pageIndex];
+  if(!cinematic&&line.flashbackEffect==='whiteout'){
+    const name=line.memoryVoice?'大家（過去の声）':line.innerVoice?'大家（心の声）':eventSpeakerName(line.speaker);
+    return `<div class="event-stage memory-whiteout"><div class="memory-text" style="${speakerColorStyle(line)}" aria-live="polite" aria-atomic="true"><span class="visually-hidden">${eventEscape(name)}：</span><p>${eventEscape(pageText)}</p></div>${line.hideMemoryPrompt?'':'<span class="memory-prompt" aria-hidden="true">CLICK / ENTER</span>'}</div>`;
+  }
+  const {participants,left,right}=eventPortraitPlan(event,residents,lines,cursor,strictCast);
+  const character=(type,side)=> {
+    if(!eventPortraitVisible(type,line,{hideCharacters}))return '';
+    const {src,emotion,bustLayout}=eventPortraitSource(type,event,lines,cursor),active=line.speaker===type;
     return `<figure class="stage-character ${side} ${active?'speaking':''} ${bustLayout?'expression-art':'fullbody-art'}" data-emotion="${emotion}" data-character="${eventEscape(type||'narrator')}">${src?`<img src="${src}" alt="${eventEscape(eventSpeakerName(type))}のバストアップ（${EVENT_EMOTION_NAMES[emotion]}）">`:''}<figcaption>${eventEscape(eventSpeakerName(type||'narrator'))}</figcaption></figure>`;
   };
   const room101=event.actScene==='prologue'&&participants.includes('cat');
@@ -16219,6 +16234,27 @@ function eventStageHTML(event,residents,index=0,page=0,{hideCharacters=false,cin
   return `<div class="event-stage ${room101?'opening-room101':''} ${event.rewindChoiceReady&&!event.actChoice&&cursor===lines.length-1&&(!line.protectMokuDecision||event.protectMokuQuoteSeen)?'rewind-choice-ready':''} ${participants.length===1?'solo':''} ${line.flashbackEffect==='whiteout'?'memory-whiteout':''}" data-dialogue-speaker="${eventEscape(line.speaker)}">${room101Art}${character(left,'left')}${character(right,'right')}${pageIndex===0?comicInsertHTML(comicInsert):''}<button type="button" class="mobile-dialogue-tap" data-dialogue-next tabindex="-1" aria-label="中央をタップして次のセリフへ"></button><div style="${speakerColorStyle(line)}" class="stage-bubble ${side} ${line.innerVoice?'inner-voice':''}" aria-live="polite" aria-atomic="true"><div class="window-ornaments" aria-hidden="true"><span class="ornament paw-one">${eventIcon('paw')}</span><span class="ornament paw-two">${eventIcon('paw')}</span><span class="ornament paw-three">${eventIcon('paw')}</span><span class="ornament paw-four">${eventIcon('paw')}</span><span class="ornament cat-bottom">${eventIcon('cat')}</span><span class="ornament heart-outline">♡</span><span class="ornament star-left">${eventIcon('spark')}</span></div><strong class="stage-speaker">${eventNameFrame()}<span class="speaker-paw">${eventIcon('paw')}</span><span class="speaker-name">${eventEscape(eventDialogueName(line,{speakerNames,offCameraLabel}))}</span><span class="speaker-heart">${eventIcon('heart')}</span><span class="speaker-star">${eventIcon('spark')}</span></strong><p>${eventEscape(pageText)}</p></div><span class="stage-page">${cursor+1} / ${lines.length}</span>${pages.length>1?`<span class="message-continuation">${pageIndex+1} / ${pages.length}　${globalThis.KemonoLanguage?.locale==='en'?(pageIndex<pages.length-1?'Continue →':'Next →'):(pageIndex<pages.length-1?'クリックで続き →':'次へ →')}</span>`:''}</div>`;
 }
 
+const upcomingStoryImages=new Map();
+function warmUpcomingStoryImage(src){if(typeof Image!=='function'||typeof src!=='string'||!src.startsWith('assets/')||upcomingStoryImages.has(src))return;const image=new Image();image.decoding='async';image.fetchPriority='low';upcomingStoryImages.set(src,image);if(upcomingStoryImages.size>8)upcomingStoryImages.delete(upcomingStoryImages.keys().next().value);image.onerror=()=>{if(upcomingStoryImages.get(src)===image)upcomingStoryImages.delete(src);};image.src=src;}
+function warmUpcomingConversationArt(event,residents,lines,cursor,{firstFire=false,firstStalker=false,epilogue=false,hideCharacters=false}={}){
+ const next=lines[cursor+1];if(!next)return;
+ const duel=event.duel;
+ if(!duel&&!firstStalker&&!epilogue){
+  const currentFire=firstFire?firstFireArtwork(firstFireCut(lines,cursor)):null;
+  const nextFire=firstFire?firstFireArtwork(firstFireCut(lines,cursor+1)):null;
+  if(nextFire&&nextFire!==currentFire)warmUpcomingStoryImage(nextFire);
+  if(!hideCharacters&&!next.flashbackEffect&&!nextFire){
+   const current=eventPortraitPlan(event,residents,lines,cursor),upcoming=eventPortraitPlan(event,residents,lines,cursor+1);
+   for(const side of ['left','right']){
+    const type=upcoming[side];if(!type||!eventPortraitVisible(type,next))continue;
+    const src=eventPortraitSource(type,event,lines,cursor+1).src;
+    if(type===current[side]&&src===eventPortraitSource(type,event,lines,cursor).src)continue;
+    warmUpcomingStoryImage(src);
+   }
+  }
+ }
+ warmUpcomingStoryImage(comicInsertFor(duel?'duel:gifter':event.actScene||event.caseId,next)?.src);
+}
 function troubleCardHTML(call, slam=false, attempt=1) {
   if(!slam)return '';
   const loop=Number.isInteger(attempt)&&attempt>1?`<span class="trouble-loop" aria-label="${attempt}周目">${attempt}周目</span>`:'';
@@ -16386,6 +16422,7 @@ function prepareDuelAttackArtwork(){
   warmDuelImage('assets/characters/hostess/observation-v4/stand.png?v=7c1b6c3fb28d');
  }
  if(duelPortraitWarmup||typeof Image!=='function')return;
+ if(globalThis.KemonoLanguage?.locale!=='en')for(const v of ['high','medium','moku','ultimate'])warmUpcomingStoryImage('assets/comic-inserts/duel-callout-'+v+'.svg?v=30');
  duelPortraitWarmup=Object.values(DUEL_ATTACK_PORTRAITS).map(item=>{const image=Object.assign(new Image(),{crossOrigin:"anonymous"});image.decoding='async';image.fetchPriority='low';image.src=item.src;return image;});
 }
 function duelPawBurst(){
@@ -16759,9 +16796,15 @@ function startMorningBlackout(root,done){
 
 
 const EPILOGUE_ART={morning:'assets/events/epilogue-cel/morning-v1.webp?v=8ba88aec6add',night:'assets/events/epilogue-cel/night-v1.webp?v=644b1a4c9c03',room:'assets/events/epilogue-cel/room-night-v1.webp?v=5d4fc15a9e1b',ledger:'assets/events/epilogue-cel/ledger-v1.webp?v=a311780d00f5',blank:'assets/events/epilogue-cel/ledger-blank-v1.webp?v=e7f757ea63df'};
-let epilogueAssetsReady;
-function prepareEpilogueAssets(){
- return epilogueAssetsReady||=Promise.all(Object.values(EPILOGUE_ART).map(src=>{const image=Object.assign(new Image(),{crossOrigin:"anonymous"});image.src=src;return image.decode();})).catch(error=>{epilogueAssetsReady=null;throw error;});
+const epilogueArtWindow=createCinemaArtWindow();
+function epilogueImage({scene,shot}){
+ return scene==='memory'?(shot==='blank'?EPILOGUE_ART.blank:EPILOGUE_ART.ledger):shot==='outside'?EPILOGUE_ART.night:['vanity','close'].includes(shot)?EPILOGUE_ART.room:EPILOGUE_ART.morning;
+}
+function prepareEpilogueAssets(src){return epilogueArtWindow.wait([src]);}
+function warmEpilogueArt(event,index){
+ const lines=eventConversation(event),current=[epilogueImage(actTwoEpilogueDirection(event,index))],next=[];
+ for(let i=index+1;i<lines.length;i++){const dir=actTwoEpilogueDirection(event,i);if(!dir)continue;const src=epilogueImage(dir);if(src!==current[0]){next.push(src);break;}}
+ epilogueArtWindow.warm(current,next);
 }
 function actTwoEpilogueDirection(event,index=0){
  if(event?.actScene!=='act2-epilogue')return null;
@@ -16783,7 +16826,7 @@ function actTwoEpilogueStageHTML(event,residents,index=0,page=0,{comicInsert=nul
  const direction=actTwoEpilogueDirection(event,index);if(!direction)return eventStageHTML(event,residents,index,page);
  const {scene,shot,cast,silent,cue}=direction;
  const memory=scene==='memory';
- const source=memory?(shot==='blank'?EPILOGUE_ART.blank:EPILOGUE_ART.ledger):shot==='outside'?EPILOGUE_ART.night:['vanity','close'].includes(shot)?EPILOGUE_ART.room:EPILOGUE_ART.morning;
+ const source=epilogueImage(direction);
  const background=`<div class="epilogue-backdrop" aria-hidden="true"><img src="${source}" alt=""></div>`;
  const flames=shot==='burn'?'<div class="epilogue-fire" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>':'';
  const lamps=shot==='outside'&&direction.line.epilogueTransition==='night'&&page===0?'<div class="epilogue-lamps" aria-hidden="true"><i></i><i></i><i></i><i></i></div>':'';
@@ -52227,7 +52270,8 @@ function startActThree(root,onDone,{settings,shared,voice,silent=false,onShot=()
  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches,sfx=createActThreeSound(settings,shared);
  const flash=section.querySelector('.act3-flash'),white=section.querySelector('.act3-white');
  const allCues=ACT_THREE_SHOTS.flatMap(s=>s.cues);
- const filmControlsGate=createVisualRefreshGate(Infinity);
+ const filmControlsGate=createVisualRefreshGate(Infinity),art=createCinemaArtWindow();
+ const shotArt=shot=>shot?.image?[shot.image]:[];
  let index=Math.max(0,Math.min(ACT_THREE_SHOTS.length-1,initialShot|0)),elapsed=0,last=null,raf=0,dead=false,paused=false,uiBlocked=false,ready=false,version=0,shown=undefined,played=new Set();
  const paint=()=>{const f=actThreeFrame(index,elapsed,reduced);img.style.transform=f.transform;rig.style.transform=f.rig;flash.style.opacity=paused?0:f.flash;white.style.opacity=f.white;
   if(shown!==f.cue){shown=f.cue;if(f.cue)voice?.play(f.cue,'act3:'+index+':'+f.cue.at);else voice?.stop();dialogue.innerHTML=f.cue?htmlForPlayer(eventStageHTML({detail:f.cue.text,lines:[f.cue],cast:[]},[],0,0,{hideCharacters:true,cinematic:true})):'';
@@ -52237,20 +52281,25 @@ function startActThree(root,onDone,{settings,shared,voice,silent=false,onShot=()
   if(filmControlsGate.shouldPaint(controlsKey,elapsed))controls.refresh();
  };
  const show=()=>{sfx.stop();voice?.stop();const shot=ACT_THREE_SHOTS[index];section.dataset.cut=shot.id;img.hidden=!shot.image;if(shot.image){img.src=shot.image;img.alt=({news:'世界各地の混乱を伝える緊急ニュース',defend:'モクとルナを守り迎撃する大家',empty:'弾切れで銃を構える大家',throw:'手榴弾を投げる大家',blast:'廊下を満たす爆炎',horde:'爆煙から迫るゾンビの群れ',escape:'二人を逃がそうとする大家',knife:'ナイフを抜く大家',charge:'群れへ単身で突撃する大家'})[shot.id];}shown=undefined;played=new Set();if(shot.id==='white')sfx.stop();paint();onShot(index);};
- function cleanup(){if(dead)return;dead=true;controls.stop();version++;cancelAnimationFrame(raf);sfx.close();voice?.stop();voice?.setSuspended(false);section.removeEventListener('click',click);section.removeEventListener('keydown',key);document.removeEventListener('feralplaybackchange',visibility);}
+ function cleanup(){if(dead)return;dead=true;controls.stop();version++;art.clear();cancelAnimationFrame(raf);sfx.close();voice?.stop();voice?.setSuspended(false);section.removeEventListener('click',click);section.removeEventListener('keydown',key);document.removeEventListener('feralplaybackchange',visibility);}
  const finish=()=>{if(dead)return;cleanup();onDone();};
- const next=()=>{if(!ready||dead)return;if(index===ACT_THREE_SHOTS.length-1){finish();return;}index++;elapsed=0;last=null;show();};
+ const next=()=>{if(!ready||dead)return;if(index===ACT_THREE_SHOTS.length-1){finish();return;}index++;elapsed=0;last=null;load();};
  // Advance one utterance at a time; this control never skips another speaker in a shot.
  const advanceLine=()=>{if(!ready)return;const nextCue=ACT_THREE_SHOTS[index].cues.find(c=>c.at>elapsed+.05);if(nextCue){sfx.stop();voice?.stop();elapsed=nextCue.at;ACT_THREE_SHOTS[index].events.forEach((e,n)=>{if(e.at<elapsed)played.add(n);});paint();}else next();};
  const toggle=()=>{if(!ready)return;paused=!paused;controls.refresh();section.dataset.paused=String(paused);last=null;voice?.setSuspended(paused||uiBlocked);if(paused)sfx.stop();paint();section.dispatchEvent(new Event('act3-film-phase',{bubbles:true}));};
  function click(e){if(controls.click(e))return;const b=e.target.closest('button');if(!b)return;e.preventDefault();e.stopPropagation();voice?.unlock();if(b.hasAttribute('data-act3-skip'))finish();else if(b.hasAttribute('data-act3-pause'))toggle();else if(b.hasAttribute('data-act3-retry'))load();else advanceLine();}
  function key(e){if(e.repeat||e.target.closest('button')||controls.blocked)return;if(['Space','Enter','ArrowRight'].includes(e.code)){e.preventDefault();e.stopPropagation();advanceLine();}}
  function visibility(){last=null;voice?.setSuspended(paused||uiBlocked);if(storyStopped())sfx.stop();}
- function load(){const token=++version;ready=false;loading.hidden=false;loading.querySelector('span').textContent='画像を読み込んでいます…';loading.querySelector('button').hidden=true;
-  Promise.all(ACT_THREE_SHOTS.filter(s=>s.image).map(s=>new Promise((resolve,reject)=>{const asset=Object.assign(new Image(),{crossOrigin:"anonymous"});asset.onload=async()=>{try{await asset.decode?.();resolve();}catch(e){reject(e);}};asset.onerror=reject;asset.src=s.image;}))).then(()=>{if(dead||version!==token)return;ready=true;last=null;loading.hidden=true;show();}).catch(()=>{if(dead||version!==token)return;loading.querySelector('span').textContent=textForPlayer('画像を読み込めませんでした');loading.querySelector('button').hidden=false;});
+ function load(){
+  const token=++version,current=shotArt(ACT_THREE_SHOTS[index]);
+  const success=()=>{if(dead||version!==token)return;ready=true;last=null;loading.hidden=true;show();
+   art.warm(current,nextCinemaArt(current,ACT_THREE_SHOTS.slice(index+1).map(shotArt)));};
+  if(art.ready(current)){success();return;}
+  ready=false;sfx.stop();voice?.stop();loading.hidden=false;loading.querySelector('span').textContent=textForPlayer('画像を読み込んでいます…');loading.querySelector('button').hidden=true;controls.refresh();
+  art.wait(current).then(success,()=>{if(dead||version!==token)return;loading.querySelector('span').textContent=textForPlayer('画像を読み込めませんでした');loading.querySelector('button').hidden=false;});
  }
  function tick(now){if(dead)return;now=storyNow(now);const dt=last===null?0:Math.min(.1,(now-last)/1000);last=now;if(ready&&!paused&&!uiBlocked&&!storyStopped()){const cue=actThreeFrame(index,elapsed,reduced).cue;const step=cue&&voice?.busy?Math.min(dt,Math.max(0,cue.end-elapsed-.001)):dt;elapsed+=step;for(const [n,e]of ACT_THREE_SHOTS[index].events.entries())if(elapsed>=e.at&&!played.has(n)){played.add(n);sfx.play(e.type);}paint();if(elapsed>=ACT_THREE_SHOTS[index].duration)next();}if(!dead)raf=requestAnimationFrame(tick);}
- const controls=createChapterDialogueControls(section,{getState:()=>({active:ready&&ACT_THREE_SHOTS[index].id!=='white',line:actThreeFrame(index,elapsed,reduced).cue,lines:allCues,canBack:index>0||elapsed>1}),onNext:advanceLine,onBack:()=>{sfx.stop();voice?.stop();const cue=ACT_THREE_SHOTS[index].cues.filter(c=>c.at<elapsed-.1).at(-1);if(cue){elapsed=cue.at;shown=undefined;paint();}else if(index>0){index--;elapsed=0;show();}last=null;},onSkip:finish,voice,bgm:settings,silent,getAuto:()=>!paused,onAuto:toggle,onBlock:blocked=>{uiBlocked=blocked;last=null;voice?.setSuspended(paused||blocked);section.dataset.paused=String(paused||blocked);section.dispatchEvent(new Event('act3-film-phase',{bubbles:true}));}});
+ const controls=createChapterDialogueControls(section,{getState:()=>({active:ready&&ACT_THREE_SHOTS[index].id!=='white',line:actThreeFrame(index,elapsed,reduced).cue,lines:allCues,canBack:index>0||elapsed>1}),onNext:advanceLine,onBack:()=>{sfx.stop();voice?.stop();const cue=ACT_THREE_SHOTS[index].cues.filter(c=>c.at<elapsed-.1).at(-1);if(cue){elapsed=cue.at;shown=undefined;paint();}else if(index>0){index--;elapsed=0;load();}last=null;},onSkip:finish,voice,bgm:settings,silent,getAuto:()=>!paused,onAuto:toggle,onBlock:blocked=>{uiBlocked=blocked;last=null;voice?.setSuspended(paused||blocked);section.dataset.paused=String(paused||blocked);section.dispatchEvent(new Event('act3-film-phase',{bubbles:true}));}});
  section.addEventListener('click',click);section.addEventListener('keydown',key);document.addEventListener('feralplaybackchange',visibility);section.focus({preventScroll:true});load();raf=requestAnimationFrame(tick);return cleanup;
 }
 function actThreeTitleFrame(t){return {number:Math.min(1,Math.max(0,(t-.6)/.8)),title:Math.min(1,Math.max(0,(t-1.7)/.35)),black:Math.min(1,Math.max(0,(t-5.5)/1.2)),finished:t>=7};}
@@ -52301,6 +52350,7 @@ function startActThreeAfter(root,onDone,{initialCursor=0,onCursor=()=>{},bgm=nul
  const section=root.querySelector('[data-act3-after]');if(!section)return ()=>{};
  const img=section.querySelector('.act3-image'),dialogue=section.querySelector('.act3-dialogue'),loading=section.querySelector('.act3-loading');
  let cursor=Math.max(0,Math.min(actThreeAfterEntry().count-1,Number.isInteger(initialCursor)?initialCursor:0)),dead=false,ready=false,version=0,spoken=null;
+ const art=createCinemaArtWindow(),afterCount=actThreeAfterEntry().count;
  const paint=()=>{
   const {scene,line,image,watch,count}=actThreeAfterEntry(cursor);section.dataset.cut=scene.id;img.src=image;
   img.alt=scene.id==='corridor'?(watch?'古いけもの荘の廊下に座り込み、震える手で腕時計を確かめる大家':'ゾンビに襲われた恐怖を引きずり、けもの荘の古い廊下で喉元を押さえて息をのむ大家'):'けもの荘の古い空き部屋で、恐怖をこらえて床の隠し場所の武器と弾薬を確かめる大家';
@@ -52310,16 +52360,22 @@ function startActThreeAfter(root,onDone,{initialCursor=0,onCursor=()=>{},bgm=nul
   if(spoken!==line){spoken=line;voice?.stop();if(line.speaker!=='narrator')voice?.play(line,'act3-after:'+cursor);}
   controls.refresh();onCursor(cursor);
  };
- const stop=()=>{if(dead)return;controls.stop();voice?.stop();voice?.setSuspended(false);document.removeEventListener('feralplaybackchange',afterVisibility);dead=true;version++;section.removeEventListener('click',click);section.removeEventListener('keydown',key);};
+ const stop=()=>{if(dead)return;controls.stop();voice?.stop();voice?.setSuspended(false);document.removeEventListener('feralplaybackchange',afterVisibility);dead=true;version++;art.clear();section.removeEventListener('click',click);section.removeEventListener('keydown',key);};
  function afterVisibility(){voice?.setSuspended(controls.blocked);}
- const advance=()=>{if(!ready||dead)return;if(cursor===actThreeAfterEntry().count-1){stop();onDone();return;}cursor++;paint();};
- const back=()=>{if(!ready||dead||cursor===0)return;cursor--;paint();};
+ const advance=()=>{if(!ready||dead)return;if(cursor===actThreeAfterEntry().count-1){stop();onDone();return;}cursor++;load();};
+ const back=()=>{if(!ready||dead||cursor===0)return;cursor--;load();};
  function click(e){if(controls.click(e))return;const button=e.target.closest('button');if(!button)return;e.preventDefault();e.stopPropagation();if(button.hasAttribute('data-act3-after-retry'))load();else if(button.hasAttribute('data-act3-after-back'))back();else if(button.hasAttribute('data-act3-after-next'))advance();}
  function key(e){if(e.repeat||e.target.closest('button')||controls.blocked)return;if(['Enter','ArrowRight','Space'].includes(e.code)){e.preventDefault();e.stopPropagation();advance();}else if(e.code==='ArrowLeft'){e.preventDefault();e.stopPropagation();back();}}
- function load(){const token=++version;ready=false;loading.hidden=false;loading.querySelector('button').hidden=true;
-  Promise.all(ACT_THREE_AFTER_SCENES.flatMap(scene=>[scene.image,scene.watchImage].filter(Boolean)).map(src=>new Promise((resolve,reject)=>{const asset=Object.assign(new Image(),{crossOrigin:"anonymous"});asset.onload=async()=>{try{await asset.decode?.();resolve();}catch(e){reject(e);}};asset.onerror=reject;asset.src=src;}))).then(()=>{if(dead||version!==token)return;ready=true;loading.hidden=true;paint();}).catch(()=>{if(dead||version!==token)return;loading.querySelector('span').textContent=textForPlayer('画像を読み込めませんでした');loading.querySelector('button').hidden=false;});
+ function load(){
+  const token=++version,current=[actThreeAfterEntry(cursor).image];
+  const success=()=>{if(dead||version!==token)return;ready=true;loading.hidden=true;paint();
+   const later=Array.from({length:afterCount-cursor-1},(_,i)=>[actThreeAfterEntry(cursor+i+1).image]);
+   art.warm(current,nextCinemaArt(current,later));};
+  if(art.ready(current)){success();return;}
+  ready=false;voice?.stop();loading.hidden=false;loading.querySelector('span').textContent=textForPlayer('画像を読み込んでいます…');loading.querySelector('button').hidden=true;controls.refresh();
+  art.wait(current).then(success,()=>{if(dead||version!==token)return;loading.querySelector('span').textContent=textForPlayer('画像を読み込めませんでした');loading.querySelector('button').hidden=false;});
  }
- const controls=createChapterDialogueControls(section,{getState:()=>({active:ready,line:actThreeAfterEntry(cursor).line,lines:ACT_THREE_AFTER_SCENES.flatMap(s=>s.lines),canBack:cursor>0,last:cursor===actThreeAfterEntry().count-1}),onNext:advance,onBack:back,onSkip:()=>{cursor=actThreeAfterEntry().count-1;paint();},voice,bgm,silent});
+ const controls=createChapterDialogueControls(section,{getState:()=>({active:ready,line:actThreeAfterEntry(cursor).line,lines:ACT_THREE_AFTER_SCENES.flatMap(s=>s.lines),canBack:cursor>0,last:cursor===actThreeAfterEntry().count-1}),onNext:advance,onBack:back,onSkip:()=>{cursor=afterCount-1;load();},voice,bgm,silent});
  section.addEventListener('click',click);section.addEventListener('keydown',key);document.addEventListener('feralplaybackchange',afterVisibility);section.focus({preventScroll:true});load();return stop;
 }
 
@@ -52512,7 +52568,12 @@ const homeThink=(text,extra)=>homeM(text,{...extra,innerVoice:true});
 const homeShot=(id,image,alt,lines)=>({id,image,alt,lines});
 
 const homeV=(speaker,text,extra={})=>homeSay(speaker,text,{reframed:true,voicePerformance:'act3-home-reframe',...extra});
-const homeA=(id,file,alt,lines)=>homeShot(id,'assets/events/chapter3/home/'+file,alt,lines);
+const restoredChapterThreeStills=new Set(["porch-attack-v21.webp","porch-attack-undead-v21.webp","distant-road-walk-v21.webp","distant-road-shift-v21.webp","basement-alone-v21.webp","basement-notes-v21.webp","basement-shock-v21.webp"]);
+function restoredChapterThreeImage(file){
+ const path='assets/events/chapter3/home/'+file;
+ return restoredChapterThreeStills.has(file)?new URL('./'+path,location.href).href:path;
+}
+const homeA=(id,file,alt,lines)=>homeShot(id,restoredChapterThreeImage(file),alt,lines);
 const ACT_THREE_HOME_CUTS=[
  homeShot('porch','assets/apartments.compact.webp?v=7a52377342ca','夕暮れ、見慣れたけもの荘の表側',[
   homeN('四人は、けもの荘へ戻った。'),
@@ -52695,8 +52756,7 @@ function startActThreeHome(root,onDone,{initialCursor=0,initialPage=0,onCursor=(
  let img=section.querySelector('.act3-image');
  const dialogue=section.querySelector('.act3-dialogue'),loading=section.querySelector('.act3-loading'),optics=section.querySelector('[data-home-optics]');
  const media=globalThis.matchMedia?.('(prefers-reduced-motion: reduce)');
- const artRoot='assets/events/chapter3/home/';
- const undead=artRoot+'porch-attack-undead-v21.webp',walk=artRoot+'distant-road-walk-v21.webp';
+ const undead=restoredChapterThreeImage('porch-attack-undead-v21.webp'),walk=restoredChapterThreeImage('distant-road-walk-v21.webp');
  const decoded=new Map(),pendingImages=new Map();
  const after=ACT_THREE_HOME_CUTS.find(c=>c.id==='porch-close');
  const artAt=({cut,line})=>actThreeHomeArtwork(cut,line,undead,walk,after);
@@ -52877,7 +52937,7 @@ function actThreeCollapseFrame(age,reduced=false){
  const impact=reduced?0:Math.max(0,1-Math.abs(t-.55)/.2)*4;
  return {phase:reduced||t>=.8?'aftermath':t<.45?'fall':'impact',fallOpacity:1-mix,afterOpacity:mix,transform:`translate(${Math.sin(t*67)*impact}px,${Math.cos(t*71)*impact}px) scale(${reduced?1:1+Math.min(t/ACT_THREE_COLLAPSE_HOLD,1)*.025})`,ready:t>=ACT_THREE_COLLAPSE_HOLD};
 }
-function actThreeCollapseHTML(){return `<div class="bridge-collapse-scene" hidden aria-label="橋の路面に倒れたモクとルナ"><div class="bridge-collapse-frame"><img class="bridge-collapse-art bridge-collapse-fall" src="${ACT_THREE_COLLAPSE_ART.fall}" alt="モクとルナが同時に力を失い、橋の路面へ崩れ落ちる"><img class="bridge-collapse-art bridge-collapse-after" src="${ACT_THREE_COLLAPSE_ART.after}" alt="橋の路面に頬と肩をつけ、動かなくなったモクとルナのアップ"></div><div class="bridge-collapse-shade" aria-hidden="true"></div></div>`;}
+function actThreeCollapseHTML(){return `<div class="bridge-collapse-scene" hidden aria-label="橋の路面に倒れたモクとルナ"><div class="bridge-collapse-frame"><img class="bridge-collapse-art bridge-collapse-fall" data-map-art="${ACT_THREE_COLLAPSE_ART.fall}" alt="モクとルナが同時に力を失い、橋の路面へ崩れ落ちる"><img class="bridge-collapse-art bridge-collapse-after" data-map-art="${ACT_THREE_COLLAPSE_ART.after}" alt="橋の路面に頬と肩をつけ、動かなくなったモクとルナのアップ"></div><div class="bridge-collapse-shade" aria-hidden="true"></div></div>`;}
 
 
 const ACT_THREE_MAP_PLACES=[
@@ -52928,21 +52988,53 @@ function actThreeMapTravel(from,to,t){
  const start=actThreeMapCheckpoint(from),end=actThreeMapCheckpoint(to),p=Math.min(1,Math.max(0,t)),ease=p*p*(3-2*p);
  return {position:start+(end-start)*ease,bounce:Math.sin(p*Math.PI)*Math.sin(p*Math.PI*6),finished:p===1};
 }
-function actThreeMapHTML(){return `<section class="act-screen act3-map" data-loading="true" data-act3-map data-chapter="3" tabindex="-1" aria-label="第三幕 街マップ"><h2 id="modal-title" class="visually-hidden">街マップ</h2><div class="map-viewport"><div class="map-world">${ACT_THREE_MAP_PLACES.map((p,i)=>`<div class="map-landmark" data-map-landmark="${i}"><img src="${p.image}" alt="${p.name}" draggable="false"><span class="map-location-label">${p.name}</span></div>`).join('')}<div class="map-bridge-route" aria-label="コンビニから橋までの長い道" role="img">
-  <div class="map-route-zombies route-zombies-a">${[0,1,2,3,4].map(i=>`<img src="${ACT_THREE_MAP_ZOMBIE}" alt="" style="--walker:${i}" draggable="false">`).join('')}</div>
-  <div class="map-route-zombies route-zombies-b">${[0,1,2,3,4].map(i=>`<img src="${ACT_THREE_MAP_ZOMBIE}" alt="" style="--walker:${i}" draggable="false">`).join('')}</div>
-  <div class="map-route-zombies route-zombies-c">${[0,1,2,3,4].map(i=>`<img src="${ACT_THREE_MAP_ZOMBIE}" alt="" style="--walker:${i}" draggable="false">`).join('')}</div>
-  <div class="map-route-zombies route-zombies-d">${[0,1,2,3,4].map(i=>`<img src="${ACT_THREE_MAP_ZOMBIE}" alt="" style="--walker:${i}" draggable="false">`).join('')}</div>
-</div></div><div class="map-zombies" aria-label="交差点の右側をうろつくゾンビの群れ">${Array.from({length:10},(_,i)=>`<div class="map-zombie-walker" style="--z:${i};--lane:${[1,3,0,2,4,1,4,0,3,2][i]};--start:${[4,29,62,16,79,46,91,35,70,53][i]}%;--pace:${[5.7,7.1,6.3,8.2,6.8,7.7,5.9,8.5,6.5,7.4][i]}s"><img src="${ACT_THREE_MAP_ZOMBIE}" alt="" draggable="false"></div>`).join('')}</div><div class="map-explosion-effect" aria-hidden="true"><div class="map-explosion-light"></div><img class="map-explosion-sticker" src="${ACT_THREE_MAP_EXPLOSION}" alt="" draggable="false"><div class="map-explosion-smoke"></div></div><div class="map-party" aria-label="大家、モク、ルナ">${ACT_THREE_MAP_CAST.map((c,i)=>`<div class="map-companion map-companion-${c.id}" style="--member:${i}"><img src="${c.image}" alt="${c.name}" draggable="false"></div>`).join('')}<div class="map-companion map-companion-rabbit"><img src="${ACT_THREE_MIMI_MINI}" alt="ミミ" draggable="false"></div></div><div class="map-loading" role="status"><span hidden></span><button type="button" data-map-retry hidden>再読み込み</button></div></div><img class="map-scene-backdrop" alt="荒らされたコンビニの店内" hidden>${actThreeCollapseHTML()}<div class="map-dialogue act3-dialogue" data-renderer="event-stage" hidden></div>${chapterDialogueControlsHTML()}<div class="map-panel"><div class="map-status visually-hidden"><strong data-map-location>けもの荘</strong><p data-map-status role="status" aria-live="polite"></p></div><nav class="map-actions" aria-label="移動操作"><button type="button" data-map-next class="map-next" disabled>交差点へ <span aria-hidden="true">➜</span></button><button type="button" data-map-finish class="map-next" hidden>ここまでを読み終える</button><button type="button" data-map-reset hidden>もう一度移動する</button></nav></div></section>`;}
-const mapAssetLoads=new Map();
-function prepareActThreeMapAssets(story=true){
- const sources=[...(story?[ACT_THREE_STORE_INTERIOR,...Object.values(EVENT_EXPRESSIONS.rabbit)]:[]),...ACT_THREE_MAP_PLACES.map(p=>p.image),ACT_THREE_MAP_ZOMBIE,ACT_THREE_MAP_EXPLOSION,...Object.values(ACT_THREE_COLLAPSE_ART),...ACT_THREE_MAP_CAST.map(c=>c.image),ACT_THREE_MIMI_MINI];
- return Promise.all([...new Set(sources)].map(src=>{
-  if(!mapAssetLoads.has(src)){
-   const pending=new Promise((resolve,reject)=>{const img=Object.assign(new Image(),{crossOrigin:"anonymous"});img.onload=async()=>{try{await img.decode?.();resolve(true);}catch(error){reject(error);}};img.onerror=reject;img.src=src;}).catch(error=>{mapAssetLoads.delete(src);throw error;});
-   mapAssetLoads.set(src,pending);
+function actThreeMapHTML(){return `<section class="act-screen act3-map" data-loading="true" data-act3-map data-chapter="3" tabindex="-1" aria-label="第三幕 街マップ"><h2 id="modal-title" class="visually-hidden">街マップ</h2><div class="map-viewport"><div class="map-world">${ACT_THREE_MAP_PLACES.map((p,i)=>`<div class="map-landmark" data-map-landmark="${i}"><img data-map-art="${p.image}" alt="${p.name}" draggable="false"><span class="map-location-label">${p.name}</span></div>`).join('')}<div class="map-bridge-route" aria-label="コンビニから橋までの長い道" role="img">
+  <div class="map-route-zombies route-zombies-a">${[0,1,2,3,4].map(i=>`<img data-map-art="${ACT_THREE_MAP_ZOMBIE}" alt="" style="--walker:${i}" draggable="false">`).join('')}</div>
+  <div class="map-route-zombies route-zombies-b">${[0,1,2,3,4].map(i=>`<img data-map-art="${ACT_THREE_MAP_ZOMBIE}" alt="" style="--walker:${i}" draggable="false">`).join('')}</div>
+  <div class="map-route-zombies route-zombies-c">${[0,1,2,3,4].map(i=>`<img data-map-art="${ACT_THREE_MAP_ZOMBIE}" alt="" style="--walker:${i}" draggable="false">`).join('')}</div>
+  <div class="map-route-zombies route-zombies-d">${[0,1,2,3,4].map(i=>`<img data-map-art="${ACT_THREE_MAP_ZOMBIE}" alt="" style="--walker:${i}" draggable="false">`).join('')}</div>
+</div></div><div class="map-zombies" aria-label="交差点の右側をうろつくゾンビの群れ">${Array.from({length:10},(_,i)=>`<div class="map-zombie-walker" style="--z:${i};--lane:${[1,3,0,2,4,1,4,0,3,2][i]};--start:${[4,29,62,16,79,46,91,35,70,53][i]}%;--pace:${[5.7,7.1,6.3,8.2,6.8,7.7,5.9,8.5,6.5,7.4][i]}s"><img data-map-art="${ACT_THREE_MAP_ZOMBIE}" alt="" draggable="false"></div>`).join('')}</div><div class="map-explosion-effect" aria-hidden="true"><div class="map-explosion-light"></div><img class="map-explosion-sticker" data-map-art="${ACT_THREE_MAP_EXPLOSION}" alt="" draggable="false"><div class="map-explosion-smoke"></div></div><div class="map-party" aria-label="大家、モク、ルナ">${ACT_THREE_MAP_CAST.map((c,i)=>`<div class="map-companion map-companion-${c.id}" style="--member:${i}"><img data-map-art="${c.image}" alt="${c.name}" draggable="false"></div>`).join('')}<div class="map-companion map-companion-rabbit"><img data-map-art="${ACT_THREE_MIMI_MINI}" alt="ミミ" draggable="false"></div></div><div class="map-loading" role="status"><span hidden></span><button type="button" data-map-retry hidden>再読み込み</button></div></div><img class="map-scene-backdrop" data-map-art="${ACT_THREE_STORE_INTERIOR}" alt="荒らされたコンビニの店内" hidden>${actThreeCollapseHTML()}<div class="map-dialogue act3-dialogue" data-renderer="event-stage" hidden></div>${chapterDialogueControlsHTML()}<div class="map-panel"><div class="map-status visually-hidden"><strong data-map-location>けもの荘</strong><p data-map-status role="status" aria-live="polite"></p></div><nav class="map-actions" aria-label="移動操作"><button type="button" data-map-next class="map-next" disabled>交差点へ <span aria-hidden="true">➜</span></button><button type="button" data-map-finish class="map-next" hidden>ここまでを読み終える</button><button type="button" data-map-reset hidden>もう一度移動する</button></nav></div></section>`;}
+const mapAssetLoads=new Map(),mapAssetReady=new Set();
+// Hidden effects and future members must not delay a playable checkpoint.
+function actThreeMapFrameAssets(step,progress=null,destination=null){
+ const scene=progress?.scene,line=ACT_THREE_MAP_SCENES[scene]?.lines[progress.cursor];
+ const visual=actThreeMapVisualState(scene,line),sources=[];
+ if(line?.inside)sources.push(ACT_THREE_STORE_INTERIOR);
+ else if(visual.collapse)sources.push(...Object.values(ACT_THREE_COLLAPSE_ART));
+ else {
+  sources.push(ACT_THREE_MAP_PLACES[step].image);
+  if(destination!==null)sources.push(ACT_THREE_MAP_PLACES[destination].image);
+  if(step>=3||destination>=3||visual.crossing||!progress&&step===1)sources.push(ACT_THREE_MAP_ZOMBIE);
+  if(['blast','smoke'].includes(visual.explosion))sources.push(ACT_THREE_MAP_EXPLOSION);
+  if(!scene){
+   sources.push(...ACT_THREE_MAP_CAST.map(c=>c.image));
+   if(progress?.seen.includes('return'))sources.push(ACT_THREE_MIMI_MINI);
   }
-  return mapAssetLoads.get(src);
+ }
+ if(scene&&!visual.hideCharacters&&!line?.flashbackEffect){
+  const stage=document.createElement('template');
+  stage.innerHTML=actThreeMapDialogueHTML(scene,progress.cursor,progress.page);
+  for(const image of stage.content.querySelectorAll('.stage-character img'))sources.push(image.getAttribute('src'));
+ }
+ return [...new Set(sources.filter(Boolean))];
+}
+function prepareActThreeMapAssets(sources,priority='high'){
+ return Promise.all(sources.map(src=>{
+  if(mapAssetReady.has(src))return true;
+  if(!mapAssetLoads.has(src)){
+   const img=Object.assign(new Image(),{decoding:'async',fetchPriority:priority});
+   const pending=new Promise((resolve,reject)=>{
+    let finished=false;
+    const finish=ok=>{if(finished)return;finished=true;clearTimeout(timer);img.onload=null;img.onerror=null;if(ok)resolve(true);else reject(new Error('Map image unavailable'));};
+    const timer=setTimeout(()=>finish(false),12000);
+    img.onload=()=>Promise.resolve().then(()=>img.decode?.()).then(()=>finish(true),()=>finish(false));
+    img.onerror=()=>finish(false);img.src=src;
+   }).then(ok=>{mapAssetReady.add(src);return ok;}).finally(()=>{mapAssetLoads.delete(src);});
+   mapAssetLoads.set(src,{img,pending});
+  }
+  const work=mapAssetLoads.get(src);
+  if(priority==='high')work.img.fetchPriority='high';
+  return work.pending;
  }));
 }
 function startActThreeMap(root,{initialStep=0,onArrival=()=>{},onBack=()=>{},story=false,initialProgress=null,onProgress=()=>{},voice=null,bgm=null,silent=false,onScene=()=>{},onLoop=()=>{},onHome=null}={}){
@@ -52962,7 +53054,7 @@ function startActThreeMap(root,{initialStep=0,onArrival=()=>{},onBack=()=>{},sto
   progress.scene=null;progress.cursor=0;progress.page=0;publish();stop();onHome();return true;
  };
  let step=story?progress.step:actThreeMapCheckpoint(initialStep),position=step,elapsed=0,moving=returning()&&!progress.scene&&step>0,paused=false,ready=false,dead=false,last=null,raf=0,version=0;
- const landmarks=[...section.querySelectorAll('[data-map-landmark]')];
+ const landmarks=[...section.querySelectorAll('[data-map-landmark]')],mapImages=[...section.querySelectorAll('[data-map-art]')];
  const locationLabel=section.querySelector('[data-map-location]'),finishButton=section.querySelector('[data-map-finish]');
  let width=0,height=0,gap=0,anchor=0,climb=0;
  const paint=(motionOnly=false)=>{
@@ -53022,7 +53114,7 @@ function startActThreeMap(root,{initialStep=0,onArrival=()=>{},onBack=()=>{},sto
   section.dataset.explosion=visual.explosion;section.dataset.hordeCrossing=String(visual.crossing);section.dataset.hidePortraits=String(visual.hideCharacters);
   section.dataset.scene=inside?'mimi':progress.scene;
   section.dataset.rewindReturn=String(progress.scene==='return'||progress.scene==='homecoming'||progress.seen.includes('return'));
-  if(inside){backdrop.src=ACT_THREE_STORE_INTERIOR;backdrop.hidden=false;}
+  if(inside)backdrop.hidden=false;
   dialogue.innerHTML=htmlForPlayer(actThreeMapDialogueHTML(progress.scene,progress.cursor,progress.page));
 
   if(shownLine!==line){shownLine=line;voice?.stop();if(line.speaker!=='narrator')voice?.play(line,'act3-map:'+progress.scene+':'+progress.cursor);}
@@ -53034,36 +53126,86 @@ function startActThreeMap(root,{initialStep=0,onArrival=()=>{},onBack=()=>{},sto
   if(key!==lastMusicView){lastMusicView=key;onScene(scene);}
  }
  const paintCollapse=()=>{collapseScene.hidden=!collapseActive;if(!collapseActive)return;const frame=actThreeCollapseFrame(collapseAge,reduced);collapseScene.dataset.phase=frame.phase;collapseScene.querySelector('.bridge-collapse-frame').style.transform=frame.transform;const fall=collapseScene.querySelector('.bridge-collapse-fall'),after=collapseScene.querySelector('.bridge-collapse-after');fall.style.opacity=frame.fallOpacity;after.style.opacity=frame.afterOpacity;fall.hidden=frame.fallOpacity===0;after.hidden=frame.afterOpacity===0;};
- function advanceDialogue(back=false){
-  if(!story||!progress.scene||!ready||!back&&(collapseActive&&!actThreeCollapseFrame(collapseAge,reduced).ready||storyNow()<storeRevealAt||comicReadingDelay(section)>0))return;
-  const scene=ACT_THREE_MAP_SCENES[progress.scene],pages=messagePages(scene.lines[progress.cursor].text);
-  if(back){if(progress.page>0)progress.page--;else if(progress.cursor>0){progress.cursor--;progress.page=messagePages(scene.lines[progress.cursor].text).length-1;}}
-  else if(progress.page<pages.length-1)progress.page++;
-  else if(progress.cursor<scene.lines.length-1){progress.cursor++;progress.page=0;}
+ function shiftDialogue(back=false,skip=false){
+  const scene=ACT_THREE_MAP_SCENES[progress.scene],lines=scene.lines,pages=messagePages(lines[progress.cursor].text);
+  const target={...progress,seen:[...progress.seen]};
+  if(skip){target.cursor=lines.length-1;target.page=messagePages(lines[target.cursor].text).length-1;}
+  else if(back){
+   if(target.page>0)target.page--;else if(target.cursor>0){target.cursor--;target.page=messagePages(lines[target.cursor].text).length-1;}
+  }else if(target.page<pages.length-1)target.page++;
+  else if(target.cursor<lines.length-1){target.cursor++;target.page=0;}
   else {
-    if(progress.scene==='bridge'){voice?.stop();onLoop();return;}
-    if(!progress.seen.includes(progress.scene))progress.seen.push(progress.scene);
-    if(progress.scene==='return'){
-      // Automatically retrace the original route (store → detour → crossing → home).
-      // Dialogue and incident events must not replay on the way back.
-      progress.scene=null;moving=true;elapsed=0;last=null;
-    }else if(enterHome())return;
-    else progress.scene=null;
-    progress.cursor=0;progress.page=0;
-   }
-  if(progress.scene==='store'&&scene.lines[progress.cursor].keyGiven)progress.keyGiven=true;
-  publish();paint();
+   if(!target.seen.includes(target.scene))target.seen.push(target.scene);
+   target.scene=null;target.cursor=0;target.page=0;
+  }
+  return target;
  }
- const stop=()=>{if(dead)return;controls.stop();voice?.stop();voice?.setSuspended(false);dead=true;version++;cancelAnimationFrame(raf);section.removeEventListener('click',click);section.removeEventListener('keydown',key);document.removeEventListener('feralplaybackchange',visibility);globalThis.removeEventListener('resize',paint);};
+ function arrivalProgress(destination,backward){
+  if(!story)return null;
+  return {...progress,step:destination,scene:backward?(destination===0?'homecoming':null):['departure','crossing','detour','store','bridge'][destination],cursor:0,page:0};
+ }
+ function warmNextFrame(){
+  let sources=[];
+  if(moving){
+   const backward=returning(),destination=step+(backward?-1:1),after=arrivalProgress(destination,backward);
+   if(destination!==0||!backward||!onHome)sources=actThreeMapFrameAssets(destination,after,backward&&destination>0?destination-1:null);
+  }else if(progress?.scene){
+   const target=shiftDialogue();
+   if(progress.scene==='bridge'&&!target.scene)return;
+   sources=actThreeMapFrameAssets(step,target,progress.scene==='return'&&!target.scene?step-1:null);
+  }else if(!returning()&&step<4)sources=actThreeMapFrameAssets(step,progress,step+1);
+  prepareActThreeMapAssets(sources,'low').catch(()=>{});
+ }
+ let pendingFrame=null;
+ const applyMapImages=sources=>{
+  for(const image of mapImages)if(!image.hasAttribute('src')&&sources.includes(image.dataset.mapArt))image.src=image.dataset.mapArt;
+ };
+ function presentMapFrame(sources,commit){
+  if(dead||pendingFrame)return;
+  if(sources.every(src=>mapAssetReady.has(src))){applyMapImages(sources);commit();if(!dead)warmNextFrame();return;}
+  pendingFrame={sources,commit};load();
+ }
+ function load(){
+  if(!pendingFrame)return;
+  const frame=pendingFrame,token=++version;ready=false;
+  section.dataset.loading='true';loading.hidden=false;dialogue.hidden=true;backdrop.hidden=true;collapseScene.hidden=true;
+  voice?.stop();shownLine=null;controls.refresh();
+  const message=loading.querySelector('span'),retry=loading.querySelector('button');
+  message.textContent=textForPlayer('画像を読み込んでいます…');message.hidden=false;retry.hidden=true;
+  prepareActThreeMapAssets(frame.sources).then(()=>{
+   if(dead||token!==version)return;
+   ready=true;pendingFrame=null;loading.hidden=true;section.dataset.loading='false';last=null;
+   applyMapImages(frame.sources);frame.commit();if(!dead)warmNextFrame();
+  },()=>{
+   if(dead||token!==version)return;
+   message.textContent=textForPlayer('画像を読み込めませんでした');retry.hidden=false;
+  });
+ }
+ function advanceDialogue(back=false,skip=false){
+  if(!story||!progress.scene||!ready||!back&&!skip&&(collapseActive&&!actThreeCollapseFrame(collapseAge,reduced).ready||storyNow()<storeRevealAt||comicReadingDelay(section)>0))return;
+  const previous=progress.scene,target=shiftDialogue(back,skip);
+  if(!target.scene&&previous==='bridge'){voice?.stop();onLoop();return;}
+  if(!target.scene&&previous==='homecoming'&&enterHome())return;
+  const leaving=!target.scene&&previous==='return';
+  if(target.scene==='store'&&ACT_THREE_MAP_SCENES.store.lines[target.cursor].keyGiven)target.keyGiven=true;
+  presentMapFrame(actThreeMapFrameAssets(step,target,leaving?step-1:null),()=>{
+   progress=target;if(leaving){moving=true;elapsed=0;last=null;}
+   publish();paint();
+  });
+ }
+ const stop=()=>{if(dead)return;controls.stop();voice?.stop();voice?.setSuspended(false);dead=true;version++;cancelAnimationFrame(raf);section.removeEventListener('click',click);section.removeEventListener('keydown',key);document.removeEventListener('feralplaybackchange',visibility);globalThis.removeEventListener('resize',resize);};
  function click(e){if(controls.click(e))return;const b=e.target.closest('button');if(!b)return;e.preventDefault();e.stopPropagation();
   if(b.hasAttribute('data-map-finish')){stop();onBack();return;}
   if(b.hasAttribute('data-map-retry')){load();return;}
   if(!ready||moving||progress?.scene)return;
-  if(b.hasAttribute('data-map-reset')){step=0;position=0;elapsed=0;onArrival(step);paint();return;}
-  if(b.hasAttribute('data-map-next')&&step<4&&!progress?.seen.includes('return')){moving=true;paused=false;elapsed=0;last=null;paint();}
+  if(b.hasAttribute('data-map-reset')){presentMapFrame(actThreeMapFrameAssets(0,progress),()=>{step=0;position=0;elapsed=0;onArrival(step);paint();});return;}
+  if(b.hasAttribute('data-map-next')&&step<4&&!progress?.seen.includes('return')){
+   presentMapFrame(actThreeMapFrameAssets(step,progress,step+1),()=>{moving=true;paused=false;elapsed=0;last=null;paint();});
+  }
  }
  function key(e){if(e.repeat||e.target.closest('button')||!progress?.scene||controls.blocked)return;if(['Enter','Space','ArrowRight'].includes(e.code)){e.preventDefault();e.stopPropagation();advanceDialogue();}else if(e.code==='ArrowLeft'){e.preventDefault();e.stopPropagation();advanceDialogue(true);}}
- function visibility(){last=null;paint();}
+ function resize(){if(ready)paint();}
+ function visibility(){last=null;if(ready)paint();}
  function tick(now){if(dead)return;now=storyNow(now);const dt=last===null?0:Math.min(.05,(now-last)/1000);last=now;
   if(ready&&moving&&!paused&&!storyStopped()){
    const backward=returning(),destination=step+(backward?-1:1);
@@ -53072,25 +53214,22 @@ function startActThreeMap(root,{initialStep=0,onArrival=()=>{},onBack=()=>{},sto
    const f=actThreeMapTravel(step,destination,elapsed/actThreeMapTravelDuration(segment,reduced));
    position=f.position;
    if(f.finished){
+    const reached=arrivalProgress(destination,backward);
     step=destination;elapsed=0;last=null;moving=backward&&step>0;
-    if(story){
-     progress.step=step;
-     progress.scene=backward?(step===0?'homecoming':null):step===1?'crossing':step===2?'detour':step===3?'store':step===4?'bridge':null;
-     progress.cursor=0;progress.page=0;if(enterHome())return;publish();
-    }
+    if(story){progress=reached;if(enterHome())return;publish();}
     onArrival(step);
-   }
-   paint(!f.finished);
+    presentMapFrame(actThreeMapFrameAssets(step,progress,moving?step-1:null),()=>paint());
+   }else paint(true);
   }
   if(ready&&collapseActive&&!storyStopped()&&!controls.blocked){collapseAge=Math.min(ACT_THREE_COLLAPSE_HOLD,collapseAge+dt);paintCollapse();if(!collapseReady&&actThreeCollapseFrame(collapseAge,reduced).ready){collapseReady=true;controls.refresh();}}
-  raf=requestAnimationFrame(tick);
+  if(!dead)raf=requestAnimationFrame(tick);
  }
- function load(){const token=++version;ready=false;section.dataset.loading='true';loading.hidden=false;loading.querySelector('span').hidden=true;loading.querySelector('button').hidden=true;
-  prepareActThreeMapAssets(story).then(()=>{if(dead||token!==version)return;ready=true;loading.hidden=true;section.dataset.loading='false';if(enterHome())return;publish();paint();}).catch(()=>{if(dead||token!==version)return;loading.querySelector('span').hidden=false;loading.querySelector('span').textContent=textForPlayer('画像を読み込めませんでした');loading.querySelector('button').hidden=false;});
- }
-
- const controls=createChapterDialogueControls(section,{getState:()=>{const scene=progress?.scene?ACT_THREE_MAP_SCENES[progress.scene]:null;return {active:ready&&!!scene,canAdvance:!collapseActive||actThreeCollapseFrame(collapseAge,reduced).ready,canBack:progress?.cursor>0||progress?.page>0,last:!!scene&&progress.cursor===scene.lines.length-1,line:scene?.lines[progress.cursor],lines:scene?.lines};},onNext:()=>advanceDialogue(),onBack:()=>advanceDialogue(true),onSkip:()=>{if(!progress?.scene)return;progress.cursor=ACT_THREE_MAP_SCENES[progress.scene].lines.length-1;progress.page=messagePages(ACT_THREE_MAP_SCENES[progress.scene].lines[progress.cursor].text).length-1;publish();paint();},voice,bgm,silent,onBlock:blocked=>{section.dataset.effectsPaused=String(blocked);}});
- section.addEventListener('click',click);section.addEventListener('keydown',key);document.addEventListener('feralplaybackchange',visibility);globalThis.addEventListener('resize',paint);section.focus({preventScroll:true});paint();load();raf=requestAnimationFrame(tick);return stop;
+ const controls=createChapterDialogueControls(section,{getState:()=>{const scene=progress?.scene?ACT_THREE_MAP_SCENES[progress.scene]:null;return {active:ready&&!!scene,canAdvance:ready&&(!collapseActive||actThreeCollapseFrame(collapseAge,reduced).ready),canBack:ready&&(progress?.cursor>0||progress?.page>0),last:!!scene&&progress.cursor===scene.lines.length-1,line:scene?.lines[progress.cursor],lines:scene?.lines};},onNext:()=>advanceDialogue(),onBack:()=>advanceDialogue(true),onSkip:()=>advanceDialogue(false,true),voice,bgm,silent,onBlock:blocked=>{section.dataset.effectsPaused=String(blocked);}});
+ section.addEventListener('click',click);section.addEventListener('keydown',key);document.addEventListener('feralplaybackchange',visibility);globalThis.addEventListener('resize',resize);section.focus({preventScroll:true});
+ if(enterHome())return stop;
+ paint();
+ presentMapFrame(actThreeMapFrameAssets(step,progress,moving?step-1:null),()=>{ready=true;loading.hidden=true;section.dataset.loading='false';publish();paint();});
+ raf=requestAnimationFrame(tick);return stop;
 }
 
 
@@ -53249,14 +53388,15 @@ function startWorldArt(){
   document.body.classList.add('world-art-started');
   // Full management mode can admit any resident. Story uses only its cast.
   const only=chapter?new Set(chapter===2?(initial?['cat','manager','hostess','patron']:['hostess','patron']):['cat','manager']):null;
-  requestAnimationFrame(()=>{loadCharacterArt(onArtReady,undefined,()=>!modal.open&&!storyStopped(),only);if(initial)loadRoomArt(onArtReady);});
+  requestAnimationFrame(()=>{
+    loadCharacterArt(onArtReady,undefined,()=>!modal.open&&!storyStopped(),only);
+    if(initial){loadRoomArt(onArtReady);if(chapter&&!previewType)warmHD2DRoom(chapter===2?102:101,state.hour);}
+  });
 }
 function paintBootProgress(percent,label){window.kemonoBoot?.update(percent,label);}
 window.kemonoBoot?.modulesReady();
-// The START gate needs no poster data. Once it opens, fetch the hero and
-// background before the two supporting portraits. A broken optional image
-// must never stop the player from starting or resuming the game.
-const TITLE_ART_SOURCES=['assets/apartments.compact.webp?v=7a52377342ca',EVENT_EXPRESSIONS.hostess.happy,EVENT_EXPRESSIONS.sister.happy,EVENT_EXPRESSIONS.cat.tired];
+// Reuse art warmed during boot without blocking title interactions.
+const TITLE_ART_SOURCES=[new URL('./assets/title-fast/background.webp?v=1',location.href).href,EVENT_EXPRESSIONS.hostess.happy,EVENT_EXPRESSIONS.sister.happy,new URL('./assets/title-fast/moku.webp?v=1',location.href).href];
 // Keep the original oversized art. Move it only enough to protect the
 // face (the upper 53% of this square illustration) from the slanted button.
 function positionTitlePortrait(){
@@ -53275,23 +53415,27 @@ function positionTitlePortrait(){
   const lift=Math.min(0,Math.floor(menuTop-8-unshiftedTop-renderSide*.53));
   portrait.style.setProperty('--title-portrait-lift',lift+'px');
 }
-addEventListener('resize',()=>requestAnimationFrame(positionTitlePortrait),{passive:true});
+addEventListener('resize',()=>requestAnimationFrame(()=>mountTitleArt(document.querySelector('.game-title'))),{passive:true});
 function mountTitleArt(poster){
-  if(!poster)return;
-  const images=[...poster.querySelectorAll('[data-title-art]')];
-  const insert=(index,priority)=>new Promise(resolve=>{
-    const image=images.find(el=>Number(el.dataset.titleArt)===index);
-    if(!poster.isConnected||!image){resolve();return;}
-    image.decoding='async';image.fetchPriority=priority;
-    image.addEventListener('load',()=>resolve(),{once:true});
-    image.addEventListener('error',()=>{image.removeAttribute('src');resolve();},{once:true});
-    image.src=TITLE_ART_SOURCES[index];
-    if(image.complete&&image.naturalWidth)resolve();
-  });
+  if(!poster?.isConnected)return;
+  const hideSupport=matchMedia('(max-width:700px)').matches;
+  const warmed=window.kemonoBoot?.titleArt;
+  for(const placeholder of poster.querySelectorAll('[data-title-art]')){
+    const index=Number(placeholder.dataset.titleArt),src=TITLE_ART_SOURCES[index];
+    if(!src)continue;
+    if(hideSupport&&(index===1||index===2)){warmed?.delete(src);continue;}
+    if(placeholder.hasAttribute('src')||placeholder.dataset.titleArtFailed)continue;
+    const candidate=warmed?.get(src);
+    warmed?.delete(src);
+    const image=candidate&&!(candidate.complete&&!candidate.naturalWidth)?candidate:placeholder;
+    if(image!==placeholder){image.alt=placeholder.alt;image.className=placeholder.className;image.dataset.titleArt=String(index);}
+    image.decoding='async';image.fetchPriority=index===0||index===3?'high':'low';
+    image.addEventListener('load',()=>requestAnimationFrame(positionTitlePortrait),{once:true});
+    image.addEventListener('error',()=>{image.dataset.titleArtFailed='1';image.removeAttribute('src');},{once:true});
+    if(image!==placeholder)placeholder.replaceWith(image);
+    else image.src=src;
+  }
   requestAnimationFrame(positionTitlePortrait);
-  Promise.all([insert(0,'high'),insert(3,'high')]).then(()=>{
-    if(poster.isConnected){positionTitlePortrait();insert(1,'low');insert(2,'low');}
-  });
 }
 const talk = createTalk(restored ? (state.events[0]?.id || 0) : 0);
 const modal = $('modal');
@@ -53340,6 +53484,16 @@ function setInspector(open) {
   if (open) $('inspector-close').focus(); else $('inspector-button').focus();
 }
 
+// While a conversation is parked, keep retrying failed writes but do not
+// serialize a transcript again if the same event and page were already saved.
+function createDialogueSaveGate(){
+ let priorState=null,priorEvent=null,priorCursor=null,priorPage=null;
+ return {
+  stored(state,position){priorState=state;priorEvent=position?.eventId;priorCursor=position?.cursor;priorPage=position?.page;},
+  unchanged(state,view){return !!view&&priorState===state&&priorEvent===view.id&&priorCursor===view.index&&priorPage===view.page;}
+ };
+}
+const dialogueSaveGate=createDialogueSaveGate();
 let dialogueSaveTimer=null;
 function saveDialogueProgress(){
  if(dialogueSaveTimer===null)dialogueSaveTimer=setTimeout(save,140);
@@ -53361,6 +53515,7 @@ function save() {
    state.previewCamera={autoFollow,...(scriptedCameraPrior??{view:renderer.view,focus:renderer.focus})};
    const stamp=mobileQA?performance.now():0;
    localStorage.setItem(STORAGE,JSON.stringify(state));
+   dialogueSaveGate.stored(state,state.actOne?.conversation);
    if(mobileQA)mobileQA.saved(performance.now()-stamp);
    $('save-status').textContent='● 自動保存';
   }
@@ -53506,10 +53661,10 @@ function badSceneCutKind(e,lines,previous,cursor){
  }
  return null;
 }
-function showEpilogueCut(kind,replace){
+function showEpilogueCut(kind,replace,src=EPILOGUE_ART.night){
  if(!modal.open)openModal('<section class="act-screen graphic-title epilogue-transition-base" aria-label="場面を切り替えています"></section>');
  stopEpilogueTransition();characterVoice.stop();stopEpilogueSound();clearStoryTimeout(eventAutoTimer);
- stopEpilogueTransition=startEpilogueTransition(modal,kind,()=>{epilogueSwapping=true;try{replace();}finally{epilogueSwapping=false;}},()=>{stopEpilogueTransition=()=>{};syncNormalBgm();scheduleEventAuto();},{ready:prepareEpilogueAssets});
+ stopEpilogueTransition=startEpilogueTransition(modal,kind,()=>{epilogueSwapping=true;try{replace();}finally{epilogueSwapping=false;}},()=>{stopEpilogueTransition=()=>{};syncNormalBgm();scheduleEventAuto();},{ready:()=>prepareEpilogueAssets(src)});
  syncNormalBgm();
 }
 function clearFireEnding(){stopFireEnding?.();stopFireEnding=null;}
@@ -53519,9 +53674,17 @@ function focusLunaVictoryRoom(){
  if(!lunaVictoryObservation(state))return;
  state.selected=102;autoFollow=true;scriptedCameraPrior=null;
  secondActLife(state);renderer.view='interior';renderer.focus=true;cameraKey='';
+ warmHD2DRoom(102,state.hour);
  updateCamera();worldRenderGate.state=null;
 }
+function duelClearExitStatus(event,duel,view){
+ if(event?.duelOutcome!=='clear'||!event.duel||duel?.eventId!==event.id||duel.dialogueComplete)return null;
+ const lines=eventConversation(event),end=lines.length-1;
+ return view?.index===end&&(view.page??0)>=messagePages(lines[end].text).length-1;
+}
 function closeModal() {
+  const active=modal.classList.contains('conversation-modal')?state.events.find(x=>x.id===eventView?.id):null;
+  if(duelClearExitStatus(active,state.actOne?.duel,eventView)===false)return;
   if(modal.classList.contains('conversation-modal')&&eventView){clearConversation(state,eventView.id);save();}
   stopEpilogueTransition();stopEpilogueSound();
   const duelEvent=state.actOne?.duel&&state.events.find(e=>e.id===eventView?.id);
@@ -53614,7 +53777,8 @@ function showEvent(id,index=null,page=null,afterMorningBlackout=false,afterEpilo
   page??=savedPosition?.event.id===e.id?savedPosition.page:index===null&&e.duel&&state.actOne?.duel?.eventId===e.id?state.actOne.duel.page||0:0;
   const epilogueDirection=actTwoEpilogueDirection(e,cursor);
   const epilogueCut=afterEpilogueTransition?null:epilogueTransitionFor(e,eventView?.id===e.id?eventView.index:null,cursor,page);
-  if(epilogueCut){showEpilogueCut(epilogueCut,()=>showEvent(id,cursor,page,afterMorningBlackout,true));return;}
+  if(epilogueCut){showEpilogueCut(epilogueCut,()=>showEvent(id,cursor,page,afterMorningBlackout,true),epilogueImage(epilogueDirection));return;}
+  if(epilogueDirection)warmEpilogueArt(e,cursor);
   // Transitions belong at authored scene boundaries, never before the BAD END result.
   const badCut=!afterBadSceneCut&&eventView?.id===e.id?badSceneCutKind(e,lines,eventView.index,cursor):null;
   if(badCut){showBadSceneCut(id,cursor,page,badCut,afterMorningBlackout);return;}
@@ -53669,7 +53833,9 @@ function showEvent(id,index=null,page=null,afterMorningBlackout=false,afterEpilo
   const stalkerBackdrop=actTwoStalkerBackdrop(e,lines,cursor,state.actOne?.chapter);
   const toolbar=`<nav class="event-toolbar" aria-label="会話の操作"><button data-event-auto aria-pressed="${eventAuto}">${eventIcon('play')}<span>AUTO</span></button><button data-event-log aria-expanded="false">${eventIcon('log')}<span>LOG</span></button><button data-event-hide>${eventIcon('hide')}<span>HIDE</span></button><button data-event-menu="actions" aria-expanded="false">${eventIcon('menu')}<span>MENU</span></button></nav>`;
   const dialogActions=`<button data-dialogue-back ${cursor===0&&pageIndex===0?'disabled':''}>前のセリフへ</button><button ${e.actScene==='act2-prologue'&&state.actOne.prologuePending?'data-act2-prologue-done':e.actScene==='prologue'?'data-opening="3"':['epilogue','act2-epilogue'].includes(e.actScene)&&!state.actOne.epilogueSeen?'data-epilogue-done':['rewind','act2-rewind'].includes(e.actScene)&&state.actOne.rewindIntroPending?'data-rewind-resume':'data-close'}>${e.actScene==='act2-prologue'&&state.actOne.prologuePending?'第二幕へ進む':e.actScene==='prologue'?'タイトル演出へ進む':['epilogue','act2-epilogue'].includes(e.actScene)&&!state.actOne.epilogueSeen?'幕を終える':['rewind','act2-rewind'].includes(e.actScene)&&state.actOne.rewindIntroPending?'選択肢へ進む':waiting?'返事を保留して観察へ':'観察画面に戻る'}</button>`;
-  openModal(`<h2 id="modal-title" class="conversation-title">${escape(c?.call&&e.kind==='trouble'?c.call:e.title)}</h2><div class="conversation-body" ${troubleActive?'data-trouble-active':''} ${e.actScene==='act2-prologue'?'data-act-two-arrival':''} ${stalkerBackdrop==='exterior'?'data-act-two-stalker-exterior':stalkerBackdrop==='luna-room'?'data-act-two-luna-room':''}${fireBackdrop?'data-act-one-reply-bg="'+fireBackdrop+'"':''} ${e.actScene==='prologue'?'data-prologue':['rewind','act2-rewind'].includes(e.actScene)&&state.actOne.rewindIntroPending?'data-rewind-intro':''}>${trouble}${stageHTML}${choices}${toolbar}<details class="conversation-log"><summary>${escape(textForPlayer('会話履歴を閉じる'))}</summary><div data-lazy-conversation-log></div></details>${storySettingsTrigger()}${storyPanelHTML(characterVoice,normalBgm,dialogActions)}</div><div class="modal-footer">${forward}</div><button class="event-restore" data-event-hide hidden aria-label="会話UIを再表示">${eventIcon('hide')} 表示を戻す</button>`,{keepLineVoice});
+  const clearExitLocked=duelClearExitStatus(e,state.actOne?.duel,{index:cursor,page:pageIndex})===false;
+  openModal(`<h2 id="modal-title" class="conversation-title">${escape(c?.call&&e.kind==='trouble'?c.call:e.title)}</h2><div class="conversation-body" ${troubleActive?'data-trouble-active':''} ${e.actScene==='act2-prologue'?'data-act-two-arrival':''} ${stalkerBackdrop==='exterior'?'data-act-two-stalker-exterior':stalkerBackdrop==='luna-room'?'data-act-two-luna-room':''}${fireBackdrop?'data-act-one-reply-bg="'+fireBackdrop+'"':''} ${e.actScene==='prologue'?'data-prologue':['rewind','act2-rewind'].includes(e.actScene)&&state.actOne.rewindIntroPending?'data-rewind-intro':''}>${trouble}${stageHTML}${choices}${toolbar}<details class="conversation-log"><summary>${escape(textForPlayer('会話履歴を閉じる'))}</summary><div data-lazy-conversation-log></div></details>${storySettingsTrigger()}${storyPanelHTML(characterVoice,normalBgm,clearExitLocked?dialogActions.slice(0,dialogActions.indexOf("</button>")+9):dialogActions)}</div><div class="modal-footer">${forward}</div><button class="event-restore" data-event-hide hidden aria-label="会話UIを再表示">${eventIcon('hide')} 表示を戻す</button>`,{keepLineVoice});
+  if ((previous?.id!==e.id||previous.index!==cursor)&&!choices) warmUpcomingConversationArt(stagedEvent,state.residents,lines,cursor,{firstFire,firstStalker,epilogue:!!epilogueDirection,hideCharacters:e.actScene==='epilogue'&&fireBackdrop==='exterior'});
   modal.classList.toggle('choice-mode',Boolean(choices));
   if(choices)e.choicePresented=true;
   // Save a presented choice/branch immediately. Ordinary taps coalesce one write.
@@ -53912,13 +54078,15 @@ function showActThree(){
   stopOpeningPrologue=startActThree(modal,()=>{state.actThree={phase:'clock',shot:0};save();showActThreeClock();},{settings:normalBgm,shared:()=>characterVoice.audioContext(),voice:silentPreview?null:characterVoice,silent:silentPreview,initialShot:progress.shot,onShot:shot=>{state.actThree={phase:'film',shot};save();syncNormalBgm();}});
 }
 function showActThreeBridgeRewind(){
- const mapReady=prepareActThreeMapAssets().catch(()=>{});
+ const returned=actThreeStoryDebug('return'),returnFrame=actThreeStoryProgress(returned);
+ prepareActThreeMapAssets(actThreeMapFrameAssets(returnFrame.step,returnFrame)).catch(()=>{});
  state.actThree={phase:'bridge-rewind',mapStep:4};save();
  openModal(rewindTransitionHTML('',1,true,3,true));
  const sound=normalBgm.enabled,clockScreen=modal.querySelector('.rewind-screen');
  stopFireEnding=startRewindTransition(clockScreen,'',()=>{
-  // Hold the clock's final frame until the return scene is decoded.
-  mapReady.then(()=>{if(!modal.open||!clockScreen.isConnected||state.actThree.phase!=='bridge-rewind')return;state.actThree=actThreeStoryDebug('return');save();showActThreeMap();});
+  if(!modal.open||!clockScreen.isConnected||state.actThree.phase!=='bridge-rewind')return;
+  // A cold return uses the map's targeted retry instead of stalling the clock.
+  state.actThree=returned;save();showActThreeMap();
  },sound,1,17,true,sound?characterVoice.audioContext():null,{clockOnly:true,clockSettings:normalBgm});
 }
 function showActThreeMap(){
@@ -53973,7 +54141,7 @@ function resetActState(next,resume=false,skipInitialScreen=false){
   if(state.actOne.chapter===2){if(state.actOne.titlePending){showActTwoOpening();return;}const e=state.events.find(e=>e.actScene===(state.actOne.prologuePending?'act2-prologue':'act2-rewind'));if(e&&(state.actOne.prologuePending||state.actOne.rewindIntroPending)){showEvent(e.id,state.actOne.rewindIntroCursor||0);return;}showActTwoTitle();return;}
   if(state.actOne.rewindIntroPending)showEvent(state.events.find(e=>e.actScene==='rewind').id,state.actOne.rewindIntroCursor||0);else showActTitle();
 }
-modal.addEventListener('cancel',e=>{const settingsClose=modal.querySelector('.story-settings.event-menu:not([hidden]) [data-event-menu="close"]');if(settingsClose){e.preventDefault();settingsClose.click();return;}if(badEntryActive||modal.querySelector('.bad-entry-host')){e.preventDefault();return;}const current=state.events.find(x=>x.id===eventView?.id);if(modal.classList.contains('conversation-modal')&&state.actOne&&eventView?.index===eventConversation(current||{}).length-1&&avoidedTrouble(current,state.actOne.chapter)){e.preventDefault();closeModal();return;}if(state.actOne&&(modal.classList.contains('act-modal')||modal.querySelector('[data-prologue],[data-rewind-intro]')))e.preventDefault();});
+modal.addEventListener('cancel',e=>{const settingsClose=modal.querySelector('.story-settings.event-menu:not([hidden]) [data-event-menu="close"]');if(settingsClose){e.preventDefault();settingsClose.click();return;}if(badEntryActive||modal.querySelector('.bad-entry-host')){e.preventDefault();return;}const current=state.events.find(x=>x.id===eventView?.id);if(modal.classList.contains('conversation-modal')&&duelClearExitStatus(current,state.actOne?.duel,eventView)!==null){e.preventDefault();closeModal();return;}if(modal.classList.contains('conversation-modal')&&state.actOne&&eventView?.index===eventConversation(current||{}).length-1&&avoidedTrouble(current,state.actOne.chapter)){e.preventDefault();closeModal();return;}if(state.actOne&&(modal.classList.contains('act-modal')||modal.querySelector('[data-prologue],[data-rewind-intro]')))e.preventDefault();});
 function showEnding() {
   if (!state.ending) return;
   if(state.actOne){showActEnding();return;}
@@ -54584,7 +54752,8 @@ function syncNormalBgm(){
   // Recognize saved post-rewind progress immediately so the map cue never flashes.
   const actThreePostRewind=!!modal.querySelector('[data-act3-home-story]')||actThreeMapOpen&&(state.actThree?.mapScene==='return'||state.actThree?.mapScene==='homecoming'||state.actThree?.mapSeen?.includes('return')||!!modal.querySelector('[data-act3-map][data-rewind-return="true"]'));
   const actThreeCollapse=!!modal.querySelector('[data-act3-map][data-collapse="true"]');
-  const actThreeQuiet=!!actThreeFilm&&actThreeFilm.dataset.cut==='white';
+  // While assets are loading or waiting for retry, no shot has been shown yet.
+  const actThreeQuiet=!!actThreeFilm&&(!actThreeFilm.dataset.cut||actThreeFilm.dataset.cut==='white');
   const homeStairQuiet=modal.open&&!!modal.querySelector('[data-act3-home-story][data-home-quiet="true"]');
   const protectMokuTitle=modal.open&&!!modal.querySelector('[data-act-one-protect-title]');
   const protectMokuCue=protectMokuMusicCue(state,activeDialogue,{title:protectMokuTitle,ashAvoidance:avoidedTrouble(activeDialogue,state.actOne?.chapter)?.scene==='ash'});
@@ -54707,7 +54876,7 @@ function frame(now){
   mobileQA?.frame(now);
   if(state.actOne&&modal.open){
     renderer.last=now;observationBubbles.reset();updateAudioRecovery();
-    if(now-lastSave>5000){save();lastSave=now;}
+    if(now-lastSave>5000){if(!modal.classList.contains('conversation-modal')||!dialogueSaveGate.unchanged(state,eventView))save();lastSave=now;}
     requestAnimationFrame(frame);return;
   }
   const resuming=resumePaintPending;resumePaintPending=false;
@@ -54809,12 +54978,12 @@ if(entryGate && !previewType){
   entryGate.querySelector('#entry-start').addEventListener('click',()=>{
     // Open the title and unlock its soundtrack in the same trusted click.
     entryGate.remove();
-    startWorldArt();if(state.actOne){warmHD2DRoom(state.actOne.chapter===2?102:101);showGameTitle();}
+    if(state.actOne)showGameTitle();else startWorldArt();
     normalBgm.unlock().catch(()=>{});
   },{once:true});
 }else{
   entryGate?.remove();
-  if(!actThreePreview&&!actTwoOpeningPreview&&!firstFirePreview&&!firstStalkerPreview&&!firstRewindPreview)startWorldArt();
+  if((previewType||!state.actOne)&&!actThreePreview&&!actTwoOpeningPreview&&!firstFirePreview&&!firstStalkerPreview&&!firstRewindPreview)startWorldArt();
   if(actThreePreview&&new URLSearchParams(location.search).get('preview')==='act-three-map'){state.actThree=actThreeStoryDebug(new URLSearchParams(location.search).get('scene')||'departure');showActThreeMap();}
   else if(actThreePreview&&new URLSearchParams(location.search).get('preview')==='act-three-home'){const home=actThreeStoryDebug('homecoming'),scene=new URLSearchParams(location.search).get('scene'),cursor=scene==='memory'?ACT_THREE_MEMORY_CURSOR:scene==='mimi-room'?ACT_THREE_MIMI_ROOM_CURSOR:scene==='boundary'?homeEntries.findIndex(e=>e.cut.id==='crossing-out'):scene==='finale'?ACT_THREE_JOURNAL_CURSOR:null;state.actThree={...home,mapScene:null,mapSeen:[...home.mapSeen,'homecoming'],...(cursor===null?{}:{phase:'home-story',homeRevision:ACT_THREE_HOME_REVISION,homeCursor:cursor})};showActThreeHome();}
   else if(actThreePreview){state.actThree||=new URLSearchParams(location.search).get('preview')==='act-three-after'?{phase:'after',cursor:0}:{phase:'film',shot:0};showActThree();}
