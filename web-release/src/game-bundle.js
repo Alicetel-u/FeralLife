@@ -2607,7 +2607,7 @@ function retainDuelBattlefield(container,template,previousBody,nextBody,previous
  updateAroundRetained(container,template.content,new Map([[nextBody,previousBody]]));
  return true;
 }
-function replaceConversationContent(container,html){
+function replaceConversationContent(container,html,{flatStage=false}={}){
  const template=document.createElement('template');template.innerHTML=html;
  const nextStage=template.content.querySelector('.event-stage:not(.memory-whiteout)');
  const previousStage=container.querySelector('.event-stage:not(.memory-whiteout)');
@@ -2617,6 +2617,7 @@ function replaceConversationContent(container,html){
   previousBody.matches('.conversation-body')&&nextBody.matches('.conversation-body')&&
   nextStage.className===previousStage.className&&
   !nextStage.matches('.duel-stage,.first-fire-stage,[class*="epilogue-"]');
+ const liveFlatStage=flatStage&&previousBody===container&&nextStage?.parentNode===template.content&&nextStage.className===previousStage?.className;
  const keepPortraits=new Map();
  if(nextStage&&previousStage)for(const side of ['left','right']){
   const previous=previousStage.querySelector('.stage-character.'+side);
@@ -2643,8 +2644,14 @@ function replaceConversationContent(container,html){
     if(previous.isConnected&&portraitRequests.get(previous)===request){replacement.alt=request.alt;currentImage.replaceWith(replacement);}
    }).catch(()=>{request.loading=false;}); // Keep the last visible expression if a replacement is unavailable.
   }
-  if(liveStage&&next.parentElement===nextStage&&previous.parentElement===previousStage)keepPortraits.set(next,previous);
+  if((liveStage||liveFlatStage)&&next.parentElement===nextStage&&previous.parentElement===previousStage)keepPortraits.set(next,previous);
   else next.replaceWith(previous);
+ }
+ if(liveFlatStage){
+  copyStageAttributes(previousStage,nextStage);
+  updateAroundRetained(previousStage,nextStage,keepPortraits);
+  updateAroundRetained(container,template.content,new Map([[nextStage,previousStage]]));
+  return;
  }
  if(liveStage){
   copyStageAttributes(previousStage,nextStage);
@@ -16223,15 +16230,17 @@ function eventStageHTML(event,residents,index=0,page=0,{hideCharacters=false,cin
     return `<div class="event-stage memory-whiteout"><div class="memory-text" style="${speakerColorStyle(line)}" aria-live="polite" aria-atomic="true"><span class="visually-hidden">${eventEscape(name)}：</span><p>${eventEscape(pageText)}</p></div>${line.hideMemoryPrompt?'':'<span class="memory-prompt" aria-hidden="true">CLICK / ENTER</span>'}</div>`;
   }
   const {participants,left,right}=eventPortraitPlan(event,residents,lines,cursor,strictCast);
-  const character=(type,side)=> {
-    if(!eventPortraitVisible(type,line,{hideCharacters}))return '';
-    const {src,emotion,bustLayout}=eventPortraitSource(type,event,lines,cursor),active=line.speaker===type;
-    return `<figure class="stage-character ${side} ${active?'speaking':''} ${bustLayout?'expression-art':'fullbody-art'}" data-emotion="${emotion}" data-character="${eventEscape(type||'narrator')}">${src?`<img src="${src}" alt="${eventEscape(eventSpeakerName(type))}のバストアップ（${EVENT_EMOTION_NAMES[emotion]}）">`:''}<figcaption>${eventEscape(eventSpeakerName(type||'narrator'))}</figcaption></figure>`;
+  const portraits=[[left,'left'],[right,'right']].flatMap(([type,side])=>eventPortraitVisible(type,line,{hideCharacters})?[{type,side,...eventPortraitSource(type,event,lines,cursor)}]:[]);
+  // Anchor both portraits even during an off-camera line. Only a visible speaker moves forward.
+  const depthPair=!cinematic&&!event.duel&&portraits.length===2&&portraits.every(p=>p.src);
+  const character=({type,side,src,emotion,bustLayout})=> {
+    const active=line.speaker===type;
+    return `<figure class="stage-character ${side} ${active?'speaking':''}${depthPair?' speaker-depth-portrait'+(active&&!line.innerVoice?' speaker-depth-front':''):''} ${bustLayout?'expression-art':'fullbody-art'}" data-emotion="${emotion}" data-character="${eventEscape(type||'narrator')}">${src?`<img src="${src}" alt="${eventEscape(eventSpeakerName(type))}のバストアップ（${EVENT_EMOTION_NAMES[emotion]}）">`:''}<figcaption>${eventEscape(eventSpeakerName(type||'narrator'))}</figcaption></figure>`;
   };
   const room101=event.actScene==='prologue'&&participants.includes('cat');
   const room101Art=room101?'<div class="room101-frame" aria-hidden="true"></div><span class="room101-place">101号室</span>':'';
   const side=!hideCharacters&&line.speaker===left?'left':!hideCharacters&&line.speaker===right?'right':'narration';
-  return `<div class="event-stage ${room101?'opening-room101':''} ${event.rewindChoiceReady&&!event.actChoice&&cursor===lines.length-1&&(!line.protectMokuDecision||event.protectMokuQuoteSeen)?'rewind-choice-ready':''} ${participants.length===1?'solo':''} ${line.flashbackEffect==='whiteout'?'memory-whiteout':''}" data-dialogue-speaker="${eventEscape(line.speaker)}">${room101Art}${character(left,'left')}${character(right,'right')}${pageIndex===0?comicInsertHTML(comicInsert):''}<button type="button" class="mobile-dialogue-tap" data-dialogue-next tabindex="-1" aria-label="中央をタップして次のセリフへ"></button><div style="${speakerColorStyle(line)}" class="stage-bubble ${side} ${line.innerVoice?'inner-voice':''}" aria-live="polite" aria-atomic="true"><div class="window-ornaments" aria-hidden="true"><span class="ornament paw-one">${eventIcon('paw')}</span><span class="ornament paw-two">${eventIcon('paw')}</span><span class="ornament paw-three">${eventIcon('paw')}</span><span class="ornament paw-four">${eventIcon('paw')}</span><span class="ornament cat-bottom">${eventIcon('cat')}</span><span class="ornament heart-outline">♡</span><span class="ornament star-left">${eventIcon('spark')}</span></div><strong class="stage-speaker">${eventNameFrame()}<span class="speaker-paw">${eventIcon('paw')}</span><span class="speaker-name">${eventEscape(eventDialogueName(line,{speakerNames,offCameraLabel}))}</span><span class="speaker-heart">${eventIcon('heart')}</span><span class="speaker-star">${eventIcon('spark')}</span></strong><p>${eventEscape(pageText)}</p></div><span class="stage-page">${cursor+1} / ${lines.length}</span>${pages.length>1?`<span class="message-continuation">${pageIndex+1} / ${pages.length}　${globalThis.KemonoLanguage?.locale==='en'?(pageIndex<pages.length-1?'Continue →':'Next →'):(pageIndex<pages.length-1?'クリックで続き →':'次へ →')}</span>`:''}</div>`;
+  return `<div class="event-stage ${room101?'opening-room101':''} ${event.rewindChoiceReady&&!event.actChoice&&cursor===lines.length-1&&(!line.protectMokuDecision||event.protectMokuQuoteSeen)?'rewind-choice-ready':''} ${participants.length===1?'solo':''} ${line.flashbackEffect==='whiteout'?'memory-whiteout':''}" data-dialogue-speaker="${eventEscape(line.speaker)}">${room101Art}${portraits.map(character).join('')}${pageIndex===0?comicInsertHTML(comicInsert):''}<button type="button" class="mobile-dialogue-tap" data-dialogue-next tabindex="-1" aria-label="中央をタップして次のセリフへ"></button><div style="${speakerColorStyle(line)}" class="stage-bubble ${side} ${line.innerVoice?'inner-voice':''}" aria-live="polite" aria-atomic="true"><div class="window-ornaments" aria-hidden="true"><span class="ornament paw-one">${eventIcon('paw')}</span><span class="ornament paw-two">${eventIcon('paw')}</span><span class="ornament paw-three">${eventIcon('paw')}</span><span class="ornament paw-four">${eventIcon('paw')}</span><span class="ornament cat-bottom">${eventIcon('cat')}</span><span class="ornament heart-outline">♡</span><span class="ornament star-left">${eventIcon('spark')}</span></div><strong class="stage-speaker">${eventNameFrame()}<span class="speaker-paw">${eventIcon('paw')}</span><span class="speaker-name">${eventEscape(eventDialogueName(line,{speakerNames,offCameraLabel}))}</span><span class="speaker-heart">${eventIcon('heart')}</span><span class="speaker-star">${eventIcon('spark')}</span></strong><p>${eventEscape(pageText)}</p></div><span class="stage-page">${cursor+1} / ${lines.length}</span>${pages.length>1?`<span class="message-continuation">${pageIndex+1} / ${pages.length}　${globalThis.KemonoLanguage?.locale==='en'?(pageIndex<pages.length-1?'Continue →':'Next →'):(pageIndex<pages.length-1?'クリックで続き →':'次へ →')}</span>`:''}</div>`;
 }
 
 const upcomingStoryImages=new Map();
@@ -53095,6 +53104,7 @@ function startActThreeMap(root,{initialStep=0,onArrival=()=>{},onBack=()=>{},sto
   status.textContent=moving?(paused?'移動を一時停止しています':returning()?`${ACT_THREE_MAP_PLACES[step-1].name}へ帰還中`:step===3?'ゾンビのいる長い道を抜け、橋へ移動中':step===1?'ゾンビを避けて裏道を北へ移動中':`${ACT_THREE_MAP_PLACES[step+1].name}へ移動中`):ACT_THREE_MAP_PLACES[step].note;
   status.textContent=textForPlayer(status.textContent);
  };
+ let previousMapDialogueMarkup=null,previousMapDialogueScene=null;
  const paintDialogue=()=>{
   const scene=progress.scene?ACT_THREE_MAP_SCENES[progress.scene]:null;
   dialogue.hidden=!scene||!ready;controls.refresh();
@@ -53102,7 +53112,7 @@ function startActThreeMap(root,{initialStep=0,onArrival=()=>{},onBack=()=>{},sto
   section.dataset.dialogue=String(!!scene&&ready);
   section.querySelector('.map-panel').hidden=!!scene;
   backdrop.hidden=true;
-  if(!scene||!ready){section.dataset.rewindReturn=String(story&&progress?.seen.includes('return'));collapseActive=false;collapseAge=0;collapseReady=false;collapseScene.hidden=true;section.dataset.collapse='false';section.dataset.explosion='none';section.dataset.hordeCrossing='false';section.dataset.hidePortraits='false';if(shownLine){voice?.stop();shownLine=null;}section.dataset.scene='map';notifyMapScene('map');return;}
+  if(!scene||!ready){previousMapDialogueMarkup=null;previousMapDialogueScene=null;section.dataset.rewindReturn=String(story&&progress?.seen.includes('return'));collapseActive=false;collapseAge=0;collapseReady=false;collapseScene.hidden=true;section.dataset.collapse='false';section.dataset.explosion='none';section.dataset.hordeCrossing='false';section.dataset.hidePortraits='false';if(shownLine){voice?.stop();shownLine=null;}section.dataset.scene='map';notifyMapScene('map');return;}
   const line=scene.lines[progress.cursor],inside=!!line.inside;
   section.dataset.storeEstablishing=String(!!line.storeEstablishing);
   if(shownLine!==line)storeRevealAt=line.storeEstablishing?storyNow()+480:0;
@@ -53115,7 +53125,12 @@ function startActThreeMap(root,{initialStep=0,onArrival=()=>{},onBack=()=>{},sto
   section.dataset.scene=inside?'mimi':progress.scene;
   section.dataset.rewindReturn=String(progress.scene==='return'||progress.scene==='homecoming'||progress.seen.includes('return'));
   if(inside)backdrop.hidden=false;
-  dialogue.innerHTML=htmlForPlayer(actThreeMapDialogueHTML(progress.scene,progress.cursor,progress.page));
+  const markup=htmlForPlayer(actThreeMapDialogueHTML(progress.scene,progress.cursor,progress.page));
+  if(previousMapDialogueMarkup!==markup||previousMapDialogueScene!==progress.scene){
+   if(previousMapDialogueScene===progress.scene)replaceConversationContent(dialogue,markup,{flatStage:true});
+   else dialogue.innerHTML=markup;
+   previousMapDialogueMarkup=markup;previousMapDialogueScene=progress.scene;
+  }
 
   if(shownLine!==line){shownLine=line;voice?.stop();if(line.speaker!=='narrator')voice?.play(line,'act3-map:'+progress.scene+':'+progress.cursor);}
   notifyMapScene(inside?'mimi':'map');controls.refresh();

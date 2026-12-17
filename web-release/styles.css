@@ -3304,3 +3304,18 @@ html.story-in-background body *,html.story-in-background body *::before,html.sto
 .mobile-qa button{min-height:44px;padding:4px 10px;font:700 13px system-ui}
 .mobile-qa textarea{width:min(310px,85vw);height:min(52dvh,360px);padding:10px;font:12px monospace}
 .mobile-qa textarea[hidden]{display:none}
+
+/* Normal dialogue: transfer depth on speaker changes, without moving the text panel. */
+.event-stage .stage-character.speaker-depth-portrait[data-character]{
+  scale:1;
+  transform-origin:50% 92%;
+  filter:none;opacity:1;
+  transition:scale 250ms cubic-bezier(.2,.65,.3,1);
+}
+.event-stage .stage-character.speaker-depth-portrait.speaker-depth-front[data-character]{scale:1.052}
+@media(max-width:700px){
+  .event-stage .stage-character.speaker-depth-portrait.speaker-depth-front[data-character]{scale:1.045}
+}
+@media(prefers-reduced-motion:reduce){
+  .event-stage .stage-character.speaker-depth-portrait[data-character]{transition:none}
+}
