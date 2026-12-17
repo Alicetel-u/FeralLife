@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 260" preserveAspectRatio="none">
+ <defs>
+  <linearGradient id="paper" x2="1" y2="1"><stop stop-color="#731128"/><stop offset=".59" stop-color="#230d19"/><stop offset="1" stop-color="#731128"/></linearGradient>
+  <pattern id="halftone" width="10" height="10" patternUnits="userSpaceOnUse"><circle cx="2.5" cy="2.5" r="1.15" fill="#ffc4ac" opacity=".23"/></pattern>
+ </defs>
+ <path fill="#230d19" opacity=".8" transform="translate(12 8)" d="M23 76 184 36 256 40 283 23 929 21 979 56 953 126 989 143 941 189 860 215 803 213 761 244 104 247 32 210 53 171 10 148 42 117Z"/>
+ <path fill="#ed3157" d="m4 65 171-27-32 19-112 27Zm788-44 206-19-26 16-109 9ZM813 224l184-29-34 17-108 17ZM4 229l156-14-33 17-106 12Z"/>
+ <path fill="#130b16" stroke="#ffc4ac" stroke-width="4" d="M23 76 184 36 256 40 283 23 929 21 979 56 953 126 989 143 941 189 860 215 803 213 761 244 104 247 32 210 53 171 10 148 42 117Z"/>
+ <path fill="url(#paper)" stroke="#ed3157" stroke-width="2.5" d="M45 85 185 47 259 54 287 35 925 33 962 60 939 129 965 145 934 177 861 203 799 200 756 232 110 234 48 204 68 169 31 147 57 117Z"/>
+ <path fill="url(#halftone)" d="M47 86 188 47 303 45 105 152 55 150 58 118ZM754 231l105-73 80-18 23 6-31 32-72 24-58-2Z"/>
+ <path fill="#ed3157" opacity=".72" d="m49 91 163-43-38 15-77 30Zm728 125 162-37-80 26-60-2ZM40 146l102-19-44 17-36 6Zm867-85 46 4-11 32-4-23Z"/>
+ <path fill="#ffc4ac" d="m81 205 53 15 123-3-30 5-97 2Zm661-157 163-10 19 9-10 3-12-6Z" opacity=".72"/>
+</svg>
