@@ -3233,6 +3233,12 @@ function newAllyFrame(state){
  const cursor=readAllyCursor(state);if(!cursor)return null;
  return {...cursor,view:allyCast(cursor.index,cursor.elapsed,false).view};
 }
+// This shot is authored. A previously saved manual 102 interior view
+// must not put the hallway conversation inside Luna's room on return.
+function newAllySceneCamera(state){
+ if(state.selected!==102||state.actOne?.observation?.current?.id!==LUNA_NEW_ALLY_ID)return null;
+ return newAllyFrame(state)?.view??null;
+}
 function newAllyPosition(state,type,{reduced=false}={}){
  const cursor=readAllyCursor(state);if(!cursor||!NEW_ALLY_ROUTES[type])return null;
  return allyCast(cursor.index,cursor.elapsed,reduced)[type];
@@ -53237,7 +53243,7 @@ if(state.actOne){
   document.querySelector('main').prepend(goal);
   document.querySelector('.brand small').textContent='第一幕 · 二晩を、生き延びろ。';
 }
-let autoFollow = !managerPreview, cameraKey = '';
+let autoFollow = !managerPreview, cameraKey = '', scriptedCameraPrior=null;
 if(restored){
  const c=state.previewCamera;
  if(c&&typeof c.autoFollow==='boolean'&&['interior','exterior'].includes(c.view)&&typeof c.focus==='boolean'){
@@ -53254,7 +53260,14 @@ function updateCamera() {
   const r = state.residents.find(r => r.room === state.selected);
   const directed = r ? actTwoObservationPosition(state,r.type,{reduced:prefersReducedMotion()}) : null;
   const p = directed || (r ? sampleJourney(r,state.hour,ACTIONS[r.action].place) : null);
-  if (autoFollow) { renderer.view = directed?.cameraView || (p && p.zone !== 'room' ? 'exterior' : 'interior'); renderer.focus = true; }
+  const sceneCamera=newAllySceneCamera(state);
+  if(sceneCamera){
+    scriptedCameraPrior??={view:renderer.view,focus:renderer.focus};
+    renderer.view=sceneCamera;renderer.focus=true;
+  }else{
+    if(scriptedCameraPrior){if(!autoFollow)Object.assign(renderer,scriptedCameraPrior);scriptedCameraPrior=null;}
+    if(autoFollow){renderer.view=directed?.cameraView||(p&&p.zone!=='room'?'exterior':'interior');renderer.focus=true;}
+  }
   renderer.focusRoom = renderer.focus ? (p?.zone === 'room' ? p.room : state.selected) : null;
   document.body.classList.toggle('camera-focused',renderer.focus);
   const key = `${renderer.view}-${renderer.focus}-${renderer.focusRoom}-${state.selected}-${state.residents.length}`;
@@ -53280,7 +53293,7 @@ function save() {
   if(preserveUnreadableSave){$('save-status').textContent='○ 既存セーブを保護中';return;}
   if(document.documentElement.classList.contains('game-booting')||modal.querySelector('.game-title,.title-help'))return;
   try {
-   state.previewCamera={autoFollow,view:renderer.view,focus:renderer.focus};
+   state.previewCamera={autoFollow,...(scriptedCameraPrior??{view:renderer.view,focus:renderer.focus})};
    localStorage.setItem(STORAGE,JSON.stringify(state));
    $('save-status').textContent='● 自動保存';
   }
@@ -53608,7 +53621,7 @@ function showEvent(id,index=null,page=null,afterMorningBlackout=false,afterEpilo
 
 function scheduleEventAuto(){
   clearTimeout(eventAutoTimer);
-  if(!eventAuto||!modal.open||!modal.classList.contains('conversation-modal')||!eventView||modal.querySelector('.epilogue-transition,.bad-entry-host'))return;
+  if(!eventAuto||playbackLifecycle.stopped||document.hidden||!modal.open||!modal.classList.contains('conversation-modal')||!eventView||modal.querySelector('.epilogue-transition,.bad-entry-host'))return;
   const current=state.events.find(e=>e.id===eventView.id),lines=current?eventConversation(current):[];
   if(!lines.length||current.duel&&(lines[eventView.index].duelAttack||lines[eventView.index].duelPlayback||lines[eventView.index].duelWindup))return;
   const last=eventView.index>=lines.length-1&&eventView.page>=messagePages(lines[eventView.index].text).length-1;
@@ -53890,7 +53903,7 @@ function showEnding() {
 function restart() {
   preserveUnreadableSave=false;state=state.actOne?createActOne():createGame();restored=false;Object.assign(talk, createTalk(0));syncStageCursor();profileKey=null;lastEventId=0;endingShown=false;paused=false;autoFollow=true;renderer.reset();updateCamera();closeModal();updateRooms();updateUI();save();if(state.actOne){showOpening();}else toast('新しい観察記が始まりました。101号室には、いつもの猫。');
 }
-const BUILD_VERSION='b43c8130cebe';
+const BUILD_VERSION='191276734b04';
 const buildTimestamp=document.querySelector('meta[name="build-updated"]')?.content;
 const BUILD_UPDATED=buildTimestamp&&buildTimestamp!=='local'?new Intl.DateTimeFormat('ja-JP',{timeZone:'Asia/Tokyo',dateStyle:'short',timeStyle:'short'}).format(new Date(buildTimestamp))+' JST':'ローカル開発版';
 function debugMenuPage(title,subtitle,buttons,back){
@@ -54241,8 +54254,8 @@ document.addEventListener('click',e=>{
     }
     autoFollow=false;state.selected=room;updateCamera();updateRooms();updateProfile();updateUI();save();
   }
-  if(button.dataset.view){autoFollow=false;renderer.view=button.dataset.view;updateCamera();updateUI();save();}
-  if(button.dataset.camera){autoFollow=false;renderer.focus=button.dataset.camera==='focus';updateCamera();updateUI();save();}
+  if(button.dataset.view){autoFollow=false;(scriptedCameraPrior??renderer).view=button.dataset.view;updateCamera();updateUI();save();}
+  if(button.dataset.camera){autoFollow=false;(scriptedCameraPrior??renderer).focus=button.dataset.camera==='focus';updateCamera();updateUI();save();}
   if(button.dataset.event)showEvent(button.dataset.event);
   if(button.hasAttribute('data-sensitive')){state.management.includeSensitive=!state.management.includeSensitive;save();showManagement();}
   if(button.hasAttribute('data-bgm-toggle')){normalBgm.setEnabled(!normalBgm.enabled);paintSoundButton();audioSettingsRefresh(modal,characterVoice,normalBgm);}
@@ -54359,21 +54372,49 @@ $('fullscreen-button').onclick=async()=>{try{if(document.fullscreenElement)await
 document.addEventListener('fullscreenchange',()=>{const active=!!document.fullscreenElement;$('fullscreen-button').setAttribute('aria-label',active?'全画面を終了':'全画面表示');$('fullscreen-button').setAttribute('aria-pressed',String(active));});
 $('new-game').onclick=()=>openModal(header('NEW OBSERVATION / はじめから','新しい観察記を始めますか？')+'<div class="modal-body"><p class="modal-copy">今の住人と観察記録はリセットされます。101号室の猫から、別の共同生活を始めましょう。</p></div><div class="modal-footer"><button class="secondary-button" data-close>今の暮らしに戻る</button><button class="primary-button" data-restart>はじめから →</button></div>');
 document.addEventListener('keydown',e=>{if(e.code==='Escape'&&!modal.open&&document.body.classList.contains('inspector-open'))setInspector(false);if(e.code==='Space'&&!modal.open&&!['BUTTON','INPUT','TEXTAREA','SELECT','A'].includes(document.activeElement.tagName)){e.preventDefault();paused=!paused;updateUI();}});
-function syncPagePlayback(hidden){
- const now=performance.now();lastTime=now;renderer.last=now;
- if(hidden)save();
- else {lastResolutionCheck=-Infinity;worldRenderGate.state=null;}
- characterVoice.setSuspended(hidden,{recoverStall:!modal.open&&observationActive(state)});
- syncNormalBgm();
+function createPagePlaybackLifecycle(){
+ const reasons=new Set();
+ return {
+  set(reason,blocked){if(blocked)reasons.add(reason);else reasons.delete(reason);return reasons.size>0;},
+  get stopped(){return reasons.size>0;}
+ };
 }
-window.addEventListener('pagehide',()=>syncPagePlayback(true));
-window.addEventListener('pageshow',event=>{if(event.persisted&&!document.hidden)syncPagePlayback(false);});
-document.addEventListener('visibilitychange',()=>syncPagePlayback(document.hidden));
+const playbackLifecycle=createPagePlaybackLifecycle();
+let resumePaintPending=false;
+const iosPage=typeof navigator!=='undefined'&&(/iPhone|iPad|iPod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1));
+function syncPagePlayback(reason,hidden){
+ const before=playbackLifecycle.stopped;
+ const stopped=playbackLifecycle.set(reason,hidden);
+ if(before===stopped)return;
+ const now=performance.now();lastTime=now;renderer.last=now;
+ if(stopped){clearTimeout(eventAutoTimer);save();}
+ else {resumePaintPending=true;lastResolutionCheck=-Infinity;worldRenderGate.state=null;updateCamera();}
+ characterVoice.setSuspended(stopped,{recoverStall:!modal.open&&observationActive(state)});
+ syncNormalBgm();
+ if(!stopped)scheduleEventAuto();
+}
+window.addEventListener('pagehide',()=>syncPagePlayback('page',true));
+window.addEventListener('pageshow',()=>{
+ if(!document.hidden)syncPagePlayback('visibility',false);
+ if(!document.hidden)syncPagePlayback('blur',false);
+ syncPagePlayback('page',false);
+});
+document.addEventListener('freeze',()=>syncPagePlayback('frozen',true));
+document.addEventListener('resume',()=>syncPagePlayback('frozen',false));
+document.addEventListener('visibilitychange',()=>{
+ if(!document.hidden)syncPagePlayback('blur',false);
+ syncPagePlayback('visibility',document.hidden);
+});
+if(iosPage){
+ window.addEventListener('blur',()=>syncPagePlayback('blur',true));
+ window.addEventListener('focus',()=>{if(!document.hidden)syncPagePlayback('blur',false);});
+}
 
 const normalBgm=createNormalBgm();
 if(silentPreview)normalBgm.setEnabled(false);
 function paintSoundButton(){$('sound-button').setAttribute('aria-pressed',String(normalBgm.enabled));$('sound-button').innerHTML=normalBgm.label();}
 function syncNormalBgm(){
+ if(playbackLifecycle.stopped||document.hidden)return normalBgm.setSuppressed(true);
  if(modal.open&&modal.classList.contains('voice-review-mode')&&modal.querySelector('.vr-panel'))return normalBgm.setScene(true,'title');
   const epilogueStage=modal.open?modal.querySelector('.act-two-epilogue'):null;
   const epilogueQuiet=modal.open&&(epilogueStage?.dataset.silent==='true'||!!modal.querySelector('.epilogue-transition,.epilogue-complete'));
@@ -54472,12 +54513,13 @@ function paintNightMontage(frame){
 function frame(now){
   const seconds=Math.min(.25,Math.max(0,(now-lastTime)/1000));lastTime=now;
   // Restored endings must wait for START and the title's Continue action.
-  if(document.hidden||document.documentElement.classList.contains('game-booting')||document.querySelector('#entry-gate:not([hidden])')){renderer.last=now;requestAnimationFrame(frame);return;}
+  if(playbackLifecycle.stopped||document.hidden||document.documentElement.classList.contains('game-booting')||document.querySelector('#entry-gate:not([hidden])')){renderer.last=now;requestAnimationFrame(frame);return;}
+  const resuming=resumePaintPending;resumePaintPending=false;
   if(!modal.open)startWorldArt();
   if(now-lastResolutionCheck>500){lastResolutionCheck=now;if(renderer.resizeToDisplay())worldRenderGate.state=null;}
   const stopped=document.documentElement.classList.contains('game-booting')||paused||modal.open||!!state.ending||!!document.querySelector('#entry-gate:not([hidden])');
-  const observationStopped=stopped||document.body.classList.contains('controls-expanded');
-  if(observationStopped&&lateNightWarp)removeNightMontage();
+  const observationStopped=resuming||stopped||document.body.classList.contains('controls-expanded');
+  if(observationStopped&&!resuming&&lateNightWarp)removeNightMontage();
   tickObservation(state,seconds,{stopped:observationStopped,voiceBusy:characterVoice.busy,voiceEnded:characterVoice.completed(observationView(state)?.line)});
   if(!observationStopped&&!talk.chapterChat){
     const firstNight=state.actOne?.chapter!==2&&state.actOne?.completed?.includes('ash')&&!state.actOne?.completed?.includes('dinner')&&!state.actOne?.pending&&state.hour>=24.1&&state.hour<36.65;
@@ -54549,7 +54591,7 @@ function frame(now){
   if(now-lastUI>300&&(!stopped||drawWorld)){updateUI();lastUI=now;}
   if(now-lastSave>5000){save();lastSave=now;}
   if(state.ending&&!endingShown&&(!state.actOne||!modal.open)){showEnding();save();}
-  else if(!lateNightWarp)openNextStageEvent();
+  else if(!resuming&&!lateNightWarp)openNextStageEvent();
   observationBubbles.render(state,renderer,!modal.open&&!document.body.classList.contains('controls-expanded')&&!lateNightWarp);
   requestAnimationFrame(frame);
 }
