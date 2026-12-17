@@ -3297,3 +3297,10 @@ html[data-story-language="en"] .decision-choice strong{overflow-wrap:anywhere;te
 
 /* Match the story clock: CSS animation must not finish while the game is parked. */
 html.story-in-background body *,html.story-in-background body *::before,html.story-in-background body *::after{animation-play-state:paused!important}
+
+/* Only rendered in the explicitly requested on-device profiling view. */
+.mobile-qa{position:fixed;z-index:700;top:max(5px,env(safe-area-inset-top));right:max(5px,env(safe-area-inset-right));display:grid;justify-items:end;gap:4px;pointer-events:none;color:#f9efdc}
+.mobile-qa button,.mobile-qa textarea{pointer-events:auto;background:#19151f;color:inherit;border:1px solid #e4a7bb;border-radius:6px}
+.mobile-qa button{min-height:44px;padding:4px 10px;font:700 13px system-ui}
+.mobile-qa textarea{width:min(310px,85vw);height:min(52dvh,360px);padding:10px;font:12px monospace}
+.mobile-qa textarea[hidden]{display:none}
