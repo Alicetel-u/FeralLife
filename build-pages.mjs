@@ -60,6 +60,30 @@ for(let index=0;index<files.length;index+=8)await Promise.all(files.slice(index,
  if(publishedSource.has(path))await writeFile(target,publishedSource.get(path),'utf8');else await cp(join(projectRoot,path),target);
  const fileBytes=(await stat(target)).size;bytes+=fileBytes;
 }));
+// A reviewed web release is pinned independently from the local modular build.
+// Keep the normal test/build pipeline and use the verified runtime for Pages.
+const releaseDir=join(projectRoot,'web-release');
+const releaseSpec=join(releaseDir,'manifest.json');
+if(existsSync(releaseSpec)){
+ const release=JSON.parse(await readFile(releaseSpec,'utf8'));
+ const validate=path=>typeof path==='string'&&/^assets\/(?:[\w-]+\/)*[\w.-]+\.(?:webp|png|svg|mp3|jpg|ogg|wav)$/.test(path)&&!path.split('/').includes('..');
+ if(!Number.isSafeInteger(release.revision)||!Array.isArray(release.assets)||!release.assets.every(validate))throw Error('Invalid reviewed web release');
+ const pagesBundle=(await readFile(join(releaseDir,'src/game-bundle.js'),'utf8'))
+  .replace(/const BUILD_VERSION='[^']*';/, `const BUILD_VERSION='${version}';`);
+ const pagesCss=await readFile(join(releaseDir,'styles.css'),'utf8');
+ const pagesIndex=(await readFile(join(releaseDir,'index.html'),'utf8'))
+  .replace(/(<meta name="app-version" content=")[^"]*(")/,(_,start,end)=>start+version+end)
+  .replace(/(<meta name="build-updated" content=")[^"]*(")/,(_,start,end)=>start+builtAt+end)
+  .replace(/styles\.css\?v=[^"]+/, 'styles.css?v='+version)
+  .replace(/src\/game-bundle\.js\?v=[^']+',\s*\d+/,()=>`src/game-bundle.js?v=${version}',${Buffer.byteLength(pagesBundle)}`);
+ if(!pagesBundle.includes("'feral-act-one-v1'")||pagesBundle.includes("'feral-private-story-check-v1'"))throw Error('Wrong production save key');
+ await Promise.all([writeFile(join(siteRoot,'index.html'),pagesIndex),writeFile(join(siteRoot,'styles.css'),pagesCss),writeFile(join(siteRoot,'src/game-bundle.js'),pagesBundle)]);
+ for(let i=0;i<release.assets.length;i+=12)await Promise.all(release.assets.slice(i,i+12).map(async asset=>{
+  const target=join(siteRoot,asset);
+  if(!existsSync(target)){await mkdir(dirname(target),{recursive:true});await cp(join(projectRoot,asset),target);}
+ }));
+ console.log('Reviewed web release '+release.revision+' | '+release.assets.length+' asset references verified');
+}
 await writeFile(join(siteRoot,'.nojekyll'),'');
 if(process.env.GITHUB_OUTPUT)await appendFile(process.env.GITHUB_OUTPUT,'path='+siteRoot+'\n');
 console.log(JSON.stringify({siteRoot,version,files:files.length,assets:assets.length,bytes}));
