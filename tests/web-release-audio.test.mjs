@@ -1,0 +1,17 @@
+import fs from 'node:fs';
+import vm from 'node:vm';
+import assert from 'node:assert/strict';
+import test from 'node:test';
+test('iPhone voice recovers using the same native media element',async()=>{
+ const s=fs.readFileSync(new URL('../web-release/src/game-bundle.js',import.meta.url),'utf8');
+ const a=s.indexOf('function createVoicePlayer('),b=s.indexOf('// Generated from reachable gameplay',a);
+ let elements=0,attempts=[],graphCreates=0,denied=false;
+ const sandbox={navigator:{userAgent:'iPhone',platform:'iPhone',maxTouchPoints:5},AudioContext:class{constructor(){graphCreates++;throw Error('speaker graph should not be used');}},voiceLineKey:l=>l.text,voiceSpeaker:l=>l.speaker,duelMobVoiceBoost:()=>1,actThreeVoiceGain:()=>1,setTimeout,clearTimeout};
+ const create=vm.runInNewContext(s.slice(a,b)+'\ncreateVoicePlayer',sandbox);
+ let element;
+ const p=create({manifest:{hello:{file:'voice.mp3'}},storage:{},makeAudio:()=>{elements++;return element={currentTime:0,play(){attempts.push(this.src);if(denied)return Promise.reject({name:'NotAllowedError'});return Promise.resolve();},pause(){},removeAttribute(){this.src='';},load(){}}}});
+ p.unlock();await new Promise(setImmediate);assert.match(attempts[0],/^data:audio/);
+ p.play({text:'hello',speaker:'cat'},'a');assert.equal(elements,1);assert.equal(attempts.at(-1),'voice.mp3');assert.equal(graphCreates,0);
+ p.setSuspended(true);denied=true;p.setSuspended(false,{recoverStall:true});await new Promise(setImmediate);assert.equal(p.needsGesture,true);
+ denied=false;p.unlock();assert.equal(attempts.at(-1),'voice.mp3');element.onplaying();assert.equal(p.needsGesture,false);assert.equal(elements,1);p.setVolume(0);assert.equal(element.muted,true);p.stop();
+});

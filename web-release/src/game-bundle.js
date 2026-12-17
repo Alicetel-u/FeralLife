@@ -34960,8 +34960,12 @@ function createVoicePlayer({manifest=VOICE_MANIFEST,makeAudio=()=>Object.assign(
   // Apply character balance through Web Audio, including iOS where element volume is ignored.
   const mobile=typeof navigator!=='undefined'&&/iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
   const AudioContextType=(globalThis.AudioContext||globalThis.webkitAudioContext);
+  // On iOS a MediaElement routed through Web Audio may advance while
+  // producing no sound. Use one native media element for speech and prime
+  // that same element in the first real tap. Web Audio remains for cues.
+  const useAppleNative=typeof navigator!=='undefined'&&(/iPhone|iPad|iPod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1));
   let context=null,source=null,gain=null,limiter=null,mobileAudio=null,nativeAudio=null,unlocked=false;
-  let useNativeVoice=false,needsGesture=false,returning=false;
+  let useNativeVoice=useAppleNative,needsGesture=false,returning=false,unlocking=false;
   // One context for speech and short cues. Opening and closing another one
   // can suspend this graph on iPhone.
   const ensureContext=()=>{
@@ -35132,11 +35136,13 @@ function createVoicePlayer({manifest=VOICE_MANIFEST,makeAudio=()=>Object.assign(
       // Safari needs a media play and AudioContext resume inside the initial tap,
       // before cinematic cues fire later from requestAnimationFrame.
       if(suspended||!prefs.enabled)return;
-      if(!useNativeVoice&&(mobile||AudioContextType)&&!unlocked&&!active){
-        mobileAudio ||= makeAudio();connectMobile(mobileAudio);
-        mobileAudio.src='data:audio/wav;base64,UklGRiYAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQIAAACAgA==';
+      if((useNativeVoice||mobile||AudioContextType)&&!unlocked&&!unlocking&&!active&&!blocked&&!needsGesture){
+        const primed=useNativeVoice?(nativeAudio ||= makeAudio()):(mobileAudio ||= makeAudio());
+        if(!useNativeVoice)connectMobile(primed);
+        primed.src='data:audio/wav;base64,UklGRiYAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQIAAACAgA==';
         const version=token;
-        try{Promise.resolve(mobileAudio.play()).then(()=>{unlocked=true;if(version===token&&!active)mobileAudio.pause();}).catch(()=>{});}catch{}
+        unlocking=true;
+        try{Promise.resolve(primed.play()).then(()=>{unlocked=true;if(version===token&&!active)primed.pause();}).catch(()=>{}).finally(()=>{unlocking=false;});}catch{unlocking=false;}
       }
       if(context&&['suspended','interrupted'].includes(context.state))context.resume().catch(()=>{});
       if((blocked||needsGesture)&&current){
@@ -53189,15 +53195,14 @@ const TITLE_ART_SOURCES=['assets/apartments.compact.webp?v=7a52377342ca',EVENT_E
 function mountTitleArt(poster){
   if(!poster)return;
   const images=[...poster.querySelectorAll('[data-title-art]')];
-  const insert=(index,priority)=>new Promise(resolve=>{
-    const image=images.find(el=>Number(el.dataset.titleArt)===index);
-    if(!poster.isConnected||!image){resolve();return;}
+  const insert=(index,priority)=>Promise.all(images.filter(el=>Number(el.dataset.titleArt)===index).map(image=>new Promise(resolve=>{
+    if(!poster.isConnected){resolve();return;}
     image.decoding='async';image.fetchPriority=priority;
     image.addEventListener('load',()=>resolve(),{once:true});
     image.addEventListener('error',()=>{image.removeAttribute('src');resolve();},{once:true});
     image.src=TITLE_ART_SOURCES[index];
     if(image.complete&&image.naturalWidth)resolve();
-  });
+  })));
   Promise.all([insert(0,'high'),insert(3,'high')]).then(()=>{
     if(poster.isConnected){insert(1,'low');insert(2,'low');}
   });
@@ -53664,7 +53669,7 @@ function showGameTitle(){
   const continuing=canContinueGame();
   // Warm only the likely next cue after START, not at page load.
   if(normalBgm.enabled)normalBgm.preload(state.actThree?'mimi':state.actOne.chapter===2?'luna':state.actOne.started?'moku':'opening');
-  openModal(`<section class="act-screen game-title graphic-title title-refined"><button type="button" data-debug-hotspot aria-label=" " tabindex="-1" style="position:absolute;z-index:20;top:0;right:0;width:clamp(80px,12vw,150px);height:clamp(75px,12vh,130px);border:0;background:transparent;box-shadow:none;padding:0;opacity:0;cursor:default"></button><img class="title-city" data-title-art="0" alt=""><div class="title-slash" aria-hidden="true"></div><div class="title-cast" aria-hidden="true"><div class="title-support title-luna"><img data-title-art="1" alt=""></div><div class="title-support title-nemu"><img data-title-art="2" alt=""></div><img class="title-moku" data-title-art="3" alt=""></div><div class="title-poster"><p class="title-label">住人観察 × 崩壊回避アドベンチャー</p><h2 id="modal-title" class="title-logo"><span>${globalThis.KemonoLanguage?.locale==='en'?'Kemono <span class="title-logo-last">House</span>':'けもの<span class="title-logo-last">荘</span>'}</span><small>～このアパート、問題しかない。～</small></h2><p class="title-hook">ロクでもない日常に、最悪の結末を。<br><strong>――させるかよ。</strong></p><nav class="title-actions" aria-label="ゲームタイトルメニュー">${continuing?'<button data-game-continue><span class="title-menu-mark" aria-hidden="true"></span><span>つづきから</span></button>':''}<button data-game-new><span class="title-menu-mark" aria-hidden="true"></span><span>はじめから</span></button><button data-title-help><span class="title-menu-mark" aria-hidden="true"></span><span>遊び方</span></button></nav><div class="title-language" role="group" aria-label="Language"><button type="button" data-story-lang="ja" lang="ja" aria-pressed="${globalThis.KemonoLanguage?.locale!=='en'}">日本語</button><button type="button" data-story-lang="en" lang="en" aria-pressed="${globalThis.KemonoLanguage?.locale==='en'}">English</button></div>${globalThis.KemonoLanguage?.locale==='en'?'<p class="title-language-note">English text · Japanese voices</p>':''}<p class="title-record">${continuing?'前回の記録は自動保存されています。':'本日より、あなたが大家さん。'}</p></div></section>`);
+  openModal(`<section class="act-screen game-title graphic-title title-refined"><button type="button" data-debug-hotspot aria-label=" " tabindex="-1" style="position:absolute;z-index:20;top:0;right:0;width:clamp(80px,12vw,150px);height:clamp(75px,12vh,130px);border:0;background:transparent;box-shadow:none;padding:0;opacity:0;cursor:default"></button><img class="title-city" data-title-art="0" alt=""><div class="title-slash" aria-hidden="true"></div><div class="title-cast" aria-hidden="true"><div class="title-support title-luna"><img data-title-art="1" alt=""></div><div class="title-support title-nemu"><img data-title-art="2" alt=""></div><img class="title-moku" data-title-art="3" alt=""></div><div class="title-poster"><p class="title-label">住人観察 × 崩壊回避アドベンチャー</p><h2 id="modal-title" class="title-logo"><span>${globalThis.KemonoLanguage?.locale==='en'?'Kemono <span class="title-logo-last">House</span>':'けもの<span class="title-logo-last">荘</span>'}</span><small>～このアパート、問題しかない。～</small></h2><p class="title-hook">ロクでもない日常に、最悪の結末を。<br><strong>――させるかよ。</strong></p><div class="title-mobile-portrait" aria-hidden="true"><img data-title-art="3" alt=""></div><nav class="title-actions" aria-label="ゲームタイトルメニュー">${continuing?'<button data-game-continue><span class="title-menu-mark" aria-hidden="true"></span><span>つづきから</span></button>':''}<button data-game-new><span class="title-menu-mark" aria-hidden="true"></span><span>はじめから</span></button><button data-title-help><span class="title-menu-mark" aria-hidden="true"></span><span>遊び方</span></button></nav><div class="title-language" role="group" aria-label="Language"><button type="button" data-story-lang="ja" lang="ja" aria-pressed="${globalThis.KemonoLanguage?.locale!=='en'}">日本語</button><button type="button" data-story-lang="en" lang="en" aria-pressed="${globalThis.KemonoLanguage?.locale==='en'}">English</button></div>${globalThis.KemonoLanguage?.locale==='en'?'<p class="title-language-note">English text · Japanese voices</p>':''}<p class="title-record">${continuing?'前回の記録は自動保存されています。':'本日より、あなたが大家さん。'}</p></div></section>`);
   mountTitleArt(modal.querySelector('.game-title'));
   modal.querySelector('.title-actions button')?.focus({preventScroll:true});
 }
@@ -53864,7 +53869,7 @@ function showEnding() {
 function restart() {
   preserveUnreadableSave=false;state=state.actOne?createActOne():createGame();restored=false;Object.assign(talk, createTalk(0));syncStageCursor();profileKey=null;lastEventId=0;endingShown=false;paused=false;autoFollow=true;renderer.reset();updateCamera();closeModal();updateRooms();updateUI();save();if(state.actOne){showOpening();}else toast('新しい観察記が始まりました。101号室には、いつもの猫。');
 }
-const BUILD_VERSION='55b6a6e742a1';
+const BUILD_VERSION='b43c8130cebe';
 const buildTimestamp=document.querySelector('meta[name="build-updated"]')?.content;
 const BUILD_UPDATED=buildTimestamp&&buildTimestamp!=='local'?new Intl.DateTimeFormat('ja-JP',{timeZone:'Asia/Tokyo',dateStyle:'short',timeStyle:'short'}).format(new Date(buildTimestamp))+' JST':'ローカル開発版';
 function debugMenuPage(title,subtitle,buttons,back){
