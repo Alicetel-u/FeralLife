@@ -15,3 +15,20 @@ test('iPhone voice recovers using the same native media element',async()=>{
  p.setSuspended(true);denied=true;p.setSuspended(false,{recoverStall:true});await new Promise(setImmediate);assert.equal(p.needsGesture,true);
  denied=false;p.unlock();assert.equal(attempts.at(-1),'voice.mp3');element.onplaying();assert.equal(p.needsGesture,false);assert.equal(elements,1);p.setVolume(0);assert.equal(element.muted,true);p.stop();
 });
+
+test('returning to the game does not unpause voices blocked by the story UI',async()=>{
+ const s=fs.readFileSync(new URL('../web-release/src/game-bundle.js',import.meta.url),'utf8');
+ const a=s.indexOf('function createVoicePlayer('),b=s.indexOf('// Generated from reachable gameplay',a);
+ const sandbox={navigator:{userAgent:'iPhone',platform:'iPhone',maxTouchPoints:5},voiceLineKey:l=>l.text,voiceSpeaker:l=>l.speaker,duelMobVoiceBoost:()=>1,actThreeVoiceGain:()=>1,setTimeout,clearTimeout};
+ const create=vm.runInNewContext(s.slice(a,b)+'\ncreateVoicePlayer',sandbox);
+ let media;
+ const played=[];
+ const p=create({manifest:{hello:{file:'voice.mp3'}},storage:{},makeAudio:()=>media={currentTime:0,play(){played.push([this.src,this.currentTime]);return Promise.resolve();},pause(){},removeAttribute(){this.src='';},load(){}}});
+ p.unlock();await new Promise(setImmediate);
+ p.play({text:'hello',speaker:'cat'},'a');media.currentTime=.7;
+ p.setSuspended(true);p.setSuspended(true,{source:'page'});
+ const prior=played.length;
+ p.setSuspended(false,{source:'page'});assert.equal(played.length,prior);
+ p.setSuspended(false);assert.deepEqual(played.at(-1),['voice.mp3',.7]);assert.equal(played.length,prior+1);
+ p.stop();
+});

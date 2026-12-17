@@ -3294,3 +3294,6 @@ html[data-story-language="en"] .decision-choice strong{overflow-wrap:anywhere;te
 @media(max-width:700px) and (orientation:portrait){
  .title-refined .title-cast .title-moku{transform:translateY(var(--title-portrait-lift,0px))}
 }
+
+/* Match the story clock: CSS animation must not finish while the game is parked. */
+html.story-in-background body *,html.story-in-background body *::before,html.story-in-background body *::after{animation-play-state:paused!important}
