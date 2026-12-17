@@ -32,3 +32,16 @@ test('returning to the game does not unpause voices blocked by the story UI',asy
  p.setSuspended(false);assert.deepEqual(played.at(-1),['voice.mp3',.7]);assert.equal(played.length,prior+1);
  p.stop();
 });
+
+test('120 voiced lines and repeated lookahead use a single iPhone audio element',async()=>{
+ const s=fs.readFileSync(new URL('../web-release/src/game-bundle.js',import.meta.url),'utf8');
+ const manifest=Object.fromEntries(Array.from({length:120},(_,i)=>['line'+i,{file:i+'.mp3'}]));
+ const a=s.indexOf('function createVoicePlayer('),b=s.indexOf('// Generated from reachable gameplay',a);
+ const sandbox={navigator:{userAgent:'iPhone',platform:'iPhone',maxTouchPoints:5},voiceLineKey:l=>l.text,voiceSpeaker:l=>l.speaker,duelMobVoiceBoost:()=>1,actThreeVoiceGain:()=>1,setTimeout,clearTimeout};
+ const create=vm.runInNewContext(s.slice(a,b)+'\ncreateVoicePlayer',sandbox);
+ let elements=0;
+ const p=create({manifest,storage:{},makeAudio:()=>{elements++;return {currentTime:0,play:()=>Promise.resolve(),pause(){},removeAttribute(){this.src='';},load(){}}}});
+ p.unlock();await new Promise(setImmediate);
+ for(let i=0;i<120;i++){p.play({text:'line'+i,speaker:'cat'},'sample-'+i);for(let j=0;j<16;j++)p.prepare({text:'line'+(i+1),speaker:'cat'});}
+ assert.equal(elements,1);p.stop();
+});
