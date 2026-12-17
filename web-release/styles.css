@@ -3289,24 +3289,7 @@ html[data-story-language="en"] .decision-choice strong{overflow-wrap:anywhere;te
 
 .audio-recovery-button{position:fixed;z-index:650;bottom:calc(12px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);min-height:44px;padding:8px 18px;background:#19151f;color:#fff5e5;border:2px solid #e4a7bb;border-radius:6px;font-weight:900;white-space:nowrap;touch-action:manipulation}
 
-/* On a tall phone, let the picture take the remaining space above the menu.
-   The portrait layer cannot paint over Continue, regardless of save state. */
-.title-mobile-portrait{display:none}
-@media (max-width:700px) and (orientation:portrait){
- .title-refined .title-cast .title-moku{display:none}
- .title-refined .title-poster{width:100%;justify-content:flex-start;padding:max(17px,env(safe-area-inset-top)) 24px max(17px,env(safe-area-inset-bottom));background:linear-gradient(0deg,#100e14 0%,#100e14ee 22%,transparent 65%)}
- .title-refined .title-label,.title-refined .title-logo,.title-refined .title-hook,.title-refined .title-actions,.title-refined .title-language,.title-refined .title-language-note,.title-refined .title-record{flex-shrink:0}
- .title-refined .title-hook{margin:12px 0 4px}
- .title-refined .title-mobile-portrait{display:block;position:relative;flex:1 1 130px;min-height:0;width:calc(100% + 36px);margin-left:-10px;margin-bottom:20px;overflow:hidden;pointer-events:none;mask-image:linear-gradient(#000 0 83%,transparent)}
- .title-refined .title-mobile-portrait img{position:absolute;height:154%;width:auto;max-width:100%;aspect-ratio:1;right:-3%;top:0;object-fit:contain;object-position:right top;filter:drop-shadow(-3px 3px #110d15)}
- .title-refined .title-actions{margin:0}
- .title-refined .title-record{margin-top:8px}
-}
-@media (max-width:700px) and (orientation:portrait) and (max-height:600px){
- .title-refined .title-poster{padding-top:max(12px,env(safe-area-inset-top));padding-bottom:max(12px,env(safe-area-inset-bottom))}
- .title-refined .title-mobile-portrait{margin-bottom:16px}
- .title-refined .title-hook{margin:7px 0 2px}
- .title-refined .title-actions{gap:5px}
- .game-ink .title-refined .title-actions button{min-height:44px;padding-block:5px;font-size:20px}
- .game-ink .title-refined .title-actions button:first-child{min-height:48px;font-size:23px}
+/* Phone title: keep the large original cut, shifting only the illustration. */
+@media(max-width:700px) and (orientation:portrait){
+ .title-refined .title-cast .title-moku{transform:translateY(var(--title-portrait-lift,0px))}
 }
