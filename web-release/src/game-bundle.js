@@ -2151,9 +2151,7 @@ function savedActExpression(line,event) {
 const MINI_EMOTIONS = ['happy','angry','sad','surprised','confused','scared','relieved','shy'];
 const LUNA_EXTRA_EMOTIONS = ['charm','flirt-wink','wicked'];
 const LUNA_MINI_EMOTIONS = ['happy','angry','sad','surprised','scared','confused',...LUNA_EXTRA_EMOTIONS];
-const MOKU_EXTRA_EMOTIONS = ['furious','panic','despair','pleading','stunned','laughing','exasperated','rejecting'];
 const MOKU_MINI_EMOTIONS = [...MINI_EMOTIONS,'exasperated'];
-const MIMI_MINI_EMOTIONS = [...MINI_EMOTIONS,'exasperated'];
 const MINI_EMOTION_NAMES = {charm:'お色気',wicked:'悪い顔',neutral:'通常',happy:'喜び',angry:'怒り',sad:'悲しみ',surprised:'驚き',confused:'困惑',scared:'恐怖',relieved:'安心',shy:'照れ',tired:'疲れ',furious:'激怒',panic:'恐慌',despair:'絶望',pleading:'必死の訴え',stunned:'愕然',laughing:'大笑い','flirt-wink':'誘惑・ウインク','flirt-lean':'誘惑・甘える',exasperated:'強い呆れ',rejecting:'拒絶'};
 const MINI_EMOTION_ART = {
   cat: {src:'assets/characters/cat/emotions-v4.png?v=fc61a0fcc819',image:null,height:454,frames:{
@@ -2347,9 +2345,11 @@ function miniLineEmotion(line) {
   return 'neutral';
 }
 
-function miniDailyEmotion(resident) {
+function miniDailyEmotion(resident, scripted=false) {
   if(resident.action==='sleep')return 'neutral';
   if(resident.action==='fight')return 'angry';
+  // The main story uses authored actions and dialogue, not management meters.
+  if(scripted)return 'neutral';
   if((resident.needs?.stress||0)>=85)return 'sad';
   if((resident.needs?.sleep||0)>=85)return 'tired';
   return 'neutral';
@@ -2634,7 +2634,9 @@ function replaceConversationContent(container,html,{flatStage=false}={}){
   const caption=previous.querySelector('figcaption'),label=next.querySelector('figcaption');
   if(caption&&label&&caption.textContent!==label.textContent)caption.textContent=label.textContent;
   if(currentImage.getAttribute('src')===src)currentImage.alt=desiredImage.alt;
-  else if(!request.loading){
+  else if(readyDialoguePortrait(src)){
+   currentImage.replaceWith(preparedDialogueImage(desiredImage));
+  }else if(!request.loading){
    request.loading=true;
    const replacement=Object.assign(new Image(),{crossOrigin:"anonymous"});replacement.alt=desiredImage.alt;
    const ready=replacement.decode?null:new Promise((resolve,reject)=>{replacement.onload=resolve;replacement.onerror=reject;});
@@ -2646,6 +2648,11 @@ function replaceConversationContent(container,html,{flatStage=false}={}){
   }
   if((liveStage||liveFlatStage)&&next.parentElement===nextStage&&previous.parentElement===previousStage)keepPortraits.set(next,previous);
   else next.replaceWith(previous);
+ }
+ // Adopt already-decoded portraits for a fresh stage or an entering character.
+ for(const img of template.content.querySelectorAll('figure.stage-character img[src],.act-key-art[src]')){
+  if(img.complete&&img.naturalWidth)continue;
+  const prepared=preparedDialogueImage(img);if(prepared)img.replaceWith(prepared);
  }
  if(liveFlatStage){
   copyStageAttributes(previousStage,nextStage);
@@ -2813,13 +2820,6 @@ function createRoomMove(resident, hour, start, place) {
   const time = pathDuration(path);
   return { kind: 'room', startedAt: hour, arriveAt: hour + time, returnAt: hour + time, endsAt: hour + time, reason: '', path, back: [], actionAfter: resident.action, returned: false };
 }
-function createEntranceMove(resident,hour,start){
-  const path=[start,doorway(resident.room)];
-  if(resident.room>=200)path.push(upperStair(),landing(),lowerStair());
-  path.push(point(650,513,'street'));
-  const arrival=hour+pathDuration(path);
-  return {kind:'room',startedAt:hour,arriveAt:arrival,returnAt:arrival,endsAt:arrival,reason:'玄関前へ移動中',path,back:[],actionAfter:'idle',returned:false};
-}
 function samplePath(path, hours) {
   let distance = Math.max(0, hours) * WALK_SPEED;
   for (let i = 1; i < path.length; i++) {
@@ -2863,7 +2863,6 @@ function validJourney(j) {
 }
 
 
-const FOUR_KINGS_START=80;
 const FOUR_KINGS_IDS=['luna-four-kings-notice','luna-four-kings-support','luna-four-kings-message','luna-four-kings-reply'];
 const kingsLine=(speaker,text,delivery='bright',emotion='happy',extra={})=>({speaker,name:{manager:'大家',cat:'モク',hostess:'ルナ'}[speaker],text,emotion,voicePerformance:'four-kings-'+delivery,...(speaker==='hostess'?{miniEmotion:{tease:'charm',confess:'shy',surprise:'confused',bright:'relieved',laugh:'laughing'}[delivery]}:speaker==='cat'?{miniEmotion:delivery==='moku-proud'?'laughing':'exasperated'}:{}),...extra});
 const ACT_TWO_SECOND_OBSERVATION_BEATS=[
@@ -3014,12 +3013,23 @@ const MOKU_DAY = [
   [55,'idle','bed','朝7時、ベッドで目を覚ます'],[55.15,'walk','hall','部屋を出てすぐの廊下で気分転換'],[56,'idle','table','廊下から101号室へ戻る']
 ];
 const places={smoke:'window',eat:'fridge',sleep:'bed',tv:'tv',clean:'center',drink:'table',idle:'table'};
+// An open-air first-floor corridor, away from the street and clear of the stairs.
+const MOKU_SMOKE_HALL={x:675,y:440,zone:'hall',room:103};
+function mokuOutsideSmokePath(start){return [start,{x:331,y:440,zone:'hall',room:101},MOKU_SMOKE_HALL];}
+function mokuMeetLandlordPath(start){return [start,...(start.zone==='hall'?[{x:777,y:440,zone:'hall',room:103},{x:815,y:513,zone:'street'}]:[]),{x:705,y:513,zone:'street'}];}
 function mokuHomeJourney(start,hour){
  const path=[start,{x:815,y:513,zone:'street'},{x:777,y:440,zone:'hall',room:103},{x:331,y:440,zone:'hall',room:101},homeSpot(101,'hall'),homeSpot(101,'table')];
  const travel=path.slice(1).reduce((n,p,i)=>n+Math.hypot(p.x-path[i].x,p.y-path[i].y),0)/WALK_SPEED;
  return {kind:'room',startedAt:hour,arriveAt:hour+travel,returnAt:hour+travel,endsAt:hour+travel,path,back:[],reason:'101号室へ帰宅',actionAfter:'idle',returned:false};
 }
 
+function restoreMokuSmokeHall(state){
+ if(state.actOne?.chapter===2)return;
+ const r=state.residents.find(x=>x.type==='cat'),old=r?.journey;
+ // Migrate before the clock can stop at the authored smoking beat.
+ if(r?.lifeBeat!==17.25||old?.reason!=='外で一服'||old.path?.at(-1)?.zone!=='street')return;
+ r.journey={...old,path:[MOKU_SMOKE_HALL,MOKU_SMOKE_HALL],startedAt:state.hour,arriveAt:state.hour,returnAt:state.hour,endsAt:state.hour};
+}
 function firstActLife(state, delta=0){
   if(!state.actOne||state.actOne.chapter===2||state.actOne.status!=='playing')return;
   const r=state.residents.find(r=>r.type==='cat');if(!r)return;
@@ -3035,12 +3045,12 @@ function firstActLife(state, delta=0){
     const start=beat[0]===55.15?{...homeSpot(101,'bed'),x:homeSpot(101,'bed').x+10,y:homeSpot(101,'bed').y+23}:sampleJourney(r,state.hour,places[r.action]||'table');
     r.previous=r.action;r.action=beat[1]==='outside'?'smoke':['meet','home','walk'].includes(beat[1])?'idle':beat[1];r.actionAge=0;r.targetRoom=null;r.lifeBeat=beat[0];
     if(beat[1]==='outside'){
-      const path=[start,{x:331,y:440,zone:'hall',room:101},{x:777,y:440,zone:'hall',room:103},{x:815,y:513,zone:'street'},{x:865,y:513,zone:'street'}];
+      const path=mokuOutsideSmokePath(start);
       const travel=path.slice(1).reduce((n,p,i)=>n+Math.hypot(p.x-path[i].x,p.y-path[i].y),0)/430;
       r.journey={kind:'room',startedAt:state.hour,arriveAt:state.hour+travel,returnAt:state.hour+travel,endsAt:state.hour+travel,path,back:[],reason:'外で一服',actionAfter:'smoke',returned:false};
     }else if(beat[1]==='meet'){
-      const path=[start,{x:705,y:513,zone:'street'}];
-      const travel=Math.hypot(start.x-705,start.y-513)/430;
+      const path=mokuMeetLandlordPath(start);
+      const travel=path.slice(1).reduce((n,p,i)=>n+Math.hypot(p.x-path[i].x,p.y-path[i].y),0)/WALK_SPEED;
       r.journey={kind:'room',startedAt:state.hour,arriveAt:state.hour+travel,returnAt:state.hour+travel,endsAt:state.hour+travel,path,back:[],reason:'大家のところまで歩く',actionAfter:'idle',returned:false};
     }else if(beat[1]==='home'){
       r.journey=mokuHomeJourney(start,state.hour);
@@ -3127,7 +3137,6 @@ function lunaNearby(state){
  const a=sampleJourney(luna,state.hour),b=sampleJourney(cat,state.hour);
  return !a.moving&&!b.moving&&a.zone==='room'&&b.zone==='room'&&a.room===b.room&&Math.hypot(a.x-b.x,a.y-b.y)<90;
 }
-function secondActChat(){return null;}
 function lunaMutters(state){
  const luna=state.residents.find(r=>r.type==='hostess');if(!luna||state.actOne?.completed.includes('bag'))return [];
  const p=sampleJourney(luna,state.hour,POSITIONS[luna.action]||'table');
@@ -3330,7 +3339,7 @@ const OBSERVATION_BEATS=[
     "phase": 0,
     "at": 18.95,
     "title": "外の空気で一服",
-    "place": "street",
+    "place": "hall",
     "lines": [
       {
         "speaker": "cat",
@@ -3573,7 +3582,6 @@ function firstActSleepClockReady(state){
  const o=observationState(state),moku=state.residents.find(r=>r.type==='cat');
  return !!o?.done.includes('blanket')&&!o.current&&o.gap<=0&&moku?.action==='sleep'&&!sampleJourney(moku,state.hour).moving;
 }
-function canSkipObservation(state){const o=observationState(state);return observationActive(state)&&obsBeats(state).every(b=>o.done.includes(b.id)||o.seen.includes(b.id));}
 function observationInPlace(state,beat){
  const cat=state.residents.find(r=>r.type==='cat');
  if(beat.place&&(!cat||sampleJourney(cat,state.hour).zone!==beat.place))return false;
@@ -3609,10 +3617,6 @@ function tickObservation(state,seconds,{stopped=false,voiceBusy=false,voiceEnded
  const c=o.current,beat=observationBeats(state).find(b=>b.id===c.id);c.elapsed+=dt;
  const line=beat.lines[c.index],finishedVoice=voiceEnded&&c.id.startsWith('luna-four-kings-');
    if(!voiceBusy&&c.elapsed>=(finishedVoice?Math.max(.25,line.motionSeconds||0):(secondObservation(state)||observationPhase(state)===0?observationLineSeconds(beat.lines[c.index]):Math.max(2.7,Array.from(beat.lines[c.index].text).length*.075))))finishObservationLine(state);
-}
-function skipObservation(state){
- if(!canSkipObservation(state))return false;
- const o=observationState(state);for(const b of obsBeats(state))if(!o.done.includes(b.id))o.done.push(b.id);o.current=null;o.gap=0;return true;
 }
 function observationView(state){
  const o=observationState(state);if(!o)return null;
@@ -3742,7 +3746,7 @@ function createTalk(latestEventId = 0) {
   return { seenEvent: latestEventId, eventId: 0, index: 0, since: 0, queue: [], mutterIndex: 0, mutterAction: '', mutterShownAt: null, currentMutter: null, bubbles: [] };
 }
 function stepTalk(talk, state, now, stopped) {
-  if(observationActive(state)){const view=observationView(state);talk.chapterChat=null;talk.bubbles=view?.line?[view.line]:[];talk.mutterShownAt=view?.identity;return talk;}
+  if(observationActive(state)){const view=observationView(state);talk.bubbles=view?.line?[view.line]:[];talk.mutterShownAt=view?.identity;return talk;}
   if(state.actOne?.chapter===2)return stepSecondActTalk(talk,state,now,stopped);
   if(state.actOne){const view=observationActive(state)?observationView(state):null;talk.bubbles=view?.line?[view.line]:[];talk.mutterShownAt=view?.identity;return talk;}
   for (const event of state.events) {
@@ -3780,16 +3784,7 @@ function stepTalk(talk, state, now, stopped) {
 
 function stepSecondActTalk(talk,state,now,stopped){
  const delta=talk.chapterLastTime===undefined?0:Math.max(0,now-talk.chapterLastTime);talk.chapterLastTime=now;
- if(stopped){if(talk.chapterChat)talk.chapterChat.since+=delta;if(talk.mutterShownAt!==null)talk.mutterShownAt+=delta;return talk;}
- const scene=secondActChat(state);
- if(talk.chapterChat&&(!scene||scene.key!==talk.chapterChat.key))talk.chapterChat=null;
- if(!talk.chapterChat&&scene&&!heard(state,scene.key))talk.chapterChat={...scene,index:0,since:now};
- if(talk.chapterChat){
-  const chat=talk.chapterChat;
-  if(now-chat.since>=SPEECH_MS.line){chat.index++;chat.since=now;}
-  if(chat.index<chat.lines.length){const [speaker,text]=chat.lines[chat.index];talk.bubbles=[say(speaker,text)];return talk;}
-  mark(state,chat.key);talk.chapterChat=null;talk.currentMutter=null;
- }
+ if(stopped){if(talk.mutterShownAt!==null)talk.mutterShownAt+=delta;return talk;}
  // Never keep a remote Moku bubble after a meeting ends.
  if(talk.currentMutter?.speaker==='cat'&&!lunaNearby(state))talk.currentMutter=null;
  const pool=lunaMutters(state);
@@ -4167,7 +4162,6 @@ const CHARACTER_ART = {
       battle_ougi:catPose('assets/characters/manager/battle-v7/ultimate.webp?v=ac8bbb4c8627',[256,492]),
       battle_protect:catPose('assets/characters/manager/battle-v7/protect.webp?v=bd4175b97b03',[256,492]),
       battle_victory:catPose('assets/characters/manager/battle-v7/victory.webp?v=180cab486123',[256,492]),
-      clean:catPose('assets/characters/manager/matched-v4/clean_a.webp?v=1be2376f137a',[256,492]),
       idle:catPose('assets/characters/manager/matched-v4/idle.webp?v=387eb594e6a3',[256,492]),
       sit:catPose('assets/characters/manager/matched-v4/sit.webp?v=2684329918b2',[256,492]),
       sleep:catPose('assets/characters/manager/matched-v4/sleep.webp?v=80e7778ef6b0',[256,492]),
@@ -4185,13 +4179,11 @@ const CHARACTER_ART = {
       surprised:catPose('assets/characters/manager/matched-v4/surprised.webp?v=03d8db26de9c',[256,492]),
       tired:catPose('assets/characters/manager/matched-v4/tired.webp?v=ad727b30b319',[256,492]),
       troubled:catPose('assets/characters/manager/matched-v4/troubled.webp?v=bf18b2523df9',[256,492]),
-      clean_a:catPose('assets/characters/manager/matched-v4/clean_a.webp?v=1be2376f137a',[256,492]),
-      clean_b:catPose('assets/characters/manager/matched-v4/clean_b.webp?v=28bec02db8ad',[256,492]),
       retort:catPose('assets/characters/manager/matched-v4/troubled.webp?v=bf18b2523df9',[256,492]),
       confused:catPose('assets/characters/manager/matched-v4/troubled.webp?v=bf18b2523df9',[256,492]),
       scared:catPose('assets/characters/manager/matched-v4/surprised.webp?v=03d8db26de9c',[256,492]),
       relieved:catPose('assets/characters/manager/matched-v4/happy.webp?v=360dd7c6ff53',[256,492])
-    },actionPoses:{idle:'idle',chat:'talk',clean:'clean'}
+    },actionPoses:{idle:'idle',chat:'talk',clean:'idle'}
   },
   ann: {
     src: 'assets/characters/ann/poses/stand.png?v=d56b9bee6b7c', portraitSrc: 'assets/characters/ann/idle.png?v=1264958c16bb', displayHeight: 43, origin: [64, 126], image: null, portrait: null,
@@ -12747,31 +12739,6 @@ function rewindBeforeFire(s){
   next.actOne.rewindIntroCursor=0;
   return next;
 }
-function rewindActOne(s){
-  const next=createActOne(s.actOne.seed,s.actOne.memory,s.actOne.attempt+1,true,actOneChosenChoices(s));
-  const opening=next.events[0];opening.actScene='rewind';
-  if(next.actOne.attempt<3){
-    opening.title='夕暮れの101号室';
-    opening.detail='夕暮れの101号室。先ほどまで炎に包まれていた部屋が、何事もなかったように元に戻っている。';
-    opening.lines=[
-      an(opening.detail),ac('neutral','新しい大家？ モクですニャ。よろしくニャ。'),
-      {...am('…………は？'),emotion:'surprised'},ac('surprised','……ニャ？'),
-      {...am('お、お前……生きてるのか！？'),emotion:'surprised'},ac('surprised','えっ！？ 勝手に殺さないでニャ！？'),
-      am('いや、だって……ここ、燃えて……！'),
-      an('大家は部屋を見渡す。焦げ跡ひとつない壁。いつものストロング缶。山盛りの吸い殻。そして、目の前でタバコを吸うモク。'),
-      {...am('……夢？'),innerVoice:true},{...am('いや、違う。あの熱さも、煙の臭いも……。'),innerVoice:true},{...am('全部、覚えてる。'),innerVoice:true},
-      ac('tired','大家？ 顔色悪いニャ。'),am('……お前、さっき灰皿どうした？'),ac('surprised','灰皿？ そこにあるニャ。'),am('いや、そうじゃなくて……！'),
-      an('大家は言葉を飲み込んだ。まだ、灰皿はいっぱいになっていない。時計を見る。'),an('1日目 17:00。'),
-      {...am('……時間が、戻ってる？'),innerVoice:true},{...am('あのとき俺が、まともな指示を出していれば……。'),innerVoice:true},{...am('今度こそ……。'),innerVoice:true},
-      ac('neutral','大家？'),am('……いや、なんでもない。'),am('とりあえず……生きててよかった。'),ac('shy','ニャ？ なんか知らんけど、ありがとニャ。'),
-      an('モクは何事もなかったようにタバコを吸い始める。大家はその様子を黙って見つめていた。'),
-      {...am('……もう二度と、あんな光景は見たくねぇ。'),innerVoice:true}
-    ];
-  }
-  next.actOne.skipUnlockedScene=Object.keys(ACT_ONE_EVENTS).find(id=>ACT_ONE_EVENTS[id].choices.some(c=>c.bad===s.actOne.failure))||'ash';
-  next.actOne.rewindIntroPending=true;next.actOne.rewindIntroCursor=0;
-  return next;
-}
 function validActOne(s){
   const a=s?.actOne;
   if(a?.chapter===2){
@@ -13686,7 +13653,6 @@ const ACT_TWO_OPENING_SCENES=[
  {shot:'reveal',image:'assets/events/luna-op-cel/luna-courtyard-plate.webp?v=b52e3d2a7164',duration:6,from:[1.48,0,-12],to:[1.02,0,0],person:true,personFrom:1.2,personTo:1,events:[],cues:[{id:'shelter',at:3.2,end:5.8,speaker:'hostess',voiceChapter:2,voicePerformance:'luna-film-tense',voiceGain:0.65,emotion:'tired',text:'……ここなら……。'}]},
  {shot:'out',image:'assets/events/luna-op-cel/luna-courtyard-plate.webp?v=b52e3d2a7164',duration:1.4,from:[1.02,0,0],to:[1.02,0,0],person:true,personFrom:1,personTo:1,events:[],cues:[]}
 ];
-const ACT_TWO_OPENING_DURATION=ACT_TWO_OPENING_SCENES.reduce((sum,shot)=>sum+shot.duration,0);
 const filmClamp=n=>Math.max(0,Math.min(1,n));
 const filmEase=n=>{const p=filmClamp(n);return p*p*(3-2*p);};
 function actTwoOpeningFrame(index,seconds,reduced=false){
@@ -14247,10 +14213,6 @@ function rewindClockSVG(){
   return `<svg class="rewind-clock-dial" viewBox="0 0 800 800" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="clock-face"><stop stop-color="#222531"/><stop offset=".68" stop-color="#151620"/><stop offset="1" stop-color="#090a10"/></radialGradient><linearGradient id="clock-brass" x2=".8" y2="1"><stop stop-color="#f5e7cf"/><stop offset=".25" stop-color="#83747b"/><stop offset=".48" stop-color="#e9dac2"/><stop offset=".72" stop-color="#493845"/><stop offset="1" stop-color="#c9b6bc"/></linearGradient><filter id="clock-glow" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="7"/></filter><radialGradient id="clock-halo"><stop stop-color="#df3a54" stop-opacity="0"/><stop offset=".7" stop-color="#ad2641" stop-opacity=".03"/><stop offset=".85" stop-color="#f16778" stop-opacity=".2"/><stop offset="1" stop-color="#bf314b" stop-opacity="0"/></radialGradient></defs><circle cx="400" cy="400" r="397" fill="url(#clock-halo)"/><g class="clock-orbit"><circle cx="400" cy="400" r="359" fill="none" stroke="#efcfce" stroke-opacity=".2" stroke-dasharray="2 12"/><circle cx="400" cy="400" r="374" fill="none" stroke="#d75568" stroke-opacity=".6" stroke-dasharray="150 700 110 900"/><path d="M400 16V39 M400 761V784 M16 400H39 M761 400H784" stroke="#f4dfce" stroke-width="2"/></g><circle cx="400" cy="400" r="327" fill="url(#clock-face)" stroke="url(#clock-brass)" stroke-width="10"/><circle cx="400" cy="400" r="312" fill="none" stroke="#af8c56" stroke-width="1"/><circle cx="400" cy="400" r="252" fill="none" stroke="#b09464" stroke-opacity=".35"/><g opacity=".22">${gear(345,447,80,18)}${gear(460,477,56,14)}${gear(436,348,100,24)}</g>${Array.from({length:60},(_,i)=>`<path d="M400 ${i%5===0?92:98}V${i%5===0?119:109}" stroke="${i%5===0?'#e3ca94':'#8c7959'}" stroke-width="${i%5===0?3:1}" transform="rotate(${i*6} 400 400)"/>`).join('')}${roman.map((n,i)=>{const a=i*Math.PI/6;return `<text x="${400+Math.sin(a)*274}" y="${400-Math.cos(a)*274}" dy=".35em" text-anchor="middle" fill="#dac49a" font-family="Georgia,serif" font-size="25" letter-spacing="2">${n}</text>`;}).join('')}<circle cx="400" cy="400" r="223" fill="none" stroke="#adc5d4" stroke-opacity=".08" stroke-dasharray="1 5"/><g class="clock-light-ring" filter="url(#clock-glow)"><circle cx="400" cy="400" r="330" fill="none" stroke="#e5435b" stroke-width="5" stroke-dasharray="240 1500"/></g><g class="clock-light-ring"><circle cx="400" cy="400" r="337" fill="none" stroke="#f7d5d5" stroke-opacity=".7" stroke-width="1" stroke-dasharray="200 1600"/></g><g class="clock-hand-trail" filter="url(#clock-glow)"><path d="M397 431V178L400 154L403 178V431Z" fill="#e66379"/></g><g class="rewind-hand hour"><path d="M400 240L410 275L405 389L413 400L405 409L403 444L397 444L395 409L387 400L395 389L390 275Z" fill="url(#clock-brass)" stroke="#efdfbd" stroke-width=".7"/></g><g class="rewind-hand minute"><path d="M400 151L406 179L403 389L411 400L403 412L402 449L398 449L397 412L389 400L397 389L394 179Z" fill="#e6d4a7" stroke="#fff1cc" stroke-width=".6"/></g><circle cx="400" cy="400" r="13" fill="url(#clock-brass)" stroke="#f0dab0" stroke-width="1"/><circle cx="400" cy="400" r="4" fill="#0e131a"/><g class="clock-dust">${Array.from({length:26},(_,i)=>{const a=i*2.399,r=340+(i%4)*12;return `<circle cx="${400+Math.cos(a)*r}" cy="${400+Math.sin(a)*r}" r="${i%3===0?2:1}" fill="#f4d7d1" opacity="${.15+(i%5)*.1}"/>`;}).join('')}</g></svg>`;
 }
 
-function automaticFirstRewind(state){
-  const a=state?.actOne;
-  return !!a&&a.chapter!==2&&a.attempt===1&&a.status==='bad'&&a.failure?.startsWith('ash-');
-}
 function rewindBeat(t,attempt=1,afterFire=false,chapter=1,failure=''){
   const repeat=attempt>1,fireEnd=afterFire?0:repeat?8:4,clockStart=fireEnd+(afterFire&&attempt===1?5.6:afterFire?2.5:1);
   const phase=t<fireEnd?'fire':t<clockStart?'dark':t<clockStart+4?'clock':'return';
@@ -14755,7 +14717,7 @@ function managerTarget(state,bubbles=[],reduced=false){
  if(state.actOne?.chapter!==2&&state.actOne?.started&&!state.actOne?.completed?.includes('ash')&&!state.actOne?.pending){
   const speaking=bubbles[0];const p=state.residents.find(r=>r.type==='cat');
   const meeting=p?.lifeBeat===19.3;
-  return {x:650,y:513,zone:'street',chat:meeting,direction:1,pose:meeting?(speaking?.speaker==='manager'?managerReaction(speaking):'idle'):'clean'};
+  return {x:650,y:513,zone:'street',chat:meeting,direction:1,pose:meeting&&speaking?.speaker==='manager'?managerReaction(speaking):'idle'};
  }
  const outside=state.residents.map(r=>({r,p:sampleJourney(r,state.hour,ACTIONS[r.action].place)})).filter(({p})=>p.zone==='street'||(p.zone==='hall'&&p.y>=430));
  const speaking=bubbles[0];
@@ -14770,7 +14732,7 @@ function managerFrame(target,t,moving=false,walkDistance=null){
   const phase=walkDistance===null?t*5:walkDistance/20;
   return ['walk_a','walk_pass_a','walk_b','walk_pass_b'][Math.floor(phase)%4];
  }
- return target.chat?target.pose:(Math.floor(t*3)%2?'clean_b':'clean_a');
+ return target.chat&&target.pose&&!/^clean(?:_|$)/.test(target.pose) ? target.pose : 'idle';
 }
 function advanceManager(current,target,seconds){
  const p=current||{x:650,y:513,zone:'street',goalZone:'street',route:[]};
@@ -15267,6 +15229,7 @@ class WorldRenderer {
   draw(state, timestamp, paused, bubbles = []) {
     const ctx = this.ctx;
     this.bubbles = bubbles;
+    this.scriptedObservation=!!state.actOne;
     this.observationAnchors={};
     const speechKey = bubbles.map(b => `${b.speaker}:${b.text}`).join('|');
     if (speechKey !== this.speechKey) { this.speechKey = speechKey; this.speechStarted = timestamp; }
@@ -15369,7 +15332,7 @@ class WorldRenderer {
   miniReaction(type,t,resident={}) {
     if(this.miniPreview?.type===type)return {emotion:this.miniPreview.emotion,emotionActive:true,reduced:this.reducedMotion};
     const active=this.speaking?.has(type)||false;
-    return {emotion:this.miniReactions?.emotion(type,t,active)??miniDailyEmotion(resident),emotionActive:active,reduced:this.reducedMotion};
+    return {emotion:this.miniReactions?.emotion(type,t,active)??miniDailyEmotion(resident,this.scriptedObservation),emotionActive:active,reduced:this.reducedMotion};
   }
   drawExterior(state,selectedPos,t,darkness) {
     const ctx=this.ctx, cam=this.exteriorCamera(selectedPos);
@@ -15400,13 +15363,13 @@ class WorldRenderer {
       const baseHeight=CHARACTER_ART[r.type]?.image?44:26;
       const scale=OBSERVATION_CHARACTER_SIZE.exterior/baseHeight;
       rect(ctx,p.x-13,p.y+1,26,3,'#17211b66');
-      const action=p.moving?'outing':p.action||r.action, pose=!p.moving&&p.pose||resolvePose(r.type,action,p.moving,t,state.hour), motion=spriteMotion(action,p.moving,r.needs,t,pose);
+      const action=p.moving?'outing':p.action||r.action, pose=!p.moving&&p.pose||resolvePose(r.type,action,p.moving,t,state.hour), motion=spriteMotion(action,p.moving,this.scriptedObservation?undefined:r.needs,t,pose);
       motion.rotate=(motion.rotate||0)+(p.rotate||0);
       const fy=p.y+(p.dy||0)+(p.moving?Math.sin(t*11)*1.1:0);
       ctx.save();ctx.translate(p.x+motion.dx,fy);if(motion.rotate)ctx.rotate(motion.rotate);ctx.scale(1,motion.sy);
       drawSprite(ctx,r.type,0,0,t,action,scale,p.direction,{pose,tint:motion.tint,...this.miniReaction(r.type,t,r)});ctx.restore();
       anchor(r.type,p.x+motion.dx,fy,motion.rotate,motion.sy,p.direction);
-      drawCharacterEffects(ctx,{type:r.type,x:p.x,y:fy,u:80/128,dir:p.direction,t,action,pose,moving:p.moving,needs:r.needs,trash:0,seed:r.room%7,speaking:this.speaking?.has(r.type),tip:CHARACTER_ART[r.type]?.smokeTip?.[pose],bakedSmoke:r.type==='cat'&&!!CHARACTER_ART.cat.image,reduced:this.reducedMotion});
+      drawCharacterEffects(ctx,{type:r.type,x:p.x,y:fy,u:80/128,dir:p.direction,t,action,pose,moving:p.moving,needs:this.scriptedObservation?undefined:r.needs,trash:0,seed:r.room%7,speaking:this.speaking?.has(r.type),tip:CHARACTER_ART[r.type]?.smokeTip?.[pose],bakedSmoke:r.type==='cat'&&!!CHARACTER_ART.cat.image,reduced:this.reducedMotion});
       // Repaint foreground through its actual silhouette after the sprite and effects.
       // Limit restoration to this person's footprint so it cannot erase another resident.
       ctx.save();ctx.beginPath();ctx.rect(p.x-70,fy-115,140,120);ctx.clip();
@@ -15457,7 +15420,7 @@ class WorldRenderer {
     const sleeping=action==='sleep'&&!p.moving&&p.zone==='room';
     const preferred=!p.moving&&(p.pose||comedy?.pose);
     const pose=preferred&&CHARACTER_ART[r.type]?.poses?.[preferred]?.image?preferred:resolvePose(r.type,action,p.moving,t,state.hour);
-    const motion=spriteMotion(action,p.moving,r.needs,this.reducedMotion?0:t,pose);
+    const motion=spriteMotion(action,p.moving,this.scriptedObservation?undefined:r.needs,this.reducedMotion?0:t,pose);
     const grounded=r.type==='cat'&&p.zone==='room';
     let pivot=0,direction=p.direction;
     if(grounded){
@@ -15497,7 +15460,7 @@ class WorldRenderer {
       drawSprite(ctx,r.type,0,0,t,action,scale,direction,{pose,tint:motion.tint,...this.miniReaction(r.type,t,r),stillPose:grounded,poseLocked:p.lockPose||!!tv||!!comedy&&!comedy.conversation});ctx.restore();
     }
     const tip=CHARACTER_ART[r.type]?.image?CHARACTER_ART[r.type].smokeTip?.[pose]:[72,-50];
-    drawCharacterEffects(ctx,{type:r.type,x:x+motion.dx*u,y:fy,u,dir:p.direction,t,action,pose,moving:p.moving,needs:r.needs,trash:p.zone==='room'?r.trash:0,seed:r.room%7,speaking:this.speaking?.has(r.type)||!!comedy?.reaction,tip,bakedSmoke:r.type==='cat'&&!!CHARACTER_ART.cat.image,reduced:this.reducedMotion});
+    drawCharacterEffects(ctx,{type:r.type,x:x+motion.dx*u,y:fy,u,dir:p.direction,t,action,pose,moving:p.moving,needs:this.scriptedObservation?undefined:r.needs,trash:p.zone==='room'?r.trash:0,seed:r.room%7,speaking:this.speaking?.has(r.type)||!!comedy?.reaction,tip,bakedSmoke:r.type==='cat'&&!!CHARACTER_ART.cat.image,reduced:this.reducedMotion});
     drawObservationComedy(ctx,comedy,x,fy,u,{reduced:this.reducedMotion});
     if(['stream','sell','gamble','shop','collect'].includes(r.action)&&!p.moving&&!this.speaking?.has(r.type)){ctx.fillStyle='#efe3c3';ctx.font=`${this.focus?32:20}px monospace`;ctx.fillText(ACTIONS[r.action].icon,x+height*.15,y-height);}
     ctx.restore();
@@ -16243,6 +16206,40 @@ function eventStageHTML(event,residents,index=0,page=0,{hideCharacters=false,cin
   return `<div class="event-stage ${room101?'opening-room101':''} ${event.rewindChoiceReady&&!event.actChoice&&cursor===lines.length-1&&(!line.protectMokuDecision||event.protectMokuQuoteSeen)?'rewind-choice-ready':''} ${participants.length===1?'solo':''} ${line.flashbackEffect==='whiteout'?'memory-whiteout':''}" data-dialogue-speaker="${eventEscape(line.speaker)}">${room101Art}${portraits.map(character).join('')}${pageIndex===0?comicInsertHTML(comicInsert):''}<button type="button" class="mobile-dialogue-tap" data-dialogue-next tabindex="-1" aria-label="中央をタップして次のセリフへ"></button><div style="${speakerColorStyle(line)}" class="stage-bubble ${side} ${line.innerVoice?'inner-voice':''}" aria-live="polite" aria-atomic="true"><div class="window-ornaments" aria-hidden="true"><span class="ornament paw-one">${eventIcon('paw')}</span><span class="ornament paw-two">${eventIcon('paw')}</span><span class="ornament paw-three">${eventIcon('paw')}</span><span class="ornament paw-four">${eventIcon('paw')}</span><span class="ornament cat-bottom">${eventIcon('cat')}</span><span class="ornament heart-outline">♡</span><span class="ornament star-left">${eventIcon('spark')}</span></div><strong class="stage-speaker">${eventNameFrame()}<span class="speaker-paw">${eventIcon('paw')}</span><span class="speaker-name">${eventEscape(eventDialogueName(line,{speakerNames,offCameraLabel}))}</span><span class="speaker-heart">${eventIcon('heart')}</span><span class="speaker-star">${eventIcon('spark')}</span></strong><p>${eventEscape(pageText)}</p></div><span class="stage-page">${cursor+1} / ${lines.length}</span>${pages.length>1?`<span class="message-continuation">${pageIndex+1} / ${pages.length}　${globalThis.KemonoLanguage?.locale==='en'?(pageIndex<pages.length-1?'Continue →':'Next →'):(pageIndex<pages.length-1?'クリックで続き →':'次へ →')}</span>`:''}</div>`;
 }
 
+// Track only the visible frame and nearby portraits; never preload the whole cast.
+const dialoguePortraitImages=new Map();
+function readyDialoguePortrait(src){const entry=dialoguePortraitImages.get(src);return entry?.ready?entry.image:null;}
+function loadDialoguePortrait(src,priority='low'){
+ const old=dialoguePortraitImages.get(src);
+ if(old){
+  dialoguePortraitImages.delete(src);dialoguePortraitImages.set(src,old);
+  if(priority==='high')old.image.fetchPriority='high';
+  return old.promise;
+ }
+ const image=Object.assign(new Image(),{crossOrigin:'anonymous',decoding:'async',fetchPriority:priority});
+ const entry={image,ready:false,promise:null};
+ dialoguePortraitImages.set(src,entry);
+ if(dialoguePortraitImages.size>8)dialoguePortraitImages.delete(dialoguePortraitImages.keys().next().value);
+ const loaded=new Promise(resolve=>{image.onload=()=>resolve(true);image.onerror=()=>resolve(false);});
+ image.src=src;
+ entry.promise=(image.decode?image.decode().then(()=>true,()=>loaded):loaded).then(ok=>{
+  entry.ready=ok&&image.naturalWidth>0;
+  if(!entry.ready&&dialoguePortraitImages.get(src)===entry)dialoguePortraitImages.delete(src);
+  return entry.ready;
+ });
+ return entry.promise;
+}
+function preparedDialogueImage(desired){
+ const src=desired?.getAttribute('src'),image=readyDialoguePortrait(src);
+ if(!image)return null;
+ const copy=image.parentNode?image.cloneNode():image;
+ for(const attr of desired.attributes)if(!['src','crossorigin','decoding','fetchpriority'].includes(attr.name))copy.setAttribute(attr.name,attr.value);
+ return copy;
+}
+function portraitSourcesInMarkup(html){
+ const template=document.createElement('template');template.innerHTML=html;
+ return [...new Set([...template.content.querySelectorAll('figure.stage-character img[src]')].map(img=>img.getAttribute('src')))];
+}
 const upcomingStoryImages=new Map();
 function warmUpcomingStoryImage(src){if(typeof Image!=='function'||typeof src!=='string'||!src.startsWith('assets/')||upcomingStoryImages.has(src))return;const image=new Image();image.decoding='async';image.fetchPriority='low';upcomingStoryImages.set(src,image);if(upcomingStoryImages.size>8)upcomingStoryImages.delete(upcomingStoryImages.keys().next().value);image.onerror=()=>{if(upcomingStoryImages.get(src)===image)upcomingStoryImages.delete(src);};image.src=src;}
 function warmUpcomingConversationArt(event,residents,lines,cursor,{firstFire=false,firstStalker=false,epilogue=false,hideCharacters=false}={}){
@@ -16258,7 +16255,7 @@ function warmUpcomingConversationArt(event,residents,lines,cursor,{firstFire=fal
     const type=upcoming[side];if(!type||!eventPortraitVisible(type,next))continue;
     const src=eventPortraitSource(type,event,lines,cursor+1).src;
     if(type===current[side]&&src===eventPortraitSource(type,event,lines,cursor).src)continue;
-    warmUpcomingStoryImage(src);
+    if(src)loadDialoguePortrait(src);
    }
   }
  }
@@ -16975,10 +16972,21 @@ function prologueCutHTML(cut){
    :'<span class="ink-speaker">'+prologueEscape(cut.speaker)+'</span>';
  return (cut.image?'<figure class="ink-insert"><div class="ink-insert-border"><img src="'+prologueEscape(cut.image)+'" alt="'+({keys:'鍵と封筒を持つ大家の手元',letter:'封筒から取り出した便箋',income:'家賃についての手紙を読む手元',warning:'手紙を読んで止まる、鍵を握る手',door:'薄暗い101号室の入口と大家の手元'}[cut.shot]||'')+'"></div></figure>':'')+'<div class="ink-dialogue" data-perspective="'+perspective+'">'+header+'<p class="ink-line" aria-hidden="true"></p><p class="visually-hidden" aria-live="polite" aria-atomic="true">'+prologueEscape(globalThis.KemonoLanguage?.translate(cut.text)??cut.text)+'</p><span class="ink-prompt" aria-hidden="true">CLICK / ENTER</span></div>';
 }
-function startOpeningPrologue(root,onContinue,voice=null,cuts=PROLOGUE_CUTS){
+// The cold portrait must be ready before the first line, including on Skip.
+let openingMokuPortrait=null;
+function prepareOpeningMokuPortrait(){
+ if(openingMokuPortrait)return openingMokuPortrait;
+ const image=new Image();
+ image.fetchPriority='high';image.decoding='async';
+ const loaded=new Promise(resolve=>{image.onload=()=>resolve(true);image.onerror=()=>resolve(false);});
+ image.src=EVENT_EXPRESSIONS.cat.neutral;
+ openingMokuPortrait=image.decode?image.decode().then(()=>true,()=>loaded):loaded;
+ return openingMokuPortrait;
+}
+function startOpeningPrologue(root,onContinue,voice=null,cuts=PROLOGUE_CUTS,firstPortrait=null){
  const content=root.querySelector('.ink-cut-content'),next=root.querySelector('.ink-next'),progress=root.querySelector('.ink-progress');
  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
- let cursor=0,typing=false,leaving=false,destroyed=false,lineTimer,exitTimer;
+ let cursor=0,typing=false,leaving=false,destroyed=false,lineTimer,exitTimer,artTimer;
  // Retain only this scene's small CG set; no polling or permanent animation loop.
  const preload=cuts.filter(c=>c.image).map(c=>c.image);
  for(const src of new Set(preload)){const image=Object.assign(new Image(),{crossOrigin:"anonymous"});image.src=src;}
@@ -16995,11 +17003,18 @@ function startOpeningPrologue(root,onContinue,voice=null,cuts=PROLOGUE_CUTS){
   if(typing){clearStoryTimeout(lineTimer);content.querySelector('.ink-line').textContent=globalThis.KemonoLanguage?.translate(cuts[cursor].text)??cuts[cursor].text;typing=false;root.classList.remove('ink-typing');return;}
   if(cursor<cuts.length-1){cursor++;show();}else finish();
  };
- const finish=()=>{if(leaving)return;leaving=true;voice?.stop();next.disabled=true;root.querySelector('.ink-skip').disabled=true;root.classList.add('ink-leaving');clearStoryTimeout(lineTimer);exitTimer=setStoryTimeout(()=>{if(!destroyed)onContinue();},reduced?0:180);};
+ const finish=()=>{
+  if(leaving)return;leaving=true;voice?.stop();next.disabled=true;root.querySelector('.ink-skip').disabled=true;clearStoryTimeout(lineTimer);
+  const reveal=()=>{if(destroyed)return;clearStoryTimeout(artTimer);root.removeAttribute('aria-busy');root.classList.add('ink-leaving');exitTimer=setStoryTimeout(()=>{if(!destroyed)onContinue();},reduced?0:180);};
+  if(!firstPortrait){reveal();return;}
+  root.setAttribute('aria-busy','true');
+  const deadline=new Promise(resolve=>{artTimer=setStoryTimeout(resolve,2400);});
+  Promise.race([firstPortrait,deadline]).then(reveal,reveal);
+ };
  const click=e=>{e.preventDefault();e.stopImmediatePropagation();if(e.target.closest('[data-prologue-skip]'))finish();else advance();};
  const key=e=>{if(e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||!['Enter',' '].includes(e.key))return;if(e.target.closest('[data-prologue-skip]'))return;e.preventDefault();e.stopPropagation();if(!e.repeat)advance();};
  root.addEventListener('click',click,true);root.addEventListener('keydown',key);show();next.focus({preventScroll:true});
- return ()=>{destroyed=true;voice?.stop();clearStoryTimeout(lineTimer);clearStoryTimeout(exitTimer);root.removeEventListener('click',click,true);root.removeEventListener('keydown',key);};
+ return ()=>{destroyed=true;voice?.stop();clearStoryTimeout(lineTimer);clearStoryTimeout(exitTimer);clearStoryTimeout(artTimer);root.removeEventListener('click',click,true);root.removeEventListener('keydown',key);};
 }
 
 // Existing foyer exchange, also consumed by the voice extractor.
@@ -52049,23 +52064,6 @@ function voiceReviewApplyPublished(state,published,catalog){
  }
 }
 
-function voiceReviewPublishReport(existing,payload,catalog){
- voiceReviewValidatePublished(existing);
- const state=voiceReviewEmpty();voiceReviewImport(state,payload);
- const next={schema:1,decisions:structuredClone(existing.decisions)},rows=new Map(catalog.map(row=>[row.id,row]));
- for(const [id,r] of Object.entries(state.records)){
-  if(!['ok','ng'].includes(r.status))continue;
-  const before=next.decisions[id],row=rows.get(id);
-  if(before){
-   if(before.version===row?.version&&r.version!==row.version)continue;
-   if(before.version===r.version&&Date.parse(before.updatedAt)>=Date.parse(r.updatedAt))continue;
-   if(before.version!==row?.version&&r.version!==row?.version&&Date.parse(before.updatedAt)>=Date.parse(r.updatedAt))continue;
-  }
-  next.decisions[id]={status:r.status,version:r.version,updatedAt:r.updatedAt};
- }
- next.decisions=Object.fromEntries(Object.entries(next.decisions).sort(([a],[b])=>a.localeCompare(b)));
- return voiceReviewValidatePublished(next);
-}
 
 function voiceReviewUnpublished(state,published={decisions:{}}){
  return Object.fromEntries(Object.entries(state.records).filter(([id,r])=>{
@@ -52233,7 +52231,6 @@ function storyScreenHTML(html){
 }
 
 
-const ACT_THREE_REVISION='2026.10.28.1';
 const act3Cue=(speaker,text,at,end)=>({speaker,text,at,end,voicePerformance:'act3-urgent'});
 const ACT_THREE_SHOTS=[
  {id:'news',image:'assets/events/chapter3-cel/chapter3_prologue_01.webp?v=f433d74477a6',duration:8.4,zoom:1.03,events:[{at:8,type:'gun'}],cues:[act3Cue('announcer','緊急速報です！ 各地で原因不明の暴動が発生！',.3,4.4),act3Cue('announcer','感染は世界各国に拡大し、政府は――',4.5,8.35)]},
@@ -53345,6 +53342,7 @@ try {
  }
 } catch {}
 state ||= previewResident || eventPreview ? createGame() : createActOne();
+if(restored)restoreMokuSmokeHall(state);
 retireActTwoContract(state);
 refreshDuelYandereEnding(state);
 refreshActTwoEpilogue(state);
@@ -53684,7 +53682,30 @@ function showEpilogueCut(kind,replace,src=EPILOGUE_ART.night){
 }
 function clearFireEnding(){stopFireEnding?.();stopFireEnding=null;}
 let stopVoiceReview=()=>{};
-function openModal(html,{keepLineVoice=false}={}) { stopVoiceReview();stopVoiceReview=()=>{};modal.classList.remove('voice-review-mode'); if(!epilogueSwapping)stopEpilogueTransition();stopEpilogueSound();html=globalThis.KemonoLanguage?.markup(html)??html;html=storyScreenHTML(html);if(!keepLineVoice)characterVoice.stop(); disposeOpeningPrologue(); cleanupChoiceUI(); cleanupDuelPlayback();modal.classList.remove('choice-mode'); clearFireEnding();clearStoryTimeout(eventAutoTimer); replaceConversationContent($('modal-content'),html); modal.classList.toggle('act-modal',html.includes('act-screen'));modal.classList.toggle('conversation-modal',html.includes('event-stage')); document.body.classList.toggle('conversation-active',html.includes('event-stage')); if (!modal.open) modal.showModal(); updateUI(); syncNormalBgm(); }
+let portraitHandoff=null;
+function cancelPortraitHandoff(){
+ if(!portraitHandoff)return;
+ clearStoryTimeout(portraitHandoff.timer);
+ portraitHandoff=null;modal.removeAttribute('aria-busy');
+}
+function holdForDialoguePortraits(key,requested,show){
+ if(portraitHandoff?.key===key)return true;
+ const displayed=new Set([...modal.querySelectorAll('figure.stage-character img[src],.act-key-art[src]')]
+  .filter(img=>img.complete&&img.naturalWidth).map(img=>img.getAttribute('src')));
+ const sources=requested.filter(src=>!displayed.has(src)&&!readyDialoguePortrait(src));
+ cancelPortraitHandoff();
+ if(!sources.length)return false;
+ const job={key,timer:null};portraitHandoff=job;modal.setAttribute('aria-busy','true');
+ const resume=()=>{
+  if(portraitHandoff!==job)return;
+  if(storyStopped()){clearStoryTimeout(job.timer);job.timer=setStoryTimeout(resume,40);return;}
+  cancelPortraitHandoff();show();
+ };
+ job.timer=setStoryTimeout(resume,1100);
+ Promise.all(sources.map(src=>loadDialoguePortrait(src,'high'))).then(resume,resume);
+ return true;
+}
+function openModal(html,{keepLineVoice=false}={}) { cancelPortraitHandoff();stopVoiceReview();stopVoiceReview=()=>{};modal.classList.remove('voice-review-mode'); if(!epilogueSwapping)stopEpilogueTransition();stopEpilogueSound();html=globalThis.KemonoLanguage?.markup(html)??html;html=storyScreenHTML(html);if(!keepLineVoice)characterVoice.stop(); disposeOpeningPrologue(); cleanupChoiceUI(); cleanupDuelPlayback();modal.classList.remove('choice-mode'); clearFireEnding();clearStoryTimeout(eventAutoTimer); replaceConversationContent($('modal-content'),html); modal.classList.toggle('act-modal',html.includes('act-screen'));modal.classList.toggle('conversation-modal',html.includes('event-stage')); document.body.classList.toggle('conversation-active',html.includes('event-stage')); if (!modal.open) modal.showModal(); updateUI(); syncNormalBgm(); }
 function focusLunaVictoryRoom(){
  if(!lunaVictoryObservation(state))return;
  state.selected=102;autoFollow=true;scriptedCameraPrior=null;
@@ -53698,6 +53719,7 @@ function duelClearExitStatus(event,duel,view){
  return view?.index===end&&(view.page??0)>=messagePages(lines[end].text).length-1;
 }
 function closeModal() {
+  cancelPortraitHandoff();
   const active=modal.classList.contains('conversation-modal')?state.events.find(x=>x.id===eventView?.id):null;
   if(duelClearExitStatus(active,state.actOne?.duel,eventView)===false)return;
   if(modal.classList.contains('conversation-modal')&&eventView){clearConversation(state,eventView.id);save();}
@@ -53716,8 +53738,14 @@ function closeModal() {
     stopFireEnding=startTroubleVictory(modal.querySelector('.trouble-victory'),()=>{closeModal();});
     return;
   }
-  characterVoice.stop(); disposeOpeningPrologue(); cleanupChoiceUI(); cleanupDuelPlayback(); clearFireEnding();clearStoryTimeout(eventAutoTimer);modal.close(); updateUI(); syncNormalBgm(); }
-modal.addEventListener('close', () => { if(modal.open)return;stopVoiceReview();stopVoiceReview=()=>{};modal.classList.remove('voice-review-mode');stopEpilogueTransition();stopEpilogueSound();characterVoice.stop();disposeOpeningPrologue();cleanupChoiceUI(); cleanupDuelPlayback();clearFireEnding();clearStoryTimeout(eventAutoTimer);document.body.classList.remove('conversation-active'); modal.classList.remove('event-ui-hidden');lastTime = performance.now(); updateUI(); openNextStageEvent(); syncNormalBgm(); });
+  characterVoice.stop(); disposeOpeningPrologue(); cleanupChoiceUI(); cleanupDuelPlayback(); clearFireEnding();clearStoryTimeout(eventAutoTimer);
+  if(active&&state.actOne?.started&&!state.ending&&!document.hidden&&!storyStopped()){
+    // The modal freezes the canvas. Paint the correct camera and clear stale bubbles before exposing it.
+    observationBubbles.reset();renderer.roomPropTap=null;updateCamera();renderer.resizeToDisplay();
+    renderer.draw(state,performance.now(),true,[]);syncObservationScenePlacement(0);worldRenderGate.state=null;
+  }
+  modal.close(); updateUI(); syncNormalBgm(); }
+modal.addEventListener('close', () => { if(modal.open)return;cancelPortraitHandoff();stopVoiceReview();stopVoiceReview=()=>{};modal.classList.remove('voice-review-mode');stopEpilogueTransition();stopEpilogueSound();characterVoice.stop();disposeOpeningPrologue();cleanupChoiceUI(); cleanupDuelPlayback();clearFireEnding();clearStoryTimeout(eventAutoTimer);document.body.classList.remove('conversation-active'); modal.classList.remove('event-ui-hidden');lastTime = performance.now(); updateUI(); openNextStageEvent(); syncNormalBgm(); });
 function syncStageCursor() {
   rememberReadScenes(state);
   seenStageId = state.events.reduce((max, event) => Math.max(max, event.id), 0);
@@ -53738,7 +53766,7 @@ function queueFreshStageEvents() {
   }
 }
 function openNextStageEvent() {
-  if (document.documentElement.classList.contains('game-booting') || modal.open || state.ending || storyStopped() || (state.actOne&&!state.actOne.started)) return;
+  if (portraitHandoff || document.documentElement.classList.contains('game-booting') || modal.open || state.ending || storyStopped() || (state.actOne&&!state.actOne.started)) return;
   while (stageQueue.length) {
     const id = stageQueue.shift();
     const event=state.events.find(event=>event.id===id);
@@ -53767,7 +53795,7 @@ function playStalkerImpactCue(line,key){
 function keepConversationLineVoice(previous,event,cursor,active){
   return Boolean(active&&!event.duel&&previous?.id===event.id&&previous.index===cursor);
 }
-function showEvent(id,index=null,page=null,afterMorningBlackout=false,afterEpilogueTransition=false,afterBadSceneCut=false) {
+function showEvent(id,index=null,page=null,afterMorningBlackout=false,afterEpilogueTransition=false,afterBadSceneCut=false,portraitGatePassed=false) {
   const e = state.events.find(e => e.id === Number(id)); if (!e) return;
   if(e.actScene==='bag'&&state.actOne?.chapter===2)secondActLife(state);
   const a=state.actOne;
@@ -53819,13 +53847,6 @@ function showEvent(id,index=null,page=null,afterMorningBlackout=false,afterEpilo
   const pages=messagePages(lines[cursor].text),pageIndex=Math.min(page,pages.length-1),last=cursor===lines.length-1&&pageIndex===pages.length-1;
   const previous=eventView;
   const keepLineVoice=keepConversationLineVoice(previous,e,cursor,modal.open&&modal.classList.contains('conversation-modal'));
-  eventView={id:e.id,index:cursor,page:pageIndex};
-  rememberConversation(state,e,cursor,pageIndex);
-  if(e.duel&&state.actOne?.duel){state.actOne.duel.cursor=cursor;state.actOne.duel.eventId=e.id;state.actOne.duel.page=pageIndex;}
-  if(lines[cursor].duelRank!==4&&!(e.duel&&lines[cursor].duelAttack&&pageIndex===0&&['cat','manager'].includes(lines[cursor].speaker)))playDuelCue(lines[cursor],e.id+':'+cursor,normalBgm.enabled,normalBgm.volume,characterVoice);
-  playStalkerImpactCue(lines[cursor],e.id+':'+cursor);
-  if(['rewind','act2-rewind'].includes(e.actScene)&&state.actOne.rewindIntroPending){state.actOne.rewindIntroCursor=cursor;}
-  if(['epilogue','act2-epilogue'].includes(e.actScene)&&!state.actOne.epilogueSeen){state.actOne.epilogueCursor=cursor;}
   const waiting=!state.ending&&(state.actOne?state.actOne.pending?.eventId===e.id:state.management.pending?.eventId===e.id);
   const c=state.actOne?(state.actOne.chapter===2?ACT_TWO_EVENTS:ACT_ONE_EVENTS)[e.actScene]:MANAGEMENT_CASES[e.caseId];
   const chosenChoices=new Set(state.actOne?(state.actOne.chapter===2?actTwoChosen(state):actOneChosenChoices(state)):[]);
@@ -53833,18 +53854,29 @@ function showEvent(id,index=null,page=null,afterMorningBlackout=false,afterEpilo
   const choices=waiting&&last&&!protectQuoteGate?(e.duel?duelChoiceHTML:choiceUIHTML)(e,state.actOne?(state.actOne.chapter===2?actTwoChoices(state,e.actScene):getActOneChoices(state,e.actScene)):c.choices,chosenChoices,failedChoiceKeys(state)):'';
   const troubleActive=!!c?.call&&e.kind==='trouble';
   const showTroubleStamp=troubleActive&&waiting&&cursor===0&&pageIndex===0&&!announcedTrouble.has(e);
-  if(showTroubleStamp)announcedTrouble.add(e);
   const trouble=showTroubleStamp?troubleCardHTML(c.call,true,state.actOne?.attempt??1):'';
   const firstFire=isFirstFireReply(e,state.actOne),firstStalker=isFirstStalkerReply(e);
   if(firstStalker)prepareFirstStalkerAssets();
   const forward=protectQuoteGate?dialogueAdvanceHTML():last&&e.actScene==='act2-prologue'&&state.actOne.prologuePending?'<button class="primary-button" data-act2-prologue-done aria-label="第二幕へ">'+eventIcon('next')+'</button>':last&&['epilogue','act2-epilogue'].includes(e.actScene)&&!state.actOne.epilogueSeen?'<button class="primary-button" data-epilogue-done aria-label="'+(state.actOne.chapter===2?'第二幕':'第一幕')+'を終える">'+eventIcon('next')+'</button>':last&&['rewind','act2-rewind'].includes(e.actScene)&&state.actOne.rewindIntroPending?'<button class="primary-button" data-rewind-resume aria-label="選択肢へ進む">'+eventIcon('next')+'</button>':last&&e.actScene==='prologue'?'<button class="primary-button" data-opening="3" aria-label="タイトル演出へ進む">'+eventIcon('next')+'</button>':last?(waiting?'<button class="event-return" data-close>返事は後で</button>':state.pending&&e.kind==='arrival'&&!e.rooms.length?'<button class="event-return" data-show-candidates>申込書を見る</button>':`<button class="primary-button" data-close aria-label="${firstStalker?'暗闇の先へ':firstFire?'火災の先へ':morningDirection?'結末へ':'観察に戻る'}">${eventIcon('next')}</button>`):dialogueAdvanceHTML();
   const showDebugDuelSplash=!!(e.duel&&debugDuelSplash?.id===e.id&&debugDuelSplash.index===cursor&&pageIndex===0);
-  if(showDebugDuelSplash)debugDuelSplash=null;
   const comicInsert=comicInsertFor(e.actScene||e.caseId,lines[cursor],{page:pageIndex,blocked:Boolean(choices)});
   if(e.duel)prepareDuelAttackArtwork();
   const stagedEvent=state.actOne?.chapter===2?{...e,dialogueChapter:2}:e;
   const fireBackdrop=firstFire?null:actOneFireReplyBackdrop(e,lines,cursor,state.actOne?.chapter);
   const stageHTML=epilogueDirection?actTwoEpilogueStageHTML(stagedEvent,state.residents,cursor,pageIndex,{comicInsert}):e.duel?duelStageHTML({...stagedEvent,debugDuelSplash:showDebugDuelSplash,duelChoiceWaiting:Boolean(choices)},state.residents,cursor,pageIndex):firstStalker?firstStalkerStageHTML(stagedEvent,state.residents,cursor,pageIndex):firstFire?firstFireStageHTML(stagedEvent,state.residents,cursor,pageIndex):morningDirection?actTwoMorningStageHTML(stagedEvent,state.residents,cursor,pageIndex):eventStageHTML(stagedEvent,state.residents,cursor,pageIndex,{comicInsert,hideCharacters:e.actScene==='epilogue'&&fireBackdrop==='exterior'});
+  if(!e.duel&&!portraitGatePassed&&holdForDialoguePortraits(
+    'event:'+e.id+':'+cursor+':'+pageIndex,portraitSourcesInMarkup(stageHTML),
+    ()=>showEvent(id,cursor,pageIndex,afterMorningBlackout,afterEpilogueTransition,afterBadSceneCut,true)
+  ))return;
+  if(showTroubleStamp)announcedTrouble.add(e);
+  if(showDebugDuelSplash)debugDuelSplash=null;
+  eventView={id:e.id,index:cursor,page:pageIndex};
+  rememberConversation(state,e,cursor,pageIndex);
+  if(e.duel&&state.actOne?.duel){state.actOne.duel.cursor=cursor;state.actOne.duel.eventId=e.id;state.actOne.duel.page=pageIndex;}
+  if(lines[cursor].duelRank!==4&&!(e.duel&&lines[cursor].duelAttack&&pageIndex===0&&['cat','manager'].includes(lines[cursor].speaker)))playDuelCue(lines[cursor],e.id+':'+cursor,normalBgm.enabled,normalBgm.volume,characterVoice);
+  playStalkerImpactCue(lines[cursor],e.id+':'+cursor);
+  if(['rewind','act2-rewind'].includes(e.actScene)&&state.actOne.rewindIntroPending){state.actOne.rewindIntroCursor=cursor;}
+  if(['epilogue','act2-epilogue'].includes(e.actScene)&&!state.actOne.epilogueSeen){state.actOne.epilogueCursor=cursor;}
   const stalkerBackdrop=actTwoStalkerBackdrop(e,lines,cursor,state.actOne?.chapter);
   const toolbar=`<nav class="event-toolbar" aria-label="会話の操作"><button data-event-auto aria-pressed="${eventAuto}">${eventIcon('play')}<span>AUTO</span></button><button data-event-log aria-expanded="false">${eventIcon('log')}<span>LOG</span></button><button data-event-hide>${eventIcon('hide')}<span>HIDE</span></button><button data-event-menu="actions" aria-expanded="false">${eventIcon('menu')}<span>MENU</span></button></nav>`;
   const dialogActions=`<button data-dialogue-back ${cursor===0&&pageIndex===0?'disabled':''}>前のセリフへ</button><button ${e.actScene==='act2-prologue'&&state.actOne.prologuePending?'data-act2-prologue-done':e.actScene==='prologue'?'data-opening="3"':['epilogue','act2-epilogue'].includes(e.actScene)&&!state.actOne.epilogueSeen?'data-epilogue-done':['rewind','act2-rewind'].includes(e.actScene)&&state.actOne.rewindIntroPending?'data-rewind-resume':'data-close'}>${e.actScene==='act2-prologue'&&state.actOne.prologuePending?'第二幕へ進む':e.actScene==='prologue'?'タイトル演出へ進む':['epilogue','act2-epilogue'].includes(e.actScene)&&!state.actOne.epilogueSeen?'幕を終える':['rewind','act2-rewind'].includes(e.actScene)&&state.actOne.rewindIntroPending?'選択肢へ進む':waiting?'返事を保留して観察へ':'観察画面に戻る'}</button>`;
@@ -53943,9 +53975,11 @@ function showHelp() {
 function showOpening(step = 0) {
   if (step === 0) {
     if(normalBgm.enabled)normalBgm.preload('moku');
+    const firstPortrait=prepareOpeningMokuPortrait();
     openModal(openingPrologueHTML());
-    stopOpeningPrologue=startOpeningPrologue(modal.querySelector('.cinematic-prologue'),()=>showOpening(1),characterVoice);
+    stopOpeningPrologue=startOpeningPrologue(modal.querySelector('.cinematic-prologue'),()=>showOpening(1),characterVoice,PROLOGUE_CUTS,firstPortrait);
   } else if (step < 3) {
+    startWorldArt(); // Read the needed room during the opening lines, not on return to observation.
     let prologue=state.events.find(event=>event.actScene==='prologue');
     if(!prologue){
       prologue=addEvent(state,'life','101号室 · 大家就任','お、新しい大家かニャ？',[101]);
@@ -53962,6 +53996,18 @@ function canContinueGame(){return !!state.actThree||!!state.actOne.started||stat
 function showGameTitle(){
   debugTapCount=0;
   const continuing=canContinueGame();
+  if(continuing&&!state.actThree){
+    const resume=continueDestination(state);
+    const saved=resume.type==='event'?state.events.find(e=>e.id===resume.id):null;
+    if(saved&&!saved.duel){
+      const lines=eventConversation(saved),at=Math.max(0,Math.min(resume.cursor??0,lines.length-1));
+      const staged=state.actOne?.chapter===2?{...saved,dialogueChapter:2}:saved;
+      const {left,right}=eventPortraitPlan(staged,state.residents,lines,at);
+      for(const type of [left,right])if(eventPortraitVisible(type,lines[at])){
+        const {src}=eventPortraitSource(type,staged,lines,at);if(src)loadDialoguePortrait(src);
+      }
+    }
+  }
   // Warm only the likely next cue after START, not at page load.
   if(normalBgm.enabled)normalBgm.preload(state.actThree?'mimi':state.actOne.chapter===2?'luna':state.actOne.started?'moku':'opening');
   openModal(`<section class="act-screen game-title graphic-title title-refined"><button type="button" data-debug-hotspot aria-label=" " tabindex="-1" style="position:absolute;z-index:20;top:0;right:0;width:clamp(80px,12vw,150px);height:clamp(75px,12vh,130px);border:0;background:transparent;box-shadow:none;padding:0;opacity:0;cursor:default"></button><img class="title-city" data-title-art="0" alt=""><div class="title-slash" aria-hidden="true"></div><div class="title-cast" aria-hidden="true"><div class="title-support title-luna"><img data-title-art="1" alt=""></div><div class="title-support title-nemu"><img data-title-art="2" alt=""></div><img class="title-moku" data-title-art="3" alt=""></div><div class="title-poster"><p class="title-label">住人観察 × 崩壊回避アドベンチャー</p><h2 id="modal-title" class="title-logo"><span>${globalThis.KemonoLanguage?.locale==='en'?'Kemono <span class="title-logo-last">House</span>':'けもの<span class="title-logo-last">荘</span>'}</span><small>～このアパート、問題しかない。～</small></h2><p class="title-hook">ロクでもない日常に、最悪の結末を。<br><strong>――させるかよ。</strong></p><nav class="title-actions" aria-label="ゲームタイトルメニュー">${continuing?'<button data-game-continue><span class="title-menu-mark" aria-hidden="true"></span><span>つづきから</span></button>':''}<button data-game-new><span class="title-menu-mark" aria-hidden="true"></span><span>はじめから</span></button><button data-title-help><span class="title-menu-mark" aria-hidden="true"></span><span>遊び方</span></button></nav><div class="title-language" role="group" aria-label="Language"><button type="button" data-story-lang="ja" lang="ja" aria-pressed="${globalThis.KemonoLanguage?.locale!=='en'}">日本語</button><button type="button" data-story-lang="en" lang="en" aria-pressed="${globalThis.KemonoLanguage?.locale==='en'}">English</button></div>${globalThis.KemonoLanguage?.locale==='en'?'<p class="title-language-note">English text · Japanese voices</p>':''}<p class="title-record">${continuing?'前回の記録は自動保存されています。':'本日より、あなたが大家さん。'}</p></div></section>`);
@@ -53969,14 +54015,16 @@ function showGameTitle(){
   modal.querySelector('.title-actions button')?.focus({preventScroll:true});
 }
 function showActTwoOpening(){
+  const prefetchTitle=()=>loadDialoguePortrait(LUNA_DIALOGUE_NEUTRAL_ART);
   if(normalBgm.enabled)normalBgm.preload('luna');
   openModal(actTwoOpeningHTML());
   stopOpeningPrologue=startActTwoOpening(modal,()=>{
     if(state.actOne?.chapter!==2)return;
     showActTwoTitle();
   },characterVoice,normalBgm);
+  prefetchTitle();
 }
-function showActTwoTitle(){openModal(`<section class="act-screen act-title" data-chapter="2"><div class="act-title-copy"><p class="act-kicker">KEMONOSOU / CHAPTER 02</p><p class="act-number">第二幕</p><h2 id="modal-title">アパートを<br><span>借金<span class="act-resident">（ルナ）</span></span>から守れ！</h2><p class="act-tagline">燃えなかったアパート。次は借金のカタに取られるな。</p><button class="act-primary" data-act2-start>第二幕を始める →</button></div><img class="act-key-art" src="${LUNA_DIALOGUE_NEUTRAL_ART}" alt="金城ルナ"></section>`);}
+function showActTwoTitle(portraitGatePassed=false){if(!portraitGatePassed&&holdForDialoguePortraits('luna-title',[LUNA_DIALOGUE_NEUTRAL_ART],()=>showActTwoTitle(true)))return;openModal(`<section class="act-screen act-title" data-chapter="2"><div class="act-title-copy"><p class="act-kicker">KEMONOSOU / CHAPTER 02</p><p class="act-number">第二幕</p><h2 id="modal-title">アパートを<br><span>借金<span class="act-resident">（ルナ）</span></span>から守れ！</h2><p class="act-tagline">燃えなかったアパート。次は借金のカタに取られるな。</p><button class="act-primary" data-act2-start>第二幕を始める →</button></div><img class="act-key-art" src="${LUNA_DIALOGUE_NEUTRAL_ART}" alt="金城ルナ"></section>`);}
 function showActTitle(){
   openModal(`<section data-chapter="1" class="act-screen act-title ${state.actOne.attempt>1?'act-title-burning':''}">${state.actOne.attempt>1?'<div class="act-title-fire" aria-hidden="true">'+fireEndingHTML(null).replace('id="modal-title"','')+'</div>':''}<div class="title-embers" aria-hidden="true"></div><img class="act-key-art" src="${EVENT_EXPRESSIONS.cat.tired}" alt="灰田モク"><div class="act-title-copy"><p class="act-kicker">KEMONOSOU / CHAPTER 01</p><p class="act-number">第一幕</p><h2 id="modal-title">${state.actOne.attempt > 1 ? 'アパートを<br><span>火事<span class="act-moku">（モク）</span></span>から守れ！' : 'アパートを<br><span>モク</span>から守れ！'}</h2><p class="act-tagline">${state.actOne.attempt > 1 ? 'たった一人の住人。たった三日間。<br>なのに、この家は何度でも燃える。' : 'たった一人の住人。たった三日間。<br>訳ありアパートの大家生活が、いま始まる。'}</p><div class="act-rule"><span>START <b>1日目 17:00</b></span><i>→</i><span>GOAL <b>3日目 09:00</b></span></div><button class="act-primary" data-act-start>大家さんの一日を始める <span>→</span></button></div></section>`);
   if(state.actOne.attempt>1)stopFireEnding=startFireEnding(modal.querySelector('.act-title-fire .fire-cinematic'),null,()=>{},{ambient:true});
@@ -53988,7 +54036,8 @@ function showProtectMokuTitle(){
   openModal(`<section data-chapter="1" data-act-one-protect-title class="act-screen act-title act-title-protect"><div class="title-embers" aria-hidden="true"></div><img class="act-key-art" src="${EVENT_EXPRESSIONS.cat.tired}" alt="灰田モク"><div class="act-title-copy"><p class="act-kicker">KEMONOSOU / CHAPTER 01</p><p class="act-number">第一幕</p><h2 id="modal-title">火事から<br><span>モク</span>を守れ！</h2><p class="act-tagline">時計は戻った。モクは、まだここにいる。<br>今度は、あの夜を繰り返さない。</p><div class="act-rule"><span>START <b>${returned}</b></span><i>→</i><span>GOAL <b>3日目 09:00</b></span></div><button class="act-primary" data-rewind-resume>今度こそ、モクを守る <span>→</span></button></div></section>`);
   modal.querySelector('[data-act-one-protect-title] [data-rewind-resume]')?.focus({preventScroll:true});
 }
-function showProtectLunaTitle(){
+function showProtectLunaTitle(portraitGatePassed=false){
+  if(!portraitGatePassed&&holdForDialoguePortraits('luna-protect-title',[LUNA_DIALOGUE_NEUTRAL_ART],()=>showProtectLunaTitle(true)))return;
   const a=state.actOne;
   a.lunaProtectTitlePending=true;save();
   normalBgm.preload('protectMoku','bad','victory');
@@ -54884,6 +54933,23 @@ function createMobileQA(){
  };
 }
 // Hoisted function uses a nullable meter; normal play collects nothing.
+function syncObservationScenePlacement(seconds){
+  $('scene').classList.toggle('room-group-shot',renderer.view==='interior'&&!!actTwoObservationPosition(state,'hostess')?.roomGroup);
+  const portraitFollow=portraitLayout && renderer.view==='interior' && renderer.focus && Number.isFinite(renderer.followCharacterX) && !renderer.storyDepth;
+  $('scene').classList.toggle('story-hd-room',!!renderer.storyDepth&&renderer.view==='interior');
+  const scene=$('scene'), canvas=$('world');
+  const roomArt=renderer.storyDepth;
+  const tag=roomArt?.art?.split('/').pop()||'';
+  if(scene.dataset.hd2dArt!==tag)scene.dataset.hd2dArt=tag;
+  if(portraitFollow){
+    const width=canvas.offsetWidth,viewport=scene.clientWidth,maxShift=Math.max(0,(width-viewport)/2);
+    const target=Math.max(-maxShift,Math.min(maxShift,(600-renderer.followCharacterX)*width/1200));
+    const previous=Number(scene.dataset.followShift||0);
+    const shift=previous+(target-previous)*Math.min(1,Math.max(.12,seconds*9));
+    scene.dataset.followShift=String(shift);
+    scene.style.setProperty('--follow-shift',shift+'px');
+  }else if(scene.dataset.followShift){delete scene.dataset.followShift;scene.style.removeProperty('--follow-shift');}
+}
 function frame(now){
   const seconds=Math.min(.25,Math.max(0,(now-lastTime)/1000));lastTime=now;
   // Restored endings must wait for START and the title's Continue action.
@@ -54898,10 +54964,10 @@ function frame(now){
   if(!modal.open)startWorldArt();
   if(now-lastResolutionCheck>500){lastResolutionCheck=now;if(renderer.resizeToDisplay())worldRenderGate.state=null;}
   const stopped=document.documentElement.classList.contains('game-booting')||paused||modal.open||!!state.ending||!!document.querySelector('#entry-gate:not([hidden])');
-  const observationStopped=resuming||stopped||document.body.classList.contains('controls-expanded');
+  const observationStopped=resuming||stopped||!!portraitHandoff||document.body.classList.contains('controls-expanded');
   if(observationStopped&&!resuming&&lateNightWarp)removeNightMontage();
   tickObservation(state,seconds,{stopped:observationStopped,voiceBusy:characterVoice.busy,voiceEnded:characterVoice.completed(observationView(state)?.line)});
-  if(!observationStopped&&!talk.chapterChat&&!stepLunaVictoryObservation(state,seconds)){
+  if(!observationStopped&&!stepLunaVictoryObservation(state,seconds)){
     const firstNight=state.actOne?.chapter!==2&&state.actOne?.completed?.includes('ash')&&!state.actOne?.completed?.includes('dinner')&&!state.actOne?.pending&&state.hour>=24.1&&state.hour<36.65;
     if(!lateNightWarp&&firstNight&&observationView(state)?.beat==null&&state.actOne?.observation?.done?.includes('tv-late')&&!state.actOne?.observation?.done?.includes('before-dinner')){
       lateNightWarp={kind:'tv',startHour:state.hour,elapsed:0};
@@ -54948,21 +55014,7 @@ function frame(now){
   const drawWorld=worldRenderGate.shouldDraw(state,now,observationStopped,cameraKey,bubbles)||!!renderer.roomPropTap;
   if(drawWorld)renderer.draw(state,now,observationStopped,bubbles);
   else renderer.last=now;
-  $('scene').classList.toggle('room-group-shot',renderer.view==='interior'&&!!actTwoObservationPosition(state,'hostess')?.roomGroup);
-  const portraitFollow=portraitLayout && renderer.view==='interior' && renderer.focus && Number.isFinite(renderer.followCharacterX) && !renderer.storyDepth;
-  $('scene').classList.toggle('story-hd-room',!!renderer.storyDepth&&renderer.view==='interior');
-  const scene=$('scene'), canvas=$('world');
-  const roomArt=renderer.storyDepth;
-  const tag=roomArt?.art?.split('/').pop()||'';
-  if(scene.dataset.hd2dArt!==tag)scene.dataset.hd2dArt=tag;
-  if(portraitFollow){
-    const width=canvas.offsetWidth,viewport=scene.clientWidth,maxShift=Math.max(0,(width-viewport)/2);
-    const target=Math.max(-maxShift,Math.min(maxShift,(600-renderer.followCharacterX)*width/1200));
-    const previous=Number(scene.dataset.followShift||0);
-    const shift=previous+(target-previous)*Math.min(1,Math.max(.12,seconds*9));
-    scene.dataset.followShift=String(shift);
-    scene.style.setProperty('--follow-shift',shift+'px');
-  }else if(scene.dataset.followShift){delete scene.dataset.followShift;scene.style.removeProperty('--follow-shift');}
+  syncObservationScenePlacement(seconds);
   updateAudioRecovery();
   if(now-lastUI>300&&(!stopped||drawWorld)){updateUI();lastUI=now;}
   if(now-lastSave>5000){save();lastSave=now;}
